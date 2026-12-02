@@ -142,7 +142,7 @@ const educationList = [
     period: "2022 — 2027",
     role: "Integrated M.Tech · Computer Science and Engineering",
     institution: "Vellore Institute of Technology (VIT), Vellore",
-    detail: "CGPA: 8.49 / 10",
+    detail: "CGPA: 8.5 / 10",
   },
   {
     period: "June 2026",
@@ -354,7 +354,7 @@ export default function App() {
               <span className="status-dot" /> Targeting AI / ML Engineer &amp; SDE Roles
             </div>
             <div className="hero-stats-badge">
-              <span>VIT Vellore (CGPA <strong>8.49</strong>)</span>
+              <span>VIT Vellore (CGPA <strong>8.5</strong>)</span>
               <span>•</span>
               <span><strong>1</strong> Published Patent</span>
               <span>•</span>
@@ -419,7 +419,7 @@ export default function App() {
                 <div className="hero-portrait-badge">
                   <div className="hero-portrait-badge-info">
                     <strong>Srikar Yalamarthi</strong>
-                    <small>VIT VELLORE · CSE (CGPA 8.49)</small>
+                    <small>VIT VELLORE · CSE (CGPA 8.5)</small>
                   </div>
                   <a
                     className="hero-mini-scroll-btn"
@@ -450,7 +450,7 @@ export default function App() {
                 <span className="stat-label">Live Deployed Apps</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">8.49</span>
+                <span className="stat-number">8.5</span>
                 <span className="stat-label">CGPA · VIT Vellore</span>
               </div>
             </div>
