@@ -1,0 +1,262 @@
+{
+  "version": "160.0.8195.19",
+  "samples": [
+    {
+      "iteration": 0,
+      "elapsed": 1012,
+      "url": "",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 997,
+        "jsEventListeners": 222
+      },
+      "used": 3287936,
+      "workingSets": {
+        "renderer": 207675392,
+        "browser": 141168640,
+        "GPU": 187072512,
+        "storage.mojom.StorageService": 22007808,
+        "network.mojom.NetworkService": 39407616
+      }
+    },
+    {
+      "iteration": 1,
+      "elapsed": 4396,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3399512,
+      "workingSets": {
+        "renderer": 230211584,
+        "browser": 142942208,
+        "GPU": 337444864,
+        "storage.mojom.StorageService": 22142976,
+        "network.mojom.NetworkService": 42573824
+      }
+    },
+    {
+      "iteration": 2,
+      "elapsed": 7630,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3388884,
+      "workingSets": {
+        "renderer": 230944768,
+        "browser": 143794176,
+        "GPU": 346693632,
+        "storage.mojom.StorageService": 22282240,
+        "network.mojom.NetworkService": 42557440
+      }
+    },
+    {
+      "iteration": 3,
+      "elapsed": 10894,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3389128,
+      "workingSets": {
+        "renderer": 233160704,
+        "browser": 144216064,
+        "GPU": 352620544,
+        "storage.mojom.StorageService": 22294528,
+        "network.mojom.NetworkService": 42799104
+      }
+    },
+    {
+      "iteration": 4,
+      "elapsed": 14166,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3392496,
+      "workingSets": {
+        "renderer": 234094592,
+        "browser": 144351232,
+        "GPU": 350904320,
+        "storage.mojom.StorageService": 22294528,
+        "network.mojom.NetworkService": 42856448
+      }
+    },
+    {
+      "iteration": 5,
+      "elapsed": 17848,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3399400,
+      "workingSets": {
+        "renderer": 233603072,
+        "browser": 144822272,
+        "GPU": 353234944,
+        "storage.mojom.StorageService": 22298624,
+        "network.mojom.NetworkService": 42930176
+      }
+    },
+    {
+      "iteration": 6,
+      "elapsed": 21584,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3390936,
+      "workingSets": {
+        "renderer": 235220992,
+        "browser": 144560128,
+        "GPU": 354033664,
+        "storage.mojom.StorageService": 22298624,
+        "network.mojom.NetworkService": 43020288
+      }
+    },
+    {
+      "iteration": 7,
+      "elapsed": 24805,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3393192,
+      "workingSets": {
+        "renderer": 234856448,
+        "browser": 144773120,
+        "GPU": 351023104,
+        "storage.mojom.StorageService": 22298624,
+        "network.mojom.NetworkService": 43053056
+      }
+    },
+    {
+      "iteration": 8,
+      "elapsed": 28041,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3394128,
+      "workingSets": {
+        "renderer": 235810816,
+        "browser": 144916480,
+        "GPU": 356278272,
+        "storage.mojom.StorageService": 22331392,
+        "network.mojom.NetworkService": 43171840
+      }
+    },
+    {
+      "iteration": 9,
+      "elapsed": 31805,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3397476,
+      "workingSets": {
+        "renderer": 236052480,
+        "browser": 148602880,
+        "GPU": 357359616,
+        "storage.mojom.StorageService": 22319104,
+        "network.mojom.NetworkService": 43114496
+      }
+    },
+    {
+      "iteration": 10,
+      "elapsed": 35513,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3394816,
+      "workingSets": {
+        "renderer": 236036096,
+        "browser": 148434944,
+        "GPU": 360521728,
+        "storage.mojom.StorageService": 22323200,
+        "network.mojom.NetworkService": 43126784
+      }
+    },
+    {
+      "iteration": 11,
+      "elapsed": 39295,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3391256,
+      "workingSets": {
+        "renderer": 234868736,
+        "browser": 148078592,
+        "GPU": 355340288,
+        "storage.mojom.StorageService": 22323200,
+        "network.mojom.NetworkService": 44498944
+      }
+    },
+    {
+      "iteration": 12,
+      "elapsed": 42442,
+      "url": "#skills",
+      "mode": "camera",
+      "nodes": {
+        "documents": 1,
+        "nodes": 1057,
+        "jsEventListeners": 239
+      },
+      "used": 3391236,
+      "workingSets": {
+        "renderer": 236417024,
+        "browser": 148172800,
+        "GPU": 356732928,
+        "storage.mojom.StorageService": 22323200,
+        "network.mojom.NetworkService": 44544000
+      }
+    }
+  ],
+  "zoom": [
+    [
+      1440,
+      1
+    ],
+    [
+      1440,
+      1
+    ]
+  ]
+}

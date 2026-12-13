@@ -1,17 +1,50 @@
-import React, { useEffect, useState } from "react"
+import { journeyDestination } from "./data/chapters"
+import { useEffect, useRef, useState } from "react"
 import { projectsData } from "./data/projectsData"
-import type { Project } from "./types/project"
+import { filterProjects, flagshipProjects } from "./data/projectCatalog"
+import {
+  certifications,
+  educationList,
+  mailto,
+  profile,
+  publication,
+  resumePath,
+  skillExamples,
+  skillDomains,
+} from "./data/profile"
 import ProjectDeepDivePage from "./components/ProjectDeepDivePage"
+import { PortfolioFallback } from "./components/PortfolioFallback"
+import CopyControl from "./components/CopyControl"
+import EvidenceLibrary from "./components/EvidenceLibrary"
+import { phase3Enabled, scrollToFragment, sitePath } from "./navigation"
 
 // Icons
 const ArrowUpRight = ({ size = 18 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
+    <path
+      d="M7 17 17 7M8 7h9v9"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    />
   </svg>
 )
 
 const GitHubIcon = ({ size = 18 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="currentColor" height={size} viewBox="0 0 24 24" width={size}>
+  <svg
+    aria-hidden="true"
+    fill="currentColor"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
     <path
       fillRule="evenodd"
       clipRule="evenodd"
@@ -21,189 +54,161 @@ const GitHubIcon = ({ size = 18 }: { size?: number }) => (
 )
 
 const LinkedInIcon = ({ size = 18 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="currentColor" height={size} viewBox="0 0 24 24" width={size}>
+  <svg
+    aria-hidden="true"
+    fill="currentColor"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
   </svg>
 )
 
 const ExternalLinkIcon = ({ size = 16 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
+    <path
+      d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    />
   </svg>
 )
 
 const DownloadIcon = ({ size = 16 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-  </svg>
-)
-
-const CopyIcon = ({ size = 14 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <rect height="13" rx="2" ry="2" stroke="currentColor" strokeWidth="1.8" width="13" x="9" y="9" />
-    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" strokeWidth="1.8" />
-  </svg>
-)
-
-const CheckIcon = ({ size = 14 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
+    <path
+      d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    />
   </svg>
 )
 
 const SearchIcon = ({ size = 15 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
     <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.8" />
-    <path d="m21 21-4.35-4.35" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+    <path
+      d="m21 21-4.35-4.35"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.8"
+    />
   </svg>
 )
 
 const FileTextIcon = ({ size = 16 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-    <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
+    <path
+      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    />
+    <path
+      d="M14 2v6h6M16 13H8M16 17H8M10 9H8"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.8"
+    />
   </svg>
 )
 
 const MenuIcon = ({ open }: { open: boolean }) => (
-  <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24">
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="24"
+    viewBox="0 0 24 24"
+    width="24"
+  >
     {open ? (
-      <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+      <path
+        d="m6 6 12 12M18 6 6 18"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
     ) : (
-      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
     )}
   </svg>
 )
 
 // Original 3 Focused Skill Domains Matching Resume
-const skillDomains = [
-  {
-    title: "AI, ML & GenAI",
-    icon: "🧠",
-    iconBg: "rgba(235, 120, 180, 0.12)",
-    badge: "Core AI / ML",
-    description: "Machine learning pipelines, language models, retrieval-augmented generation (RAG), and agent protocols.",
-    skills: [
-      "Machine Learning",
-      "NLP",
-      "LLMs",
-      "RAG",
-      "LangChain",
-      "MCP (Model Context Protocol)",
-      "ChromaDB",
-      "Data Cleaning & Preprocessing",
-    ],
-  },
-  {
-    title: "Languages & Development",
-    icon: "⚡",
-    iconBg: "rgba(255, 180, 50, 0.15)",
-    badge: "Backend & Systems",
-    description: "Object-oriented software development, web engineering, RESTful backends, and containerized tools.",
-    skills: [
-      "Python",
-      "Java (OOPS)",
-      "SQL",
-      "Web Development",
-      "FastAPI",
-      "REST APIs",
-      "Docker",
-      "Git / GitHub",
-      "Postman",
-    ],
-  },
-  {
-    title: "Databases & Core CS Concepts",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a5870" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-        <path d="M2 17l10 5 10-5" />
-        <path d="M2 12l10 5 10-5" />
-      </svg>
-    ),
-    iconBg: "rgba(100, 110, 180, 0.12)",
-    badge: "Computer Science",
-    description: "Database architectures and foundational computer science principles from Integrated M.Tech at VIT Vellore.",
-    skills: [
-      "Data Structures & Algorithms (DSA)",
-      "Operating Systems",
-      "DBMS",
-      "MySQL",
-      "MongoDB",
-      "Computer Networks",
-      "Cyber Security",
-    ],
-  },
-]
-
-// Academic Information
-const educationList = [
-  {
-    period: "2022 — 2027",
-    role: "Integrated M.Tech · Computer Science and Engineering",
-    institution: "Vellore Institute of Technology (VIT), Vellore",
-    detail: "CGPA: 8.5 / 10",
-  },
-  {
-    period: "June 2026",
-    role: "Published Indian Patent Application",
-    institution: "Application No. 202641065384",
-    detail: "Adaptive Terrain Graph-based Digital Twin Framework for Multi-Hazard Disaster Prediction",
-  },
-  {
-    period: "2021 — 2022",
-    role: "Class XII",
-    institution: "Dr. K.K.R’s Happy Valley School",
-    detail: "Aggregate: 90.4%",
-  },
-  {
-    period: "2019 — 2020",
-    role: "Class X",
-    institution: "Akshara School",
-    detail: "Aggregate: 80.0%",
-  },
-]
-
-// Verified Certifications with direct Google Drive links
-const certifications = [
-  {
-    name: "Microsoft Azure AI Fundamentals",
-    issuer: "Microsoft Credential",
-    url: "https://drive.google.com/file/d/123Hk4t4EM3_jqssMz7d_XKjEYlDolwcj/view",
-  },
-  {
-    name: "AI Upskilling Certificate: Technical Foundations",
-    issuer: "Qualcomm Technologies, Inc.",
-    url: "https://drive.google.com/file/d/1jkhCSN4zClRDabnA5tak9U1uoPwH1u-A/view",
-  },
-  {
-    name: "Networking Basics",
-    issuer: "Cisco Networking Academy",
-    url: "https://drive.google.com/file/d/160-P7Kn9347M7JmShqDif3IxrRuex9rI/view",
-  },
-  {
-    name: "Introduction to Cybersecurity",
-    issuer: "Cisco Networking Academy",
-    url: "https://drive.google.com/file/d/1cJRT4p0YIsGdoYMwkLvjCiuZWhKdT5QD/view",
-  },
+const skillIcons = [
+  "🧠",
+  "⚡",
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#5a5870"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+    <path d="M2 17l10 5 10-5" />
+    <path d="M2 12l10 5 10-5" />
+  </svg>,
 ]
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeCategory, setActiveCategory] = useState<"all" | "ai" | "sde" | "research">("all")
+  const menuToggle = useRef<HTMLButtonElement>(null)
+  const [activeCategory, setActiveCategory] =
+    useState<"all" | "ai" | "sde" | "research">("all")
   const [searchQuery, setSearchQuery] = useState("")
-  const [toastMessage, setToastMessage] = useState<string | null>(null)
 
   // Dedicated Deep Dive Page State (with URL hash deep linking)
-  const [activeDeepDiveId, setActiveDeepDiveId] = useState<string | null>(() => {
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash
-      if (hash.startsWith("#project/")) {
-        return hash.replace("#project/", "")
+  const [activeDeepDiveId, setActiveDeepDiveId] = useState<string | null>(
+    () => {
+      if (typeof window !== "undefined") {
+        const hash = window.location.hash
+        if (hash.startsWith("#project/")) {
+          return hash.replace("#project/", "")
+        }
       }
-    }
-    return null
-  })
+      return null
+    },
+  )
 
   // Listen to hash changes for browser forward/backward navigation
   useEffect(() => {
@@ -224,14 +229,24 @@ export default function App() {
     window.location.hash = `#project/${id}`
   }
 
-  const closeDeepDive = () => {
-    setActiveDeepDiveId(null)
-    window.location.hash = "#work"
-  }
+  useEffect(() => {
+    if (!activeDeepDiveId) scrollToFragment()
+  }, [activeDeepDiveId])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return
+      setMenuOpen(false)
+      menuToggle.current?.focus()
+    }
+    window.addEventListener("keydown", closeOnEscape)
+    return () => window.removeEventListener("keydown", closeOnEscape)
+  }, [menuOpen])
 
   // Reveal animations for scroll elements
   useEffect(() => {
-    if (activeDeepDiveId) return // Skip observer when on deep dive page
+    if (activeDeepDiveId || !("IntersectionObserver" in window)) return
 
     const reveal = new IntersectionObserver(
       (entries) =>
@@ -246,26 +261,12 @@ export default function App() {
     return () => reveal.disconnect()
   }, [activeCategory, searchQuery, activeDeepDiveId])
 
-  const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text)
-    setToastMessage(`Copied ${label} to clipboard!`)
-    setTimeout(() => setToastMessage(null), 2500)
-  }
-
   // Filter projects by category and text search query
-  const filteredProjects = projectsData.filter((p) => {
-    const matchesCategory = activeCategory === "all" || p.category === activeCategory
-    const query = searchQuery.trim().toLowerCase()
-    if (!query) return matchesCategory
-
-    const matchesSearch =
-      p.title.toLowerCase().includes(query) ||
-      p.description.toLowerCase().includes(query) ||
-      p.tags.some((t) => t.toLowerCase().includes(query)) ||
-      p.highlights.some((h) => h.toLowerCase().includes(query))
-
-    return matchesCategory && matchesSearch
-  })
+  const filteredProjects = filterProjects(
+    projectsData,
+    activeCategory,
+    searchQuery,
+  )
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -273,13 +274,14 @@ export default function App() {
   // RENDER DEDICATED PROJECT DEEP DIVE PAGE IF ACTIVE
   // -------------------------------------------------------------
   if (activeDeepDiveId) {
-    const currentProject = projectsData.find((p) => p.id === activeDeepDiveId) || projectsData[0]
+    const currentProject = projectsData.find((p) => p.id === activeDeepDiveId)
+    if (!currentProject) return <PortfolioFallback reason="missing" />
     return (
       <ProjectDeepDivePage
         project={currentProject}
         allProjects={projectsData}
-        onBack={closeDeepDive}
-        onSelectProject={(id) => openDeepDive(id)}
+        backHref="#work"
+        projectHref={(id) => "#project/" + id}
       />
     )
   }
@@ -289,19 +291,30 @@ export default function App() {
   // -------------------------------------------------------------
   return (
     <div className="site-shell">
-      {/* Toast Notification */}
-      {toastMessage && (
-        <div className="toast-notice" role="alert">
-          <CheckIcon size={16} /> {toastMessage}
-        </div>
-      )}
-
       {/* Navigation */}
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <header className="nav-wrap">
-        <a className="brand" href="#top" onClick={closeMenu} aria-label="Srikar Yalamarthi Home">
-          Srikar Yalamarthi <span>.</span>
+        <a
+          className="brand"
+          href="#top"
+          onClick={closeMenu}
+          aria-label={profile.name + " Home"}
+        >
+          {profile.name} <span>.</span>
         </a>
-        <nav className={menuOpen ? "nav-links open" : "nav-links"} aria-label="Main navigation">
+        <nav
+          className={menuOpen ? "nav-links open" : "nav-links"}
+          id="legacy-navigation"
+          aria-label="Main navigation"
+        >
+          {phase3Enabled && (
+            <>
+              <a href={sitePath("/work")}>Recruiter view</a>
+              <a href={sitePath(journeyDestination())}>Journey</a>
+            </>
+          )}
           <a href="#work" onClick={closeMenu}>
             Projects ({projectsData.length})
           </a>
@@ -316,7 +329,7 @@ export default function App() {
           </a>
           <a
             className="nav-social-btn"
-            href="https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/"
+            href={profile.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
@@ -325,7 +338,7 @@ export default function App() {
           </a>
           <a
             className="nav-social-btn"
-            href="https://github.com/srikar123s"
+            href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
@@ -339,6 +352,8 @@ export default function App() {
         <button
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
+          ref={menuToggle}
+          aria-controls="legacy-navigation"
           aria-expanded={menuOpen}
           aria-label="Toggle navigation menu"
         >
@@ -346,19 +361,24 @@ export default function App() {
         </button>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {/* Hero Section */}
         <section className="hero" id="top">
           <div className="hero-kicker-wrap">
             <div className="status-pill">
-              <span className="status-dot" /> Targeting AI / ML Engineer &amp; SDE Roles
+              <span className="status-dot" /> Targeting AI / ML Engineer &amp;
+              SDE Roles
             </div>
             <div className="hero-stats-badge">
-              <span>VIT Vellore (CGPA <strong>8.5</strong>)</span>
+              <span>{profile.university}</span>
               <span>•</span>
-              <span><strong>1</strong> Published Patent</span>
+              <span>
+                <strong>1</strong> Published Patent Application
+              </span>
               <span>•</span>
-              <span><strong>10</strong> Complete Projects</span>
+              <span>
+                <strong>{projectsData.length}</strong> Projects
+              </span>
             </div>
           </div>
 
@@ -374,8 +394,10 @@ export default function App() {
 
               <div className="hero-summary">
                 <p>
-                  I’m <strong>Srikar Yalamarthi</strong>, an Integrated M.Tech Computer Science student at VIT Vellore.
-                  I build intelligent applications and robust software systems that tackle genuine engineering problems—ranging from published patent research in digital twin hazard prediction and adaptive agricultural AI decision frameworks to hybrid speech recognition and interactive full-stack platforms.
+                  I’m <strong>{profile.name}</strong>, studying for an{" "}
+                  {profile.degree} at {profile.university}. I work on crop
+                  decision support, flood and landslide simulations, and tools
+                  for transcribing and searching recordings.
                 </p>
                 <div className="hero-actions">
                   <a className="btn-primary" href="#work">
@@ -383,14 +405,14 @@ export default function App() {
                   </a>
                   <a
                     className="btn-secondary"
-                    href="/Srikar-Yalamarthi-Resume.pdf"
-                    download="Srikar-Yalamarthi-Resume.pdf"
+                    href={sitePath(resumePath)}
+                    download={profile.resumeFile}
                   >
                     <DownloadIcon size={16} /> Resume (PDF)
                   </a>
                   <a
                     className="btn-secondary"
-                    href="https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/"
+                    href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -398,7 +420,7 @@ export default function App() {
                   </a>
                   <a
                     className="btn-secondary"
-                    href="https://github.com/srikar123s"
+                    href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -411,15 +433,15 @@ export default function App() {
             <div className="hero-portrait-col">
               <div className="hero-portrait-card">
                 <img
-                  src="/srikar-photo.jpg"
-                  alt="Srikar Yalamarthi - AI & ML Engineer"
+                  src={sitePath("/srikar-photo.jpg")}
+                  alt={"Portrait of " + profile.name}
                   className="hero-portrait-img"
                 />
                 <div className="hero-portrait-overlay" />
                 <div className="hero-portrait-badge">
                   <div className="hero-portrait-badge-info">
-                    <strong>Srikar Yalamarthi</strong>
-                    <small>VIT VELLORE · CSE (CGPA 8.5)</small>
+                    <strong>{profile.name}</strong>
+                    <small>VIT VELLORE · CSE</small>
                   </div>
                   <a
                     className="hero-mini-scroll-btn"
@@ -438,20 +460,20 @@ export default function App() {
           <div className="stats-banner">
             <div className="stats-grid">
               <div className="stat-item">
-                <span className="stat-number">15+</span>
-                <span className="stat-label">Production Repositories</span>
+                <span className="stat-number">{projectsData.length}</span>
+                <span className="stat-label">Portfolio projects</span>
               </div>
               <div className="stat-item">
                 <span className="stat-number">01</span>
                 <span className="stat-label">Published Patent App</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">06</span>
-                <span className="stat-label">Live Deployed Apps</span>
+                <span className="stat-number">{flagshipProjects.length}</span>
+                <span className="stat-label">Featured projects</span>
               </div>
               <div className="stat-item">
-                <span className="stat-number">8.5</span>
-                <span className="stat-label">CGPA · VIT Vellore</span>
+                <span className="stat-number">{certifications.length}</span>
+                <span className="stat-label">Credentials</span>
               </div>
             </div>
           </div>
@@ -461,52 +483,75 @@ export default function App() {
         <section className="work-section" id="work">
           <div className="section-heading-wrap reveal">
             <div className="section-heading">
-              <p className="section-kicker">FEATURED ENGINEERING &amp; APPLIED AI</p>
+              <p className="section-kicker">
+                FEATURED ENGINEERING &amp; APPLIED AI
+              </p>
               <h2>
                 Selected projects &amp;
                 <br />
-                <em>production codebases.</em>
+                <em>case studies.</em>
               </h2>
             </div>
             <p className="heading-note">
-              Every project includes source code on GitHub, working deployed interactive apps, and deep-dive technical engineering dossiers.
+              Read the implementation notes for each project. Source
+              repositories and available demos are linked in the case studies.
             </p>
           </div>
 
           {/* Controls: Category Filter Tabs + Live Search */}
           <div className="controls-bar reveal">
-            <div className="filter-tabs" role="tablist" aria-label="Filter projects">
+            <div
+              className="filter-tabs"
+              role="group"
+              aria-label="Filter projects"
+            >
               <button
-                className={activeCategory === "all" ? "filter-tab active" : "filter-tab"}
+                className={
+                  activeCategory === "all" ? "filter-tab active" : "filter-tab"
+                }
                 onClick={() => setActiveCategory("all")}
-                role="tab"
-                aria-selected={activeCategory === "all"}
+                aria-pressed={activeCategory === "all"}
               >
-                All Projects <span className="badge">{projectsData.length}</span>
+                All Projects{" "}
+                <span className="badge">{projectsData.length}</span>
               </button>
               <button
-                className={activeCategory === "ai" ? "filter-tab active" : "filter-tab"}
+                className={
+                  activeCategory === "ai" ? "filter-tab active" : "filter-tab"
+                }
                 onClick={() => setActiveCategory("ai")}
-                role="tab"
-                aria-selected={activeCategory === "ai"}
+                aria-pressed={activeCategory === "ai"}
               >
-                AI &amp; Machine Learning <span className="badge">{projectsData.filter((p) => p.category === "ai").length}</span>
+                AI &amp; Machine Learning{" "}
+                <span className="badge">
+                  {projectsData.filter((p) => p.category === "ai").length}
+                </span>
               </button>
               <button
-                className={activeCategory === "research" ? "filter-tab active" : "filter-tab"}
+                className={
+                  activeCategory === "research"
+                    ? "filter-tab active"
+                    : "filter-tab"
+                }
                 onClick={() => setActiveCategory("research")}
-                role="tab"
-                aria-selected={activeCategory === "research"}
+                aria-pressed={activeCategory === "research"}
               >
-                Research &amp; Patents <span className="badge">{projectsData.filter((p) => p.category === "research").length}</span>
+                Research &amp; Patents{" "}
+                <span className="badge">
+                  {projectsData.filter((p) => p.category === "research").length}
+                </span>
               </button>
               <button
-                className={activeCategory === "sde" ? "filter-tab active" : "filter-tab"}
+                className={
+                  activeCategory === "sde" ? "filter-tab active" : "filter-tab"
+                }
                 onClick={() => setActiveCategory("sde")}
-                role="tab"
-                aria-selected={activeCategory === "sde"}
+                aria-pressed={activeCategory === "sde"}
               >
-                Full Stack &amp; Systems <span className="badge">{projectsData.filter((p) => p.category === "sde").length}</span>
+                Full Stack &amp; Systems{" "}
+                <span className="badge">
+                  {projectsData.filter((p) => p.category === "sde").length}
+                </span>
               </button>
             </div>
 
@@ -523,7 +568,13 @@ export default function App() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  style={{ background: "none", border: "none", color: "#888", cursor: "pointer", fontSize: "11px" }}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: "#888",
+                    cursor: "pointer",
+                    fontSize: "11px",
+                  }}
                   title="Clear search"
                 >
                   ✕
@@ -535,8 +586,16 @@ export default function App() {
           {/* Project List */}
           <div className="project-list">
             {filteredProjects.length === 0 ? (
-              <div style={{ padding: "60px 0", textAlign: "center", color: "#9c9a92" }}>
-                <p>No projects match "{searchQuery}" under this category filter.</p>
+              <div
+                style={{
+                  padding: "60px 0",
+                  textAlign: "center",
+                  color: "#9c9a92",
+                }}
+              >
+                <p>
+                  No projects match "{searchQuery}" under this category filter.
+                </p>
                 <button
                   className="filter-tab"
                   onClick={() => {
@@ -562,10 +621,14 @@ export default function App() {
                               <i /> Live Demo
                             </span>
                           )}
-                          {project.badge.includes("Patent") && (
-                            <span className="badge-patent">Patent Published</span>
+                          {project.academicMeta?.patentNo && (
+                            <span className="badge-patent">
+                              Published Patent Application
+                            </span>
                           )}
-                          <span className="badge-category">{project.badge}</span>
+                          <span className="badge-category">
+                            {project.badge}
+                          </span>
                         </div>
                       </div>
                       <h3>{project.title}</h3>
@@ -623,18 +686,31 @@ export default function App() {
           <div className="patent-spotlight reveal" id="patent">
             <div className="patent-spotlight-inner">
               <div>
-                <span className="patent-badge-top">GOVERNMENT OF INDIA PATENT OFFICE</span>
+                <span className="patent-badge-top">
+                  GOVERNMENT OF INDIA PATENT OFFICE
+                </span>
                 <h3>Published Indian Patent Application</h3>
                 <p>
-                  <strong>Title:</strong> Multi-Hazard Prediction System Using Adaptive Terrain Graph
+                  <strong>Title:</strong> Multi-Hazard Prediction System Using
+                  Adaptive Terrain Graph
                   <br />
-                  <strong>Application No:</strong> 202641065384 · <strong>Published:</strong> June 2026
+                  <strong>Application No:</strong>{" "}
+                  {publication.applicationNumber} · <strong>Published:</strong>{" "}
+                  {publication.published}
                   <br />
-                  Proposed an innovative Digital Twin and adaptive terrain mesh framework that dynamically simulates hydrological runoff and soil shear stress for real-time flood and landslide risk forecasting.
+                  Vellore Institute of Technology is the applicant. Srikar is
+                  listed among the inventors. {publication.statusDetail}
                 </p>
-                <div style={{ marginTop: "16px", display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    marginTop: "16px",
+                    display: "flex",
+                    gap: "10px",
+                    flexWrap: "wrap",
+                  }}
+                >
                   <a
-                    href="/multi-hazard.pdf"
+                    href={sitePath(publication.document)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="patent-doc-pill"
@@ -654,11 +730,11 @@ export default function App() {
                     }}
                   >
                     <FileTextIcon size={15} />
-                    <span>View Official Patent Document (PDF)</span>
+                    <span>Open publication excerpt (PDF)</span>
                     <ArrowUpRight size={13} />
                   </a>
                   <a
-                    href="/multi-hazard.pdf"
+                    href={sitePath(publication.document)}
                     download="Multi-Hazard-Patent-Application-202641065384.pdf"
                     className="patent-doc-pill"
                     style={{
@@ -684,7 +760,7 @@ export default function App() {
               <div className="patent-meta-box">
                 <div className="patent-meta-row">
                   <span>Application Status</span>
-                  <strong>Published Official Journal</strong>
+                  <strong>{publication.status}</strong>
                 </div>
                 <div className="patent-meta-row">
                   <span>Technology Field</span>
@@ -692,7 +768,7 @@ export default function App() {
                 </div>
                 <a
                   className="btn-live-app"
-                  href="/multi-hazard.pdf"
+                  href={sitePath(publication.document)}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
@@ -705,12 +781,17 @@ export default function App() {
                     marginBottom: "8px",
                   }}
                 >
-                  <FileTextIcon size={15} /> Open Patent Doc (PDF) ↗
+                  <FileTextIcon size={15} /> Open publication excerpt (PDF) ↗
                 </a>
                 <button
                   className="btn-repo"
                   onClick={() => openDeepDive("multi-hazard-prediction-system")}
-                  style={{ justifyContent: "center", cursor: "pointer", width: "100%", marginBottom: "8px" }}
+                  style={{
+                    justifyContent: "center",
+                    cursor: "pointer",
+                    width: "100%",
+                    marginBottom: "8px",
+                  }}
                 >
                   View Patent Dossier →
                 </button>
@@ -740,20 +821,23 @@ export default function App() {
               </h2>
             </div>
             <p className="skills-header-subtitle">
-              Balanced technical competencies directly matching production requirements and academic grounding.
+              Balanced technical competencies directly matching production
+              requirements and academic grounding.
             </p>
           </div>
 
           <div className="skills-grid">
-            {skillDomains.map((domain) => (
+            {skillDomains.map((domain, index) => (
               <div className="skill-domain-card reveal" key={domain.title}>
                 <div className="skill-domain-top">
                   <div
                     className="skill-domain-icon"
-                    style={{ background: domain.iconBg || "rgba(28, 28, 26, 0.05)" }}
+                    style={{
+                      background: domain.iconBg || "rgba(28, 28, 26, 0.05)",
+                    }}
                     aria-hidden="true"
                   >
-                    {domain.icon}
+                    {skillIcons[index]}
                   </div>
                   <span className="skill-domain-badge">{domain.badge}</span>
                 </div>
@@ -766,7 +850,13 @@ export default function App() {
                 <div className="skill-domain-pills">
                   {domain.skills.map((skillName) => (
                     <span className="skill-arsenal-pill" key={skillName}>
-                      {skillName}
+                      {skillExamples[skillName] ? (
+                        <a href={"#project/" + skillExamples[skillName]}>
+                          {skillName}
+                        </a>
+                      ) : (
+                        skillName
+                      )}
                     </span>
                   ))}
                 </div>
@@ -779,7 +869,10 @@ export default function App() {
         <section className="experience-section" id="education">
           <div className="experience-inner">
             <p className="section-kicker">ACADEMIC &amp; CREDENTIALS</p>
-            <div className="section-heading" style={{ marginTop: "10px", marginBottom: "40px" }}>
+            <div
+              className="section-heading"
+              style={{ marginTop: "10px", marginBottom: "40px" }}
+            >
               <h2>
                 Formal background &amp;
                 <br />
@@ -802,26 +895,7 @@ export default function App() {
 
             <div className="certifications-wrap reveal">
               <p>Professional Certifications</p>
-              <div className="cert-cards-grid">
-                {certifications.map((cert) => (
-                  <a
-                    className="cert-card"
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    key={cert.name}
-                    title="Open verified credential in Google Drive"
-                  >
-                    <div className="cert-card-info">
-                      <span>{cert.name}</span>
-                      <small>{cert.issuer}</small>
-                    </div>
-                    <span className="cert-link-badge">
-                      View <ExternalLinkIcon size={12} />
-                    </span>
-                  </a>
-                ))}
-              </div>
+              <EvidenceLibrary credentialsOnly />
             </div>
           </div>
         </section>
@@ -839,8 +913,8 @@ export default function App() {
               <div className="contact-actions-large">
                 <a
                   className="contact-round-button"
-                  href="mailto:srikaryalamarthi210704@gmail.com"
-                  aria-label="Email Srikar Yalamarthi"
+                  href={mailto}
+                  aria-label={"Email " + profile.name}
                 >
                   <ArrowUpRight size={44} />
                 </a>
@@ -850,38 +924,26 @@ export default function App() {
             <div className="recruiter-connect-cards reveal">
               <div className="connect-card">
                 <small>DIRECT EMAIL</small>
-                <strong>srikaryalamarthi210704@gmail.com</strong>
-                <strong>srikaryalamarthi2004@gmail.com</strong>
-                <button
+                <strong>{profile.email}</strong>
+                <CopyControl
                   className="copy-button"
-                  onClick={() => copyToClipboard("srikaryalamarthi210704@gmail.com", "email")}
-                >
-                  <CopyIcon size={13} /> Copy Email 1
-                </button>
-                <button
-                  className="copy-button"
-                  onClick={() => copyToClipboard("srikaryalamarthi2004@gmail.com", "email")}
-                >
-                  <CopyIcon size={13} /> Copy Email 2
-                </button>
-              </div>
-
-              <div className="connect-card">
-                <small>PHONE / WHATSAPP</small>
-                <strong>+91 93924 49356</strong>
-                <button
-                  className="copy-button"
-                  onClick={() => copyToClipboard("+919392449356", "phone")}
-                >
-                  <CopyIcon size={13} /> Copy Phone
-                </button>
+                  label="Copy email address"
+                  value={profile.email}
+                />
               </div>
 
               <div className="connect-card">
                 <small>PROFILES &amp; RESUME</small>
-                <div style={{ display: "flex", flexDirection: "column", gap: "8px", margin: "8px 0 14px" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "8px",
+                    margin: "8px 0 14px",
+                  }}
+                >
                   <a
-                    href="https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/"
+                    href={profile.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -897,7 +959,7 @@ export default function App() {
                     <LinkedInIcon size={16} /> linkedin.com/in/srikar-yalamarthi
                   </a>
                   <a
-                    href="https://github.com/srikar123s"
+                    href={profile.github}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
@@ -913,8 +975,8 @@ export default function App() {
                     <GitHubIcon size={16} /> github.com/srikar123s
                   </a>
                   <a
-                    href="/Srikar-Yalamarthi-Resume.pdf"
-                    download="Srikar-Yalamarthi-Resume.pdf"
+                    href={sitePath(resumePath)}
+                    download={profile.resumeFile}
                     style={{
                       color: "var(--ink)",
                       fontWeight: 600,
@@ -930,7 +992,7 @@ export default function App() {
                 </div>
                 <a
                   className="copy-button"
-                  href="mailto:srikaryalamarthi210704@gmail.com?subject=AI%2FML%20or%20SDE%20Opportunity"
+                  href={mailto + "?subject=AI%2FML%20or%20SDE%20Opportunity"}
                 >
                   Send Direct Email →
                 </a>
@@ -939,20 +1001,25 @@ export default function App() {
 
             <div className="contact-footer-bar reveal">
               <div>
-                <strong>Srikar Yalamarthi</strong> — Integrated M.Tech in CSE @ VIT Vellore
+                <strong>{profile.name}</strong> — {profile.degree} ·{" "}
+                {profile.university}
               </div>
               <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
                 <a
-                  href="https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/"
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   LinkedIn Profile ↗
                 </a>
-                <a href="https://github.com/srikar123s" target="_blank" rel="noopener noreferrer">
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   GitHub Profile ↗
                 </a>
-                <a href="/Srikar-Yalamarthi-Resume.pdf" download="Srikar-Yalamarthi-Resume.pdf">
+                <a href={sitePath(resumePath)} download={profile.resumeFile}>
                   Download Resume ↗
                 </a>
                 <a href="#top">Back to top ↑</a>
@@ -963,8 +1030,10 @@ export default function App() {
       </main>
 
       <footer>
-        <span>© {new Date().getFullYear()} Srikar Yalamarthi · All rights reserved</span>
-        <span>VIT Vellore · Computer Science &amp; Engineering</span>
+        <span>
+          © {new Date().getFullYear()} {profile.name} · All rights reserved
+        </span>
+        <span>{profile.university} · Computer Science &amp; Engineering</span>
         <a href="#top">Back to top ↑</a>
       </footer>
     </div>

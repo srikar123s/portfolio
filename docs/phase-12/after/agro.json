@@ -1,0 +1,12 @@
+{
+  "state_key": "andhrapradesh",
+  "state_candidates": [
+    "andhrapradesh"
+  ],
+  "district_key": "kakinada",
+  "district_candidates": [
+    "kakinada"
+  ],
+  "match_status": "boundary_review",
+  "alias_used": false
+}

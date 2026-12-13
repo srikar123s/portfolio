@@ -1,0 +1,88 @@
+{
+  "Srikar-Yalamarthi-Resume.pdf": {
+    "pages": 1,
+    "privateDrive": 0,
+    "phoneActions": 0,
+    "phoneText": false,
+    "attachments": 0,
+    "sha256": "d3548c0ae878c30a63f2dae8641d6cb591bfc09f2d4770a3c161c4ab6315c713"
+  },
+  "multi-hazard.pdf": {
+    "pages": 1,
+    "privateDrive": 0,
+    "phoneActions": 0,
+    "phoneText": false,
+    "attachments": 0,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+  },
+  "multi hazard.pdf": {
+    "pages": 1,
+    "privateDrive": 0,
+    "phoneActions": 0,
+    "phoneText": false,
+    "attachments": 0,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+  },
+  "Multi-Hazard-Patent-Report.pdf": {
+    "pages": 1,
+    "privateDrive": 0,
+    "phoneActions": 0,
+    "phoneText": false,
+    "attachments": 0,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+  },
+  "official page 882": {
+    "202641065384": true,
+    "24/05/2026": true,
+    "05/06/2026": true,
+    "Vellore Institute of Technology": true,
+    "Yalamarthi Srikar": true
+  },
+  "education source": {
+    "Akshara": true,
+    "Happy Valley": true,
+    "Vellore": true,
+    "80": true,
+    "90.4": true,
+    "8.49": true,
+    "2027": true,
+    "Sep 2022": true
+  },
+  "portrait": {
+    "EXIF count": 0,
+    "Adobe XMP marker": false
+  },
+  "baseline project inventory": {
+    "original": [
+      "agronexus-ai",
+      "multi-hazard-prediction-system",
+      "caption-craft",
+      "crop-connect-v1",
+      "smart-heal",
+      "crop-yield-predictor",
+      "anonymous-ephemeral-chat",
+      "lossless-image-compression",
+      "webstore-ar-vr",
+      "studymate"
+    ],
+    "current": [
+      "agronexus-ai",
+      "multi-hazard-prediction-system",
+      "caption-craft",
+      "crop-connect-v1",
+      "smart-heal",
+      "crop-yield-predictor",
+      "anonymous-ephemeral-chat",
+      "lossless-image-compression",
+      "webstore-ar-vr",
+      "studymate",
+      "adaptive-layout-engine",
+      "hardware-shop-os",
+      "chronowidget",
+      "content-verse",
+      "crop-connect-html"
+    ],
+    "missing": []
+  },
+  "phase 10 inputs different from current": []
+}

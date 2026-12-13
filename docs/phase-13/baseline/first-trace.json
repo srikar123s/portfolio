@@ -1,0 +1,1535 @@
+{
+  "cold": {
+    "total": {
+      "PrePaint": 6,
+      "Paint": 31.4,
+      "RasterTask": 25.6,
+      "UpdateLayoutTree": 38.1,
+      "EvaluateScript": 23.7,
+      "Layout": 278.7,
+      "FunctionCall": 300.6,
+      "ImageUploadTask": 1.5,
+      "FireAnimationFrame": 174.1
+    },
+    "summary": [
+      [
+        "RunTask",
+        132.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        95.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        93.6,
+        162,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        91.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        91.3,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        91.2,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        83.5,
+        294,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        45.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        43.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        43.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        43.5,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        39.5,
+        116,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        37.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        35.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        35.1,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        35,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        34.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        31.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        29.2,
+        158,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        23.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        22.5,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        22.4,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        21.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        21.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        18.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        18.2,
+        null,
+        "x",
+        null
+      ],
+      [
+        "EvaluateScript",
+        17.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FunctionCall",
+        17.6,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        17.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        16.6,
+        152,
+        null,
+        null
+      ]
+    ]
+  },
+  "trial3": {
+    "total": {
+      "RasterTask": 55.3,
+      "UpdateLayoutTree": 37.2,
+      "Layout": 265.6,
+      "PrePaint": 7.5,
+      "Paint": 26.3,
+      "EvaluateScript": 40.4,
+      "FunctionCall": 291.2,
+      "ImageUploadTask": 1.8,
+      "Decode Image": 61.2,
+      "FireAnimationFrame": 161.2
+    },
+    "summary": [
+      [
+        "RunTask",
+        104,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        89.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        86.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        86.7,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        86.7,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        79.7,
+        167,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        77.5,
+        272,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        63.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        59.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        54,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        52.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        49,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        48.9,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        42.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        41.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        41.1,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        41.1,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        38.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        36.5,
+        116,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "EvaluateScript",
+        33.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        31.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        30.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        29.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        29.5,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        29.3,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        25.6,
+        158,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        21.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        17,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        16.9,
+        152,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        16.1,
+        null,
+        "x",
+        null
+      ]
+    ]
+  },
+  "trial4": {
+    "total": {
+      "RasterTask": 35.7,
+      "UpdateLayoutTree": 44.3,
+      "Layout": 300.6,
+      "PrePaint": 6.9,
+      "Paint": 37.3,
+      "EvaluateScript": 29.9,
+      "FunctionCall": 341.9,
+      "ImageUploadTask": 9.1,
+      "FireAnimationFrame": 169.7,
+      "Decode Image": 164.9
+    },
+    "summary": [
+      [
+        "RunTask",
+        142.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        102.9,
+        167,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        100.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        97.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        97.4,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        97.4,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        91.3,
+        272,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        57.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        49.2,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        49,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        42.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        42.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        41.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        40.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        40.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        40.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        40.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        40.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        36.2,
+        116,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        30.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        27.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        25.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        25.8,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        25.8,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        25.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "EvaluateScript",
+        24.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        21.6,
+        158,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "Layout",
+        19.8,
+        152,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        16.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        16.4,
+        null,
+        "x",
+        null
+      ]
+    ]
+  },
+  "trial5": {
+    "total": {
+      "RasterTask": 28,
+      "UpdateLayoutTree": 40.2,
+      "Layout": 280,
+      "PrePaint": 8,
+      "Paint": 24.6,
+      "EvaluateScript": 28.8,
+      "FunctionCall": 323.2,
+      "ImageUploadTask": 1.6,
+      "FireAnimationFrame": 194.6
+    },
+    "summary": [
+      [
+        "RunTask",
+        112.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        99.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        99.5,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        99.5,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        92.6,
+        294,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        87.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        74.4,
+        162,
+        null,
+        [
+          {
+            "columnNumber": 24,
+            "functionName": "computeBox",
+            "lineNumber": 3260,
+            "scriptId": "8",
+            "url": ""
+          },
+          {
+            "columnNumber": 10,
+            "functionName": "isElementVisible",
+            "lineNumber": 3276,
+            "scriptId": "8",
+            "url": ""
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        56.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        51.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        51.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        51.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        47.8,
+        116,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        46.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        39.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        39.1,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        37.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "FunctionCall",
+        36.8,
+        null,
+        "c",
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        34.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        29.7,
+        158,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        28.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        28.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        28.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        28.1,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        28,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        26.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        20.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "EvaluateScript",
+        19.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        19.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        19.4,
+        152,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        18.2,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "trial6": {
+    "total": {
+      "RasterTask": 23.6,
+      "UpdateLayoutTree": 35.6,
+      "Layout": 298.5,
+      "PrePaint": 5.5,
+      "Paint": 25.7,
+      "EvaluateScript": 29.9,
+      "FunctionCall": 256.1,
+      "ImageUploadTask": 1.1,
+      "FireAnimationFrame": 129.4
+    },
+    "summary": [
+      [
+        "RunTask",
+        130.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        102.7,
+        162,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        81.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        72.5,
+        272,
+        null,
+        [
+          {
+            "columnNumber": 42,
+            "functionName": "computeElementStyleVisibilityVisible",
+            "lineNumber": 3234,
+            "scriptId": "7",
+            "url": ""
+          },
+          {
+            "columnNumber": 18,
+            "functionName": "isElementStyleVisibilityVisible",
+            "lineNumber": 3226,
+            "scriptId": "7",
+            "url": ""
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        50.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        48.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        48.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        48.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        44.1,
+        116,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        42.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        40.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        36.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        35.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        33.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        33.8,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        33.8,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        32,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        31.2,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        31.1,
+        null,
+        "x",
+        null
+      ],
+      [
+        "Layout",
+        29.1,
+        158,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        27.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        23.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        23.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        21.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        21.7,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        21.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "EvaluateScript",
+        21.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        18.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        18.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        18.8,
+        null,
+        "c",
+        null
+      ]
+    ]
+  },
+  "repeat": {
+    "total": {
+      "RasterTask": 19.3,
+      "UpdateLayoutTree": 43.3,
+      "EvaluateScript": 25.3,
+      "Layout": 277.2,
+      "PrePaint": 7.3,
+      "Paint": 23.5,
+      "FunctionCall": 314.3,
+      "ImageUploadTask": 1.5,
+      "FireAnimationFrame": 190.6
+    },
+    "summary": [
+      [
+        "RunTask",
+        120.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        93.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        90.6,
+        162,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        89.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        89.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        89.5,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        81.8,
+        294,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        48.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        45.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        45.7,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        45.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        40.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        40.5,
+        116,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "FireAnimationFrame",
+        37.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        37.3,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        37.3,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        36.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        33.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        31.2,
+        158,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:17596/assets/JourneyPage-CjNJEj41.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        26.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        26.4,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        26,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        24.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        20.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "EvaluateScript",
+        19.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        17.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        17,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        15.9,
+        152,
+        null,
+        [
+          {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "22",
+            "url": ""
+          },
+          {
+            "columnNumber": 16,
+            "functionName": "evaluate",
+            "lineNumber": 379,
+            "scriptId": "9",
+            "url": ""
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        15.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        13.6,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+}

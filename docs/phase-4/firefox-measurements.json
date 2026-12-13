@@ -1,0 +1,137 @@
+{
+  "browser": "148.0",
+  "cold": {
+    "lcp": 462,
+    "supported": [
+      "event",
+      "first-input",
+      "largest-contentful-paint",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource"
+    ],
+    "resources": [
+      [
+        "/assets/profile-C8FF8Z65.js",
+        5243,
+        5543
+      ],
+      [
+        "/assets/index-BjIazKU8.js",
+        67322,
+        67622
+      ],
+      [
+        "/assets/index-Bbcs1I9l.css",
+        13142,
+        13442
+      ],
+      [
+        "/favicon.svg",
+        1409,
+        1709
+      ],
+      [
+        "/assets/JourneyPage-DM_teRek.css",
+        2001,
+        2301
+      ],
+      [
+        "/assets/JourneyPage-DSE14rc7.js",
+        3627,
+        3927
+      ],
+      [
+        "/journey/desk-wide.webp",
+        152272,
+        152572
+      ]
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "mode": "camera"
+  },
+  "loaded": {
+    "lcp": 462,
+    "supported": [
+      "event",
+      "first-input",
+      "largest-contentful-paint",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource"
+    ],
+    "resources": [
+      [
+        "/assets/profile-C8FF8Z65.js",
+        5243,
+        5543
+      ],
+      [
+        "/assets/index-BjIazKU8.js",
+        67322,
+        67622
+      ],
+      [
+        "/assets/index-Bbcs1I9l.css",
+        13142,
+        13442
+      ],
+      [
+        "/favicon.svg",
+        1409,
+        1709
+      ],
+      [
+        "/assets/JourneyPage-DM_teRek.css",
+        2001,
+        2301
+      ],
+      [
+        "/assets/JourneyPage-DSE14rc7.js",
+        3627,
+        3927
+      ],
+      [
+        "/journey/desk-wide.webp",
+        152272,
+        152572
+      ],
+      [
+        "/journey/mat-detail.webp",
+        112432,
+        112732
+      ],
+      [
+        "/journey/leaf-light-small.webp",
+        66346,
+        66646
+      ]
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "mode": "camera"
+  },
+  "motion": {
+    "n": 156,
+    "median": 16.659999999999854,
+    "p95": 16.699999999999818,
+    "max": 22.68000000000029,
+    "over50": 0
+  },
+  "checks": [
+    "Registered reverse and jump transforms",
+    "Deep Origins link",
+    "390px static fallback",
+    "Work loaded without scene files",
+    "Firefox profile WebGL disabled"
+  ]
+}

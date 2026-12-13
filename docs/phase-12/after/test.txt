@@ -1,0 +1,24 @@
+npm notice run figma-make-app@1.0.0 test
+npm notice run node --test
+✔ the closing camera carries one landscape through the doorway and settles (1521.8569ms)
+✔ Caption Craft aligns both screens and labels the provenance of the example (6779.5737ms)
+✔ terrain layers use a common crop and the research status stays distinct from approval (43.1212ms)
+✔ AgroNexus reuses the monitor geometry and publishes scoped evaluation evidence (73.1549ms)
+✔ creator skills point to published case studies and the monitor pose is reversible (6.1151ms)
+✔ the education record is chronological and the jamb crossing is reversible (4.1764ms)
+✔ the opening camera selects the same registered frame in either direction and on jumps (1.1182ms)
+✔ the collection preserves original dossiers, verified additions and flagship order (1.199ms)
+✔ project search handles accented text, multiple fields and shareable filter URLs (4.1895ms)
+✔ publication and public profile retain audited dates and local PDF targets (1.9732ms)
+✔ phase routing handles direct paths, a preview base, invalid URLs and rollback destinations (3.4455ms)
+✔ every reviewed revision has an evidence date and a specific scope (3.671ms)
+✔ archive aperture, hinge and slow frame policy handle discontinuities (4.5655ms)
+✔ publication copies and new speech match reviewed bytes (3.5761ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9247.3715

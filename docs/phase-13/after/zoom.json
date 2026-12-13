@@ -1,0 +1,167 @@
+[
+  {
+    "zoom": 1,
+    "route": "/journey",
+    "dpr": 1,
+    "outer": 1360,
+    "inner": 1342,
+    "client": 1327,
+    "total": 1327,
+    "mode": "camera"
+  },
+  {
+    "zoom": 1,
+    "route": "/work",
+    "dpr": 1,
+    "outer": 1360,
+    "inner": 1342,
+    "client": 1327,
+    "total": 1327
+  },
+  {
+    "zoom": 1,
+    "route": "/projects",
+    "dpr": 1,
+    "outer": 1360,
+    "inner": 1342,
+    "client": 1327,
+    "total": 1327
+  },
+  {
+    "zoom": 1,
+    "route": "/projects/multi-hazard-prediction-system",
+    "dpr": 1,
+    "outer": 1360,
+    "inner": 1342,
+    "client": 1327,
+    "total": 1327
+  },
+  {
+    "zoom": 1,
+    "route": "/projects/caption-craft",
+    "dpr": 1,
+    "outer": 1360,
+    "inner": 1342,
+    "client": 1327,
+    "total": 1327
+  },
+  {
+    "zoom": 1,
+    "route": "/",
+    "dpr": 1,
+    "outer": 1360,
+    "inner": 1342,
+    "client": 1327,
+    "total": 1327
+  },
+  {
+    "zoom": 2,
+    "route": "/journey",
+    "dpr": 2,
+    "outer": 1360,
+    "inner": 671,
+    "client": 663,
+    "total": 663,
+    "mode": "stills"
+  },
+  {
+    "zoom": 2,
+    "route": "/work",
+    "dpr": 2,
+    "outer": 1360,
+    "inner": 671,
+    "client": 663,
+    "total": 663
+  },
+  {
+    "zoom": 2,
+    "route": "/projects",
+    "dpr": 2,
+    "outer": 1360,
+    "inner": 671,
+    "client": 663,
+    "total": 663
+  },
+  {
+    "zoom": 2,
+    "route": "/projects/multi-hazard-prediction-system",
+    "dpr": 2,
+    "outer": 1360,
+    "inner": 671,
+    "client": 663,
+    "total": 663
+  },
+  {
+    "zoom": 2,
+    "route": "/projects/caption-craft",
+    "dpr": 2,
+    "outer": 1360,
+    "inner": 671,
+    "client": 663,
+    "total": 663
+  },
+  {
+    "zoom": 2,
+    "route": "/",
+    "dpr": 2,
+    "outer": 1360,
+    "inner": 671,
+    "client": 663,
+    "total": 663
+  },
+  {
+    "zoom": 4,
+    "route": "/journey",
+    "dpr": 4,
+    "outer": 1360,
+    "inner": 335,
+    "client": 331,
+    "total": 331,
+    "mode": "stills"
+  },
+  {
+    "zoom": 4,
+    "route": "/work",
+    "dpr": 4,
+    "outer": 1360,
+    "inner": 335,
+    "client": 331,
+    "total": 331
+  },
+  {
+    "zoom": 4,
+    "route": "/projects",
+    "dpr": 4,
+    "outer": 1360,
+    "inner": 335,
+    "client": 331,
+    "total": 331
+  },
+  {
+    "zoom": 4,
+    "route": "/projects/multi-hazard-prediction-system",
+    "dpr": 4,
+    "outer": 1360,
+    "inner": 335,
+    "client": 331,
+    "total": 331
+  },
+  {
+    "zoom": 4,
+    "route": "/projects/caption-craft",
+    "dpr": 4,
+    "outer": 1360,
+    "inner": 335,
+    "client": 331,
+    "total": 331
+  },
+  {
+    "zoom": 4,
+    "route": "/",
+    "dpr": 4,
+    "outer": 1360,
+    "inner": 335,
+    "client": 331,
+    "total": 331
+  }
+]

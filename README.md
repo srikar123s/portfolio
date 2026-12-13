@@ -27,7 +27,7 @@
     <a href="mailto:srikaryalamarthi210704@gmail.com">
       <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
     </a>  
-    <a href="https://github.com/srikar123s/srikar123s/blob/main/Srikar-Yalamarthi-Resume.pdf">
+    <a href="public/Srikar-Yalamarthi.pdf">
       <img src="https://img.shields.io/badge/Resume-181717?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" />
     </a>
   </p>
@@ -62,9 +62,9 @@ My interests span across machine learning, geospatial intelligence, generative A
 <blockquote>
   <b>Application Number:</b> 202641065384
 
-  <b>Publication:</b> June 2026
+  <b>Publication:</b> IN202641065384 A1 · June 5, 2026
 
-  <b>Filed:</b> April 2026
+  <b>Filed:</b> May 24, 2026
 
   <b>Institution:</b> Vellore Institute of Technology
 
@@ -73,15 +73,11 @@ My interests span across machine learning, geospatial intelligence, generative A
 
 Developed a software-based environmental Digital Twin architecture designed to model interconnected flood inundation and landslide susceptibility using adaptive terrain graph representations.
 
-The system explores efficient spatial computation through adaptive quadtree terrain meshes and has been evaluated across geological regions including the Western Ghats, Assam and Uttarakhand.
-
-**Reported engineering results:**
-- 65% reduction in raster processing overhead.
-- Sub-second hazard contour generation in evaluated scenarios.
+The source includes an adaptive terrain grid, historical rainfall and experimental scenarios. The portfolio's Western Ghats layers compare stored terrain, rainfall, drainage accumulation and an archived composite model index. Field accuracy and performance remain unverified.
 
 **Explore the work:**
 
-- [📄 Patent Application Document](https://github.com/srikar123s/srikar123s/blob/main/multihazard.pdf)
+- [📄 Public-safe publication excerpt](public/multi-hazard.pdf)
 - [💻 Implementation Repository](https://github.com/srikar123s/Multi-Hazard-Prediction-System)
 
 ---
@@ -157,7 +153,7 @@ A multi-hazard simulation framework designed to analyze flood inundation and lan
 
 `Python` `GDAL` `Rasterio` `NumPy` `GeoPandas`
 
-[💻 Repository](https://github.com/srikar123s/Multi-Hazard-Prediction-System) · [📄 Patent Document](https://github.com/srikar123s/srikar123s/blob/main/multihazard.pdf)
+[💻 Repository](https://github.com/srikar123s/Multi-Hazard-Prediction-System) · [📄 Public-safe publication excerpt](public/multi-hazard.pdf)
 
 ---
 
@@ -169,7 +165,7 @@ A speech-processing and information extraction platform that uses Whisper for tr
 
 `Python` `Streamlit` `Whisper` `Groq API` `ChromaDB`
 
-[💻 Repository](https://github.com/srikar123s/Caption-Craft) · [🌐 Live Application](https://soft-r5l5x2g3l53jhyg3yagzcx.streamlit.app/)
+[💻 Repository](https://github.com/srikar123s/Caption-Craft) · [Walkthrough and verification](docs/phase-7c/PRODUCTION.md)
 
 ---
 
@@ -190,11 +186,11 @@ A full-stack agricultural marketplace connecting farmers and consumers through p
 
 **Lossless Image Compression**
 
-A hybrid compression framework exploring Huffman coding, Run-Length Encoding and quadtree-based spatial matrix decomposition.
+A Streamlit prototype for YCoCg transformation, gradient-aware prediction, contextual range coding and RGB round-trip comparison.
 
-`Python` `NumPy` `Information Theory` `Matplotlib`
+`Python` `NumPy` `Range Coding` `Streamlit`
 
-[💻 View Repository](https://github.com/srikar123s/Advanced_Data_Compression_Techniques)
+[💻 View Repository](https://github.com/srikar123s/Lossless-Image-Compression)
 
 ---
 
@@ -202,11 +198,11 @@ A hybrid compression framework exploring Huffman coding, Run-Length Encoding and
 
 **Real-Time Privacy-Focused Communication**
 
-A real-time chat application featuring temporary communication rooms, SHA-256-based room tokens, heartbeat monitoring and automated memory cleanup.
+A direct peer-messaging prototype with temporary in-process sessions, a command-line interface and a Tkinter desktop client.
 
-`Node.js` `Socket.io` `Express.js` `JavaScript`
+`Python` `TCP` `Tkinter` `Cryptography`
 
-[💻 View Repository](https://github.com/srikar123s/Anonymous-Ephemeral-Chat)
+[💻 View Repository](https://github.com/srikar123s/anonymous_ephemeral_chat)
 
 ---
 

@@ -1,0 +1,328 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "result": {
+    "errors": [],
+    "sizes": {
+      "desktop": {
+        "w": 1440,
+        "h": 900,
+        "layout": "camera",
+        "overflows": []
+      },
+      "tablet": {
+        "w": 768,
+        "h": 1024,
+        "layout": "stills",
+        "overflows": [],
+        "touchPanel": 1,
+        "orientation": {
+          "viewport": 1024,
+          "document": 1024,
+          "body": 1024
+        }
+      },
+      "mobile": {
+        "w": 390,
+        "h": 844,
+        "layout": "stills",
+        "overflows": [],
+        "touchPanel": 1,
+        "orientation": {
+          "viewport": 844,
+          "document": 844,
+          "body": 844
+        }
+      }
+    },
+    "cuts": {
+      "paper": {
+        "forward": {
+          "shot": "alignment",
+          "pixels": "2683c1688cac3ec9faa09d63851acc84333d8156b450fa8153a3fa4abc498b38",
+          "y": 1633,
+          "style": null
+        },
+        "reverse": {
+          "shot": "alignment",
+          "pixels": "2683c1688cac3ec9faa09d63851acc84333d8156b450fa8153a3fa4abc498b38",
+          "y": 1633,
+          "style": null
+        },
+        "jump": {
+          "shot": "alignment",
+          "pixels": "2683c1688cac3ec9faa09d63851acc84333d8156b450fa8153a3fa4abc498b38",
+          "y": 1633,
+          "style": null
+        },
+        "equal": true
+      },
+      "column": {
+        "forward": {
+          "shot": "column",
+          "pixels": "823305cb5e8750fe17ad3b7a2e24fcd89655c0f9f5e36cbaa41f20e4aff5ff9e",
+          "y": 3930,
+          "style": "--cut-edge: 44.40085823603631%; --corridor-scale: 1.1478158068783069; --corridor-x: -3.7162414965986397%; --desk-scale: 1;"
+        },
+        "reverse": {
+          "shot": "column",
+          "pixels": "823305cb5e8750fe17ad3b7a2e24fcd89655c0f9f5e36cbaa41f20e4aff5ff9e",
+          "y": 3930,
+          "style": "--cut-edge: 44.40085823603631%; --corridor-scale: 1.1478158068783069; --corridor-x: -3.7162414965986397%; --desk-scale: 1;"
+        },
+        "jump": {
+          "shot": "column",
+          "pixels": "823305cb5e8750fe17ad3b7a2e24fcd89655c0f9f5e36cbaa41f20e4aff5ff9e",
+          "y": 3930,
+          "style": "--cut-edge: 44.40085823603631%; --corridor-scale: 1.1478158068783069; --corridor-x: -3.7162414965986397%; --desk-scale: 1;"
+        },
+        "equal": true
+      },
+      "monitor": {
+        "forward": {
+          "shot": "crossing",
+          "pixels": "237de107d5d4e068994718336a82eb641f0744881562ef43f4508166aad84a03",
+          "y": 7623,
+          "style": "--creator-x: -8.9300698120856%; --creator-y: 23.087497562953015%; --creator-scale: 2.2303393872135744; --farm-inset: 7.061239249506923%; --horizon-blend: 0; --terrain-blend: 0; --field-scale: 1;"
+        },
+        "reverse": {
+          "shot": "crossing",
+          "pixels": "237de107d5d4e068994718336a82eb641f0744881562ef43f4508166aad84a03",
+          "y": 7623,
+          "style": "--creator-x: -8.9300698120856%; --creator-y: 23.087497562953015%; --creator-scale: 2.2303393872135744; --farm-inset: 7.061239249506923%; --horizon-blend: 0; --terrain-blend: 0; --field-scale: 1;"
+        },
+        "jump": {
+          "shot": "crossing",
+          "pixels": "237de107d5d4e068994718336a82eb641f0744881562ef43f4508166aad84a03",
+          "y": 7623,
+          "style": "--creator-x: -8.9300698120856%; --creator-y: 23.087497562953015%; --creator-scale: 2.2303393872135744; --farm-inset: 7.061239249506923%; --horizon-blend: 0; --terrain-blend: 0; --field-scale: 1;"
+        },
+        "equal": true
+      },
+      "ridge": {
+        "forward": {
+          "shot": "horizon",
+          "pixels": "9365427a928e07e0743deb26df4d1bfd8a22056a596d8983cda928e0e01844e4",
+          "y": 10874,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --horizon-blend: 1; --terrain-blend: 0.5314500649235844; --field-scale: 1.09;"
+        },
+        "reverse": {
+          "shot": "horizon",
+          "pixels": "9365427a928e07e0743deb26df4d1bfd8a22056a596d8983cda928e0e01844e4",
+          "y": 10874,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --horizon-blend: 1; --terrain-blend: 0.5314500649235844; --field-scale: 1.09;"
+        },
+        "jump": {
+          "shot": "horizon",
+          "pixels": "9365427a928e07e0743deb26df4d1bfd8a22056a596d8983cda928e0e01844e4",
+          "y": 10874,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --horizon-blend: 1; --terrain-blend: 0.5314500649235844; --field-scale: 1.09;"
+        },
+        "equal": true
+      },
+      "return": {
+        "forward": {
+          "shot": "workspace",
+          "pixels": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+          "y": 16516,
+          "style": "--room-pose: translate(-32.50847457627119%, 15.779661016949154%) scale(2.3728813559322033); --desk-pose: translate(-7.721973094170403%, 17.735426008968613%) scale(1.928609865470852);"
+        },
+        "reverse": {
+          "shot": "workspace",
+          "pixels": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+          "y": 16516,
+          "style": "--room-pose: translate(-32.50847457627119%, 15.779661016949154%) scale(2.3728813559322033); --desk-pose: translate(-7.721973094170403%, 17.735426008968613%) scale(1.928609865470852);"
+        },
+        "jump": {
+          "shot": "workspace",
+          "pixels": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+          "y": 16516,
+          "style": "--room-pose: translate(-32.50847457627119%, 15.779661016949154%) scale(2.3728813559322033); --desk-pose: translate(-7.721973094170403%, 17.735426008968613%) scale(1.928609865470852);"
+        },
+        "equal": true
+      },
+      "door": {
+        "forward": {
+          "shot": "threshold",
+          "pixels": "c54c230c8774cd218fd87e8550e42494a9dca336cbb6925651488fd920460bc1",
+          "y": 19796,
+          "style": "--closing-room: translate(-26.17698604609544%, 8.511571693995828%) scale(2.0030601176232747); --closing-sky: translate(-18.82873457281786%, -14.451457981148842%) scale(1.375147717469885); --closing-window: inset(0% 0% 0% 17.302635966849632%); --closing-exposure: 0.972329239720982;"
+        },
+        "reverse": {
+          "shot": "threshold",
+          "pixels": "a662bfca678be5e1efe264498549cd21f056738b6b2e1814ee16c0b61a297359",
+          "y": 19796,
+          "style": "--closing-room: translate(-26.17698604609544%, 8.511571693995828%) scale(2.0030601176232747); --closing-sky: translate(-18.82873457281786%, -14.451457981148842%) scale(1.375147717469885); --closing-window: inset(0% 0% 0% 17.302635966849632%); --closing-exposure: 0.972329239720982;"
+        },
+        "jump": {
+          "shot": "threshold",
+          "pixels": "a662bfca678be5e1efe264498549cd21f056738b6b2e1814ee16c0b61a297359",
+          "y": 19796,
+          "style": "--closing-room: translate(-26.17698604609544%, 8.511571693995828%) scale(2.0030601176232747); --closing-sky: translate(-18.82873457281786%, -14.451457981148842%) scale(1.375147717469885); --closing-window: inset(0% 0% 0% 17.302635966849632%); --closing-exposure: 0.972329239720982;"
+        },
+        "equal": false
+      }
+    },
+    "preferenceChange": {
+      "mode": "stills",
+      "terrainTop": 75,
+      "reverseTop": 75
+    },
+    "routes": {
+      "firstTab": "Skip to content",
+      "skipTarget": "main-content",
+      "openFocus": "Close viewer",
+      "lastFocus": "Official journal, page 882 ↗",
+      "restored": "View publication record",
+      "cases": [
+        {
+          "id": "agronexus-ai",
+          "canonical": "AgroNexus AI",
+          "legacy": "AgroNexus AI"
+        },
+        {
+          "id": "multi-hazard-prediction-system",
+          "canonical": "Multi-Hazard Prediction System",
+          "legacy": "Multi-Hazard Prediction System"
+        },
+        {
+          "id": "caption-craft",
+          "canonical": "Caption Craft",
+          "legacy": "Caption Craft"
+        },
+        {
+          "id": "crop-connect-v1",
+          "canonical": "Crop Connect (v1)",
+          "legacy": "Crop Connect (v1)"
+        },
+        {
+          "id": "smart-heal",
+          "canonical": "Smart-Heal",
+          "legacy": "Smart-Heal"
+        },
+        {
+          "id": "crop-yield-predictor",
+          "canonical": "Crop-Yield-Predictor",
+          "legacy": "Crop-Yield-Predictor"
+        },
+        {
+          "id": "anonymous-ephemeral-chat",
+          "canonical": "Anonymous Ephemeral Chat",
+          "legacy": "Anonymous Ephemeral Chat"
+        },
+        {
+          "id": "lossless-image-compression",
+          "canonical": "Lossless Image Compression (CAP-RC+++)",
+          "legacy": "Lossless Image Compression (CAP-RC+++)"
+        },
+        {
+          "id": "webstore-ar-vr",
+          "canonical": "Webstore AR/VR",
+          "legacy": "Webstore AR/VR"
+        },
+        {
+          "id": "studymate",
+          "canonical": "Studymate",
+          "legacy": "Studymate"
+        },
+        {
+          "id": "adaptive-layout-engine",
+          "canonical": "Adaptive Layout Engine for Multi-Surface Ads",
+          "legacy": "Adaptive Layout Engine for Multi-Surface Ads"
+        },
+        {
+          "id": "hardware-shop-os",
+          "canonical": "Hardware Shop Operating System",
+          "legacy": "Hardware Shop Operating System"
+        },
+        {
+          "id": "chronowidget",
+          "canonical": "ChronoWidget",
+          "legacy": "ChronoWidget"
+        },
+        {
+          "id": "content-verse",
+          "canonical": "ContentVerse",
+          "legacy": "ContentVerse"
+        },
+        {
+          "id": "crop-connect-html",
+          "canonical": "Crop Connect · HTML Storefront",
+          "legacy": "Crop Connect · HTML Storefront"
+        }
+      ],
+      "empty": true,
+      "back": "Projects",
+      "forward": "AgroNexus AI",
+      "pdfs": {
+        "multi-hazard.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+        },
+        "multi%20hazard.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+        },
+        "Multi-Hazard-Patent-Report.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+        },
+        "Srikar-Yalamarthi-Resume.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "d3548c0ae878c30a63f2dae8641d6cb591bfc09f2d4770a3c161c4ab6315c713"
+        }
+      }
+    },
+    "narrow": {
+      "/work": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      },
+      "/journey#next": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      },
+      "/projects": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      },
+      "/projects/multi-hazard-prediction-system": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      }
+    },
+    "enlarged": {
+      "viewport": 1366,
+      "document": 1366,
+      "body": 1366
+    },
+    "failed": {
+      "mode": "stills",
+      "contact": 1,
+      "text": "07\nCAREER AND CONTACT\n\nWhat comes\nnext.\n\nI’m interested in roles in AI/ML engineering and software development.\n\nHorizon illustration unavailable.\n\nIllustrative landscape\n\nsrikaryalamarthi210704@gmail.com\n\nDownload résumé (PDF)\nCopy email address\nLinkedIn\nGitHub",
+      "excerpt": "/multi-hazard.pdf"
+    },
+    "offline": {
+      "evidence": "Close viewer\n\nPublished Indian patent application\n\nMulti-Hazard Prediction System Using Adaptive Terrain Graph\nPublication\nIN202641065384 A1\nFiled\nMay 24, 2026\nPublished\nJune 5, 2026 · Journal 23/2026\nApplicant\nVellore Institute of Technology\nContribution\nNamed as one of five inventors. The research case study documents my terrain graph and refinement work.\n\nPublication is verified. The current examination and grant status have not been verified.\n\nOpen public-safe excerpt (PDF) ↗\nOfficial journal, page 882 ↗\n\nPreview unavailable. The record and PDF link are still available.",
+      "mailto": "mailto:srikaryalamarthi210704@gmail.com"
+    },
+    "noJS": [
+      "/Srikar-Yalamarthi-Resume.pdf",
+      "mailto:srikaryalamarthi210704@gmail.com"
+    ],
+    "chunkFailure": "This page could not load",
+    "chunkRecovered": true
+  }
+}

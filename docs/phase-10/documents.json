@@ -1,0 +1,50 @@
+{
+  "multi hazard.pdf": {
+    "pages": 1,
+    "attachments": 0,
+    "phoneText": false,
+    "telephoneLinks": 0,
+    "driveLinks": 0,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+  },
+  "Multi-Hazard-Patent-Report.pdf": {
+    "pages": 1,
+    "attachments": 0,
+    "phoneText": false,
+    "telephoneLinks": 0,
+    "driveLinks": 0,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+  },
+  "multi-hazard.pdf": {
+    "pages": 1,
+    "attachments": 0,
+    "phoneText": false,
+    "telephoneLinks": 0,
+    "driveLinks": 0,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+  },
+  "Srikar-Yalamarthi-Resume.pdf": {
+    "pages": 1,
+    "attachments": 0,
+    "phoneText": false,
+    "telephoneLinks": 0,
+    "driveLinks": 0,
+    "sha256": "d3548c0ae878c30a63f2dae8641d6cb591bfc09f2d4770a3c161c4ab6315c713"
+  },
+  "current-render-patent.pdf": {
+    "pages": 41,
+    "attachments": 0,
+    "phoneText": false,
+    "telephoneLinks": 0,
+    "driveLinks": 0,
+    "sha256": "1f54865cc4d51ca2417329b3aaa0fa2183bd07ceaee32ae697a2c69ee698a76e"
+  },
+  "current-render-resume.pdf": {
+    "pages": 1,
+    "attachments": 0,
+    "phoneText": true,
+    "telephoneLinks": 0,
+    "driveLinks": 4,
+    "sha256": "65abc0b26ffd0d0f56e8cb176947a7457a4207dc8c6386b74afb1796e38f8bf8"
+  }
+}

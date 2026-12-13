@@ -1,0 +1,35 @@
+{
+  "candidate": {
+    "files": 77,
+    "images": 34,
+    "exifGPS": 0,
+    "pdfs": 4,
+    "actions": 10,
+    "prohibitedActions": 0,
+    "oldHashes": 0,
+    "privateReferences": 0,
+    "maps": 0
+  },
+  "rollback-text": {
+    "files": 72,
+    "images": 34,
+    "exifGPS": 0,
+    "pdfs": 4,
+    "actions": 10,
+    "prohibitedActions": 0,
+    "oldHashes": 0,
+    "privateReferences": 0,
+    "maps": 0
+  },
+  "rollback-legacy": {
+    "files": 77,
+    "images": 34,
+    "exifGPS": 0,
+    "pdfs": 4,
+    "actions": 10,
+    "prohibitedActions": 0,
+    "oldHashes": 0,
+    "privateReferences": 0,
+    "maps": 0
+  }
+}

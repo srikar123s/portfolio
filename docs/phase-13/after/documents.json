@@ -1,0 +1,30 @@
+{
+  "multi hazard.pdf": {
+    "links": 1,
+    "bytes": 63208,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "pages": 1,
+    "attachments": 0
+  },
+  "Multi-Hazard-Patent-Report.pdf": {
+    "links": 1,
+    "bytes": 63208,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "pages": 1,
+    "attachments": 0
+  },
+  "multi-hazard.pdf": {
+    "links": 1,
+    "bytes": 63208,
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "pages": 1,
+    "attachments": 0
+  },
+  "Srikar-Yalamarthi-Resume.pdf": {
+    "links": 7,
+    "bytes": 5502,
+    "sha256": "4aa3fbdca94aeaeb38b9f5b52d9fa9c47a36381feb06addd617244af05f7a185",
+    "pages": 1,
+    "attachments": 0
+  }
+}

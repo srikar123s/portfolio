@@ -1,27 +1,63 @@
-import React, { useEffect } from "react"
+import { useEffect, useRef } from "react"
+import { revisions } from "../data/revisions"
 import type { Project } from "../types/project"
+import { projectPath, sitePath } from "../navigation"
+import CopyControl from "./CopyControl"
+import CaptionExample from "./CaptionExample"
+import TerrainMapLayers from "./TerrainMapLayers"
 
 interface ProjectDeepDivePageProps {
   project: Project
   allProjects: Project[]
-  onBack: () => void
-  onSelectProject: (projectId: string) => void
+  backHref: string
+  projectHref: (projectId: string) => string
+  embedded?: boolean
 }
 
 const ArrowLeftIcon = ({ size = 16 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
+    <path
+      d="M19 12H5M12 19l-7-7 7-7"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+    />
   </svg>
 )
 
 const ArrowUpRight = ({ size = 14 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M7 17L17 7M7 7h10v10" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
+    <path
+      d="M7 17L17 7M7 7h10v10"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+    />
   </svg>
 )
 
 const GitHubIcon = ({ size = 16 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="currentColor" height={size} viewBox="0 0 24 24" width={size}>
+  <svg
+    aria-hidden="true"
+    fill="currentColor"
+    height={size}
+    viewBox="0 0 24 24"
+    width={size}
+  >
     <path
       clipRule="evenodd"
       d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
@@ -30,34 +66,56 @@ const GitHubIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 )
 
-const CheckIcon = ({ size = 16 }: { size?: number }) => (
-  <svg aria-hidden="true" fill="none" height={size} viewBox="0 0 24 24" width={size}>
-    <path d="M20 6L9 17l-5-5" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" />
-  </svg>
-)
-
 export default function ProjectDeepDivePage({
   project,
   allProjects,
-  onBack,
-  onSelectProject,
+  backHref,
+  projectHref,
+  embedded = false,
 }: ProjectDeepDivePageProps) {
-  // Scroll to top when project changes
+  const titleRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }, [project.id])
+    if (!embedded) {
+      titleRef.current?.focus({ preventScroll: true })
+      window.scrollTo({ top: 0, behavior: "instant" })
+    }
+  }, [embedded, project.id])
+
+  const Content = embedded ? "div" : "main"
+  const shareUrl = embedded
+    ? new URL(projectPath(project.id), window.location.origin).href
+    : window.location.href
 
   const currentIndex = allProjects.findIndex((p) => p.id === project.id)
   const prevProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null
-  const nextProject = currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null
+  const nextProject =
+    currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null
+  const revision = revisions[project.id]
+  const terrainProject = project.id === "multi-hazard-prediction-system"
+  const captionProject = project.id === "caption-craft"
 
   return (
     <div className="deep-dive-page-shell">
-      {/* Top Floating Control Bar */}
-      <nav className="deep-dive-nav-bar" aria-label="Project deep-dive navigation">
-        <button className="deep-dive-back-btn" onClick={onBack} aria-label="Return to portfolio projects">
+      {!embedded && (
+        <a
+          className="skip-link"
+          href="#main-content"
+          onClick={(event) => {
+            event.preventDefault()
+            document.getElementById("main-content")?.focus()
+          }}
+        >
+          Skip to case study
+        </a>
+      )}
+      {/* Project navigation */}
+      <nav
+        className="deep-dive-nav-bar"
+        aria-label="Project deep-dive navigation"
+      >
+        <a className="deep-dive-back-btn" href={backHref}>
           <ArrowLeftIcon size={16} /> <span>Back to Portfolio</span>
-        </button>
+        </a>
 
         <div className="deep-dive-nav-center">
           <span className="deep-dive-crumb-prefix">CASE STUDY /</span>
@@ -66,22 +124,22 @@ export default function ProjectDeepDivePage({
 
         <div className="deep-dive-nav-actions">
           {prevProject && (
-            <button
+            <a
               className="deep-dive-page-nav-btn"
-              onClick={() => onSelectProject(prevProject.id)}
+              href={projectHref(prevProject.id)}
               title={`Previous: ${prevProject.title}`}
             >
               ← #{prevProject.number}
-            </button>
+            </a>
           )}
           {nextProject && (
-            <button
+            <a
               className="deep-dive-page-nav-btn"
-              onClick={() => onSelectProject(nextProject.id)}
+              href={projectHref(nextProject.id)}
               title={`Next: ${nextProject.title}`}
             >
               #{nextProject.number} →
-            </button>
+            </a>
           )}
           <a
             className="deep-dive-github-btn"
@@ -95,41 +153,71 @@ export default function ProjectDeepDivePage({
       </nav>
 
       {/* Main Container */}
-      <main className="deep-dive-main-content">
+      <Content
+        className="deep-dive-main-content"
+        id={embedded ? undefined : "main-content"}
+        tabIndex={embedded ? undefined : -1}
+      >
         {/* Project Selector Rail */}
-        <div className="deep-dive-project-selector" role="tablist" aria-label="Select Project Dossier">
+        <div
+          className="deep-dive-project-selector"
+          role="navigation"
+          aria-label="Select a project case study"
+        >
           {allProjects.map((p) => (
-            <button
+            <a
               key={p.id}
               className={`selector-pill ${p.id === project.id ? "active" : ""}`}
-              onClick={() => onSelectProject(p.id)}
-              role="tab"
-              aria-selected={p.id === project.id}
+              href={projectHref(p.id)}
+              aria-current={p.id === project.id ? "page" : undefined}
             >
               <span className="selector-num">{p.number}</span>
               <span className="selector-name">{p.title}</span>
-              {p.badge.includes("Patent") && <span className="selector-dot patent" title="Published Patent" />}
-            </button>
+              {p.academicMeta?.patentNo && (
+                <span
+                  className="selector-dot patent"
+                  title="Published patent application"
+                />
+              )}
+            </a>
           ))}
         </div>
 
         {/* Hero Header */}
         <header className="deep-dive-hero">
           <div className="deep-dive-meta-badges">
-            <span className="dossier-pill">ENGINEERING DOSSIER /{project.number}</span>
+            <span className="dossier-pill">
+              ENGINEERING DOSSIER /{project.number}
+            </span>
             <span className="badge-category">{project.badge}</span>
             {project.academicMeta?.patentNo && (
-              <span className="badge-patent">Published Indian Patent Application</span>
+              <span className="badge-patent">
+                Published Indian Patent Application
+              </span>
             )}
             {project.liveUrl && (
               <span className="badge-live">
-                <i /> Live Deployment Available
+                <i /> Project demo link
               </span>
             )}
           </div>
 
-          <h1 className="deep-dive-title">{project.title}</h1>
+          <h1 className="deep-dive-title" ref={titleRef} tabIndex={-1}>
+            {project.title}
+          </h1>
           <p className="deep-dive-subtitle">{project.subtitle}</p>
+          {project.heroNote ? (
+            <p className="deep-dive-prose">{project.heroNote}</p>
+          ) : (
+            embedded &&
+            !project.evaluation && (
+              <p className="deep-dive-prose">
+                The original dossier describes the project’s design and reports
+                its results. Deployment, individual contributions and benchmark
+                claims may still require supporting evidence.
+              </p>
+            )
+          )}
 
           {/* Academic & Patent Attribution Banner */}
           {project.academicMeta && (
@@ -139,16 +227,24 @@ export default function ProjectDeepDivePage({
                   <small>ACADEMIC CONTEXT &amp; INSTITUTION</small>
                   <strong>{project.academicMeta.institution}</strong>
                   <span>{project.academicMeta.department}</span>
-                  <em>{project.academicMeta.courseCode || "Integrated M.Tech (CSE)"}</em>
+                  <em>
+                    {project.academicMeta.courseCode ||
+                      "Integrated M.Tech (CSE)"}
+                  </em>
                 </div>
                 {project.academicMeta.patentNo ? (
                   <div>
                     <small>PATENT STATUS &amp; APPLICATION</small>
-                    <strong style={{ color: "var(--acid)" }}>{project.academicMeta.patentNo}</strong>
+                    <strong style={{ color: "var(--acid)" }}>
+                      {project.academicMeta.patentNo}
+                    </strong>
                     <span>Status: {project.academicMeta.patentStatus}</span>
                     <em>Published: {project.academicMeta.publicationDate}</em>
                     <a
-                      href={project.academicMeta.patentDocUrl || "/multi-hazard.pdf"}
+                      href={sitePath(
+                        project.academicMeta.patentDocUrl ||
+                          "/multi-hazard.pdf",
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{
@@ -167,7 +263,7 @@ export default function ProjectDeepDivePage({
                         width: "fit-content",
                       }}
                     >
-                      <span>📄 View Official Patent Document (PDF)</span>
+                      <span>Open publication excerpt (PDF)</span>
                       <ArrowUpRight size={13} />
                     </a>
                   </div>
@@ -175,7 +271,9 @@ export default function ProjectDeepDivePage({
                   <div>
                     <small>PROJECT DOMAIN &amp; SCOPE</small>
                     <strong>{project.title}</strong>
-                    <span>{project.academicMeta.courseCode || project.badge}</span>
+                    <span>
+                      {project.academicMeta.courseCode || project.badge}
+                    </span>
                     <em>Applied Software &amp; Machine Learning Engineering</em>
                   </div>
                 )}
@@ -191,12 +289,15 @@ export default function ProjectDeepDivePage({
               target="_blank"
               rel="noopener noreferrer"
             >
-              <GitHubIcon size={16} /> Explore GitHub Source Code <ArrowUpRight size={14} />
+              <GitHubIcon size={16} /> Explore GitHub Source Code{" "}
+              <ArrowUpRight size={14} />
             </a>
             {project.academicMeta?.patentNo && (
               <a
                 className="deep-dive-btn-primary"
-                href={project.academicMeta.patentDocUrl || "/multi-hazard.pdf"}
+                href={sitePath(
+                  project.academicMeta.patentDocUrl || "/multi-hazard.pdf",
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -205,7 +306,8 @@ export default function ProjectDeepDivePage({
                   borderColor: "#ffffff",
                 }}
               >
-                <span>📄 View Patent Document (PDF)</span> <ArrowUpRight size={14} />
+                <span>Open publication excerpt (PDF)</span>{" "}
+                <ArrowUpRight size={14} />
               </a>
             )}
             {project.liveUrl && (
@@ -215,27 +317,42 @@ export default function ProjectDeepDivePage({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Launch Live Application <ArrowUpRight size={14} />
+                Open project demo <ArrowUpRight size={14} />
               </a>
             )}
-            <button
-              className="deep-dive-btn-secondary"
-              onClick={() => {
-                if (navigator.clipboard) {
-                  navigator.clipboard.writeText(window.location.href)
-                  alert("Project URL copied to clipboard!")
+            {(terrainProject || captionProject) && (
+              <a
+                className="deep-dive-btn-secondary"
+                href={
+                  terrainProject ? "#terrain-evidence" : "#caption-evidence"
                 }
-              }}
-            >
-              Share Technical Case Study
-            </button>
+                onClick={(event) => {
+                  // Keep the legacy case-study fragment intact while linking to its evidence.
+                  if (!embedded) {
+                    event.preventDefault()
+                    const target = document.querySelector<HTMLElement>(
+                      event.currentTarget.hash,
+                    )
+                    target?.focus({ preventScroll: true })
+                    target?.scrollIntoView()
+                  }
+                }}
+              >
+                {terrainProject ? "Explore the maps" : "Follow the sample"} ↓
+              </a>
+            )}
+            <CopyControl
+              label="Share Technical Case Study"
+              value={shareUrl}
+              className="deep-dive-btn-secondary"
+            />
           </div>
         </header>
 
         {/* Overview */}
         <section className="deep-dive-block">
           <div className="block-label">
-            <h3>Project Overview &amp; Executive Summary</h3>
+            <h2>Project Overview &amp; Executive Summary</h2>
           </div>
           <p className="deep-dive-prose">{project.overview}</p>
         </section>
@@ -243,13 +360,13 @@ export default function ProjectDeepDivePage({
         {/* Problem Statement & Literature Gaps */}
         <section className="deep-dive-block">
           <div className="block-label">
-            <h3>Problem Statement &amp; Research Gaps</h3>
+            <h2>Problem Statement &amp; Research Gaps</h2>
           </div>
           <p className="deep-dive-prose">{project.problem}</p>
 
           {project.literatureGaps && project.literatureGaps.length > 0 && (
             <div className="gaps-container">
-              <h4>Identified Gaps in Existing Literature</h4>
+              <h3>Identified Gaps in Existing Literature</h3>
               <div className="gaps-grid">
                 {project.literatureGaps.map((gap, i) => (
                   <div className="gap-card" key={i}>
@@ -265,7 +382,7 @@ export default function ProjectDeepDivePage({
         {/* Proposed Solution & System Architecture */}
         <section className="deep-dive-block">
           <div className="block-label">
-            <h3>Proposed Solution &amp; System Architecture</h3>
+            <h2>Proposed Solution &amp; System Architecture</h2>
           </div>
           <p className="deep-dive-prose">{project.solution}</p>
 
@@ -293,18 +410,15 @@ export default function ProjectDeepDivePage({
         {project.formulas && project.formulas.length > 0 && (
           <section className="deep-dive-block">
             <div className="block-label">
-              <h3>Mathematical Formulations &amp; Governing Equations</h3>
+              <h2>Mathematical Formulations &amp; Governing Equations</h2>
             </div>
-            <p className="deep-dive-prose">
-              The engineering rigor of this system is derived from mathematical models integrating physical conservation laws, probabilistic hazard indices, and recursive state transitions.
-            </p>
 
             <div className="formulas-grid">
               {project.formulas.map((form, idx) => (
                 <div className="formula-card" key={idx}>
                   <div className="formula-title-row">
                     <span className="formula-badge">FORMULA {idx + 1}</span>
-                    <h4>{form.title}</h4>
+                    <h3>{form.title}</h3>
                   </div>
                   <div className="formula-math-display">
                     <code>{form.latex}</code>
@@ -332,12 +446,12 @@ export default function ProjectDeepDivePage({
         {project.modules && project.modules.length > 0 && (
           <section className="deep-dive-block">
             <div className="block-label">
-              <h3>Functional Modules &amp; Subsystem Breakdown</h3>
+              <h2>Functional Modules &amp; Subsystem Breakdown</h2>
             </div>
             <div className="modules-grid">
               {project.modules.map((mod, idx) => (
                 <div className="module-card" key={idx}>
-                  <h4>{mod.title}</h4>
+                  <h3>{mod.title}</h3>
                   <p>{mod.description}</p>
                   <div className="io-section">
                     {mod.inputs && (
@@ -371,16 +485,17 @@ export default function ProjectDeepDivePage({
         {project.simulationRegions && project.simulationRegions.length > 0 && (
           <section className="deep-dive-block">
             <div className="block-label">
-              <h3>Multi-Regional Geological Validation &amp; Simulations</h3>
+              <h2>Multi-Regional Geological Validation &amp; Simulations</h2>
             </div>
             <p className="deep-dive-prose">
-              The framework was empirically benchmarked across three diverse geographical and hydrological terrains in India:
+              The framework was empirically benchmarked across three diverse
+              geographical and hydrological terrains in India:
             </p>
             <div className="regions-grid">
               {project.simulationRegions.map((reg) => (
                 <div className="region-card" key={reg.region}>
                   <div className="region-header">
-                    <h4>{reg.region}</h4>
+                    <h3>{reg.region}</h3>
                     <span className="scenario-tag">{reg.scenarios}</span>
                   </div>
                   <p>{reg.findings}</p>
@@ -393,7 +508,7 @@ export default function ProjectDeepDivePage({
         {/* Technology Stack & Architectural Rationale */}
         <section className="deep-dive-block">
           <div className="block-label">
-            <h3>Technology Stack &amp; Implementation Arsenal</h3>
+            <h2>Technology Stack &amp; Implementation Arsenal</h2>
           </div>
           <div className="tech-tags-large">
             {project.techStack.map((tech) => (
@@ -404,26 +519,91 @@ export default function ProjectDeepDivePage({
           </div>
         </section>
 
-        {/* Measurable Results & Evaluation */}
         <section className="deep-dive-block">
           <div className="block-label">
-            <h3>Measurable Results &amp; Quantitative Metrics</h3>
+            <h2>Contribution and implementation</h2>
           </div>
-          <div className="metrics-showcase-grid">
-            {project.results.map((res) => (
-              <div className="metric-box" key={res.label}>
-                <strong>{res.metric}</strong>
-                <span>{res.label}</span>
-                {res.context && <small>{res.context}</small>}
-              </div>
-            ))}
-          </div>
+          <p className="deep-dive-prose">{project.contribution}</p>
+          <p className="deep-dive-prose">{project.implementation}</p>
         </section>
+
+        {project.evaluation && (
+          <section className="deep-dive-block">
+            <div className="block-label">
+              <h2>Evaluation and evidence</h2>
+            </div>
+            <p className="deep-dive-prose">{project.evaluation}</p>
+            {revision && (
+              <p className="deep-dive-prose source-revision">
+                {revision.stage} ·{" "}
+                <a href={project.githubUrl + "/tree/" + revision.sha}>
+                  Source snapshot {revision.sha.slice(0, 7)}
+                </a>
+                {" · "}
+                <time dateTime={revision.committed}>{revision.committed}</time>{" "}
+                UTC
+              </p>
+            )}
+            {project.evidenceLinks && (
+              <ul className="case-source-links">
+                {project.evidenceLinks.map((link) => (
+                  <li key={link.path}>
+                    <a
+                      href={
+                        link.path.startsWith("https://")
+                          ? link.path
+                          : sitePath(link.path)
+                      }
+                    >
+                      {link.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        {terrainProject && (
+          <section
+            className="case-evidence"
+            id="terrain-evidence"
+            tabIndex={-1}
+            aria-labelledby="terrain-evidence-title"
+          >
+            <h2 id="terrain-evidence-title">Western Ghats map evidence</h2>
+            <p>
+              Compare four layers rendered over the same inland study crop in
+              southern India.
+            </p>
+            <TerrainMapLayers />
+          </section>
+        )}
+        {captionProject && (
+          <div className="case-evidence">
+            <CaptionExample standalone />
+          </div>
+        )}
+        {project.results.length > 0 && (
+          <section className="deep-dive-block">
+            <div className="block-label">
+              <h2>Reported Results &amp; Quantitative Metrics</h2>
+            </div>
+            <div className="metrics-showcase-grid">
+              {project.results.map((res) => (
+                <div className="metric-box" key={res.label}>
+                  <strong>{res.metric}</strong>
+                  <span>{res.label}</span>
+                  {res.context && <small>{res.context}</small>}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Engineering Challenges & Solutions */}
         <section className="deep-dive-block">
           <div className="block-label">
-            <h3>Technical Obstacles &amp; Resolution Strategy</h3>
+            <h2>Technical Obstacles &amp; Resolution Strategy</h2>
           </div>
           <div className="challenges-card">
             <p>{project.challenges}</p>
@@ -432,30 +612,29 @@ export default function ProjectDeepDivePage({
 
         {/* Bottom Navigation */}
         <footer className="deep-dive-footer-nav">
-          <button className="deep-dive-btn-secondary" onClick={onBack}>
+          <a className="deep-dive-btn-secondary" href={backHref}>
             <ArrowLeftIcon size={16} /> Return to Portfolio Main
-          </button>
+          </a>
           <div className="deep-dive-footer-right">
             {prevProject && (
-              <button
+              <a
                 className="deep-dive-btn-secondary"
-                onClick={() => onSelectProject(prevProject.id)}
+                href={projectHref(prevProject.id)}
               >
                 ← Previous Project (#{prevProject.number})
-              </button>
+              </a>
             )}
             {nextProject && (
-              <button
+              <a
                 className="deep-dive-btn-primary"
-                onClick={() => onSelectProject(nextProject.id)}
+                href={projectHref(nextProject.id)}
               >
                 Next Project (#{nextProject.number}) →
-              </button>
+              </a>
             )}
           </div>
         </footer>
-      </main>
+      </Content>
     </div>
   )
 }
-

@@ -1,0 +1,21 @@
+{
+  "live-patent.pdf": {
+    "pages": 41,
+    "bytes": 622839,
+    "sha256": "1f54865cc4d51ca2417329b3aaa0fa2183bd07ceaee32ae697a2c69ee698a76e",
+    "phoneMarker": false,
+    "privateDriveAnnotations": 0
+  },
+  "live-resume.pdf": {
+    "pages": 1,
+    "bytes": 68653,
+    "sha256": "65abc0b26ffd0d0f56e8cb176947a7457a4207dc8c6386b74afb1796e38f8bf8",
+    "phoneMarker": true,
+    "privateDriveAnnotations": 4
+  },
+  "live-shell": {
+    "sha256": "4e0d9f6e2c117d1d468de0773a448c011d87a24f403534ced5f01703378d1407",
+    "developmentEntrypoint": true,
+    "candidateIndexSHA": "177976a89ae36f062f8da11a936336ea01d2aef48f3e01ae12d7390d3b63cef3"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "base": "http://127.0.0.1:37135/",
+    "variant": "candidate",
+    "matchingRouteShells": 19,
+    "matchingFiles": 77
+  },
+  {
+    "base": "http://127.0.0.1:37155/",
+    "variant": "rollback-text",
+    "matchingRouteShells": 19,
+    "matchingFiles": 72
+  },
+  {
+    "base": "http://127.0.0.1:37175/",
+    "variant": "rollback-legacy",
+    "matchingRouteShells": 19,
+    "matchingFiles": 77
+  }
+]

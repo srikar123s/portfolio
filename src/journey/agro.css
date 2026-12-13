@@ -1,0 +1,66 @@
+#agronexus, .agro-panel { scroll-margin-top: var(--journey-nav); }
+.journey-book :is(.creator-exit, .agro-chapter, .agro-panel):focus-visible { outline: none; }
+.journey-book :is(.creator-exit, .agro-panel):focus-visible > h3,
+.journey-book .agro-chapter:focus-visible #agro-title {
+  outline: 2px solid var(--v2-forest);
+  outline-offset: 4px;
+}
+.agro-chapter { border-top: 1px solid var(--fine-line); }
+.agro-intro { padding-block: clamp(3rem, 8vh, 6rem) 3rem; }
+.agro-intro h2 { font-size: clamp(3rem, 6vw, 5.9rem); }
+.agro-intro .journey-focus { margin-top: 1.2rem; }
+.agro-links { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.3rem; margin-top: 1rem; }
+.agro-links a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
+.agro-links .journey-primary {
+  background: var(--v2-forest); color: var(--v2-paper); padding: .55rem 1rem; text-decoration: none;
+}
+.agro-links .journey-primary:hover { background: #2c4439; }
+.agro-panel { padding-block: clamp(2rem, 5vh, 3.5rem); border-top: 1px solid var(--fine-line); }
+.agro-panel h3 { font-size: clamp(1.9rem, 3.7vw, 3rem); letter-spacing: -.035em; margin-bottom: 1.2rem; }
+.agro-process {
+  list-style: decimal-leading-zero; margin: 0; padding-left: 2rem;
+}
+.agro-process li { padding-left: .45rem; padding-bottom: .9rem; margin-bottom: .9rem; border-bottom: 1px solid var(--fine-line); }
+.agro-process li:last-child { border-bottom: 0; }
+.agro-process li::marker, .agro-evidence-list dt, .agro-still figcaption {
+  color: var(--v2-forest); font: .78rem/1.5 var(--v2-caption);
+}
+.agro-process h4 { font-weight: 700; margin-bottom: .25rem; }
+.agro-process p, .agro-evidence-list dd { max-width: 55ch; }
+.agro-evidence-list { margin: 0; }
+.agro-evidence-list div { padding-block: .65rem; }
+.agro-evidence-list dt { margin-bottom: .35rem; }
+.agro-evidence-list dd { margin: 0; }
+.agro-evidence-list ul { list-style: disc outside; padding-left: 1.1rem; }
+.agro-still { margin: 0 0 1.8rem; }
+.agro-still img { display: block; width: 100%; aspect-ratio: 669 / 348; height: auto; object-fit: cover; }
+.agro-still figcaption { padding-block: .6rem; }
+.journey-book[data-mode="camera"] .agro-intro,
+.journey-book[data-mode="camera"] .agro-exit { min-height: 76svh; align-content: center; }
+.creator-world { position: absolute; inset: 0; clip-path: inset(var(--farm-inset, 0%) 0); }
+.creator-aperture:is([data-shot="crossing"], [data-shot="field"], [data-shot="horizon"]) { background: var(--v2-paper); }
+.creator-screen img { transform: scale(var(--field-scale, 1)); transform-origin: 50% 38%; }
+.agro-horizon-layer, .terrain-valley-layer { position:absolute; visibility:hidden; overflow:hidden; }
+.creator-aperture[data-shot="horizon"] .agro-horizon-layer,
+.creator-aperture[data-shot="terrain"] .terrain-valley-layer { visibility:visible; }
+.agro-horizon-layer img, .terrain-valley-layer img {
+  backface-visibility:hidden;
+  transform-origin:50% 39%; transform:translateX(var(--ridge-track,0%)) scale(var(--ridge-scale,1));
+}
+.agro-horizon-layer img { width: 100%; height: 100%; object-fit: cover; }
+.creator-frame .agro-credit, .agro-image-error { display: none; }
+.creator-frame:has([data-shot="field"], [data-shot="horizon"]) .creator-credit,
+.creator-frame:has([data-shot="field"], [data-shot="horizon"]) .creator-image-error { display: none; }
+.creator-frame:has([data-shot="field"], [data-shot="horizon"]) .agro-credit,
+.creator-aperture:is([data-shot="field"], [data-shot="horizon"]) .agro-image-error {
+  display: block;
+}
+.agro-image-error { position: absolute; z-index: 1; inset: 34% 12% auto; color: var(--v2-ink); }
+
+.hedgerow {position:absolute; overflow:hidden; pointer-events:none; visibility:hidden;}
+.creator-aperture:is([data-shot="horizon"],[data-shot="terrain"]) .hedgerow {visibility:visible;}
+.hedgerow img {
+  position:absolute; width:73%; top:0; left:0; transform-origin:0 0;
+  transform:translate(var(--branch-x),var(--branch-y)) scale(var(--branch-depth));
+  filter:blur(2px);
+}

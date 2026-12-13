@@ -1,0 +1,16 @@
+{
+  "reverse": {
+    "meanAbsoluteChannelDifference": 5.049820465593447e-05,
+    "maxDifference": 1,
+    "differentPixels": 57,
+    "pixelCount": 376251,
+    "over8Levels": 0
+  },
+  "jump": {
+    "meanAbsoluteChannelDifference": 5.049820465593447e-05,
+    "maxDifference": 1,
+    "differentPixels": 57,
+    "pixelCount": 376251,
+    "over8Levels": 0
+  }
+}

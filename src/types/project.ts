@@ -19,11 +19,21 @@ export interface DeepDiveModule {
   outputs?: string[]
 }
 
+interface FormulaVariable {
+  symbol: string
+  meaning: string
+}
+
+interface EvidenceLink {
+  path: string
+  label: string
+}
+
 export interface DeepDiveFormula {
   title: string
   latex: string
   explanation: string
-  variables?: { symbol: string; meaning: string }[]
+  variables?: FormulaVariable[]
 }
 
 export interface Project {
@@ -34,6 +44,7 @@ export interface Project {
   category: "ai" | "sde" | "research"
   badge: string
   description: string
+  heroNote?: string
   highlights: string[]
   tags: string[]
   githubUrl: string
@@ -72,6 +83,7 @@ export interface Project {
     findings: string
   }[]
   results: DeepDiveMetric[]
+  evaluation?: string
+  evidenceLinks?: EvidenceLink[]
   challenges: string
 }
-

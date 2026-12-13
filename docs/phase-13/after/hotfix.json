@@ -1,0 +1,45 @@
+{
+  "archive": "b4ffeb6816b0b726ea09120c1fa50f7fc09f85c1e8edb6bdd9170eb3d89f4c6a",
+  "local": [
+    {
+      "path": "/multi%20hazard.pdf",
+      "status": 200,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/multi%20hazard.pdf?review=phase13",
+      "status": 200,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/Multi-Hazard-Patent-Report.pdf",
+      "status": 200,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/Multi-Hazard-Patent-Report.pdf?review=phase13",
+      "status": 200,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/multi-hazard.pdf",
+      "status": 200,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/multi-hazard.pdf?review=phase13",
+      "status": 200,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/Srikar-Yalamarthi-Resume.pdf",
+      "status": 200,
+      "sha256": "4aa3fbdca94aeaeb38b9f5b52d9fa9c47a36381feb06addd617244af05f7a185"
+    },
+    {
+      "path": "/Srikar-Yalamarthi-Resume.pdf?review=phase13",
+      "status": 200,
+      "sha256": "4aa3fbdca94aeaeb38b9f5b52d9fa9c47a36381feb06addd617244af05f7a185"
+    }
+  ]
+}

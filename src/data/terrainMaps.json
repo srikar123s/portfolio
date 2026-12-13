@@ -1,0 +1,136 @@
+{
+  "crs": "EPSG:32643",
+  "boundsWgs84": [
+    76.43762317817782,
+    9.545768660973032,
+    77.24370441518457,
+    10.1044670425681
+  ],
+  "width": 740,
+  "height": 510,
+  "spanKm": 88.09903619307629,
+  "riskFeaturesInQuery": 5607,
+  "noData": "#e7e2d6",
+  "layers": [
+    {
+      "id": "elevation",
+      "range": [
+        -1.7014350891113281,
+        2611.072998046875
+      ],
+      "coverage": 377400,
+      "legend": [
+        {
+          "color": "#e5dfb7",
+          "label": "Below 100"
+        },
+        {
+          "color": "#adbc8e",
+          "label": "100\u2013<300"
+        },
+        {
+          "color": "#718d68",
+          "label": "300\u2013<700"
+        },
+        {
+          "color": "#536f60",
+          "label": "700\u2013<1,100"
+        },
+        {
+          "color": "#293d3a",
+          "label": "1,100 and above"
+        }
+      ]
+    },
+    {
+      "id": "rainfall",
+      "range": [
+        106.27496337890625,
+        1015.0870971679688
+      ],
+      "coverage": 377400,
+      "legend": [
+        {
+          "color": "#e4eee5",
+          "label": "Below 350"
+        },
+        {
+          "color": "#abd3c4",
+          "label": "350\u2013<550"
+        },
+        {
+          "color": "#66aca7",
+          "label": "550\u2013<750"
+        },
+        {
+          "color": "#3b768d",
+          "label": "750\u2013<950"
+        },
+        {
+          "color": "#253f6c",
+          "label": "950 and above"
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "range": [
+        1.0,
+        79844.0
+      ],
+      "coverage": 377400,
+      "legend": [
+        {
+          "color": "#e0e8d6",
+          "label": "1\u20139"
+        },
+        {
+          "color": "#a7c5b1",
+          "label": "10\u201399"
+        },
+        {
+          "color": "#689c94",
+          "label": "100\u2013999"
+        },
+        {
+          "color": "#326e7a",
+          "label": "1,000\u20139,999"
+        },
+        {
+          "color": "#223a63",
+          "label": "10,000 and above"
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "range": [
+        0.0019935371819883585,
+        0.3764495551586151
+      ],
+      "coverage": 377400,
+      "legend": [
+        {
+          "color": "#efe6bd",
+          "label": "Below 0.015"
+        },
+        {
+          "color": "#e3ba78",
+          "label": "0.015\u2013<0.05"
+        },
+        {
+          "color": "#c67a49",
+          "label": "0.05\u2013<0.12"
+        },
+        {
+          "color": "#9d4842",
+          "label": "0.12\u2013<0.25"
+        },
+        {
+          "color": "#642e3d",
+          "label": "0.25 and above"
+        }
+      ]
+    }
+  ]
+}

@@ -6,9 +6,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test",
     "preview": "vite preview",
     "start": "vite preview --host 0.0.0.0 --port ${PORT:-8443}",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noImplicitReturns --allowUnreachableCode false --allowUnusedLabels false",
+    "format:check": "oxfmt --check",
+    "test:e2e": "node docs/phase-12/verify.cjs",
+    "test:browser": "node docs/phase-12/suite.cjs"
   },
   "dependencies": {
     "react": "^19.0.0",

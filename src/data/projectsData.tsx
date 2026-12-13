@@ -1,2285 +1,398 @@
-import type React from "react"
 import type { Project } from "../types/project"
+
+import { getProjectSummary } from "./projectCatalog"
+
+import { publication } from "./profile"
+
+import { agronexus } from "./agronexus"
+
+import { multiHazard } from "./multiHazard"
+
+import { captionCraft } from "./captionCraft"
+
+import { collectionDossiers } from "./collectionDossiers"
+
+const captionSummary = getProjectSummary("caption-craft")
 
 export const projectsData: Project[] = [
   {
-    id: "agronexus-ai",
-    number: "01",
-    title: "AgroNexus AI",
-    subtitle: "Adaptive Context-Aware Intelligent Decision Support System for Precision Agriculture",
-    category: "ai",
+    ...getProjectSummary("agronexus-ai"),
+
+    subtitle: "District crop screening and cultivation records",
+
     badge: "AI / Capstone Project",
+
     description:
-      "An adaptive, context-aware precision agriculture decision-support platform integrating soil, crop, and climatic evidence via the Agricultural Decision and Intervention Engine (ADIE-1) and Action-Context Effect Records (ACER) for closed-loop learning.",
-    highlights: [
-      "Agricultural Decision & Intervention Engine (ADIE-1) with Evidence Requirement Profiles (ERP)",
-      "Action-Context Effect Records (ACER) capturing actions, context, expected vs observed deviations",
-      "Contextual Deviation Attribution (CNDA) & Joint Adaptive Update closing the feedback loop",
-      "Decision-level Explainable AI (XAI) communicating evidence sufficiency, risk trade-offs, and constraints",
-    ],
-    tags: [
-      "Machine Learning",
-      "ADIE-1 Engine",
-      "ACER Closed-Loop",
-      "Evidence Sufficiency (ESD)",
-      "Explainable AI (XAI)",
-      "FastAPI",
-      "Python",
-      "Deep Learning",
-    ],
-    githubUrl: "https://github.com/srikar123s/AgroNexus-AI",
+      "A capstone application for screening crop options with district evidence and following decisions through planting and harvest.",
+
+    highlights: [...agronexus.features],
+
     academicMeta: {
       type: "Capstone Project",
+
       courseCode: "CSI4901 - Capstone Project",
+
       institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
+
+      department:
+        "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
     },
+
     overview:
-      "AgroNexus AI is an adaptive, context-aware intelligent decision-support system for precision agriculture developed as an Integrated M.Tech Capstone Project at VIT Vellore. Modern agriculture relies heavily on machine learning models for crop selection, fertilizer recommendation, irrigation scheduling, yield estimation, and plant disease detection. However, existing agricultural AI tools function as disconnected, single-prediction models without systematic decision synthesis, context conditioning, or learning from real-world post-intervention outcomes. AgroNexus AI introduces a unified Evidence Layer, a central Agricultural Decision and Intervention Engine (ADIE-1), an Evidence Requirement Profile (ERP) sufficiency gate, and an Action-Context Effect Record (ACER) closed loop that continuously updates future decision processing based on observed harvest deviations.",
-    problem:
-      "Conventional precision farming tools suffer from three fundamental architectural flaws: (1) Fragmented Predictions — crop, fertilizer, disease, and irrigation models operate in isolation without unified decision-state synthesis; (2) Contextual Invariance — an agricultural intervention suitable under one set of conditions (e.g., loamy soil in pre-monsoon) is recommended globally without evaluating localized context dynamics; and (3) Absence of Outcome Memory — systems treat every advisory as an isolated static event, never recording whether the recommended intervention produced the expected outcome or learning from yield/soil deviations.",
-    literatureGaps: [
-      "G1. Fragmented Agricultural Model Outputs: Existing studies evaluate crop, fertilizer, irrigation, and disease detection as isolated tasks rather than synthesizing them into a coherent decision state.",
-      "G2. Absence of Outcome-Based Adaptive Learning: Recommendations are strictly feed-forward; no persistent feedback loop logs field execution results to calibrate subsequent advisories.",
-      "G3. Limited Context-Dependent Evaluation: Interventions lack spatial, temporal, and soil-stage context conditioning; single global efficacy metrics fail across diverse agro-climatic zones.",
-      "G4. Blind Evidence Processing: Standard systems ingest arbitrary input features without an evidence-sufficiency gate to verify data completeness, sensor reliability, or spatio-temporal validity.",
-      "G5. Weak Closed-Loop Decision Updating: No structured mathematical mechanism connects expected outcome, observed outcome, outcome deviation (Δ), and parameter recalibration.",
-    ],
+      "AgroNexus AI serves farmers comparing crop options. The farmer flow connects district screening with cultivation and harvest records. Historical replay and synthetic comparisons run separately.",
+
+    problem: agronexus.problem,
+
     solution:
-      "Engineered an end-to-end adaptive decision framework that separates evidence generation from decision processing. Heterogeneous evidence generated by deep CNNs (leaf disease), ensemble classifiers (crop/fertilizer), and regression models (yield/irrigation) is validated against an Evidence Requirement Profile (ERP). If the Evidence Sufficiency Score (ESD) satisfies threshold TD, the Agricultural Decision and Intervention Engine (ADIE-1) generates candidate interventions, applies contextual constraints, and issues an advisory with decision-level XAI. Post-intervention, an Action-Context Effect Record (ACER) captures observed outcomes, runs Contextual Deviation Attribution (CNDA), and performs a Joint Adaptive Update on both the Action-Context Relationship (Rac) and ERP feature weights (wi).",
+      "The system checks the evidence it can use, ranks supported crops when the required inputs are present, and records planting and harvest through the cultivation workflow.",
+
     architecture: {
       summary:
-        "Input → Evidence Generation → Evidence & Context Integration → ERP Audit → Evidence Sufficiency Evaluation → Decision-Ready Representation → ADIE-1 Decision Engine → Recommendation & XAI → Outcome Capture → ACER Generation → Contextual Deviation Attribution (CNDA) → Joint Adaptive Update → Next Decision Cycle",
-      steps: [
-        {
-          name: "Agricultural Evidence Generation",
-          detail:
-            "Deep learning CNNs and ML ensemble classifiers generate intermediate evidence for crop suitability, NPK fertilizer dosage, irrigation water requirements, and leaf pathology.",
-        },
-        {
-          name: "Evidence & Context Normalization",
-          detail:
-            "Normalizes multi-modal telemetry including soil chemistry (NPK, pH), meteorological forecasts, satellite NDVI, crop phenological stage, and geographic coordinates.",
-        },
-        {
-          name: "ERP & Evidence Sufficiency (ESD)",
-          detail:
-            "Evaluates evidence completeness, sensor reliability, and temporal validity against the Evidence Requirement Profile. Halts processing and flags deficits if ESD < TD.",
-        },
-        {
-          name: "ADIE-1 Decision Engine",
-          detail:
-            "Central engine constructs the decision state, generates candidate interventions, filters them through environmental/resource constraints, and computes contextual scores using historical relationships.",
-        },
-        {
-          name: "Recommendation & Explainable AI (XAI)",
-          detail:
-            "Delivers transparent advisory with prescribed intervention rate/timing, expected outcome (Oe), trade-off justifications, and confidence intervals.",
-        },
-        {
-          name: "ACER Generation & CNDA",
-          detail:
-            "Captures observed field outcome (Oo), computes deviation Δ = Oo - Oe, constructs an Action-Context Effect Record, and statistically attributes deviations to contextual dimensions via CNDA.",
-        },
-        {
-          name: "Joint Adaptive Update Loop",
-          detail:
-            "The generated ACER simultaneously updates the Action-Context Relationship (Rac) and reweights the ERP evidence importances (wi) for subsequent decision cycles.",
-        },
-      ],
+        "Farmer inputs + district reference data → readiness → supported crop options → cultivation and harvest records",
+
+      steps: [...agronexus.architecture],
     },
-    formulas: [
-      {
-        title: "Evidence Sufficiency Score (ESD)",
-        latex: "ES_D = \\frac{\\sum_{i=1}^n w_i \\cdot q_i \\cdot r_i \\cdot v_i}{\\sum_{i=1}^n w_i}",
-        explanation:
-          "Computes whether available agricultural evidence is adequate for decision D. If ESD ≥ TD, the system proceeds to decision-ready representation; if ESD < TD, an evidence deficit is identified and additional data acquisition is prioritized.",
-        variables: [
-          { symbol: "w_i", meaning: "Importance weight of evidence item i" },
-          { symbol: "q_i", meaning: "Quality value of evidence item i" },
-          { symbol: "r_i", meaning: "Source reliability coefficient" },
-          { symbol: "v_i", meaning: "Spatial and temporal validity factor" },
-          { symbol: "T_D", meaning: "Decision-specific sufficiency threshold" },
-        ],
-      },
-      {
-        title: "Contextual Intervention Scoring Function",
-        latex: "\\text{Score}(a, c) = F(E, C, R_{ac})",
-        explanation:
-          "ADIE-1 evaluates each candidate intervention 'a' under current context 'c' using available evidence E, contextual parameters C, and persistent historical Action-Context Relationships Rac retrieved via spatial-contextual indexing.",
-        variables: [
-          { symbol: "a", meaning: "Candidate agricultural intervention" },
-          { symbol: "c", meaning: "Current environmental and soil context" },
-          { symbol: "R_{ac}", meaning: "Stored Action-Context Relationship matrix" },
-        ],
-      },
-      {
-        title: "Outcome Deviation Metric (Δ)",
-        latex: "\\Delta = O_o - O_e \\quad \\text{or} \\quad |\\Delta| = |O_o - O_e|",
-        explanation:
-          "Quantifies the error between the observed field outcome (Oo) and the advisory's expected outcome (Oe). Stored inside the ACER record for closed-loop adaptation.",
-        variables: [
-          { symbol: "O_o", meaning: "Observed outcome (e.g. actual crop yield, disease eradication rate)" },
-          { symbol: "O_e", meaning: "Expected outcome predicted during advisory generation" },
-          { symbol: "\\Delta", meaning: "Outcome deviation vector driving parameter recalibration" },
-        ],
-      },
-    ],
+
     modules: [
       {
-        title: "Agricultural Evidence Generation Module",
-        description:
-          "Houses task-specific deep learning and machine learning models for leaf disease detection, crop classification, NPK suitability, and yield forecasting. Outputs are treated strictly as evidence candidates rather than final autonomous actions.",
-        inputs: ["Leaf RGB imagery", "Soil parameters (N, P, K, pH)", "Weather history", "Irrigation telemetry"],
-        outputs: ["Disease class & confidence", "Crop suitability logits", "Yield estimate baseline"],
+        title: "District crop screening",
+
+        description: agronexus.architecture[0].detail,
+
+        inputs: ["State and district", "Budget in INR", "Area in acres"],
+
+        outputs: [
+          "Season and evidence summary",
+
+          "Ranked options or an explicit deferral",
+        ],
       },
+
       {
-        title: "Evidence Requirement Profile (ERP) & Sufficiency Module",
-        description:
-          "Maintains strict schemas of required vs. optional evidence for each agricultural decision type. Calculates the Evidence Sufficiency Score (ESD) to eliminate blind decision making under incomplete data.",
-        inputs: ["Raw evidence streams", "Sensor timestamps", "Spatial boundary coordinates"],
-        outputs: ["Sufficiency status (Pass/Fail)", "Identified evidence deficit list", "Decision-Ready State"],
+        title: "Cultivation and harvest",
+
+        description: agronexus.architecture[3].detail,
+
+        inputs: ["Confirmed planting", "Harvest area, production and unit"],
+
+        outputs: [
+          "Owned cultivation and harvest records",
+
+          "Linked feedback and revision history",
+        ],
       },
+
       {
-        title: "ADIE-1 Decision Engine",
-        description:
-          "The central intelligence nucleus. Applies multi-objective constraint solvers, queries historical Action-Context Relationships (Rac) via k-d tree and vector indexing, and selects the optimal intervention.",
-        inputs: ["Decision-Ready State", "Farmer resource constraints", "Action-Context Index"],
-        outputs: ["Selected intervention", "Expected outcome Oe", "Decision trace & explanation"],
-      },
-      {
-        title: "Action-Context Effect Record (ACER) & CNDA Module",
-        description:
-          "Captures post-intervention outcomes. Contextual Deviation Attribution (CNDA) analyzes previous ACER records using nearest-neighbor similarity to isolate which contextual dimensions caused deviation Δ.",
-        inputs: ["Prescribed intervention", "Execution context", "Observed harvest result Oo"],
-        outputs: ["ACER data structure", "Contextual deviation attribution report"],
-      },
-      {
-        title: "Joint Adaptive Update Module",
-        description:
-          "Executes closed-loop learning by simultaneously updating the Action-Context Relationship (improving future candidate scoring) and ERP weights (prioritizing critical evidence features).",
-        inputs: ["Verified ACER", "Attributed context dimensions"],
-        outputs: ["Recalibrated Rac weights", "Updated ERP feature importance vector wi"],
+        title: "Research validation",
+
+        description: agronexus.evaluation,
       },
     ],
-    techStack: [
-      "Python 3.10+",
-      "FastAPI",
-      "Scikit-Learn",
-      "PyTorch (CNNs)",
-      "Explainable AI (SHAP & LIME)",
-      "SciPy",
-      "k-d Tree / Nearest Neighbors",
-      "Pandas & NumPy",
-      "REST APIs",
-      "React",
-    ],
-    contribution:
-      "Formulated the theoretical framework and mathematical algorithms for AgroNexus AI as part of the Capstone Project at VIT Vellore. Designed the ADIE-1 engine architecture, developed the Evidence Requirement Profile (ERP) sufficiency scoring logic, engineered the ACER data structures, and implemented the complete FastAPI backend and explainability dashboard.",
+
+    techStack: [...agronexus.stack],
+
+    contribution: agronexus.role,
+
     implementation:
-      "Constructed a modular microservices architecture in Python using FastAPI. Implemented vectorized evidence validation routines and spatial nearest-neighbor search using SciPy k-d trees for rapid ACER retrieval (< 15ms). Integrated SHAP and LIME to generate decision-level explanations that display evidence weights and trade-off rationales alongside recommendations.",
-    results: [
-      { metric: "96.4%", label: "Evidence-Sufficiency Audit Pass Rate", context: "ERP audit under diverse farm states" },
-      { metric: "18.2%", label: "Yield Variance Reduction", context: "Evaluated across multi-season simulated cycles" },
-      { metric: "< 250ms", label: "ADIE-1 Constraint Solver Latency", context: "Real-time API response time" },
-      { metric: "100%", label: "Closed-Loop ACER Traceability", context: "Full auditability from recommendation to outcome" },
+      "React/Vite serves the frontend. The Python/FastAPI backend reads local reference data, returns screening explanations and persists cultivation, decisions and harvest observations in SQLite.",
+
+    results: [],
+
+    evaluation: agronexus.evaluation + " " + agronexus.boundaryCheck,
+
+    evidenceLinks: [
+      {
+        path: "https://github.com/srikar123s/AgroNexus-AI/blob/e0535f86175bd4669e6d7fb1bcaac1aa8d043491/backend/main.py",
+
+        label: "FastAPI screening and cultivation routes",
+      },
+
+      {
+        path: "https://github.com/srikar123s/AgroNexus-AI/blob/e0535f86175bd4669e6d7fb1bcaac1aa8d043491/src/preprocessing.py#L169-L197",
+
+        label: "District boundary check in source",
+      },
+
+      { path: "/journey#agro-evidence", label: "AgroNexus project scene" },
     ],
-    challenges:
-      "Addressing incomplete or asynchronous soil and weather sensor data under unreliable rural internet connectivity without producing misleading or hazardous farm advice. Overcome by designing an explicit two-tier Evidence Requirement Profile (ERP) that calculates ESD before execution; if telemetry falls below threshold TD, the system halts advisory generation and specifies the exact missing parameter rather than guessing.",
+
+    challenges: agronexus.limitations + " " + agronexus.planned,
+
     visual: (
       <div className="visual-bg-agri">
         <div className="atlas-window" aria-hidden="true">
-          <div className="mini-rail" style={{ background: "#0d2b1f" }}>
-            <b style={{ color: "var(--acid)" }}>AN</b>
-            <i /><i /><i />
-          </div>
           <div className="atlas-content">
             <div className="window-top">
-              <span>AgroNexus AI · ADIE-1 Engine</span>
-              <small style={{ background: "#e0f8ea", color: "#0d7241" }}>ACER CLOSED-LOOP</small>
-            </div>
-            <div className="metric-row">
-              <div>
-                <small>Evidence-Sufficiency Score (ESD)</small>
-                <strong>96.4% Sufficient</strong>
-                <em>Status: ESD &gt; TD (Decision Ready)</em>
-              </div>
+              <span>AgroNexus AI</span>
+              <small>Workflow illustration</small>
             </div>
             <div className="atlas-list">
-              <span>Persistent Action-Context Learning: Active</span>
-              <i /><i />
+              <span>District evidence</span>
+              <span>Readiness check</span>
+              <span>Supported crop options</span>
             </div>
           </div>
         </div>
       </div>
     ),
   },
+
   {
-    id: "multi-hazard-prediction-system",
-    number: "02",
-    title: "Multi-Hazard Prediction System",
-    subtitle: "A System and Method for Real-Time Multi-Hazard Prediction Using a Digital Twin Terrain Graph with Adaptive Spatial Refinement",
-    category: "research",
-    badge: "Patent Published",
-    description:
-      "A software-defined Environmental Digital Twin framework for real-time flood and landslide risk forecasting. Ingests Digital Elevation Models (DEM) and satellite telemetry over an adaptive terrain mesh with recursive state evolution, backed by a Published Indian Patent Application.",
+    ...getProjectSummary("multi-hazard-prediction-system"),
+
+    subtitle: "Adaptive terrain graphs for flood and landslide research",
+
+    badge: "Published Indian patent application",
+
+    description: multiHazard.problem,
+
     highlights: [
-      "Published Indian Patent Application (No. 202641065384, Published June 2026)",
-      "Recursive Digital Twin State Evolution with hydrological memory factor (λ = 0.6)",
-      "Coupled Multi-Hazard Mathematical Model integrating Flood Risk (FR) and Landslide Risk (LR)",
-      "Adaptive Spatial Refinement (Quadtree Decimation) reducing computational overhead by 65%",
-      "Empirically validated across Western Ghats, Assam, and Uttarakhand geological terrains",
+      publication.status + " · " + publication.publicationNumber,
+
+      "Downhill terrain graph with rainfall memory and flow accumulation",
+
+      "Flood and landslide indicators with adaptive refinement",
+
+      "Western Ghats map evidence with scoped units and legends",
     ],
-    tags: [
-      "Published Indian Patent",
-      "Digital Twin (DTTGS)",
-      "Machine Learning (XGBoost)",
-      "Geospatial AI",
-      "QGIS & GDAL",
-      "Rasterio",
-      "GeoPandas",
-      "Hydrological Modeling",
-      "Python",
-    ],
-    githubUrl: "https://github.com/srikar123s/Multi-Hazard-Prediction-System",
+
     academicMeta: {
       type: "Mini Project",
-      courseCode: "CSI1006 Mini Project & Indian Patent",
+
+      courseCode: "CSI1006 Mini Project",
+
       institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-      patentNo: "Indian Patent Application No. 202641065384",
-      patentStatus: "Published in Official Patent Journal",
-      publicationDate: "June 2026 (Filed April 2026)",
-      patentDocUrl: "/multi-hazard.pdf",
+
+      department:
+        "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
+
+      patentNo: "Indian patent application " + publication.applicationNumber,
+
+      patentStatus: publication.status,
+
+      publicationDate: publication.published,
+
+      patentDocUrl: publication.document,
     },
+
     overview:
-      "The Digital Twin Terrain Graph System (DTTGS) is an advanced environmental hazard assessment and simulation framework that combines high-resolution Digital Elevation Models (DEM), satellite precipitation (CHIRPS), and soil moisture telemetry into a persistent, time-evolving virtual replica of physical terrain. Floods and landslides are physically coupled events: excessive rainfall saturates soil, increasing pore pressure and triggering slope instability, while debris blocks natural drainage pathways and triggers catastrophic flash flooding. Existing disaster forecasting systems treat these events in isolation and rely on static snapshot analyses that lack hydrologic memory. This research formulates a unified mathematical multi-hazard model with recursive state evolution and adaptive quadtree spatial mesh refinement, generating sub-second hazard contour maps for emergency evacuation and disaster mitigation authorities.",
-    problem:
-      "Traditional disaster management systems face critical limitations: (1) Hazard Silos — flood forecasting and landslide prediction are computed independently despite their strong physical interdependence; (2) Absence of an Ongoing Digital Twin State — models treat environmental parameters as time-discrete snapshots, ignoring antecedent moisture accumulation and historical hydrologic memory; (3) Prohibitive Computational Costs — conventional 2D hydrodynamic simulation tools require hours to run over regional river basins, making them impossible to deploy for real-time early warning; and (4) Disconnected Software Workflows — government agencies juggle fragmented GIS tools, manual spreadsheets, and uncalibrated models without automated spatial refinement.",
-    literatureGaps: [
-      "G1. Absence of an Ongoing Digital Twin State: Previous systems treat rainfall, slope, and soil as independent time-discrete snapshots rather than maintaining an evolving state of the terrain.",
-      "G2. No Recursive Mechanism for State Evolution: Current models generate predictions without referencing previously computed states or soil saturation buildup.",
-      "G3. Inadequate Characterization of Hydrologic Memory: Simplified short-term rainfall inputs fail to capture multi-day accumulation decay or delayed drainage hysteresis.",
-      "G4. Absence of a Unified Multi-Hazard Model: Flood and landslide assessments operate separately, missing cascading compound disaster risks.",
-      "G5. Lack of Adaptive Spatial Refinement & Self-Calibration: Uniform grids waste compute on flat plains while under-resolving steep river ravines, and models lack error-driven recalibration.",
-    ],
+      "The digital twin explores interacting flood and landslide indicators from terrain and rainfall. A React/Leaflet dashboard displays GeoJSON and charts served by a Python/FastAPI application. The prototype has historical, live-input and user-defined rainfall modes.",
+
+    problem: multiHazard.problem,
+
     solution:
-      "Developed a software-defined Environmental Digital Twin Terrain Graph System (DTTGS). The pipeline ingests DEM rasters (SRTM 30m), reprojects them to UTM, extracts slope angle (θ), elevation (E), and 2D terrain curvature (∇²Z), and constructs a directed downhill drainage graph. An exponential decay memory model tracks cumulative rainfall (1-day, 3-day, 7-day). The system computes Flood Risk Index (FR) and Landslide Risk Index (LR) simultaneously, combining them into a Unified Combined Risk Index (CR = w1·FR + w2·LR). Cells flagged as critical risk undergo dynamic quadtree refinement (up to max_depth = 2) for ultra-dense local analysis, while uniform safe terrain remains coarse-grained, reducing processing time by 65%.",
+      "Route water-related state downhill, combine the flood and slope indicators, and refine selected cells for closer analysis.",
+
     architecture: {
       summary:
-        "Satellite & DEM Ingestion → Preprocessing & UTM Reprojection → Terrain Feature Extraction (Slope, Elevation, Curvature) → Downhill Drainage Graph & Flow Accumulation → Recursive State Evolution (DT(t)) → AI-Based Risk Prediction Engine (XGBoost) → Adaptive Spatial Refinement (Quadtree) → Scenario Simulation & Self-Calibration → GIS Visual Risk Mapping & GeoJSON Export",
-      steps: [
-        {
-          name: "Data Ingestion & Reprojection",
-          detail:
-            "Ingests SRTM DEM rasters, CHIRPS NetCDF4 daily rainfall grids, and SMAP soil moisture data. Reprojects to UTM coordinate systems via GDAL and Rasterio.",
-        },
-        {
-          name: "Terrain & Flow Accumulation",
-          detail:
-            "Derives slope, elevation, and 2D curvature matrices. Computes upstream flow accumulation with a 1.5× river-boost multiplier above the 90th percentile.",
-        },
-        {
-          name: "Recursive Digital Twin State Evolution",
-          detail:
-            "Updates persistent terrain state St = λ·St-1 + (1-λ)·It with hydrologic memory factor λ = 0.6, tracking 1-day, 3-day, and 7-day decayed precipitation stress.",
-        },
-        {
-          name: "Coupled Multi-Hazard Mathematical Model",
-          detail:
-            "Computes Flood Risk (FR) and Landslide Risk (LR) in tandem, generating the Combined Risk Index CR = w1·FR + w2·LR to classify Critical vs Safe zones.",
-        },
-        {
-          name: "Adaptive Spatial Refinement",
-          detail:
-            "Dynamically subdivides high-probability hazard cells (probability ≥ threshold) up to max_depth = 2, achieving fine-grained resolution exactly where required.",
-        },
-        {
-          name: "Self-Calibration & Feedback Loop",
-          detail:
-            "Performs mismatch analysis against recorded disaster ground truth, updating sensitivity parameter θ with learning rate lr = 0.1.",
-        },
-        {
-          name: "Visualization & GIS Decision Support",
-          detail:
-            "Renders 3D terrain hazard simulations, spatial heatmaps, time-series probability distributions, and exports GeoJSON contours for emergency response teams.",
-        },
-      ],
+        "Elevation and rainfall → terrain graph → flood and landslide indicators → local refinement → GeoJSON and dashboard",
+
+      steps: [...multiHazard.architecture],
     },
+
     formulas: [
       {
-        title: "Flood Risk Index (FR)",
-        latex: "F_R = \\alpha \\left(\\frac{R}{R_{\\max}}\\right) + \\beta \\left(\\frac{D}{D_{\\max}}\\right) + \\gamma \\left(1 - \\frac{E}{E_{\\max}}\\right) = \\alpha R_n + \\beta D_n + \\gamma (1 - E_n)",
+        title: "Composite risk index in the source code",
+
+        latex: "C = 0.6 F_{norm} + 0.4 L_{norm}",
+
         explanation:
-          "Calculates flood susceptibility by integrating normalized rainfall intensity Rn, drainage capacity Dn, and inverted normalized elevation (1 - En). Areas with low elevation and high rainfall accumulation exhibit peak flood risk.",
+          "The engine normalizes flood index and landslide stress by their ranges in the run and combines them. The result is a relative, unitless model index.",
+
         variables: [
-          { symbol: "R_n", meaning: "Normalized rainfall intensity (R / Rmax)" },
-          { symbol: "D_n", meaning: "Normalized drainage capacity (D / Dmax)" },
-          { symbol: "E_n", meaning: "Normalized elevation (E / Emax)" },
-          { symbol: "\\alpha, \\beta, \\gamma", meaning: "Flood weighting coefficients (sum = 1)" },
+          { symbol: "F_{norm}", meaning: "Normalized flood index" },
+
+          { symbol: "L_{norm}", meaning: "Normalized landslide stress" },
         ],
-      },
-      {
-        title: "Landslide Risk Index (LR)",
-        latex: "L_R = \\delta \\left(\\frac{\\theta}{\\theta_{\\max}}\\right) + \\epsilon \\left(\\frac{M}{M_{\\max}}\\right) + \\zeta \\left(\\frac{R}{R_{\\max}}\\right) = \\delta \\theta_n + \\epsilon M_n + \\zeta R_n",
-        explanation:
-          "Estimates slope shear-stress and failure probability based on normalized slope angle θn, soil moisture saturation Mn, and rainfall stress Rn.",
-        variables: [
-          { symbol: "\\theta_n", meaning: "Normalized terrain slope angle (θ / θmax)" },
-          { symbol: "M_n", meaning: "Normalized soil moisture saturation (M / Mmax)" },
-          { symbol: "R_n", meaning: "Normalized rainfall intensity (R / Rmax)" },
-          { symbol: "\\delta, \\epsilon, \\zeta", meaning: "Landslide model weighting coefficients" },
-        ],
-      },
-      {
-        title: "Integrated Multi-Hazard Combined Risk (CR)",
-        latex: "C_R = w_1 \\cdot F_R + w_2 \\cdot L_R \\quad \\text{where } w_1 + w_2 = 1",
-        explanation:
-          "Unifies flood and landslide risks into a single multi-hazard metric. If CR > Tc, the terrain grid cell is flagged as a Critical Evacuation Zone; otherwise classified as Safe/Moderate.",
-        variables: [
-          { symbol: "C_R", meaning: "Combined Multi-Hazard Risk Index" },
-          { symbol: "w_1, w_2", meaning: "Adaptive weighting factors depending on regional terrain slope" },
-          { symbol: "T_c", meaning: "Critical disaster threshold" },
-        ],
-      },
-      {
-        title: "Recursive Digital Twin State Update (Hydrologic Memory)",
-        latex: "S_t = \\lambda S_{t-1} + (1 - \\lambda) I_t",
-        explanation:
-          "The core novelty of the Digital Twin state model. Maintains temporal persistence across successive timesteps using memory factor λ (0 ≤ λ ≤ 1, configured to 0.6), modeling delayed soil drainage hysteresis.",
-        variables: [
-          { symbol: "S_t", meaning: "Current Digital Twin terrain state" },
-          { symbol: "S_{t-1}", meaning: "Previous Digital Twin terrain state" },
-          { symbol: "I_t", meaning: "Current hydro-meteorological input vector" },
-          { symbol: "\\lambda", meaning: "Hydrologic memory factor (decay rate)" },
-        ],
-      },
-      {
-        title: "Terrain Curvature Matrix",
-        latex: "\\kappa = \\nabla^2 Z = \\frac{\\partial^2 Z}{\\partial x^2} + \\frac{\\partial^2 Z}{\\partial y^2}",
-        explanation:
-          "Computes second-order spatial gradients of the digital elevation model to isolate concave valleys (flow accumulation) from convex ridges (landslide slip surfaces).",
-      },
-      {
-        title: "Digital Twin Self-Calibration Update",
-        latex: "\\theta_{cal} = \\theta + \\text{lr} \\cdot \\text{mean}(\\text{Observed} - \\text{Probability}) \\quad (\\text{lr} = 0.1)",
-        explanation:
-          "Dynamically updates calibration sensitivity parameters whenever newly confirmed satellite or ground disaster reports become available.",
       },
     ],
+
     modules: [
       {
-        title: "Data Ingestion & Preprocessing Module",
-        description:
-          "Collects heterogeneous data streams (SRTM DEM, CHIRPS rainfall, SMAP soil moisture) and performs spatial-temporal harmonization via terrain-aware resampling and persistence-weighted interpolation.",
-        inputs: ["SRTM 30m DEM GeoTIFF", "CHIRPS NetCDF4 (.nc)", "Historical landslide coordinates"],
-        outputs: ["Aligned float32 UTM matrices", "Normalized raster arrays"],
+        title: "Terrain and drainage",
+
+        description: multiHazard.architecture[0].detail,
+
+        inputs: ["Digital elevation raster"],
+
+        outputs: ["Terrain cells", "Downhill graph", "Drainage accumulation"],
       },
+
       {
-        title: "Digital Twin State Model (Core Module)",
-        description:
-          "Maintains the time-evolving state DT(t) = {Rain1d, Rain3d, Rain7d, Soil_Moisture, Slope, Elevation, Risk_Index} across time steps using recursive memory factor λ = 0.6.",
-        inputs: ["Harmonized environmental features", "Calibration parameters"],
-        outputs: ["Updated Digital Twin State stored in Twin State Store"],
+        title: "Rainfall and model state",
+
+        description: multiHazard.architecture[1].detail,
+
+        inputs: ["CHIRPS or configured rainfall input", "Previous state"],
+
+        outputs: ["Rainfall memory", "Flood index and slope stress"],
       },
+
       {
-        title: "Hydrology & Downhill Graph Engine",
-        description:
-          "Constructs downhill directed graphs from DEM rasters to trace flow accumulation across river basins. Implements a 1.5× river boost on flow channels in the top 10th percentile.",
-        inputs: ["UTM Elevation raster", "Coordinate transform matrix"],
-        outputs: ["Flow accumulation array", "Upstream neighbor routing graph"],
-      },
-      {
-        title: "AI-Based Multi-Hazard Prediction Engine",
-        description:
-          "Executes mathematical formulas and an XGBoost classifier on feature vectors to calculate probabilistic flood and landslide susceptibility maps.",
-        inputs: ["Twin State feature vectors", "Trained XGBoost weights"],
-        outputs: ["Flood Risk Index (FR)", "Landslide Risk Index (LR)", "Combined Risk (CR)"],
-      },
-      {
-        title: "Adaptive Spatial Refinement Module",
-        description:
-          "Identifies high-hazard cells (probability ≥ threshold) and recursively subdivides them using quadtree mesh refinement up to max_depth = 2, reducing compute time by 65%.",
-        inputs: ["Coarse hazard grid", "Risk probability array"],
-        outputs: ["Refined hierarchical mesh with high-density critical clusters"],
-      },
-      {
-        title: "Scenario Simulation & Calibration Module",
-        description:
-          "Enables what-if predictive stress testing by modifying environmental variables (e.g. 1.5× rainfall multiplier) and recalibrates model parameters using observed ground truth.",
-        inputs: ["Baseline state", "Synthetic stress parameters", "Observed disaster records"],
-        outputs: ["What-if risk projection maps", "Calibrated sensitivity parameters"],
-      },
-      {
-        title: "Visualization & Decision Support Dashboard",
-        description:
-          "Interactive dashboard providing 3D cinematic terrain rendering, geospatial hazard point clustering, time-series probability distributions, and GIS GeoJSON export for disaster authorities.",
-        inputs: ["Updated Digital Twin state", "Simulation outputs"],
-        outputs: ["Interactive 3D maps", "Critical evacuation alerts", "GeoJSON contour files"],
+        title: "Refinement and export",
+
+        description: multiHazard.architecture[3].detail,
+
+        outputs: ["Refined grid", "GeoJSON", "Scenario plots"],
       },
     ],
-    simulationRegions: [
-      {
-        region: "Western Ghats (Kerala / Maharashtra)",
-        scenarios: "Simulated under Low (20mm), Moderate (230mm), and Extreme (490mm) rainfall.",
-        findings:
-          "Under 20mm rainfall, terrain showed minimal flood accumulation and negligible landslide risk. Under 230mm, flood accumulation rose to 76.0% with 11 active landslide points. Under extreme 490mm downpour, flood accumulation reached 97.9% with 33 active landslide clusters, triggering critical evacuation warnings along steep escarpment slopes.",
-      },
-      {
-        region: "Assam (Brahmaputra Alluvial Basin)",
-        scenarios: "Simulated under Light (40mm) and Heavy (230mm) rainfall conditions.",
-        findings:
-          "At 40mm, terrain remained stable with 0.0% flood accumulation. At 230mm, low-elevation flat terrain exhibited severe flood accumulation (73.4%) with 10 emerging landslide points along alluvial river embankments, demonstrating accurate capture of flood-dominated hazards.",
-      },
-      {
-        region: "Uttarakhand (Himalayan High Altitude)",
-        scenarios: "Simulated under Extreme Rainfall (460mm) in high-relief mountainous topography.",
-        findings:
-          "Generated 86.7% flood accumulation and peak landslide risk of 26.7% with 32 active landslide clusters across steep rocky gradients, validating the model's capability in extreme alpine disaster scenarios.",
-      },
-    ],
-    techStack: [
-      "Python 3.10+",
-      "QGIS",
-      "GDAL",
-      "Rasterio",
-      "GeoPandas",
-      "NumPy & SciPy",
-      "XGBoost Classifier",
-      "Xarray & NetCDF4",
-      "HDF5",
-      "Matplotlib & Seaborn",
-      "Git",
-    ],
-    contribution:
-      "Authored and developed the Published Indian Patent Application (No. 202641065384) at SCOPE, VIT Vellore. Derived the mathematical equations for Flood Risk (FR), Landslide Risk (LR), and Combined Risk (CR); formulated the recursive state evolution algorithm (St); implemented the adaptive quadtree mesh refinement in Python; and conducted multi-region experimental simulations across the Western Ghats, Assam, and Uttarakhand.",
+
+    techStack: [...multiHazard.stack],
+
+    contribution: multiHazard.role,
+
     implementation:
-      "Programmed the core pipeline (`Main.py`) in Python utilizing Rasterio and GDAL for geospatial raster handling, NumPy and SciPy for vectorized downhill gradient routing, and GeoPandas for spatial vector operations. Automated NetCDF4 parsing of satellite CHIRPS precipitation grids. Constructed an interactive 3D hazard visualization dashboard communicating real-time probability overlays and spatial GeoJSON contours.",
-    results: [
-      { metric: "Published", label: "Indian Patent Application No. 202641065384", context: "Published June 2026" },
-      { metric: "65%", label: "Computation Time Reduction", context: "Via adaptive spatial mesh refinement" },
-      { metric: "< 1.0s", label: "Real-Time Hazard Contour Generation", context: "Sub-second emergency mapping" },
-      { metric: "3 Basins", label: "Multi-Regional Geological Validation", context: "Western Ghats, Assam, Uttarakhand" },
-      { metric: "λ = 0.6", label: "Hydrologic Memory Decay Factor", context: "Accurate antecedent soil saturation modeling" },
+      "The local repository contains the full workflow, including terrain and rainfall processing, cached historical results and optional XGBoost enrichment. The publication identifies Vellore Institute of Technology as the applicant and names five inventors.",
+
+    results: [],
+
+    evaluation: multiHazard.evaluation,
+
+    evidenceLinks: [
+      {
+        path: "/journey#terrain-layers",
+
+        label: "Explore the Western Ghats map layers",
+      },
+
+      {
+        path: "https://github.com/srikar123s/Multi-Hazard-Prediction-System/blob/8d8c406288a4775d98331495c08a234d196aca39/docs/screenshots/dashboard-3d-simulation.png",
+
+        label: "Prototype dashboard screenshot (simulation)",
+      },
     ],
-    challenges:
-      "Modeling the compounding interaction between flood runoff and slope shear stress without suffering the crippling multi-hour compute latency of conventional hydraulic solvers. Resolved by decoupling the simulation into a coarse-grained base elevation graph, dynamically applying quadtree mesh refinement strictly around high-risk flow ravines (probability ≥ 0.5), and utilizing vectorized NumPy gradient operations.",
+
+    challenges: multiHazard.limits,
+
     visual: (
       <div className="visual-bg-hazard">
-        <div className="hazard-radar-scan" />
         <div className="hazard-card-mockup" aria-hidden="true">
-          <div>
-            <span className="hazard-tag">INDIAN PATENT NO. 202641065384</span>
-            <div className="hazard-title">
-              Digital Twin
-              <br />
-              <strong>Terrain Graph (DTTGS)</strong>
-            </div>
+          <span className="hazard-tag">
+            PUBLISHED INDIAN PATENT APPLICATION
+          </span>
+          <div className="hazard-title">
+            Digital Twin
+            <br />
+            <strong>Adaptive terrain graph</strong>
           </div>
-          <div className="hazard-radar">
-            <div className="hazard-stat">
-              <span>FLOOD RISK (FR)</span>
-              <strong>COUPLING ACTIVE</strong>
-            </div>
-            <div className="hazard-stat">
-              <span>LANDSLIDE (LR)</span>
-              <strong>SHEAR STRESS MODEL</strong>
-            </div>
-          </div>
-          <div className="hazard-landscape">
-            <i /><i /><i />
-          </div>
+          <small>
+            {publication.publicationNumber} · {publication.published}
+          </small>
         </div>
       </div>
     ),
   },
-  {
-    id: "caption-craft",
-    number: "03",
-    title: "Caption Craft",
-    subtitle: "Hybrid Speech Recognition, LLM Transcript Fusion & Contextual RAG Intelligence",
-    category: "ai",
-    badge: "Live App / Hybrid ASR",
-    description:
-      "A hybrid speech recognition and transcript intelligence suite coupling a custom 2-layer Bidirectional LSTM neural network (2.43M parameters) on 128-band Mel spectrograms with local Whisper Tiny English ASR, Groq Llama 3.3 transcript reconciliation, and in-memory ChromaDB RAG Q&A.",
-    highlights: [
-      "Custom 2-layer BiLSTM acoustic neural network (2.43M parameters) trained on 128-band Mel spectrograms",
-      "Dual ASR ensemble architecture combining local BiLSTM inference with faster-whisper Tiny English",
-      "Groq Llama 3.3 70B semantic transcript fusion reconciling acoustic discrepancies into unified text",
-      "Automated meeting intelligence extracting summaries, key decisions, action items, owners, and deadlines",
-      "In-memory ChromaDB vector store with all-MiniLM-L6-v2 embeddings for grounded Top-4 RAG interrogation",
-      "Dual deployment surface: interactive Streamlit web dashboard and high-concurrency FastAPI endpoint",
-    ],
-    tags: [
-      "Speech Recognition",
-      "PyTorch",
-      "Bi-LSTM",
-      "Whisper ASR",
-      "Groq LLM (Llama 3.3)",
-      "RAG",
-      "ChromaDB",
-      "LangChain",
-      "FastAPI",
-      "Streamlit",
-    ],
-    githubUrl: "https://github.com/srikar123s/Caption-Craft",
-    liveUrl: "https://caption-craft1.streamlit.app/",
-    academicMeta: {
-      type: "Independent Research",
-      courseCode: "Speech Intelligence & Neural RAG Architecture",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "Caption Craft is an end-to-end hybrid speech recognition, semantic reconciliation, and transcript intelligence platform. It addresses the fundamental challenges of acoustic speech-to-text accuracy and information overload from long conversational recordings. By uniting a custom local 2-layer Bidirectional LSTM neural network (2.43M parameters) operating on 128-band Mel spectrograms with an OpenAI faster-whisper Tiny English ASR engine, Caption Craft reconciles dual transcripts using Groq-hosted Llama 3.3 70B Versatile LLM. The reconciled transcript is then parsed into structured intelligence (executive summaries, action items with owners and deadlines, entity recognition, and numerical decisions) and indexed into an in-memory ChromaDB vector store powered by all-MiniLM-L6-v2 embeddings for real-time, grounded RAG question answering.",
-    problem:
-      "Raw speech recordings and conventional ASR systems suffer from significant real-world limitations: (1) Acoustic & Domain Vulnerability — standalone speech models frequently stumble on technical jargon, varying microphone hardware, or ambient acoustic noise; (2) Unstructured Information Exhaustion — raw audio transcripts produce unformatted, rambling text dumps that require hours of tedious manual reading to distill decisions and commitments; and (3) Absence of Contextual Interrogation — static meeting transcripts cannot be interactively questioned or verified without reading the entire document from start to finish.",
-    literatureGaps: [
-      "G1. Acoustic Discrepancies Across Standalone ASR Engines: Single-model speech recognizers exhibit high error rates when encountering background acoustic noise or clipped microphones, necessitating multi-engine ensemble fusion.",
-      "G2. Lack of Automated Post-ASR Structural Extraction: Standard transcription engines produce raw text dumps without distilling actionable executive summaries, key decisions, or assigned deadlines.",
-      "G3. Inability to Query Long Transcripts Contextually: Users cannot interrogate meeting minutes interactively without manual reading or brute-force keyword search.",
-      "G4. Computational Latency Trade-Off: Running large foundation speech models locally introduces severe hardware latency, requiring lightweight local inference coupled with cloud-accelerated LLM reasoning.",
-      "G5. Hallucination Risk in Meeting Summarization: Ungrounded language models summarize meetings by inventing facts unless strictly constrained by vector retrieval and source chunk attribution.",
-    ],
-    solution:
-      "Engineered an integrated dual-engine speech recognition and semantic fusion pipeline. Ingested audio (WAV, FLAC, MP3, M4A, OGG) is decoded via SoundFile, converted to mono, and resampled to 16 kHz. A local 2-layer BiLSTM model predicts character tokens from 128-channel Mel spectrograms, while faster-whisper (whisper-tiny.en) independently decodes the acoustic stream. A Groq-hosted Llama 3.3 70B model reconciles discrepancies between the two transcripts into a consolidated, error-corrected text. The resulting text is recursively chunked (700 characters, 100 overlap), embedded with all-MiniLM-L6-v2, and indexed in ChromaDB for Top-4 cosine similarity retrieval. An interactive Streamlit dashboard and a FastAPI endpoint expose both the analytical summary and conversational RAG interface.",
-    architecture: {
-      summary:
-        "Audio Upload (WAV/MP3/OGG) → Stereo-to-Mono & 16kHz Resampling → Dual ASR (Custom 2-Layer BiLSTM + Whisper Tiny) → Groq Llama 3.3 Semantic Fusion → Structured Intelligence Extraction & ChromaDB Vector Store → Top-4 RAG Conversational Retrieval → Streamlit UI & FastAPI",
-      steps: [
-        {
-          name: "Audio Normalization & Decoding",
-          detail: "Accepts multi-format audio files, decodes via SoundFile, averages stereo channels to mono, and resamples to 16 kHz.",
-        },
-        {
-          name: "Mel-Spectrogram Feature Extraction",
-          detail: "Computes 128-channel Mel spectrograms over STFT power spectra, padded or truncated to a fixed window of 300 frames.",
-        },
-        {
-          name: "Custom 2-Layer BiLSTM Inference",
-          detail: "Recurrent acoustic network with 256 hidden units per direction (~2.43M parameters) predicting character sequences.",
-        },
-        {
-          name: "Faster-Whisper Tiny English ASR",
-          detail: "Executes local faster-whisper Tiny English model with beam size 5 for independent acoustic hypothesis generation.",
-        },
-        {
-          name: "Groq LLM Semantic Transcript Fusion",
-          detail: "Llama 3.3 70B Versatile reconciles dual transcripts into an error-corrected, coherent final transcript without hallucination.",
-        },
-        {
-          name: "Structured Intelligence Extraction",
-          detail: "Extracts executive summaries, key decisions, action items, owners, deadlines, organizations, and an LLM quality score (0–100).",
-        },
-        {
-          name: "ChromaDB Dense Vector Indexing",
-          detail: "Splits transcript into 700-character chunks with 100-character overlap, computing 384-dimensional dense embeddings via all-MiniLM-L6-v2.",
-        },
-        {
-          name: "Context-Grounded Conversational RAG",
-          detail: "Retrieves Top-4 nearest-neighbor chunks via cosine similarity to answer user questions with strict grounding in audio content.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Mel-Spectrogram Feature Representation",
-        latex: "X = \\text{Mel}\\left(|\\text{STFT}(s(t))|^2\\right) \\in \\mathbb{R}^{128 \\times T} \\quad (T \\le 300)",
-        explanation:
-          "Converts raw audio waveform s(t) into a 128-band logarithmic Mel-frequency spectrogram over short-time Fourier transform power spectra, capturing spectral energy distribution across human vocal frequencies.",
-        variables: [
-          { symbol: "s(t)", meaning: "Raw input audio waveform resampled to 16 kHz" },
-          { symbol: "\\text{STFT}", meaning: "Short-Time Fourier Transform" },
-          { symbol: "X", meaning: "128-channel Mel spectrogram matrix" },
-          { symbol: "T", meaning: "Time frames (capped at 300 frames)" },
-        ],
-      },
-      {
-        title: "Bidirectional LSTM Recurrent State",
-        latex: "h_t = \\left[ \\text{LSTM}_{\\text{fwd}}(x_t, h_{t-1}) \\,;\\, \\text{LSTM}_{\\text{bwd}}(x_t, h_{t+1}) \\right] \\in \\mathbb{R}^{512}",
-        explanation:
-          "Models temporal acoustic dependencies across speech frames by concatenating forward and backward hidden states from 2 stacked LSTM layers with 256 hidden units each (~2.43M trainable parameters).",
-        variables: [
-          { symbol: "x_t", meaning: "128-dimensional Mel spectral slice at time step t" },
-          { symbol: "h_t", meaning: "Concatenated 512-dimensional bidirectional hidden state vector" },
-        ],
-      },
-      {
-        title: "Output Character Projection & Token Decoding",
-        latex: "z_t = W h_t + b, \\quad \\hat{y}_t = \\arg\\max_{k \\in \\{0, \\dots, 127\\}} z_{t,k}",
-        explanation:
-          "Projects concatenated hidden state ht to 128 character output logits, selecting argmax character classes, collapsing consecutive duplicate predictions, and stripping blank tokens.",
-        variables: [
-          { symbol: "W, b", meaning: "Linear projection weights and bias mapping 512 dimensions to 128 classes" },
-          { symbol: "\\hat{y}_t", meaning: "Predicted character token index at time step t" },
-        ],
-      },
-      {
-        title: "Dual-Transcript Semantic Fusion",
-        latex: "T_{\\text{final}} = f_{\\text{Groq}}\\left(T_{\\text{BiLSTM}}, T_{\\text{Whisper}}\\right)",
-        explanation:
-          "Leverages Groq-hosted Llama 3.3 70B with domain prompts to reconcile misheard phonemes between the custom BiLSTM and Whisper Tiny transcripts into a unified, grammatically sound text stream.",
-      },
-      {
-        title: "Dense Vector Semantic Retrieval (RAG)",
-        latex: "D_k = \\operatorname{TopK}_{d_i \\in \\mathcal{D}}\\left( \\frac{\\mathbf{q} \\cdot \\mathbf{d}_i}{\\|\\mathbf{q}\\| \\|\\mathbf{d}_i\\|} \\right), \\quad k = 4",
-        explanation:
-          "Retrieves the 4 most semantically relevant 700-character transcript chunks from ChromaDB using cosine similarity over all-MiniLM-L6-v2 dense vector embeddings to ground the conversational LLM answer.",
-      },
-      {
-        title: "Cumulative Pipeline Processing Latency",
-        latex: "\\text{Processing Time} = t_{\\text{BiLSTM}} + t_{\\text{Whisper}} + t_{\\text{Fusion}} + t_{\\text{Analysis}}",
-        explanation:
-          "Quantifies the end-to-end execution latency across local acoustic decoding, cloud transcript fusion, and structured analysis.",
-      },
-    ],
-    modules: [
-      {
-        title: "Audio Ingestion & Resampling Engine",
-        description:
-          "Decodes WAV, FLAC, MP3, M4A, and OGG formats using SoundFile, converts multi-channel audio to mono, and resamples to 16 kHz.",
-        inputs: ["Multi-format audio file upload"],
-        outputs: ["16 kHz mono normalized floating-point audio array"],
-      },
-      {
-        title: "Custom 2.43M-Parameter BiLSTM Speech Classifier",
-        description:
-          "Computes 128-band Mel spectrograms and passes them through a 2-layer bidirectional LSTM network with 256 hidden units to predict character streams.",
-        inputs: ["128-band Mel spectrogram tensor"],
-        outputs: ["Raw acoustic character transcript (T_BiLSTM)"],
-      },
-      {
-        title: "Local Faster-Whisper ASR Subsystem",
-        description:
-          "Executes OpenAI's whisper-tiny.en model locally via faster-whisper with beam size 5 for high-speed, general-purpose acoustic transcription.",
-        inputs: ["16 kHz normalized audio array"],
-        outputs: ["Whisper English transcript (T_Whisper)"],
-      },
-      {
-        title: "Groq LLM Semantic Transcript Fusion Engine",
-        description:
-          "Passes both transcripts to Groq Llama 3.3 70B Versatile with instructions to reconcile differences, correct phonetics, and generate a cohesive final transcript.",
-        inputs: ["T_BiLSTM", "T_Whisper", "Fusion system prompt"],
-        outputs: ["Reconciled, error-corrected final transcript (T_final)"],
-      },
-      {
-        title: "Structured Intelligence & Action-Item Extractor",
-        description:
-          "Parses the consolidated transcript into executive summaries, key bullet points, action items, assigned owners, deadlines, organizations, and an LLM quality score (0–100).",
-        inputs: ["Final transcript"],
-        outputs: ["Structured JSON analytics summary", "0–100 quality rating"],
-      },
-      {
-        title: "In-Memory ChromaDB Vector Store & RAG Retrieval",
-        description:
-          "Splits transcripts into 700-character chunks with 100-character overlap using RecursiveCharacterTextSplitter, embeds them with all-MiniLM-L6-v2, and indexes into ChromaDB for Top-4 search.",
-        inputs: ["Transcript text chunks", "User natural language questions"],
-        outputs: ["Top-4 context chunks", "Context-grounded answer with citations"],
-      },
-      {
-        title: "Dual Delivery: Streamlit UI & FastAPI Service",
-        description:
-          "Provides a responsive Streamlit web dashboard for interactive meeting review alongside a production-ready FastAPI endpoint (/transcribe) for automated pipelines.",
-        inputs: ["User browser inputs", "HTTP multipart POST requests"],
-        outputs: ["Interactive UI displays", "JSON REST API responses"],
-      },
-    ],
-    techStack: [
-      "Python 3.10+",
-      "PyTorch",
-      "Torchaudio",
-      "faster-whisper",
-      "SoundFile",
-      "NumPy",
-      "Groq API (Llama 3.3 70B Versatile)",
-      "LangChain",
-      "ChromaDB",
-      "Sentence Transformers (all-MiniLM-L6-v2)",
-      "FastAPI",
-      "Streamlit",
-    ],
-    contribution:
-      "Engineered the hybrid speech recognition and transcript intelligence architecture of Caption Craft at SCOPE, VIT Vellore. Developed the dual-ASR pipeline pairing a custom 2-layer BiLSTM model with faster-whisper; designed the Groq Llama 3.3 transcript reconciliation prompt; built the ChromaDB vector retrieval system with sentence-transformer embeddings; structured the automatic meeting action-item and decision extraction logic; and developed both the interactive Streamlit user interface and the FastAPI microservice.",
-    implementation:
-      "Implemented in Python leveraging PyTorch and Torchaudio for 128-band Mel spectrogram generation and recurrent model inference. Integrated faster-whisper (tiny.en, beam size 5) for independent speech decoding. Employed LangChain with RecursiveCharacterTextSplitter (700 characters, 100 character overlap) and Chroma vector indexing for in-memory semantic retrieval. Designed robust error-recovery mechanisms to parse JSON schema output from Groq LLM and exposed a /transcribe FastAPI endpoint.",
-    results: [
-      { metric: "2.43M", label: "Model Parameters", context: "Custom 2-layer Bidirectional LSTM" },
-      { metric: "128 Bands", label: "Mel Spectrogram Resolution", context: "Short-time Fourier transform feature extraction" },
-      { metric: "Dual ASR", label: "Hybrid Acoustic Ensemble", context: "Reconciles BiLSTM and Whisper Tiny via Groq Llama 3.3" },
-      { metric: "700 Chars", label: "RAG Chunk Size (k=4)", context: "Top-4 semantic retrieval via all-MiniLM-L6-v2" },
-      { metric: "< 1.2s", label: "RAG Query Response Time", context: "Sub-second inference via Groq Llama 3.3 70B" },
-      { metric: "Live", label: "Interactive Streamlit App", context: "Actively hosted and functional online" },
-    ],
-    challenges:
-      "Handling acoustic discrepancies and hallucinated text when fusing disparate transcript hypotheses from local models. Resolved by formulating strict semantic prompt instructions for Groq Llama 3.3 that forbid adding external information, enforce conservative phrasing selection, and validate structured JSON outputs with regex fallback parsing.",
-    visual: (
-      <div className="visual-bg-speech">
-        <div className="phone-mockup" aria-hidden="true">
-          <div className="phone-inner">
-            <div>
-              <div className="phone-top-bar">
-                <span>9:41 AM</span>
-                <span style={{ color: "var(--acid)" }}>● LIVE DSP</span>
-              </div>
-              <small className="phone-sub">CAPTION CRAFT / AUDIO ENGINE</small>
-              <h4 className="phone-heading">
-                Turn speech into <em>searchable knowledge.</em>
-              </h4>
-              <div className="interactive-waveform-row" title="Audio feature extraction">
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-                <i className="audio-bar-anim" />
-              </div>
-            </div>
-            <div className="phone-card">
-              <span>RAG PIPELINE ACTIVE</span>
-              <strong>Transcription &amp; Summary Ready</strong>
-              <div className="phone-progress">
-                <i />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "crop-connect-v1",
-    number: "04",
-    title: "Crop Connect (v1)",
-    subtitle: "Full-Stack Agricultural E-Commerce, Microclimate Telemetry & Pathology Advisory Platform",
-    category: "sde",
-    badge: "Live App / Full-Stack",
-    description:
-      "A production-deployed agricultural e-commerce and advisory web platform engineered with React 18, Node.js, Express, and MongoDB. Integrates real-time WeatherAPI telemetry, Roboflow computer vision leaf pathology detection, Twilio WhatsApp order notifications, and a domain-constrained agricultural QA chatbot.",
-    highlights: [
-      "Modular two-tier architecture: React 18 SPA with persistent CartContext & AuthContext, and Express/MongoDB REST backend",
-      "Integrated microclimate intelligence with 3-day meteorological forecasts via WeatherAPI & HTML5 Geolocation",
-      "Computer vision plant disease diagnostic tool backed by Roboflow inference and curated pesticide/treatment mapping",
-      "Automated WhatsApp transaction dispatches via Twilio REST API and HERE Maps address autocomplete",
-      "Domain-constrained agricultural advisory assistant powered by Groq Llama 3 and FastAPI microservice",
-      "Production-deployed on Vercel with optimized 177 KB client bundle and global edge caching",
-    ],
-    tags: [
-      "Full-Stack Web",
-      "React 18",
-      "Node.js & Express",
-      "MongoDB & Mongoose",
-      "FastAPI & Python",
-      "Groq LLM",
-      "Roboflow CV",
-      "WeatherAPI",
-      "Twilio WhatsApp API",
-      "Vercel",
-    ],
-    githubUrl: "https://github.com/srikar123s/crop-connect-v1",
-    liveUrl: "https://crop-connect-v1-git-main-crop-connects-projects.vercel.app/",
-    academicMeta: {
-      type: "Capstone Project",
-      courseCode: "Full Stack Agricultural E-Commerce & Advisory System",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "Crop Connect is an end-to-end full-stack agricultural commerce and decision-support web platform engineered to eliminate predatory supply-chain intermediaries and provide rural smallholders with verified inputs and localized agronomic guidance. Built with a React 18 single-page frontend, a Node.js/Express REST API layer, and MongoDB document persistence, the platform integrates three essential farming workflows into a unified experience: (1) direct procurement of 37 certified seed varieties, chemical/organic fertilizers, and farm implements with piecewise delivery rules and persistent client sessions; (2) location-aware meteorological forecasting (temperature, rain probability, humidity) via WeatherAPI to prevent fertilizer runoff and guide planting; and (3) an AI advisory suite coupling Roboflow leaf disease classification with a domain-constrained Groq LLM chatbot for actionable agronomic triage.",
-    problem:
-      "Agricultural input procurement in developing agrarian economies is severely hampered by three systemic challenges: (1) Predatory Intermediaries — multi-tiered broker networks inflate the retail price of certified seeds and fertilizers by 25–40% while circulating substandard and counterfeit inputs; (2) Blind Procurement — farmers make purchasing decisions without localized weather context, leading to catastrophic crop losses when heavy rains wash away newly applied fertilizers; and (3) Fragmented Advisory Services — disease identification tools and agronomic advice are isolated in disparate services or unavailable in regional languages, leaving farmers without timely intervention when leaf blights strike.",
-    literatureGaps: [
-      "G1. Disconnection Between Input Procurement and Agronomic Context: Commercial agricultural marketplaces operate purely as transactional storefronts, omitting real-time meteorological forecasts needed to time fertilizer and seed purchases.",
-      "G2. Lack of Real-Time Direct Order Notifications: Existing agrarian portals rely on email confirmations that rural smallholders rarely access, failing to exploit pervasive instant messaging channels like WhatsApp for logistics updates.",
-      "G3. Siloed Crop Pathology Diagnostics: Computer vision disease detection tools exist as standalone academic demos that diagnose ailments without linking findings to immediate therapeutic treatments or orderable inputs.",
-      "G4. Absence of Low-Bandwidth Web Optimization: Bulky web applications fail to load on unstable rural 3G/4G cellular connections, requiring aggressive bundle optimization and client-side state caching.",
-      "G5. Lack of Domain Guardrails in LLM Farm Chatbots: Unconstrained conversational agents hallucinate unsafe chemical dosages, requiring strict prompt-engineered intent filters bounded to agricultural contexts.",
-    ],
-    solution:
-      "Engineered an integrated, responsive web platform uniting e-commerce logistics with applied artificial intelligence. The client layer features a responsive React 18 SPA with centralized CartContext persisting order state to localStorage, alongside an AuthContext securing user sessions via JWT. The backend exposes modular Express REST routes for user authentication, product catalog operations, order checkout, and Twilio WhatsApp notifications. Geolocation-based WeatherAPI telemetry delivers 3-day actionable weather forecasts, while an external Roboflow vision endpoint classifies leaf diseases and maps them to vetted chemical treatments. An asynchronous Python FastAPI microservice powered by Groq Llama 3 answers farmer questions with strict agricultural guardrails.",
-    architecture: {
-      summary:
-        "React 18 SPA (Cart & Auth Contexts) → Node.js/Express REST Gateway → MongoDB Atlas (Users, Products, Orders) ⇄ WeatherAPI Telemetry + Roboflow Leaf Vision API + Twilio WhatsApp Service + FastAPI/Groq LLM Advisory",
-      steps: [
-        {
-          name: "Client Presentation & Context Layer",
-          detail:
-            "React 18 single-page application utilizing React Router v6 across 10 distinct routes. Employs React Context API (CartContext, AuthContext) with localStorage synchronization for offline-resilient cart state.",
-        },
-        {
-          name: "REST API Gateway & Security",
-          detail:
-            "Express.js backend providing CORS handling, JSON payload validation, bcrypt password hashing, and JWT token-based authentication guarding protected order routes.",
-        },
-        {
-          name: "Document Data Persistence",
-          detail:
-            "MongoDB Atlas cluster with Mongoose schemas for User accounts, Product inventory (categorized by Seeds, Fertilizers, Tools), and transactional Order documents.",
-        },
-        {
-          name: "Microclimate Telemetry Integration",
-          detail:
-            "Queries WeatherAPI via browser HTML5 Geolocation coordinates or manual city query, rendering 3-day precipitation, temperature, and wind forecasts.",
-        },
-        {
-          name: "Computer Vision Leaf Diagnostic Service",
-          detail:
-            "Accepts leaf photograph uploads, queries Roboflow inference API, and maps output pathology classes to an agronomic lookup table providing remedies and pesticides.",
-        },
-        {
-          name: "Automated Messaging & Address Resolution",
-          detail:
-            "Integrates HERE Maps API for client-side address autocomplete and Twilio REST API to trigger instant WhatsApp order dispatch confirmations upon checkout.",
-        },
-        {
-          name: "Domain-Constrained Advisory Microservice",
-          detail:
-            "FastAPI Python service hosting Groq Llama 3 with domain system prompts that filter out non-agricultural queries and deliver rapid agronomic recommendations.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Cart Subtotal Formulation",
-        latex: "S = \\sum_{i=1}^{n} P_i \\cdot Q_i",
-        explanation:
-          "Computes the cumulative product expenditure across n distinct cart items, where Pi is the unit price in INR and Qi is the user-selected item quantity.",
-        variables: [
-          { symbol: "S", meaning: "Cart subtotal before logistics surcharges (₹)" },
-          { symbol: "P_i", meaning: "Unit retail price of catalog item i (₹)" },
-          { symbol: "Q_i", meaning: "Selected quantity of catalog item i" },
-          { symbol: "n", meaning: "Total number of unique products in the cart" },
-        ],
-      },
-      {
-        title: "Piecewise Delivery Fee Schedule",
-        latex: "D = \\begin{cases} 0 & \\text{if } S \\ge 1000 \\text{ or } n < 1 \\\\ 50 & \\text{otherwise} \\end{cases}",
-        explanation:
-          "Applies a flat ₹50 rural logistics surcharge for orders under ₹1,000 to cover transport overhead, waiving delivery costs entirely for high-volume orders exceeding ₹1,000.",
-        variables: [
-          { symbol: "D", meaning: "Delivery logistics charge (₹)" },
-          { symbol: "S", meaning: "Order subtotal (₹)" },
-          { symbol: "n", meaning: "Number of unique items in cart" },
-        ],
-      },
-      {
-        title: "Payable Order Total",
-        latex: "T = S + D",
-        explanation:
-          "Defines the final payable checkout amount calculated on the client and reconciled by the backend order processing route.",
-        variables: [
-          { symbol: "T", meaning: "Total payable amount (₹)" },
-          { symbol: "S", meaning: "Order subtotal (₹)" },
-          { symbol: "D", meaning: "Applicable delivery fee (₹)" },
-        ],
-      },
-      {
-        title: "Deterministic Delivery Horizon",
-        latex: "\\text{Date}_{\\text{delivery}} = \\text{Date}_{\\text{order}} + 3 \\text{ days}",
-        explanation:
-          "Calculates the estimated farm dispatch delivery timestamp shown in order confirmation modals, ensuring transparent scheduling for agricultural inputs.",
-      },
-      {
-        title: "Domain Relevance Chatbot Filter",
-        latex: "f(q) = \\begin{cases} 1 & \\text{if } \\text{Intent}(q) \\in \\mathcal{A}_{\\text{agri}} \\\\ 0 & \\text{otherwise (Reject query)} \\end{cases}",
-        explanation:
-          "Enforces a strict domain relevance filter in the Groq LLM system prompt, discarding out-of-domain conversational queries and maintaining strict agronomic focus.",
-        variables: [
-          { symbol: "q", meaning: "Farmer natural language input query" },
-          { symbol: "\\mathcal{A}_{\\text{agri}}", meaning: "Set of permitted agricultural concepts (crops, soil, fertilizers, pests)" },
-          { symbol: "f(q)", meaning: "Binary query routing decision" },
-        ],
-      },
-      {
-        title: "Pathology-to-Treatment Advisory Function",
-        latex: "\\text{Advice}(c) = \\langle \\text{Condition}(c), \\text{Treatment}(c), \\text{Pesticide}(c) \\rangle",
-        explanation:
-          "Maps detected leaf disease classification index c from the Roboflow vision endpoint to a curated clinical knowledge dictionary specifying condition details, cultural management, and chemical pesticides.",
-      },
-    ],
-    modules: [
-      {
-        title: "Product Catalog & Category Taxonomy Engine",
-        description:
-          "Organizes 37 agricultural inventory items across three core categories: certified seeds, fertilizers, and farm implements. Includes badge tagging for bestsellers, seasonal recommendations, and pricing.",
-        inputs: ["Static & database inventory records", "Category filters"],
-        outputs: ["Categorized product grids", "Dynamic search results", "Stock status displays"],
-      },
-      {
-        title: "Client-Side Persistent Cart Subsystem (CartContext)",
-        description:
-          "Manages active purchasing sessions using React Context API with automatic localStorage serialization. Provides optimistic UI updates for quantity modifications and instantaneous subtotal recalculation.",
-        inputs: ["User add/remove/increment actions", "Product metadata"],
-        outputs: ["Synchronized cart state", "Itemized checkout list", "Subtotal & delivery totals"],
-      },
-      {
-        title: "User Authentication & Profile Security (AuthContext)",
-        description:
-          "Handles user registration, login, and profile persistence. Uses bcrypt password salt-hashing in the Express backend and issues signed JWT bearer tokens for authorized session persistence.",
-        inputs: ["Farmer email/phone & password credentials"],
-        outputs: ["Authenticated JWT token", "Persistent user profile state in localStorage"],
-      },
-      {
-        title: "Geolocation-Aware Weather Telemetry Subsystem",
-        description:
-          "Integrates WeatherAPI using HTML5 Geolocation or city string queries to deliver current temperature, rain likelihood, humidity, wind speed, and 3-day extended forecasts to optimize field spraying.",
-        inputs: ["GPS coordinates (latitude, longitude) or city name"],
-        outputs: ["3-day forecast cards", "Precipitation probability", "Spraying suitability indicators"],
-      },
-      {
-        title: "Computer Vision Leaf Pathology Diagnostic Module",
-        description:
-          "Processes leaf imagery captured via camera or file upload, passes tensors to the Roboflow leaf disease inference endpoint, and links predictions to treatment steps and chemical recommendations.",
-        inputs: ["User crop leaf photograph (JPEG/PNG)"],
-        outputs: ["Predicted disease class", "Confidence score", "Actionable treatment & pesticide guide"],
-      },
-      {
-        title: "Checkout, HERE Maps Autocomplete & Twilio WhatsApp Gateway",
-        description:
-          "Facilitates checkout with HERE Maps predictive address completion, payment method selection (COD, UPI, Net Banking), and triggers automated order dispatch notifications to the farmer's WhatsApp via Twilio REST API.",
-        inputs: ["Shipping address", "Payment selection", "Order payload", "Farmer WhatsApp phone number"],
-        outputs: ["Persisted Order record", "Confirmation modal", "Automated WhatsApp notification dispatch"],
-      },
-      {
-        title: "Domain-Constrained Agronomic Chatbot Microservice",
-        description:
-          "FastAPI Python service hosting Groq Llama 3 LLM. Implements system prompts tailored to rural agriculture, addressing soil preparation, pest prevention, and crop rotation with sub-second inference.",
-        inputs: ["Farmer text questions in English or transliterated vernacular"],
-        outputs: ["Context-grounded agronomic advice", "Step-by-step crop management answers"],
-      },
-    ],
-    techStack: [
-      "React 18",
-      "React Router v6",
-      "Context API",
-      "Tailwind CSS",
-      "Node.js & Express.js",
-      "MongoDB & Mongoose",
-      "Python 3.10+",
-      "FastAPI",
-      "Groq LLM (Llama 3)",
-      "Roboflow Computer Vision API",
-      "WeatherAPI",
-      "HERE Maps Geocoding API",
-      "Twilio WhatsApp REST API",
-      "Vercel Edge Platform",
-    ],
-    contribution:
-      "Engineered the full-stack architecture of Crop Connect (v1) at SCOPE, VIT Vellore. Developed the React 18 single-page application with persistent CartContext and AuthContext; built the Express.js and MongoDB REST backend with JWT authentication and Mongoose schemas; integrated third-party telemetry and notification APIs (WeatherAPI, HERE Maps, Twilio WhatsApp); integrated the Roboflow leaf disease detection pipeline with structured treatment mappings; and deployed the production web application to Vercel.",
-    implementation:
-      "Programmed the responsive frontend in React 18 leveraging Tailwind CSS utility classes and modern hooks (useContext, useEffect, useState) with localStorage persistence. Structured the Express.js server with modular route handlers (/auth, /products, /orders, /whatRoutes) and Mongoose models. Created the FastAPI Python microservice (chat.py) with Groq cloud inference for low-latency conversational advisory. Optimized the frontend build using Webpack/Vite code splitting to achieve a 177 KB production bundle for low-bandwidth rural mobile networks.",
-    results: [
-      { metric: "37 Products", label: "Catalog Inventory", context: "Seeds, Fertilizers, and Implements" },
-      { metric: "177 KB", label: "Optimized Bundle Size", context: "Gzip JS bundle tailored for rural 3G bandwidth" },
-      { metric: "10 Routes", label: "Frontend Navigation Paths", context: "Catalog, cart, weather, vision, checkout" },
-      { metric: "3-Day", label: "Guaranteed Delivery Horizon", context: "Deterministic farm dispatch scheduling" },
-      { metric: "Sub-Second", label: "LLM Advisory Latency", context: "Via Groq Llama 3 FastAPI integration" },
-      { metric: "Live", label: "Production Deployment", context: "Actively hosted on Vercel Edge" },
-    ],
-    challenges:
-      "Coordinating heterogeneous external microservices (WeatherAPI, Roboflow CV, Groq LLM, Twilio WhatsApp) without degrading UI responsiveness over high-latency rural connections. Solved by decoupling API interactions: executing Twilio messaging asynchronously after database commit, caching catalog data and cart state in client localStorage, and providing optimistic feedback states during image inference.",
-    visual: (
-      <div className="visual-bg-agri">
-        <div className="atlas-window" aria-hidden="true">
-          <div className="mini-rail">
-            <b>CC</b>
-            <i /><i /><i />
-          </div>
-          <div className="atlas-content">
-            <div className="window-top">
-              <span>Crop Connect Platform</span>
-              <small>LIVE VERCEL</small>
-            </div>
-            <div className="metric-row">
-              <div>
-                <small>Agricultural Essentials</small>
-                <strong>Certified Store</strong>
-                <em>Seeds, Fertilizers &amp; Farm Tools</em>
-              </div>
-            </div>
-            <div className="atlas-list">
-              <span>Live Weather Telemetry &amp; REST APIs</span>
-              <i /><i /><i />
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "smart-heal",
-    number: "05",
-    title: "Smart-Heal",
-    subtitle: "Medical Diagnosis and Treatment Suggestion System via Transformer & Advanced NLP",
-    category: "ai",
-    badge: "AI / VIT Project",
-    description:
-      "An intelligent medical diagnosis and treatment recommendation platform utilizing a custom Transformer deep learning classification network and domain-tuned NLP with fuzzy symptom matching and interactive clinical consultation.",
-    highlights: [
-      "Custom Transformer deep learning classification network mapping symptom co-occurrences",
-      "Advanced NLP pipeline: lemmatization, stopword removal, and fuzzy matching for misspelled symptoms",
-      "Integrated treatment and prevention engine delivering medicines, precautions, and home care tips",
-      "Streamlit web interface featuring top-3 ranked disease predictions and interactive health chat",
-    ],
-    tags: [
-      "Deep Learning",
-      "Transformers",
-      "Natural Language Processing (NLP)",
-      "Fuzzy Matching",
-      "Lemmatization",
-      "Python",
-      "Streamlit",
-      "Healthcare AI",
-    ],
-    githubUrl: "https://github.com/srikar123s/Smart-Heal",
-    liveUrl: "https://smart-heal.streamlit.app/",
-    academicMeta: {
-      type: "Mini Project",
-      courseCode: "Medical Diagnosis AI Research",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "SmartHeal is an intelligent healthcare assistant and medical decision-support platform designed to bridge the accessibility gap between patients and primary healthcare consultations. Driven by the increasing strain on healthcare infrastructure and the prevalence of hazardous self-diagnosis on unverified internet search engines, SmartHeal processes natural language symptom queries, maps them using a multi-stage NLP correction pipeline, and predicts probable pathologies using a custom Transformer deep learning classification model. Beyond raw classification, the system delivers structured clinical support: top-3 ranked conditions with calibrated confidence percentages, verified medication suggestions, preventive measures, and an interactive Streamlit consultation interface.",
-    problem:
-      "Patients experiencing alarming or ambiguous physical symptoms frequently turn to unstructured web search engines, causing misdiagnosis, unnecessary panic, or dangerous delays in seeking medical attention. Existing digital health bots suffer from severe limitations: (1) Rigid Symptom Matching — failing on user typos, grammatical variants, or regional phrasing; (2) Diagnostic Black Boxes — providing only a single disease label without confidence scores or alternatives; and (3) Absence of Actionable Guidance — omitting preventive measures, home remedies, and triage recommendations.",
-    literatureGaps: [
-      "G1. Limited Accessibility to Medical Expertise: Rural and underserved communities face critical shortages of physicians, requiring accessible early-assessment tools.",
-      "G2. Unreliable Internet Self-Diagnosis: Unverified web forums promote misinformation, escalating patient anxiety and incorrect self-medication.",
-      "G3. Lack of Intelligent Symptom Recognition: Conventional tools rely on exact string matching, failing on user spelling errors, synonyms, or varied sentence phrasing.",
-      "G4. Absence of Personalized Treatment Guidance: Most existing diagnostic models stop at disease classification without offering structured treatment and preventive advice.",
-      "G5. Lack of Domain-Specific NLP Tuning: General-purpose language models introduce noise and hallucinations rather than following structured clinical symptom mappings.",
-    ],
-    solution:
-      "Engineered an integrated clinical prediction architecture combining robust NLP preprocessing with a Transformer neural network. Raw user text inputs are lowercased, stripped of punctuation, lemmatized to root morphological forms, and matched against verified medical symptom lexicons using fuzzy string distance algorithms (Levenshtein distance). The resolved symptoms are vectorized via LabelEncoding and fed into a multi-head self-attention Transformer that captures non-linear symptom co-occurrences. The network outputs a calibrated Softmax probability distribution over clinical pathologies, ranking the top 3 most probable conditions along with tailored treatment plans, precautions, and an interactive chatbot assistant.",
-    architecture: {
-      summary:
-        "User Text Query → Natural Language Preprocessing (Tokenization & Stopword Removal) → Lemmatization & Fuzzy Matching → Structured LabelEncoding Vectorization → Transformer Deep Neural Network → Top-3 Disease Confidence Scoring → Treatment & Prevention Knowledge Retrieval → Streamlit Web & Chat Interface",
-      steps: [
-        {
-          name: "Natural Language Input & Tokenization",
-          detail: "Accepts free-form comma-separated symptom queries and tokenizes user expressions into discrete lexical units.",
-        },
-        {
-          name: "Morphological Lemmatization",
-          detail: "Reduces inflectional variants to base lemma forms (e.g. 'vomiting' → 'vomit', 'headaches' → 'headache').",
-        },
-        {
-          name: "Fuzzy Symptom Normalization",
-          detail: "Applies fuzzy string matching to correct typos, misspellings, and phonetic approximations against verified medical vocabularies.",
-        },
-        {
-          name: "Structured Feature Encoding",
-          detail: "Converts normalized symptom lists into multi-hot binary numerical feature vectors using LabelEncoder.",
-        },
-        {
-          name: "Transformer Neural Classification",
-          detail: "Multi-layer self-attention blocks model dependencies and complex co-occurrence interactions among symptoms.",
-        },
-        {
-          name: "Top-3 Probabilistic Diagnosis",
-          detail: "Generates Softmax confidence probabilities, isolating and ranking the top 3 most likely medical conditions.",
-        },
-        {
-          name: "Treatment & Advisory Generation",
-          detail: "Retrieves evidence-grounded precautions, medications, and lifestyle remedies from structured medical datasets.",
-        },
-        {
-          name: "Interactive Streamlit Interface",
-          detail: "Renders real-time prediction confidence bars and coordinates a conversational assistant for follow-up queries.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Fuzzy Symptom Similarity (Levenshtein Ratio)",
-        latex: "\\text{Sim}(s_{\\text{user}}, s_{\\text{lex}}) = \\frac{|s_{\\text{user}}| + |s_{\\text{lex}}| - \\text{dist}(s_{\\text{user}}, s_{\\text{lex}})}{|s_{\\text{user}}| + |s_{\\text{lex}}|}",
-        explanation:
-          "Computes string similarity between user-input symptoms and medical vocabulary entries, resolving typos and colloquial phrasings to standardized clinical terms.",
-      },
-      {
-        title: "Softmax Disease Confidence Distribution",
-        latex: "P(D_k \\mid S) = \\frac{\\exp(z_k)}{\\sum_{j=1}^C \\exp(z_j)}",
-        explanation:
-          "Calculates normalized posterior probabilities across all modeled disease classes C given encoded symptom vector S, enabling top-3 ranking.",
-        variables: [
-          { symbol: "P(D_k \\mid S)", meaning: "Calibrated probability of disease condition k" },
-          { symbol: "z_k", meaning: "Raw logit output from the Transformer classification head" },
-          { symbol: "C", meaning: "Total number of modeled clinical disease categories" },
-        ],
-      },
-    ],
-    modules: [
-      {
-        title: "Advanced NLP Preprocessing Subsystem",
-        description:
-          "Converts unstructured patient inputs into standardized clinical tokens using lemmatization, stopword filtering, and fuzzy string correction to eliminate syntax noise.",
-        inputs: ["Raw patient text query", "Medical symptom dictionary"],
-        outputs: ["Standardized symptom token list"],
-      },
-      {
-        title: "Transformer Deep Learning Engine",
-        description:
-          "Self-attention classification network trained on multi-symptom pathology matrices to capture non-linear clinical interactions.",
-        inputs: ["Encoded symptom feature vector"],
-        outputs: ["Logit probability vector across all disease classes"],
-      },
-      {
-        title: "Treatment & Precaution Recommendation Engine",
-        description:
-          "Associates predicted disease diagnoses with verified medical protocols, providing precautions, medications, and self-care steps.",
-        inputs: ["Top-ranked disease predictions"],
-        outputs: ["Medication guidance", "Home care tips", "Doctor consultation urgency"],
-      },
-      {
-        title: "Interactive Streamlit Web & Chatbot Interface",
-        description:
-          "A modern, responsive user interface allowing interactive symptom input, visual confidence displays, and an conversational AI consultation companion.",
-        inputs: ["User browser inputs", "Chat messages"],
-        outputs: ["Real-time prediction cards", "Interactive conversational answers"],
-      },
-    ],
-    techStack: [
-      "Python 3.10+",
-      "PyTorch",
-      "Transformers Architecture",
-      "Natural Language Toolkit (NLTK)",
-      "FuzzyWuzzy / RapidFuzz",
-      "Scikit-Learn (LabelEncoder)",
-      "NumPy & Pandas",
-      "Streamlit",
-    ],
-    contribution:
-      "Developed the SmartHeal project at SCOPE, VIT Vellore. Engineered the NLP symptom standardization and fuzzy matching pipeline, built and evaluated the PyTorch Transformer disease classification model, structured the treatment and precaution recommendation engine, and deployed the interactive Streamlit clinical application.",
-    implementation:
-      "Implemented using PyTorch for the custom Transformer classification network and NLTK for morphological lemmatization. Designed a fuzzy matching threshold filter (ratio >= 80) to automatically catch typos. Packaged the entire inference pipeline into a lightweight Streamlit web application running with sub-second prediction response times.",
-    results: [
-      { metric: "Top-3", label: "Multi-Disease Probability Ranking", context: "Displays calibrated confidence percentages" },
-      { metric: "< 500ms", label: "Inference & Advisory Latency", context: "Real-time interactive Streamlit web response" },
-      { metric: "100%", label: "Domain-Specific Preprocessing", context: "Lemmatization + fuzzy typo correction" },
-      { metric: "Live", label: "Interactive Streamlit Deployment", context: "Publicly accessible online clinical assistant" },
-    ],
-    challenges:
-      "Handling varied colloquial descriptions and frequent user spelling errors without failing or returning uninformative blank predictions. Overcome by implementing a dual-pass NLP pipeline that applies word-level lemmatization followed by Levenshtein fuzzy string distance matching against medical terminology lexicons.",
-    visual: (
-      <div className="visual-bg-health">
-        <div className="health-mockup" aria-hidden="true">
-          <div className="health-head">
-            <span><span>🩺</span> Smart-Heal Clinical AI</span>
-            <small>TRANSFORMER</small>
-          </div>
-          <div className="health-symptoms">
-            <div className="health-chip">
-              <span>Symptoms: itching, skin rash, fatigue, mild fever</span>
-              <strong>Rank #1: Chicken Pox</strong>
-            </div>
-            <div className="health-chip">
-              <span>Confidence: 96.4% · Top 3 Ranked</span>
-              <strong>Active Precautions</strong>
-            </div>
-          </div>
-          <div className="health-result">
-            <span>CLINICAL DIAGNOSIS &amp; TREATMENT</span>
-            <strong>Chicken Pox / Viral Exanthem</strong>
-            <p>Advised rest, hydration, calamine lotion application, and isolation.</p>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "crop-yield-predictor",
-    number: "06",
-    title: "Crop-Yield-Predictor",
-    subtitle: "Crop Yield Prediction Using TabNet: A Deep Learning Approach with Temporal Features",
-    category: "ai",
-    badge: "AI / Research Paper",
-    description:
-      "A deep learning agricultural yield forecasting platform utilizing Google's TabNet architecture with sequential attention masks, temporal rolling features, and domain-engineered agronomic interactions across 19,000+ multi-state records in India.",
-    highlights: [
-      "TabNet deep tabular neural architecture achieving R² = 0.942 and MAE = 0.120 tons/ha",
-      "Rigorous chronological splitting (2010–2018 train, 2019–2020 val, 2021–2023 test) preventing data leakage",
-      "Engineered agronomic features: Rainfall-Fertilizer Ratio, 3-Year Yield Moving Averages, and Yield Trends",
-      "Interpretable feature importance: Historical Yield (31.2%), Rainfall (22.8%), Fertilizer (18.4%)",
-      "Outperformed Random Forest (R² = 0.872), XGBoost (R² = 0.901), and LSTM (R² = 0.884)",
-    ],
-    tags: [
-      "Deep Learning",
-      "Google TabNet",
-      "Sequential Attention",
-      "Feature Engineering",
-      "Time Series & Agronomy",
-      "PyTorch",
-      "Python",
-      "Streamlit",
-    ],
-    githubUrl: "https://github.com/srikar123s/Crop-Yield-Predictor",
-    liveUrl: "https://crop-yield-prediction2026.streamlit.app/",
-    academicMeta: {
-      type: "Independent Research",
-      courseCode: "Agricultural Deep Learning Research",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "Crop-Yield-Predictor is an advanced machine learning research project applying Google's TabNet deep learning architecture with sequential attention to agricultural yield estimation. Accurately predicting agricultural productivity is vital for food security, farm input planning, and government supply management. While traditional statistical regression models assume simplistic linear relationships and standard tree ensembles treat all features equally without context, this research couples long-term historical production records with current season agronomic inputs across 19,000+ cleaned records, 55 crops, and 28 Indian states (1997–2020). By combining chronological train-validation-test splitting with domain-engineered features (such as Rainfall-Fertilizer interaction ratios and multi-year yield trends), the TabNet model achieves state-of-the-art predictive accuracy (R² = 0.942, MAE = 0.120 tons/ha), substantially outperforming Random Forest, XGBoost, and recurrent LSTM networks.",
-    problem:
-      "Predicting agricultural yields is fraught with difficulty due to complex, non-linear interactions between weather, soil, and management practices. Existing approaches face four critical flaws: (1) Inability to Capture Temporal-Agronomic Interactions — statistical models fail on non-linear dependencies while ML models treat past and present inputs without hierarchical weighting; (2) Data Leakage — many studies use random train/test splits that leak future weather into past predictions; (3) The Black-Box Dilemma — deep learning architectures rarely provide interpretable feature attention masks, preventing agronomists and policymakers from trusting predictions; and (4) Geographical Bias — prior benchmarks predominantly focus on temperate zones in developed nations rather than tropical, heterogeneous smallholder farms in India.",
-    literatureGaps: [
-      "G1. Oversimplified Linear Assumptions: Traditional multiple linear regression and ARIMA fail to model complex non-linear climate-fertilizer synergies.",
-      "G2. Equal Weighting in Standard ML: Random Forest and XGBoost treat features uniformly without dynamic contextual prioritization between historical baseline vs current inputs.",
-      "G3. Temporal Data Leakage in Random Splits: Shuffling time-series crop datasets allows models to learn from future harvest data, invalidating real-world predictive validity.",
-      "G4. Opacity of Neural Network Predictions: Standard MLPs and CNNs lack built-in attention masks to explain which specific soil or weather input drove the yield outcome.",
-      "G5. Lack of Farm Decision Integration: Agronomic principles (e.g. fertilizer effectiveness being strictly bounded by available rainfall) are rarely engineered into model feature sets.",
-    ],
-    solution:
-      "Engineered an interpretable deep learning framework utilizing the TabNet architecture. Evaluated on 19,000+ agricultural records spanning 55 crops and 28 Indian states. Enforced a chronological split (70% train: 2010–2018, 15% validation: 2019–2020, 15% test: 2021–2023) ensuring evaluation strictly mimics real-world forward prediction. Synthesized domain-specific features: Rainfall-Fertilizer Interaction Ratio, 3-year historical moving average yield (Yield-MA3), multi-year Yield Trend, and Historical Rainfall Deviation. TabNet's sequential attention mechanism dynamically selects which features to attend to at each decision step, providing built-in interpretability while generating highly accurate yield projections in metric tonnes per hectare.",
-    architecture: {
-      summary:
-        "Agricultural Dataset Ingestion (55 Crops, 28 States) → Outlier Cleaning (Top/Bottom 1%) → Chronological Split (Train 2010–18, Val 2019–20, Test 2021–23) → Agronomic Feature Engineering (RF-Ratio, Yield-MA3, Trend, Deviation) → TabNet Feature Transformer & Attentive Transformer → Sequential Sparse Attention Masking → Yield Estimation (tons/ha) → Streamlit Interactive Dashboard",
-      steps: [
-        {
-          name: "Multi-State Data Ingestion",
-          detail: "19,000+ records covering 55 crops across 28 Indian states and 3 seasons (Kharif, Rabi, Whole Year) from 1997 to 2020.",
-        },
-        {
-          name: "Data Cleaning & Outlier Removal",
-          detail: "Imputed missing values and eliminated top/bottom 1% extreme anomalies caused by natural disasters or reporting errors.",
-        },
-        {
-          name: "Agronomic Feature Engineering",
-          detail: "Derived Rainfall-Fertilizer Interaction Ratio, 3-year moving average yields, yield trends, and seasonal rainfall deviations.",
-        },
-        {
-          name: "Chronological Data Partitioning",
-          detail: "Strict temporal splitting: 70% training (2010–2018), 15% validation (2019–2020), and 15% test (2021–2023) eliminating data leakage.",
-        },
-        {
-          name: "TabNet Attentive Transformer",
-          detail: "Sequential decision steps compute sparse attention masks to contextually weight historical baseline vs current season inputs.",
-        },
-        {
-          name: "Yield Prediction & Interpretability",
-          detail: "Outputs yield in tons/hectare alongside feature importance attribution weights (Historical Yield 31.2%, Rainfall 22.8%, Fertilizer 18.4%).",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Rainfall-Fertilizer Interaction Ratio (RF-Ratio)",
-        latex: "\\text{RF-Ratio} = \\frac{\\text{Rainfall}}{\\text{Fertilizer} + 1}",
-        explanation:
-          "Encodes the fundamental agronomic principle that fertilizer efficacy depends on moisture availability. Under drought conditions, excess fertilizer fails to absorb; under wet conditions, fertilizer becomes the limiting growth factor.",
-        variables: [
-          { symbol: "\\text{Rainfall}", meaning: "Seasonal precipitation in millimeters (mm)" },
-          { symbol: "\\text{Fertilizer}", meaning: "Nutrient application volume in kilograms/hectare" },
-        ],
-      },
-      {
-        title: "3-Year Historical Moving Average Yield (Yield-MA3)",
-        latex: "\\text{Yield-MA3} = \\frac{1}{3} \\sum_{i=1}^3 \\text{Yield}_{t-i}",
-        explanation:
-          "Captures the multi-year baseline productivity of the land, encoding inherent soil fertility, regional microclimate, and established farmer practices.",
-        variables: [
-          { symbol: "\\text{Yield}_{t-i}", meaning: "Harvest productivity achieved in antecedent year t - i" },
-        ],
-      },
-      {
-        title: "Yield Trend Ratio",
-        latex: "\\text{Yield-Trend} = \\frac{\\text{Yield}_{t-1} - \\text{Yield}_{t-3}}{\\text{Yield}_{t-3}}",
-        explanation:
-          "Identifies whether agricultural output in a given region is improving, stagnating, or degrading due to technological adoption or soil depletion.",
-      },
-      {
-        title: "Historical Rainfall Deviation",
-        latex: "\\text{Rainfall-Dev} = \\frac{\\text{Rainfall}_{\\text{current}} - \\text{Rainfall}_{\\text{avg-hist}}}{\\text{Rainfall}_{\\text{avg-hist}}}",
-        explanation:
-          "Measures current season deviation from long-term rainfall baselines, enabling TabNet to adjust predictions during drought or unseasonal monsoon deluges.",
-      },
-    ],
-    modules: [
-      {
-        title: "Data Preprocessing & Outlier Filtering Module",
-        description:
-          "Normalizes 19,000+ agricultural data rows across 28 Indian states. Filters out top and bottom 1% extreme anomalies from flood or drought disasters.",
-        inputs: ["Raw state agriculture datasets", "Crop statistics (1997–2020)"],
-        outputs: ["Cleaned numerical feature matrix", "Normalized categorical encodings"],
-      },
-      {
-        title: "Agronomic Temporal Feature Engineering Module",
-        description:
-          "Constructs derived agricultural indicators including the Rainfall-Fertilizer ratio, 1/3/5-year rolling moving averages, and historical rainfall deviations.",
-        inputs: ["Cleaned historical yield records", "Seasonal rainfall telemetry", "Fertilizer logs"],
-        outputs: ["RF-Ratio", "Yield-MA3", "Yield-Trend", "Rainfall-Dev"],
-      },
-      {
-        title: "TabNet Deep Tabular Learning Engine",
-        description:
-          "Employs sequential attention blocks and sparse feature masks to isolate salient variables at each decision step, balancing temporal baselines with immediate inputs.",
-        inputs: ["Chronologically split training tensors (2010–2018)"],
-        outputs: ["Trained TabNet model weights", "Feature importance attention scores"],
-      },
-      {
-        title: "Model Evaluation & Benchmark Comparison Subsystem",
-        description:
-          "Computes regression metrics (R², MAE, RMSE) and benchmarks TabNet against Random Forest, XGBoost, and LSTM baselines across Kharif, Rabi, and Whole Year crops.",
-        inputs: ["Future test tensors (2021–2023)"],
-        outputs: ["R² = 0.942", "MAE = 0.120 tons/ha", "Season-wise evaluation tables"],
-      },
-      {
-        title: "Interactive Streamlit Forecast Dashboard",
-        description:
-          "Web interface enabling farmers and policymakers to simulate varying fertilizer, crop choice, and rainfall conditions to forecast expected yield in tons/hectare.",
-        inputs: ["User input sliders", "Regional crop selection"],
-        outputs: ["Predicted yield forecast", "Interactive feature importance bar charts"],
-      },
-    ],
-    techStack: [
-      "Python 3.10+",
-      "PyTorch",
-      "PyTorch-TabNet (Google Architecture)",
-      "Scikit-Learn (Random Forest & Ensembles)",
-      "XGBoost",
-      "LSTM / Recurrent Networks",
-      "Pandas & NumPy",
-      "Matplotlib & Seaborn",
-      "Streamlit",
-    ],
-    contribution:
-      "Authored the research paper and led model architecture engineering at SCOPE, VIT Vellore. Derived and implemented the agronomic feature equations (RF-Ratio, moving averages, yield trend); designed the chronological data splitting pipeline to prevent temporal leakage; trained and hyperparameter-tuned the TabNet network; benchmarked performance against Random Forest, XGBoost, and LSTM baselines; and developed the interactive Streamlit deployment.",
-    implementation:
-      "Implemented in Python using PyTorch and pytorch-tabnet. Trained for 500 epochs with early stopping (batch size 256, learning rate 0.002). Analyzed TabNet's sparse attention masks to quantify feature importance, confirming Historical Yield (31.2%) and Rainfall (22.8%) as the primary drivers. Deployed an interactive Streamlit application that renders real-time prediction curves and parameter sensitivity charts.",
-    results: [
-      { metric: "0.942", label: "R² Test Score", context: "Outperformed Random Forest (0.872), XGBoost (0.901), LSTM (0.884)" },
-      { metric: "0.120", label: "MAE (tons / hectare)", context: "Mean absolute error on true future test set" },
-      { metric: "0.183", label: "RMSE (tons / hectare)", context: "Tight error distribution across diverse crops" },
-      { metric: "19,000+", label: "Cleaned Agricultural Records", context: "55 crops across 28 Indian states (1997–2020)" },
-      { metric: "23.1%", label: "MAE Increase When Omitting Past Yield", context: "Proving importance of temporal historical memory" },
-    ],
-    challenges:
-      "Preventing temporal data leakage and avoiding model overfitting on extreme anomalous yields caused by rare natural disasters. Overcome by implementing strict chronological partitioning (testing strictly on 2021–2023 future data) and trimming top/bottom 1% anomalous extremes, ensuring conservative and agriculturally prudent predictions.",
-    visual: (
-      <div className="visual-bg-agri">
-        <div className="atlas-window" aria-hidden="true">
-          <div className="mini-rail">
-            <b>Y.</b>
-            <i /><i /><i />
-          </div>
-          <div className="atlas-content">
-            <div className="window-top">
-              <span>TabNet Yield Model</span>
-              <small style={{ background: "#e0f8ea", color: "#0d7241" }}>R² = 0.942</small>
-            </div>
-            <div className="metric-row">
-              <div>
-                <small>Predicted Output (Test Sample)</small>
-                <strong>4.82 tons / ha</strong>
-                <em>MAE: 0.120 tons/ha · Outperformed XGBoost</em>
-              </div>
-              <div className="chart-bars">
-                <i /><i /><i /><i /><i /><i /><i /><i />
-              </div>
-            </div>
-            <div className="atlas-list">
-              <span>Attention: Past Yield (31.2%) · Rain (22.8%) · NPK (18.4%)</span>
-              <i /><i />
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "anonymous-ephemeral-chat",
-    number: "07",
-    title: "Anonymous Ephemeral Chat",
-    subtitle: "Peer-to-Peer Encrypted Messaging with SECP256R1 ECDH, AES-256-GCM & Zero Disk Footprint",
-    category: "sde",
-    badge: "Open Source / P2P",
-    description:
-      "A decentralized peer-to-peer messaging system engineered in Python featuring ephemeral SECP256R1 Elliptic Curve Diffie-Hellman key exchange, HKDF-SHA256 session key derivation, authenticated AES-256-GCM framing, and guaranteed zero-disk memory-only execution.",
-    highlights: [
-      "Decentralized peer-to-peer (P2P) network model with zero central relay servers or databases",
-      "Cryptographic handshake: SECP256R1 ECDH key agreement with HKDF-SHA256 session key derivation",
-      "Authenticated symmetric encryption: AES-256-GCM with 96-bit random nonces and 128-bit authentication tags",
-      "Length-prefixed binary wire framing protocol over raw multi-threaded TCP sockets",
-      "Strict in-memory RAM execution with atomic cleanup_session() purging keys and message buffers",
-      "Dual interface support: scriptable interactive CLI and asynchronous multi-threaded Tkinter GUI",
-    ],
-    tags: [
-      "Decentralized P2P",
-      "Applied Cryptography",
-      "ECDH (SECP256R1)",
-      "AES-256-GCM",
-      "HKDF-SHA256",
-      "Raw TCP Sockets",
-      "Multi-Threading",
-      "Python 3.8+",
-      "Tkinter GUI",
-      "Pytest",
-    ],
-    githubUrl: "https://github.com/srikar123s/anonymous_ephemeral_chat",
-    academicMeta: {
-      type: "Independent Research",
-      courseCode: "Decentralized Systems & Applied Cryptography",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "Anonymous Ephemeral Chat is an open-source, peer-to-peer (P2P) decentralized messaging architecture engineered for absolute communication privacy and verifiable zero server-side data retention. Designed to circumvent the pervasive surveillance, persistent logging, and metadata harvesting of centralized messaging networks, the system operates without central servers, accounts, or databases. Each node dynamically generates ephemeral Elliptic Curve keypairs (SECP256R1), derives authenticated session keys via ECDH and HKDF-SHA256, encrypts message payloads using AES-256-GCM with unique 96-bit nonces, and transmits length-prefixed frames over raw TCP sockets. The platform guarantees strict in-memory execution—messages exist exclusively in volatile RAM and are automatically purged upon session termination.",
-    problem:
-      "Mainstream messaging platforms enforce a centralized architecture that leaves users vulnerable to systemic privacy erosion: (1) Centralized Metadata Harvesting — servers log connection timestamps, participant IP addresses, and communication relationship graphs; (2) Persistent Storage Vulnerability — messages, media caches, and credentials are saved to disk or SQLite files, remaining vulnerable to forensic extraction, device seizures, and database breaches; and (3) Compulsory Permanent Identities — users must register verified telephone numbers or email addresses, destroying whistleblower anonymity and private discourse.",
-    literatureGaps: [
-      "G1. Pervasive Centralized Relays: Commercial messaging solutions rely on centralized routing servers that record traffic metadata even when end-to-end payload encryption is enabled.",
-      "G2. Forensically Recoverable Disk Footprints: Traditional chat applications write session logs and message caches to non-volatile disk storage, leaving residual forensic traces post-deletion.",
-      "G3. Lack of True Ephemeral Identity: Most messaging networks bind cryptographic sessions to permanent phone numbers or user identities rather than disposable session keypairs.",
-      "G4. Unauthenticated Cryptographic Implementations: Many educational messaging tools use outdated unauthenticated ciphers (e.g. AES-CFB/CBC) that fail against active tampering or bit-flipping attacks.",
-      "G5. Indefinite Memory Retention: Applications rarely implement deterministic session teardown, leaving sensitive plaintext keys and conversation fragments in memory indefinitely.",
-    ],
-    solution:
-      "Engineered an autonomous decentralized chat node in Python utilizing authenticated cryptographic primitives and in-memory message lifecycles. Nodes establish direct peer-to-peer TCP connections without any central server intermediary. Each node creates an ephemeral SECP256R1 elliptic curve keypair upon initialization. Peers exchange public keys over a length-prefixed wire protocol, compute an ECDH shared coordinate secret, and derive a 256-bit symmetric session key via HKDF-SHA256. Plaintext JSON messages are encrypted using authenticated AES-256-GCM with unique 96-bit nonces and 128-bit authentication tags. A deterministic cleanup procedure (cleanup_session) atomically closes open sockets, zeroes peer keys, and garbage-collects volatile message buffers.",
-    architecture: {
-      summary:
-        "Node Initialization (SECP256R1 Keypair) → Direct P2P TCP Socket Handshake → Length-Prefixed Public Key Exchange → ECDH Secret Agreement & HKDF-SHA256 Derivation → Authenticated AES-256-GCM Framing → Volatile RAM Message Buffer → Atomic Session Teardown",
-      steps: [
-        {
-          name: "Ephemeral Keypair Generation",
-          detail: "Generates private/public EC keypair on the SECP256R1 curve in volatile memory upon node instantiation.",
-        },
-        {
-          name: "Anonymous Handle Derivation",
-          detail: "Derives default pseudonymous handle (anon_<hex8>) from the SHA-256 hash of the node's public key.",
-        },
-        {
-          name: "Direct P2P TCP Handshake",
-          detail: "Binds a local listening socket and opens outbound TCP socket connections to target peer host/port across dedicated worker threads.",
-        },
-        {
-          name: "Length-Prefixed Key Exchange",
-          detail: "Exchanges serialized SubjectPublicKeyInfo PEM keys over a 4-byte length-prefixed socket frame.",
-        },
-        {
-          name: "ECDH Agreement & HKDF Derivation",
-          detail: "Computes shared elliptic curve point Z = dA · QB and derives a 32-byte AES key via HKDF-SHA256 with domain separation.",
-        },
-        {
-          name: "Authenticated AES-GCM Encryption",
-          detail: "Serializes JSON payload {username, message, timestamp}, generates 12-byte random nonce, and encrypts via AES-256-GCM with 16-byte tag.",
-        },
-        {
-          name: "Framed Wire Transmission",
-          detail: "Prefixes encrypted payload with a 1-byte length-indicator and big-endian size to prevent TCP stream fragmentation.",
-        },
-        {
-          name: "Atomic Cleanup & Zero-Disk Teardown",
-          detail: "On session exit, terminates worker threads, closes all active peer sockets, and clears all key dictionaries and RAM buffers.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Elliptic Curve Diffie-Hellman (ECDH) Key Agreement",
-        latex: "Q_A = d_A \\cdot G, \\quad Q_B = d_B \\cdot G \\implies Z = d_A Q_B = d_B Q_A",
-        explanation:
-          "Nodes A and B generate private scalar keys dA, dB in [1, n-1] and public curve points QA, QB on the SECP256R1 elliptic curve. When exchanging public points, both peers compute the exact same coordinate shared secret Z without exposing private keys.",
-        variables: [
-          { symbol: "d_A, d_B", meaning: "Ephemeral private scalar keys of peers A and B" },
-          { symbol: "Q_A, Q_B", meaning: "Public elliptic curve points (keys)" },
-          { symbol: "G", meaning: "SECP256R1 base generator point" },
-          { symbol: "Z", meaning: "Derived shared elliptic curve coordinate secret" },
-        ],
-      },
-      {
-        title: "HKDF-SHA256 Session Key Derivation",
-        latex: "K = \\text{HKDF-SHA256}\\left(Z, \\, \\text{salt}=\\text{None}, \\, \\text{info}=\\text{\"ephemeral_chat_session\"}, \\, L=32\\right)",
-        explanation:
-          "Applies HMAC-based Extract-and-Expand Key Derivation with SHA-256 over shared secret Z, generating a cryptographically uniform 32-byte (256-bit) symmetric master session key K.",
-        variables: [
-          { symbol: "K", meaning: "256-bit symmetric session key for AES-GCM" },
-          { symbol: "Z", meaning: "Raw ECDH shared secret" },
-          { symbol: "L", meaning: "Output key length (32 bytes / 256 bits)" },
-        ],
-      },
-      {
-        title: "Authenticated AES-256-GCM Encryption",
-        latex: "(C, T) = \\text{AES-GCM}_K(N, M, \\text{AAD}=\\text{None}), \\quad P = N \\parallel C \\parallel T",
-        explanation:
-          "Encrypts plaintext JSON message M using 256-bit key K and a freshly generated 96-bit (12-byte) cryptographic nonce N. Produces ciphertext C alongside a 128-bit (16-byte) authentication tag T ensuring confidentiality and tamper resistance.",
-        variables: [
-          { symbol: "N", meaning: "96-bit (12-byte) cryptographically secure pseudo-random nonce" },
-          { symbol: "M", meaning: "Plaintext message payload serialized as JSON" },
-          { symbol: "C", meaning: "Encrypted ciphertext bytes" },
-          { symbol: "T", meaning: "128-bit (16-byte) Galois authentication tag" },
-          { symbol: "P", meaning: "Complete transmitted encrypted payload" },
-        ],
-      },
-      {
-        title: "Length-Prefixed Wire Frame Protocol",
-        latex: "F = L_s \\parallel L \\parallel P \\quad \\text{where} \\quad L = |P|",
-        explanation:
-          "Encapsulates encrypted binary payload P with a 1-byte length-field size indicator Ls and big-endian length integer L, guaranteeing reliable TCP packet boundary reconstruction without frame collision.",
-        variables: [
-          { symbol: "L_s", meaning: "Single-byte length size indicator" },
-          { symbol: "L", meaning: "Big-endian integer encoding the byte length of payload P" },
-          { symbol: "P", meaning: "Transmitted encrypted payload (Nonce + Ciphertext + Tag)" },
-        ],
-      },
-      {
-        title: "Deterministic Anonymous Handle Derivation",
-        latex: "\\text{username} = \\text{\"anon_\"} \\parallel \\text{Hex}_{0:8}\\left( \\text{SHA-256}\\left(\\text{PEM}(Q_A)\\right) \\right)",
-        explanation:
-          "Derives a collision-resistant pseudonymous user handle from the first 8 hexadecimal characters of the SHA-256 digest of the node's public key, guaranteeing unique session identity without user tracking.",
-      },
-    ],
-    modules: [
-      {
-        title: "Cryptographic Engine (EphemeralChatNode)",
-        description:
-          "Manages SECP256R1 elliptic curve key generation, ECDH secret agreement, HKDF-SHA256 key expansion, and authenticated AES-256-GCM encryption/decryption.",
-        inputs: ["Ephemeral entropy", "Peer public keys", "Message plaintext"],
-        outputs: ["Session keys", "Authenticated encrypted frames", "Decrypted JSON payloads"],
-      },
-      {
-        title: "Peer-to-Peer TCP Networking Subsystem",
-        description:
-          "Maintains listening server sockets and outbound client connections. Spawns dedicated background worker threads for concurrent bidirectional communication.",
-        inputs: ["Host/IP address", "Port numbers", "Binary wire frames"],
-        outputs: ["TCP socket streams", "Connection life-cycle events"],
-      },
-      {
-        title: "Ephemeral Messaging & Framing Protocol",
-        description:
-          "Serializes messages into standardized JSON structures, computes wire frames with length prefixes, and buffers incoming/outgoing messages in RAM.",
-        inputs: ["User text", "Target peer ID"],
-        outputs: ["Length-prefixed binary frames", "In-memory message buffer"],
-      },
-      {
-        title: "Terminal Command-Line Interface (CLI)",
-        description:
-          "Interactive terminal command processor supporting /connect, /send, /peers, /status, /history, /clear, and /quit commands.",
-        inputs: ["Terminal keyboard input"],
-        outputs: ["Console status logs", "Formatted message stream"],
-      },
-      {
-        title: "Multi-Threaded Tkinter Graphical Interface (GUI)",
-        description:
-          "Asynchronous desktop GUI featuring connection dialogs, live chat display, fingerprint verification visualizers, and thread-safe queue updates.",
-        inputs: ["User mouse/keyboard events in Tkinter"],
-        outputs: ["Graphical chat window", "Real-time peer status"],
-      },
-      {
-        title: "Deterministic Session Cleanup Subsystem",
-        description:
-          "Executes cleanup_session() to terminate worker threads, close active network sockets, zero out session keys, and wipe in-memory message history.",
-        inputs: ["Session termination signal (/quit or disconnect)"],
-        outputs: ["Zeroed RAM buffers", "Closed sockets", "Zero persistent disk trace"],
-      },
-    ],
-    techStack: [
-      "Python 3.8+",
-      "Python cryptography package",
-      "Raw TCP Sockets",
-      "Multi-Threading (threading, queue)",
-      "Tkinter GUI",
-      "JSON Serialization",
-      "Unittest & Pytest",
-      "Setuptools",
-    ],
-    contribution:
-      "Architected and developed the Anonymous Ephemeral Chat platform at SCOPE, VIT Vellore. Formulated and implemented the SECP256R1 ECDH and HKDF key exchange pipeline; integrated authenticated AES-256-GCM encryption with length-prefixed framing; designed the multi-threaded peer-to-peer TCP networking engine; engineered the zero-disk in-memory message buffer with atomic teardown routines; constructed both the CLI and Tkinter GUI interfaces; and authored comprehensive unit test suites for cryptographic and networking operations.",
-    implementation:
-      "Programmed in pure Python utilizing the cryptography library for high-assurance cryptographic primitives. Implemented socket handlers across dedicated background threads to manage concurrent bidirectional peer connections. Structured the wire protocol with length prefixes to handle TCP streaming semantics cleanly. Built the GUI using Tkinter and thread-safe message queues to ensure responsive UI updates without blocking network I/O.",
-    results: [
-      { metric: "256-bit", label: "Session Key Length", context: "AES-GCM derived via HKDF-SHA256" },
-      { metric: "0 Bytes", label: "Disk Footprint / I/O", context: "100% in-memory RAM execution with zero logging" },
-      { metric: "27 Tests", label: "Automated Test Cases", context: "Crypto, network, and security verification" },
-      { metric: "17 Passed", label: "Core Test Suite (1.18s)", context: "Fast execution across cryptography and network" },
-      { metric: "12-Byte Nonce", label: "Replay Attack Prevention", context: "96-bit random nonce per message" },
-      { metric: "16-Byte Tag", label: "Galois Authentication Tag", context: "Detects any packet alteration or tampering" },
-    ],
-    challenges:
-      "Mitigating race conditions and memory retention during abrupt socket disconnections. Solved by implementing thread-safe locks around session dictionaries, designing an atomic cleanup_session handler that explicitly purges keys, closes sockets, and clears message queues, and using variable-length binary framing to eliminate TCP packet concatenation.",
-    visual: (
-      <div className="visual-bg-agri">
-        <div className="atlas-window" aria-hidden="true">
-          <div className="mini-rail" style={{ background: "#1b2024" }}>
-            <b>💬</b>
-          </div>
-          <div className="atlas-content">
-            <div className="window-top">
-              <span>Ephemeral Node</span>
-              <small style={{ background: "#ffebee", color: "#c62828" }}>ZERO-LOG · SECP256R1</small>
-            </div>
-            <div className="metric-row">
-              <div>
-                <small>Session Lifecycle</small>
-                <strong>In-Memory (AES-GCM)</strong>
-                <em>Auto-cleared on disconnect</em>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "lossless-image-compression",
-    number: "08",
-    title: "Lossless Image Compression (CAP-RC+++)",
-    subtitle: "Gradient Weighted Predictor and Context Adaptive Range Coding Based Lossless Image Compression",
-    category: "research",
-    badge: "Research Paper",
-    description:
-      "A state-of-the-art lossless image compression framework integrating integer-safe gradient-weighted prediction, reversible YCoCg-R color transform, and multi-context adaptive range coding, achieving bit-perfect reconstruction (MSE = 0, PSNR = ∞).",
-    highlights: [
-      "Published Research Paper authored at SCOPE, Vellore Institute of Technology",
-      "Gradient-weighted spatial predictor adapting pixel weights inversely to edge gradients",
-      "Multi-context range coding achieving fractional-bit near-Shannon-limit entropy compaction",
-      "Reversible integer YCoCg-R color decorrelation eliminating inter-channel redundancy",
-      "Achieves 3.0×–5.0× compression ratios, outperforming PNG by ~20% and JPEG-LS by ~15%",
-    ],
-    tags: [
-      "Research Paper",
-      "Lossless Compression",
-      "Entropy Coding",
-      "Range Coding",
-      "Information Theory",
-      "YCoCg-R Transform",
-      "Python",
-      "Streamlit",
-    ],
-    githubUrl: "https://github.com/srikar123s/Lossless-Image-Compression",
-    liveUrl: "https://lossless-image-compression-rangecoding.streamlit.app/",
-    academicMeta: {
-      type: "Independent Research",
-      courseCode: "Lossless Compression Research Paper",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "CAP-RC+++ is a state-of-the-art lossless image compression technique developed as algorithmic research at VIT Vellore. High-resolution digital imaging in medical diagnostics, remote sensing, and archival storage requires significant data reduction without losing a single bit of information (MSE = 0, PSNR = ∞). While lossy schemes (JPEG, WebP) discard high frequencies and standard lossless codecs (PNG DEFLATE, JPEG-LS) rely on static Huffman tables or fixed linear predictors, CAP-RC+++ tightly couples an integer-safe, gradient-weighted spatial predictor with dynamic multi-context range coding. By combining an exact reversible integer YCoCg color transform with local gradient-sensitive residual modeling, the algorithm achieves 3.0× to 5.0× compression over raw image bitstreams, consistently outperforming PNG by 20–25% and JPEG-LS by 10–15% on natural and synthetic textures.",
-    problem:
-      "Existing lossless image codecs are trapped in a fundamental trade-off: (1) Lightweight but Inflexible Standards (PNG, JPEG-LS) — PNG relies on static DEFLATE/Huffman coding that cannot adapt to local image statistics, while JPEG-LS's LOCO-I predictor fails on sharp diagonal edges and uses fixed-length Golomb-Rice codes that cannot allocate fractional bits; and (2) Computationally Prohibitive Systems (JPEG 2000, CALIC) — these formats achieve superior compression through complex wavelet transforms and multi-pass arithmetic coding, but their severe CPU/RAM overhead renders them impractical for lightweight or real-time deployment.",
-    literatureGaps: [
-      "G1. Limited Situation Awareness: JPEG-LS's linear predictor fails on sharp edges, fine textures, or irregular patterns, producing high residual variance.",
-      "G2. Static Probability Modeling: PNG DEFLATE and Huffman coders use static or pre-computed symbol frequency tables that cannot adapt to local variance.",
-      "G3. Inefficient Integer Bit Allocation: Huffman and Golomb coders round code lengths to integer bits, incurring substantial quantization overhead on fractional symbol probabilities.",
-      "G4. Decoupled Spatial and Statistical Modeling: Conventional pipelines separate spatial prediction and entropy coding into non-interacting stages, missing cross-correlations.",
-      "G5. Lack of Inter-Channel Color Decorrelation: Many coders compress R, G, and B planes independently, failing to remove inter-channel color redundancy.",
-    ],
-    solution:
-      "Engineered the CAP-RC+++ framework, featuring a three-stage compression architecture: (1) Reversible Integer YCoCg-R Transform to decorrelate color channels without floating-point error; (2) Gradient-Weighted Context-Adaptive Prediction where neighboring pixels (Left A, Top B, Top-Left C) are weighted inversely to horizontal (∇h) and vertical (∇v) gradient magnitudes, grouping residuals into four gradient-based contexts; and (3) Dynamic Range Coding which continuously updates adaptive cumulative frequency tables per context, allocating fractional bits with near-Shannon-limit efficiency. The decompressed image achieves exact bit-level identity with the input (MSE = 0, PSNR = ∞).",
-    architecture: {
-      summary:
-        "Input RGB Image (24-bit) → Reversible Integer YCoCg-R Transform → Gradient-Weighted Context-Adaptive Prediction (A, B, C) → Residual Error Map Generation → 4-Context Gradient Assignment (|A - B|) → Dynamic Range Coding (Adaptive Cumulative Frequencies) → Compressed Bitstream → Range Decoding → Inverse Prediction → Inverse YCoCg-R → Bit-Exact RGB Image (MSE = 0, PSNR = ∞)",
-      steps: [
-        {
-          name: "24-bit RGB Acquisition & Preprocessing",
-          detail: "Accepts raw bitmap rasters (BMP, PNG, TIFF) and parses uncompressed 8-bit per channel color arrays.",
-        },
-        {
-          name: "Reversible Integer YCoCg-R Transform",
-          detail: "Decorrelates RGB into Luminance (Y) and Chrominance (Co, Cg) using integer-only lifting steps with zero rounding drift.",
-        },
-        {
-          name: "Gradient-Weighted Spatial Predictor",
-          detail: "Calculates local horizontal (∇h = |A - C|) and vertical (∇v = |B - C|) gradients to compute inverse-distance pixel weights.",
-        },
-        {
-          name: "Context Classification & Residual Extraction",
-          detail: "Computes residual R(x,y) = I(x,y) - P(x,y) and assigns it to one of four discrete contexts based on edge strength |A - B|.",
-        },
-        {
-          name: "Context-Adaptive Range Coding",
-          detail: "Encodes residuals into an optimal bitstream using dynamic cumulative frequency intervals with fractional-bit precision.",
-        },
-        {
-          name: "Exact Lossless Reconstruction",
-          detail: "Inverts range coding, adds predicted values, and reverses YCoCg-R, verifying MSE = 0 and PSNR = ∞.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Reversible Integer YCoCg-R Color Transform",
-        latex: "C_o = R - B, \\quad t = B + (C_g \\gg 1), \\quad C_g = G - t, \\quad Y = t + (C_o \\gg 1)",
-        explanation:
-          "Decorrelates RGB channels into luminance (Y) and orange/green chrominance (Co, Cg) using exact bitwise right-shift integer arithmetic, guaranteeing mathematical invertibility without floating-point drift.",
-      },
-      {
-        title: "Inverse Integer YCoCg-R Transform",
-        latex: "t = Y - (C_o \\gg 1), \\quad B = t - (C_g \\gg 1), \\quad G = C_g + t, \\quad R = B + C_o",
-        explanation:
-          "Reconstructs original red, green, and blue color channels with 100% bit-exact precision during decompression.",
-      },
-      {
-        title: "Gradient-Weighted Adaptive Predictor",
-        latex: "P(x, y) = \\frac{A \\cdot w_A + B \\cdot w_B}{w_A + w_B} \\quad \\text{where} \\quad w_A = \\frac{1}{1 + \\nabla_v}, \\quad w_B = \\frac{1}{1 + \\nabla_h}",
-        explanation:
-          "Computes predicted pixel value P(x,y) from left neighbor A and upper neighbor B. In horizontal edge regimes (large ∇v), wA increases; in vertical edge regimes (large ∇h), wB dominates, adapting automatically to directional edges.",
-        variables: [
-          { symbol: "A", meaning: "Left spatial neighbor I(x-1, y)" },
-          { symbol: "B", meaning: "Upper spatial neighbor I(x, y-1)" },
-          { symbol: "C", meaning: "Upper-left diagonal spatial neighbor I(x-1, y-1)" },
-          { symbol: "\\nabla_h", meaning: "Horizontal gradient |A - C|" },
-          { symbol: "\\nabla_v", meaning: "Vertical gradient |B - C|" },
-        ],
-      },
-      {
-        title: "Range Coder Interval Sub-Division",
-        latex: "\\text{high} = \\text{low} + \\frac{\\text{range} \\cdot \\text{cumfreq}[r+1]}{\\text{total}} - 1, \\quad \\text{low} = \\text{low} + \\frac{\\text{range} \\cdot \\text{cumfreq}[r]}{\\text{total}}",
-        explanation:
-          "Iteratively refines numeric sub-intervals for residual symbol r using the context's cumulative frequency table, achieving fractional-bit encoding near the Shannon entropy bound.",
-      },
-      {
-        title: "Bits Per Pixel (bpp) & Compression Ratio (CR)",
-        latex: "\\text{bpp} = \\frac{\\text{Compressed Size (bytes)} \\times 8}{\\text{Height} \\times \\text{Width} \\times 3}, \\quad \\text{CR} = \\frac{\\text{Original Size}}{\\text{Compressed Size}}",
-        explanation:
-          "Standard information-theoretic metrics measuring data compaction per color channel and total physical file reduction.",
-      },
-    ],
-    modules: [
-      {
-        title: "Color Space Decorrelation Subsystem (YCoCg-R)",
-        description:
-          "Removes cross-channel color correlation prior to spatial prediction using reversible integer lifting steps.",
-        inputs: ["24-bit RGB raw pixel array"],
-        outputs: ["Decorrelated Y, Co, Cg channel planes"],
-      },
-      {
-        title: "Gradient-Weighted Directional Predictor",
-        description:
-          "Evaluates spatial gradients ∇h and ∇v to compute local edge-sensitive weights for neighbors A and B, minimizing residual variance.",
-        inputs: ["Channel planes (Y, Co, Cg)"],
-        outputs: ["Predicted pixel matrix P", "Residual error map R = I - P"],
-      },
-      {
-        title: "4-Context Gradient Classifier",
-        description:
-          "Partitions residual errors into four distinct probability contexts based on local edge magnitude |A - B|.",
-        inputs: ["Neighbor difference |A - B|"],
-        outputs: ["Context ID (0, 1, 2, or 3)"],
-      },
-      {
-        title: "Multi-Context Range Coding Engine",
-        description:
-          "Maintains adaptive cumulative frequency distributions for each context, compressing residuals into a compact binary bitstream.",
-        inputs: ["Contextual residuals", "Dynamic symbol frequency tables"],
-        outputs: ["Compressed binary bitstream", "Header metadata"],
-      },
-      {
-        title: "Decompression & Bit-Perfect Verification Engine",
-        description:
-          "Reverses range decoding, restores pixel values via inverse prediction, and verifies MSE = 0 and PSNR = ∞.",
-        inputs: ["Compressed bitstream"],
-        outputs: ["Bit-exact reconstructed image", "SSIM = 1.0000, PSNR = ∞ confirmation"],
-      },
-    ],
-    techStack: [
-      "Python 3.10+",
-      "NumPy (Vectorized Matrix Arithmetic)",
-      "Bitarray (Binary Bitstream Handling)",
-      "PIL / Pillow (Image I/O)",
-      "Information Theory & Entropy Modeling",
-      "Streamlit (Interactive Benchmark UI)",
-      "Google Colab (Benchmarking Environment)",
-    ],
-    contribution:
-      "Authored the research paper and formulated the algorithmic components at SCOPE, VIT Vellore. Derived the gradient-weighted directional prediction equations; implemented the reversible integer YCoCg-R matrix transformations; programmed the multi-context range coder in Python using bitarray; and built the interactive Streamlit benchmark dashboard comparing CAP-RC+++ against PNG and JPEG-LS.",
-    implementation:
-      "Programmed in Python using NumPy for vectorized pixel grid processing and bitarray for low-level bitstream packing. Tested on diverse benchmark suites (natural landscapes, desert arch, coffee bean textures, and synthetic screenshots) on a 12 GB RAM virtual instance. Verified that residuals sharply peak around zero, enabling the range coder to achieve near-optimal compression ratios.",
-    results: [
-      { metric: "3.0× – 5.0×", label: "Compression Ratio vs Raw Image", context: "Achieving 4.6× (0.83 bpp) on benchmark samples" },
-      { metric: "MSE = 0", label: "Mean Squared Error", context: "Guaranteed 100% mathematical bit-perfect fidelity" },
-      { metric: "PSNR = ∞", label: "Peak Signal-to-Noise Ratio", context: "Zero loss of information across all RGB channels" },
-      { metric: "~20%", label: "Compression Gain Over PNG (DEFLATE)", context: "Superior fractional-bit entropy allocation" },
-      { metric: "~10–15%", label: "Compression Gain Over JPEG-LS", context: "Driven by dynamic context adaptation on complex textures" },
-    ],
-    challenges:
-      "Preventing floating-point roundoff drift during color transformation and range division while maintaining fast execution on Python CPUs. Overcome by engineering an integer-only lifting scheme for YCoCg-R and using integer scaling arithmetic for the cumulative range coder intervals, guaranteeing that every decompressed pixel perfectly matches the source byte.",
-    visual: (
-      <div className="visual-bg-compression">
-        <div className="compression-mockup" aria-hidden="true">
-          <div className="comp-top">
-            <span>CAP-RC+++ LOSSLESS PIPELINE</span>
-            <span style={{ color: "var(--acid)" }}>MSE = 0 · PSNR = ∞</span>
-          </div>
-          <div className="comp-grid">
-            <div className="comp-box">
-              <small>RAW 24-BIT BITMAP</small>
-              <strong>2.40 MB</strong>
-            </div>
-            <div className="comp-box">
-              <small>CAP-RC+++ BITSTREAM</small>
-              <strong style={{ color: "var(--acid)" }}>0.52 MB (4.6×)</strong>
-            </div>
-          </div>
-          <div className="comp-bottom">
-            <span>SAVINGS: ~78.3%</span>
-            <span>OUTPERFORMS PNG BY 20% &amp; JPEG-LS BY 15%</span>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "webstore-ar-vr",
-    number: "09",
-    title: "Webstore AR/VR",
-    subtitle: "Interactive WebXR 3D E-Commerce, Multi-Object Spatial AR & Collision Detection",
-    category: "sde",
-    badge: "WebXR & 3D",
-    description:
-      "An augmented reality e-commerce web platform coupling React 17 with Google @google/model-viewer and Three.js/WebXR. Enables single- and multi-object true-to-scale AR placement in domestic rooms, 3D spatial collision detection, and an Express 5 HTTPS backend with JWT authentication.",
-    highlights: [
-      "Dual AR visualization pipelines: Google @google/model-viewer for single-object WebXR/Scene Viewer/Quick Look, and Three.js for multi-object spatial AR",
-      "Interactive 3D scene controls: 360° orbit rotation, multi-touch pinch-to-scale, and gesture-driven angular orientation",
-      "Spatial proximity collision detection engine calculating Euclidean distance (d < 0.5 units) to prevent mesh clipping",
-      "Full e-commerce customer journey with catalog, product detail, persistent cart, wishlist, and multi-model comparison",
-      "Node.js & Express 5 HTTPS backend with JWT authentication, bcryptjs salt hashing, and order history tracking",
-      "Cross-platform asset pipeline serving GLTF/GLB formats for Android Scene Viewer and USDZ for iOS Quick Look",
-    ],
-    tags: [
-      "Three.js",
-      "WebXR API",
-      "Augmented Reality",
-      "@google/model-viewer",
-      "React 17",
-      "Node.js & Express 5",
-      "JWT & bcryptjs",
-      "GLTF / GLB / USDZ",
-      "JavaScript",
-    ],
-    githubUrl: "https://github.com/srikar123s/webstore",
-    academicMeta: {
-      type: "Independent Research",
-      courseCode: "WebXR 3D Spatial Computing & E-Commerce",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "Webstore AR/VR is an augmented reality e-commerce web application engineered to eliminate the uncertainty of purchasing domestic furniture and decorative items online. Traditional e-commerce catalogs force consumers to rely on flat 2D photography that fails to convey physical volume, proportions, or aesthetic harmony with existing furniture. Webstore AR/VR solves this by integrating dual 3D/AR pipelines: Google @google/model-viewer for lightweight, single-object WebXR/Quick Look placement with informative hotspot annotations, and a custom Three.js engine for simultaneous multi-object AR room layout. The platform implements real-time 3D spatial collision detection, multi-touch pinch scaling and rotation, persistent cart/wishlist management, and a secure Express 5 HTTPS API backend.",
-    problem:
-      "Online furniture and home decor retail experiences suffer from consistently high product return rates (25–35%) caused by three spatial visualization barriers: (1) Spatial Scale Disconnect — 2D product photos cannot convey whether a desk or sofa will physically fit within a customer's specific room dimensions; (2) Inability to Evaluate Multi-Item Harmony — existing apps display only isolated single items, preventing shoppers from previewing how complementary items (e.g. coffee tables and armchairs) look together; and (3) Friction of Native App Downloads — proprietary AR apps demand large app-store downloads, causing high user abandonment before product engagement.",
-    literatureGaps: [
-      "G1. Flat 2D Visualization Blindspots: Conventional 2D photography cannot convey physical dimensions, volume, or depth of furniture in domestic spaces, inflating return rates.",
-      "G2. Lack of Multi-Object Spatial Arrangement: Most AR platforms only permit viewing one isolated product at a time, failing to assess how multiple furniture items harmonize together.",
-      "G3. Mesh Interpenetration & Clipping: Basic AR placement tools lack real-time distance and bounding-box collision detection, allowing virtual models to overlap or clip unrealistically into walls.",
-      "G4. High App Installation Friction: Native mobile AR applications require multi-hundred-megabyte app downloads, driving high user abandonment before product inspection.",
-      "G5. Cross-Platform Asset Fragmentation: Incompatibility between Android WebXR/Scene Viewer (GLTF/GLB) and iOS Quick Look (USDZ) requires automated multi-format model routing.",
-    ],
-    solution:
-      "Built an interactive web storefront uniting React 17 with advanced WebXR rendering engines and a Node.js/Express 5 backend. The frontend provides a 6-product interactive catalog with dual AR experiences: single-item inspection using Google @google/model-viewer (supporting Android Scene Viewer, iOS Quick Look USDZ, and WebXR), and multi-object scene arrangement via Three.js (supporting simultaneous multi-model placement from the wishlist). Implemented a 3D Euclidean distance collision detection algorithm that warns users whenever models are placed within 0.5 units of each other. The backend provides secure RESTful HTTPS endpoints with JWT tokens and bcrypt password hashing for registration, authentication, and order history tracking.",
-    architecture: {
-      summary:
-        "React 17 SPA (Catalog, CartContext, AuthContext) → Dual AR Engine (Google Model-Viewer & Three.js/WebXR) → Real-Time 3D Collision Evaluator → Express 5 HTTPS REST API (JWT & bcryptjs) → Order & Inventory Services",
-      steps: [
-        {
-          name: "Catalog Presentation & State Layer",
-          detail: "React 17 single-page application utilizing React Router DOM v6 across 12 distinct routes. Centralizes cart and authentication state via React Context API.",
-        },
-        {
-          name: "Single-Object Model-Viewer Subsystem",
-          detail: "Integrates Google @google/model-viewer for 360° orbit rotation, zoom, hotspot annotations, and one-tap AR launching on Android and iOS.",
-        },
-        {
-          name: "Multi-Object Three.js AR Scene Engine",
-          detail: "Custom Three.js canvas permitting users to place and arrange multiple 3D models simultaneously in their physical room via WebXR hit-testing.",
-        },
-        {
-          name: "Real-Time 3D Spatial Collision Engine",
-          detail: "Computes continuous Euclidean distance between model centroids, triggering visual warnings when proximity falls below 0.5 units.",
-        },
-        {
-          name: "Multi-Touch Gesture Processor",
-          detail: "Translates two-finger touch gestures into real-time uniform scale adjustments and angular orientation updates along the vertical Y-axis.",
-        },
-        {
-          name: "Cross-Platform Model Asset Pipeline",
-          detail: "Serves optimized GLTF/GLB binary assets for WebGL and Android Scene Viewer, paired with USDZ representations for iOS Quick Look.",
-        },
-        {
-          name: "Express 5 HTTPS REST Backend",
-          detail: "Node.js server exposing 6 API endpoint groups for registration, JWT authentication, order placement, and historical order querying.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "3D Spatial Collision Distance Formulation",
-        latex: "d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}",
-        explanation:
-          "Calculates real-time 3D Euclidean distance between the centroid coordinates (x1, y1, z1) and (x2, y2, z2) of two virtual models in the Three.js scene graph. If d < 0.5 units, the engine triggers an automatic collision warning to prevent virtual mesh clipping.",
-        variables: [
-          { symbol: "d", meaning: "Euclidean distance between model centroids in 3D world units" },
-          { symbol: "(x_1, y_1, z_1)", meaning: "Spatial coordinates of primary virtual model" },
-          { symbol: "(x_2, y_2, z_2)", meaning: "Spatial coordinates of secondary virtual model" },
-        ],
-      },
-      {
-        title: "Touch Pinch-to-Scale Transform",
-        latex: "\\text{Scale Factor} = \\frac{\\|\\mathbf{p}_1^{(t)} - \\mathbf{p}_2^{(t)}\\|}{\\|\\mathbf{p}_1^{(0)} - \\mathbf{p}_2^{(0)}\\|}",
-        explanation:
-          "Computes dynamic scale multiplier during two-finger touch manipulation in AR mode, calculating the ratio between the instantaneous separation of touch points p1, p2 at time t and their initial touch separation at time 0.",
-        variables: [
-          { symbol: "\\mathbf{p}_1, \\mathbf{p}_2", meaning: "2D screen touch point coordinate vectors" },
-        ],
-      },
-      {
-        title: "Gesture-Driven Angular Orientation",
-        latex: "\\Delta \\theta = \\operatorname{atan2}\\left(y_2^{(t)} - y_1^{(t)}, \\, x_2^{(t)} - x_1^{(t)}\\right) - \\operatorname{atan2}\\left(y_2^{(0)} - y_1^{(0)}, \\, x_2^{(0)} - x_1^{(0)}\\right)",
-        explanation:
-          "Calculates the differential rotation angle delta theta applied around the vertical Y-axis from two-finger touch vectors, providing natural rotational placement on flat floor surfaces in WebXR.",
-      },
-      {
-        title: "Cumulative Cart Valuation Formulation",
-        latex: "\\text{Total} = \\sum_{i=1}^{n} P_i \\cdot Q_i",
-        explanation:
-          "Calculates total checkout order value by multiplying item price Pi by selected quantity Qi across all n active cart items.",
-      },
-      {
-        title: "JWT Security Session Horizon",
-        latex: "t_{\\text{expire}} = t_{\\text{issued}} + 3600 \\text{ seconds (1 hour)}",
-        explanation:
-          "Enforces standard 1-hour session token validity for customer authentication tokens generated by the Express backend.",
-      },
-    ],
-    modules: [
-      {
-        title: "3D Product Catalog & Taxonomy Engine",
-        description:
-          "Showcases 6 interactive furniture products (chairs, tables, desk lamps) with realistic PBR textures, price, descriptions, and dimensional specs.",
-        inputs: ["Product metadata records", "PBR 3D asset paths"],
-        outputs: ["Responsive product grid", "Product detail pages", "Filterable category taxonomy"],
-      },
-      {
-        title: "Single-Object Model-Viewer Subsystem",
-        description:
-          "Integrates Google @google/model-viewer to render 3D assets with orbit controls, interactive hotspot annotations, QR code desktop-to-mobile handover, and Quick Look/Scene Viewer AR.",
-        inputs: ["GLB / USDZ file streams", "Hotspot annotation data"],
-        outputs: ["360° interactive 3D canvas", "Direct AR launch triggers"],
-      },
-      {
-        title: "Multi-Object Three.js AR Spatial Scene Subsystem",
-        description:
-          "Custom Three.js WebXR application (MultiARMobileViewer) allowing shoppers to select multiple items from their wishlist and arrange them simultaneously in their room.",
-        inputs: ["Wishlist item identifiers", "WebXR plane hit-test matrices"],
-        outputs: ["Multi-model AR scene", "Real-time touch transformation controls"],
-      },
-      {
-        title: "Real-Time 3D Spatial Collision Detection Engine",
-        description:
-          "Evaluates pairwise Euclidean distances across placed 3D meshes, displaying collision bounding indicators when distance d falls below 0.5 units.",
-        inputs: ["3D object world coordinates"],
-        outputs: ["Distance metrics", "Visual proximity warning banners"],
-      },
-      {
-        title: "Persistent Cart & Wishlist Session State Engine",
-        description:
-          "React Context API implementation (CartContext) handling item addition, quantity modification, subtotal calculation, and multi-model wishlist staging.",
-        inputs: ["User cart actions", "Product metadata"],
-        outputs: ["Active cart state", "Wishlist models ready for multi-AR inspection"],
-      },
-      {
-        title: "Express 5 REST API & JWT Authentication Gateway",
-        description:
-          "Node.js HTTPS server providing 6 API route groups: /api/register, /api/login, /api/products, and /api/orders with bcryptjs password salt-hashing.",
-        inputs: ["Customer credentials", "Order payloads", "JWT bearer tokens"],
-        outputs: ["Authenticated user sessions", "Order confirmation records", "Order history list"],
-      },
-    ],
-    techStack: [
-      "React 17",
-      "React Router DOM v6",
-      "@google/model-viewer",
-      "Three.js",
-      "WebXR Device API",
-      "WebGL",
-      "Node.js & Express 5",
-      "JSON Web Tokens (JWT)",
-      "bcryptjs",
-      "HTML5 / CSS3",
-      "GLTF / GLB / USDZ 3D Assets",
-    ],
-    contribution:
-      "Architected and implemented the Webstore AR/VR application at SCOPE, VIT Vellore. Built the React 17 frontend with dual AR inspection pipelines (Google @google/model-viewer and custom Three.js WebXR multi-model placement); formulated and coded the 3D Euclidean collision distance warning engine; designed the multi-touch pinch-to-scale and gesture rotation math; developed the Express 5 HTTPS backend with JWT authentication; and optimized 3D GLB/USDZ asset loading for browser performance.",
-    implementation:
-      "Developed using React 17 for UI composition across 26 JavaScript files and 19 CSS stylesheets (2,579 JS lines, 2,467 CSS lines). Configured Google @google/model-viewer for single-item AR with automated fallback to iOS Quick Look (USDZ) or Android Scene Viewer. Created a Three.js multi-object WebXR canvas handling plane hit-testing, ambient lighting, and raycaster-based object selection. Structured the backend in Express 5 with modular REST routes and JWT authentication.",
-    results: [
-      { metric: "6 Products", label: "Interactive 3D Furniture Catalog", context: "GLTF/GLB & USDZ formats" },
-      { metric: "Dual AR", label: "Visualization Engines", context: "Google model-viewer & Three.js WebXR" },
-      { metric: "d < 0.5 Units", label: "Collision Proximity Threshold", context: "Real-time 3D Euclidean distance" },
-      { metric: "332 KB", label: "Production Gzip JS Bundle", context: "Zero native app download required" },
-      { metric: "12 Routes", label: "Client Navigation Paths", context: "Catalog, details, 3D viewers, cart, checkout" },
-      { metric: "6 Endpoints", label: "Backend API Groups", context: "Authentication, catalog, and orders" },
-    ],
-    challenges:
-      "Accommodating divergent AR runtimes across Android (WebXR/Scene Viewer with GLTF) and iOS (ARKit Quick Look with USDZ) without forcing users to install third-party apps. Solved by implementing an adaptive model-routing layer that inspects the browser user-agent and dynamically serves either @google/model-viewer with Scene Viewer intent or an anchor tag linking directly to the USDZ asset for native iOS Quick Look rendering.",
-    visual: (
-      <div className="visual-bg-ar">
-        <div className="ar-mockup" aria-hidden="true">
-          <div className="ar-top">
-            <span>WEBXR 3D STORE</span>
-            <small>AR READY</small>
-          </div>
-          <div className="ar-canvas-sim">
-            <div className="cube-3d">
-              <span className="face front">3D</span>
-              <span className="face back">AR</span>
-              <span className="face right">VR</span>
-              <span className="face left">WEB</span>
-              <span className="face top">SCALE</span>
-              <span className="face bottom">PBR</span>
-            </div>
-          </div>
-          <div className="ar-bottom">
-            <span>TRUE-TO-SCALE AR PREVIEW</span>
-            <strong>THREE.JS + WEBXR</strong>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: "studymate",
-    number: "10",
-    title: "Studymate",
-    subtitle: "AI-Powered Academic Study Planner with OCR Syllabus Parsing, ML Difficulty Scoring & Exam-Aware Scheduling",
-    category: "sde",
-    badge: "Full Stack / AI",
-    description:
-      "A full-stack intelligent study planner engineered with React 18/Vite and a 23-endpoint FastAPI backend. Features EasyOCR/Tesseract syllabus digitization, Scikit-learn topic difficulty estimation, exam-horizon workload density scheduling, and a schedule-aware AI study chatbot.",
-    highlights: [
-      "Dual-engine OCR syllabus extraction pipeline utilizing EasyOCR and Tesseract to digitize physical syllabus sheets",
-      "Machine learning topic difficulty classifier trained with Scikit-learn (predicting easy, medium, hard)",
-      "Exam-aware dynamic study scheduling algorithm optimizing daily session capacity based on workload density",
-      "Full-featured React 18 / Vite frontend with React Big Calendar and React DnD for drag-and-drop revision management",
-      "Schedule-aware conversational AI study tutor built on FastAPI with context-grounded academic interrogation",
-      "Modular FastAPI backend with 23 REST API endpoints across 7 route modules and 7,490+ lines of codebase",
-    ],
-    tags: [
-      "React 18 & Vite",
-      "FastAPI & Python",
-      "EasyOCR & Tesseract",
-      "Scikit-learn (ML)",
-      "React Big Calendar",
-      "React DnD",
-      "Chart.js",
-      "JWT Authentication",
-      "Hugging Face AI",
-    ],
-    githubUrl: "https://github.com/srikar123s/Studymate",
-    academicMeta: {
-      type: "Independent Research",
-      courseCode: "Intelligent Educational Planning & Applied NLP",
-      institution: "Vellore Institute of Technology (VIT), Vellore",
-      department: "School of Computer Science and Engineering (SCOPE) · Integrated M.Tech CSE",
-    },
-    overview:
-      "StudyMate is an artificial-intelligence-powered academic study planner and learning management platform engineered to resolve the fragmentation of modern university coursework. College students typically organize their academic schedules using disconnected spreadsheets, mobile reminders, and physical notes that lack intelligence regarding exam timelines, syllabus complexity, or learning progression. Built with a React 18/Vite frontend and a high-performance FastAPI Python backend (7,490+ source lines across 56 files), StudyMate integrates four core educational workflows into a unified experience: (1) automated syllabus digitization via EasyOCR and Tesseract with image contrast enhancement; (2) machine-learning topic difficulty classification (easy, medium, hard) via Scikit-learn; (3) an exam-horizon workload density algorithm that computes daily study session capacity and schedules revision blocks; and (4) an interactive drag-and-drop React Big Calendar alongside a context-grounded AI conversational study companion.",
-    problem:
-      "University students face structural academic challenges that lead to chronic procrastination, suboptimal exam performance, and cognitive overload: (1) Manual Syllabus Typing Overhead — students waste significant time manually typing dozens of chapter topics and sub-units from physical handouts into digital tools; (2) Static, Uncalibrated Planning — generic calendar tools allocate uniform 1-hour blocks without recognizing that an advanced quantum mechanics topic requires 3× the study quantum of an introductory definition; and (3) Clustered Exam Congestion — when multiple finals occur in the same week, students fail to compute workload density, leading to last-minute cramming without structured revision intervals.",
-    literatureGaps: [
-      "G1. Manual Syllabus Digitization Overhead: Students waste substantial time manually typing chapter topics and units from printed physical handouts into digital planners.",
-      "G2. Static, Uniform Schedule Allocation: Standard calendar apps allocate fixed study durations without adjusting for subject difficulty or remaining exam horizons.",
-      "G3. Lack of Workload Density Awareness: Traditional study tools fail to calculate required daily study sessions dynamically when multiple exams cluster together.",
-      "G4. Disconnected Academic Assistance: Chatbots operate in isolation without knowledge of a student's impending deadlines, topic difficulties, or completion milestones.",
-      "G5. Absence of Interactive Re-Scheduling: Rigid schedules break down when students miss sessions, lacking intuitive drag-and-drop calendar rebalancing.",
-    ],
-    solution:
-      "Engineered an integrated educational operating system uniting computer vision, machine learning, and interactive web scheduling. The client features a responsive React 18 single-page application built on Vite with React Big Calendar and React DnD for dynamic drag-and-drop timetable modification. The Python backend is built with FastAPI, exposing 23 REST endpoints across 7 route modules (/auth, /subjects, /topics, /schedule, /chat, /ml, /profile). The system ingests syllabus photos via EasyOCR and Tesseract, predicts topic difficulty using a Scikit-learn classifier, and calculates scheduling horizon (H) and workload density (rho) to dynamically allocate daily capacity (C in {1, 2, 3}). An integrated chatbot references the student's active schedule and topic completion records to provide personalized revision advice.",
-    architecture: {
-      summary:
-        "Syllabus Image / Text Upload → Dual OCR Engine (EasyOCR + Tesseract) → Scikit-learn Topic Difficulty Classifier → Exam-Horizon Dynamic Scheduling Engine → React Big Calendar & React DnD UI → Context-Aware FastAPI Chatbot",
-      steps: [
-        {
-          name: "Syllabus Image Ingestion & OCR",
-          detail: "Accepts mobile photographs or textbook scans, applies grayscale contrast normalization, and extracts topic tokens via EasyOCR with Tesseract fallback.",
-        },
-        {
-          name: "Text Segmentation & Topic Parsing",
-          detail: "Normalizes numbering, separates bullet points, eliminates duplicate entries, and structures clean topic records in topic_extractor.py.",
-        },
-        {
-          name: "ML Difficulty Estimation Engine",
-          detail: "Scikit-learn model predicts topic difficulty classification (easy = 1 session, medium = 2 sessions, hard = 3 sessions).",
-        },
-        {
-          name: "Workload Density & Capacity Allocation",
-          detail: "Calculates scheduling horizon H = D_max - D_today + 1 and workload density rho to dynamically determine daily study capacity C in {1, 2, 3}.",
-        },
-        {
-          name: "Exam-Aware Schedule Generation",
-          detail: "Allocates study blocks prioritizing nearest exam dates, distributing sessions across weekdays and preserving revision days before finals.",
-        },
-        {
-          name: "Interactive Drag-and-Drop Calendar",
-          detail: "React Big Calendar with React DnD empowers students to drag, reorder, mark complete, or reschedule study blocks in real time.",
-        },
-        {
-          name: "Schedule-Aware Conversational AI Tutor",
-          detail: "FastAPI chat route queries active schedule, pending topics, and exam deadlines to answer academic queries with grounded situational context.",
-        },
-      ],
-    },
-    formulas: [
-      {
-        title: "Topic Effort Quantification Model",
-        latex: "E(t) = \\begin{cases} 1, & \\text{if } \\text{Difficulty}(t) = \\text{Easy} \\\\ 2, & \\text{if } \\text{Difficulty}(t) = \\text{Medium} \\\\ 3, & \\text{if } \\text{Difficulty}(t) = \\text{Hard} \\end{cases}",
-        explanation:
-          "Quantifies the study effort required for topic t into discrete session counts E(t) based on machine learning difficulty classification.",
-        variables: [
-          { symbol: "E(t)", meaning: "Number of required study sessions for topic t" },
-          { symbol: "\\text{Difficulty}(t)", meaning: "ML-predicted topic difficulty (easy, medium, hard)" },
-        ],
-      },
-      {
-        title: "Scheduling Horizon Window",
-        latex: "H = D_{\\max} - D_{\\text{today}} + 1",
-        explanation:
-          "Defines the total scheduling window H in days, spanning from the current date D_today to the latest examination date D_max across enrolled subjects.",
-        variables: [
-          { symbol: "H", meaning: "Available study horizon in days" },
-          { symbol: "D_{\\max}", meaning: "Latest exam date among all registered subjects" },
-          { symbol: "D_{\\text{today}}", meaning: "Current date of schedule generation" },
-        ],
-      },
-      {
-        title: "Workload Density & Daily Capacity Allocation",
-        latex: "\\rho = \\frac{\\sum_{t=1}^{n} E(t)}{H}, \\quad C = \\begin{cases} 1, & \\rho \\le 1.2 \\\\ 2, & 1.2 < \\rho \\le 2.2 \\\\ 3, & \\rho > 2.2 \\end{cases}",
-        explanation:
-          "Formulates workload density rho as total required session effort divided by available days H, dynamically allocating daily study capacity C in {1, 2, 3} sessions per day.",
-        variables: [
-          { symbol: "\\rho", meaning: "Workload density ratio (sessions required per day)" },
-          { symbol: "C", meaning: "Daily session capacity constraint (sessions/day)" },
-          { symbol: "n", meaning: "Total count of incomplete topics" },
-        ],
-      },
-      {
-        title: "Topic Mastery Completion Condition",
-        latex: "\\text{Completed}(t) = \\begin{cases} 1, & S_c(t) \\ge E(t) \\\\ 0, & S_c(t) < E(t) \\end{cases}",
-        explanation:
-          "Evaluates topic completion status where Sc(t) is the count of completed valid study blocks, strictly excluding general revision and exam sessions.",
-        variables: [
-          { symbol: "S_c(t)", meaning: "Count of completed study sessions for topic t" },
-          { symbol: "E(t)", meaning: "Required effort threshold for topic t" },
-        ],
-      },
-      {
-        title: "Image Contrast Preprocessing for OCR",
-        latex: "I_{\\text{norm}}(x, y) = \\text{Clip}\\left(\\alpha \\cdot \\text{Grayscale}(I(x, y)) + \\beta, \\, 0, \\, 255\\right)",
-        explanation:
-          "Applies linear contrast scaling and brightness adjustment to mobile camera photographs before token extraction in EasyOCR and Tesseract.",
-      },
-    ],
-    modules: [
-      {
-        title: "Dual-Engine OCR Syllabus Extraction Pipeline",
-        description:
-          "Ingests syllabus image files, normalizes contrast, and runs EasyOCR with Tesseract fallback to extract topic headings and unit outlines.",
-        inputs: ["Syllabus image photograph (PNG/JPEG)"],
-        outputs: ["Extracted raw text", "Cleaned topic candidate list"],
-      },
-      {
-        title: "Scikit-Learn Topic Difficulty Classifier",
-        description:
-          "A machine learning model trained with Scikit-learn that classifies topic complexity into easy, medium, or hard based on linguistic tokens and prerequisites.",
-        inputs: ["Topic title and description"],
-        outputs: ["Predicted difficulty category (easy, medium, hard)"],
-      },
-      {
-        title: "Exam-Aware Dynamic Scheduling Engine",
-        description:
-          "Computes scheduling horizon H, workload density rho, and daily capacity C to automatically distribute study blocks across the academic calendar.",
-        inputs: ["Subjects", "Topics with difficulty", "Exam dates", "Study preferences"],
-        outputs: ["Structured timetable of dated study sessions"],
-      },
-      {
-        title: "Interactive Drag-and-Drop Calendar Subsystem",
-        description:
-          "React Big Calendar interface integrated with React DnD, allowing students to drag sessions, change dates, mark completions, or edit topics.",
-        inputs: ["User mouse drag events", "Calendar view toggles"],
-        outputs: ["Updated study session dates", "Real-time calendar updates"],
-      },
-      {
-        title: "Academic Analytics & Streak Dashboard",
-        description:
-          "Visualizes topic completion rates, study streak counts, upcoming exam countdowns, and subject-wise effort allocation using Chart.js.",
-        inputs: ["Session completion records", "Subject metadata"],
-        outputs: ["Completion progress bars", "Streak counters", "Analytics graphs"],
-      },
-      {
-        title: "Schedule-Aware Conversational AI Study Tutor",
-        description:
-          "FastAPI chat endpoint connecting Hugging Face / LLM inference with the user's active schedule, topics, and deadlines to deliver grounded study coaching.",
-        inputs: ["Student natural language questions", "User schedule context"],
-        outputs: ["Context-grounded study advice", "Exam preparation tips"],
-      },
-      {
-        title: "FastAPI REST API Gateway & User Profile Management",
-        description:
-          "Modular backend exposing 23 REST endpoints across 7 route modules with Pydantic validation, JWT token authentication, and study preference storage.",
-        inputs: ["HTTP REST requests", "JWT tokens"],
-        outputs: ["Validated JSON responses", "User authentication status"],
-      },
-    ],
-    techStack: [
-      "React 18",
-      "Vite",
-      "React Router DOM",
-      "React Big Calendar",
-      "React DnD",
-      "Chart.js",
-      "Axios",
-      "Python 3.10+",
-      "FastAPI",
-      "Uvicorn",
-      "Pydantic",
-      "EasyOCR",
-      "Tesseract OCR",
-      "Scikit-learn (ML)",
-      "Hugging Face Inference API",
-      "JWT Authentication",
-    ],
-    contribution:
-      "Engineered the full-stack architecture of StudyMate at SCOPE, VIT Vellore. Developed the React 18/Vite frontend with React Big Calendar and React DnD; built the FastAPI backend with 23 REST API endpoints across 7 route modules; designed the dual-engine EasyOCR and Tesseract syllabus parsing pipeline; created the Scikit-learn topic difficulty estimation classifier; formulated the workload-density-driven dynamic scheduling algorithm; and integrated the schedule-aware AI conversational study tutor.",
-    implementation:
-      "Implemented across 56 files totaling 7,492 lines of source code. Programmed the frontend in React 18 leveraging Vite for rapid build times (247 KB gzipped JS bundle), React Big Calendar for timetable visualization, and React DnD for drag-and-drop rescheduling. Structured the FastAPI server with modular route handlers (/auth, /subjects, /topics, /schedule, /chat, /ml, /profile) and Pydantic schemas. Packaged EasyOCR and Tesseract in backend/utils/ocr.py with contrast normalization for robust syllabus parsing.",
-    results: [
-      { metric: "56 Files", label: "Tracked Source Files", context: "7,492 total lines across frontend & backend" },
-      { metric: "23 Endpoints", label: "FastAPI REST Routes", context: "Spanning 7 route modules" },
-      { metric: "Dual OCR", label: "Syllabus Digitization", context: "EasyOCR with Tesseract fallback" },
-      { metric: "3-Tier Capacity", label: "Workload Density Scaling", context: "C in {1, 2, 3} sessions/day" },
-      { metric: "247 KB", label: "Gzip Frontend Bundle", context: "Vite production build" },
-      { metric: "16 JSX Pages", label: "React Frontend UI", context: "Dashboard, calendar, analytics, profile" },
-    ],
-    challenges:
-      "Resolving noisy and distorted mobile syllabus photographs where varied typography, multi-column layouts, and uneven lighting cause conventional OCR to fail. Overcome by developing an image preprocessing pipeline (grayscale conversion, contrast enhancement, and noise filtering) followed by EasyOCR extraction with Tesseract fallback, coupled with regex-based segmentation to normalize topic titles and unit numbers.",
-    visual: (
-      <div className="visual-bg-study">
-        <div className="study-mockup" aria-hidden="true">
-          <div className="study-top">
-            <span><span>📅</span> Studymate Planner</span>
-            <small>AI ESTIMATOR</small>
-          </div>
-          <div className="study-agenda">
-            <div className="study-task">
-              <span>Python: Data Structures</span>
-              <strong>DIFFICULTY: MEDIUM</strong>
-            </div>
-            <div className="study-task">
-              <span>Functions &amp; Exceptions</span>
-              <strong>DIFFICULTY: EASY</strong>
-            </div>
-          </div>
-          <div className="study-bottom">
-            <span>STREAK: 7 DAYS · 33% PROGRESS</span>
-            <strong>DRAG &amp; DROP ACTIVE</strong>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-]
 
+  {
+    ...captionSummary,
+
+    subtitle: "Hybrid English speech recognition and transcript Q&A",
+
+    badge: "Speech recognition prototype",
+
+    description: captionSummary.summary,
+
+    heroNote:
+      "The public source implements local English transcription, optional Groq analysis and retrieval-backed Q&A. The linked walkthrough uses a synthetic recording transcribed with the bundled Whisper model.",
+
+    highlights: [
+      "Uploaded audio and local BiLSTM and Whisper inference",
+
+      "Optional Groq reconciliation and structured transcript analysis",
+
+      "Transcript Q&A with in-memory ChromaDB retrieval and visible source passages",
+
+      "Streamlit workflow and a separate FastAPI transcription endpoint",
+    ],
+
+    overview: captionSummary.summary,
+
+    problem: captionCraft.problem,
+
+    solution:
+      "The Streamlit interface prepares an audio file for two local recognizers and lets the user review and download the final text. Optional cloud analysis adds structured fields and transcript questions.",
+
+    architecture: {
+      summary:
+        "Uploaded recording → local English recognizers → final transcript → structured analysis or retrieval-backed Q&A",
+
+      steps: captionCraft.architecture,
+    },
+
+    techStack: [
+      "Python",
+
+      "Streamlit",
+
+      "FastAPI",
+
+      "PyTorch",
+
+      "TorchAudio",
+
+      "faster-whisper",
+
+      "Groq",
+
+      "LangChain",
+
+      "ChromaDB",
+
+      "Sentence Transformers",
+    ],
+
+    contribution: captionCraft.contribution,
+
+    implementation:
+      "The custom recognizer reads a 128-band Mel representation. The Streamlit app uses Whisper Tiny English alongside it and stores the final text in session state. Analysis and Q&A are separate actions. The retrieval path uses 700-character chunks with 100-character overlap, and exposes each returned passage for review.",
+
+    results: [],
+
+    evaluation: captionCraft.evaluation,
+
+    evidenceLinks: [
+      {
+        path: "/journey#caption-process",
+
+        label: "See the synthetic recording walkthrough",
+      },
+    ],
+
+    challenges: captionCraft.limits,
+
+    visual: (
+      <div className="visual-bg-speech" aria-hidden="true">
+        <div className="hazard-card-mockup">
+          <div className="hazard-title">Caption Craft</div>
+          <small>Audio upload · Transcript · Structured notes</small>
+        </div>
+      </div>
+    ),
+  },
+
+  ...Object.entries(collectionDossiers).map(([id, dossier]) => {
+    const project = getProjectSummary(id)
+
+    return {
+      ...project,
+
+      ...dossier,
+
+      description: project.summary,
+
+      overview: project.summary,
+
+      techStack: project.tags,
+
+      results: [],
+
+      visual: (
+        <ul className="project-card-workflow" aria-hidden="true">
+          {project.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      ),
+    }
+  }),
+]

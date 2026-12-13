@@ -1,0 +1,391 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "result": {
+    "errors": [],
+    "sizes": {
+      "desktop": {
+        "w": 1440,
+        "h": 900,
+        "layout": "camera",
+        "overflows": []
+      },
+      "tablet": {
+        "w": 768,
+        "h": 1024,
+        "layout": "stills",
+        "overflows": [],
+        "touchPanel": 1,
+        "orientation": {
+          "viewport": 1024,
+          "document": 1024,
+          "body": 1024
+        }
+      },
+      "mobile": {
+        "w": 390,
+        "h": 844,
+        "layout": "stills",
+        "overflows": [],
+        "touchPanel": 1,
+        "orientation": {
+          "viewport": 844,
+          "document": 844,
+          "body": 844
+        }
+      }
+    },
+    "cuts": {
+      "page": {
+        "forward": {
+          "shot": null,
+          "pixels": "7812755fd1849d27bbe5266bb78ad364da331772b6185623e977ea5b8763d72e",
+          "y": 1858,
+          "style": "--page-angle: -68.00479201909928deg; --page-shade: 0.21671856797295375; --paper-lift: 0.713067254732683; --paper-shadow: 38.659045799201245%;"
+        },
+        "reverse": {
+          "shot": null,
+          "pixels": "f2744bfcc08a03d1b821273d37481a20930a8c9a2f586c8e95f167d5627f0b73",
+          "y": 1858,
+          "style": "--page-angle: -68.00479201909928deg; --page-shade: 0.21671856797295375; --paper-lift: 0.713067254732683; --paper-shadow: 38.659045799201245%;"
+        },
+        "jump": {
+          "shot": null,
+          "pixels": "f2744bfcc08a03d1b821273d37481a20930a8c9a2f586c8e95f167d5627f0b73",
+          "y": 1858,
+          "style": "--page-angle: -68.00479201909928deg; --page-shade: 0.21671856797295375; --paper-lift: 0.713067254732683; --paper-shadow: 38.659045799201245%;"
+        },
+        "equal": false
+      },
+      "glass": {
+        "forward": {
+          "shot": "threshold",
+          "pixels": "d3868a463dfe55145b47e0033d1d935c7e75b67549e36f450d2093ad8d80f6b0",
+          "y": 18013,
+          "style": "--closing-room: translate(-16.238642562133375%, 5.280071973808709%) scale(1.6222387363363167); --closing-sky: translate(-0.7814493524873789%, -3.8112413712543924%) scale(1.1137049137152644); --closing-window: inset(0% 3.0811709261231335% 0% 28.480632384688516%); --closing-exposure: 0.9637984754962085; --hinge: -47.491212786454874deg; --glint: 52.41805343528075%; --reflection-x: 19.198575381758353%; --grass-x: 0%; --grass-y: 104%; --grass-angle: 0deg;"
+        },
+        "reverse": {
+          "shot": "threshold",
+          "pixels": "d3868a463dfe55145b47e0033d1d935c7e75b67549e36f450d2093ad8d80f6b0",
+          "y": 18013,
+          "style": "--closing-room: translate(-16.238642562133375%, 5.280071973808709%) scale(1.6222387363363167); --closing-sky: translate(-0.7814493524873789%, -3.8112413712543924%) scale(1.1137049137152644); --closing-window: inset(0% 3.0811709261231335% 0% 28.480632384688516%); --closing-exposure: 0.9637984754962085; --hinge: -47.491212786454874deg; --glint: 52.41805343528075%; --reflection-x: 19.198575381758353%; --grass-x: 0%; --grass-y: 104%; --grass-angle: 0deg;"
+        },
+        "jump": {
+          "shot": "threshold",
+          "pixels": "1cac2d23688c1ab16239bd15067f10d871a437f8b4c6b1a148f7b072119c66da",
+          "y": 18013,
+          "style": "--closing-room: translate(-16.238642562133375%, 5.280071973808709%) scale(1.6222387363363167); --closing-sky: translate(-0.7814493524873789%, -3.8112413712543924%) scale(1.1137049137152644); --closing-window: inset(0% 3.0811709261231335% 0% 28.480632384688516%); --closing-exposure: 0.9637984754962085; --hinge: -47.491212786454874deg; --glint: 52.41805343528075%; --reflection-x: 19.198575381758353%; --grass-x: 0%; --grass-y: 104%; --grass-angle: 0deg;"
+        },
+        "equal": false
+      },
+      "valley": {
+        "forward": {
+          "shot": "terrain",
+          "pixels": "ece75d84a69f9f1aa950f52437f3fb5eaba8425bf9d962a7305068890cb2bcbd",
+          "y": 9673,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: -99.16057691775944%; --branch-y: -90.51113663065789%; --branch-depth: 1.0570405757151478; --ridge-scale: 1.096979745653966; --ridge-track: -2.124318238134495%; --field-scale: 1.09;"
+        },
+        "reverse": {
+          "shot": "terrain",
+          "pixels": "f75de74f4e34984321591671ca3953aed1b16c480b1623826b1fab8f995b0e54",
+          "y": 9673,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: -99.16057691775944%; --branch-y: -90.51113663065789%; --branch-depth: 1.0570405757151478; --ridge-scale: 1.096979745653966; --ridge-track: -2.124318238134495%; --field-scale: 1.09;"
+        },
+        "jump": {
+          "shot": "terrain",
+          "pixels": "7ae75b4bb9a3af1262e322290e2e15bc1bf5c7a8c50526b94e8af449bc862ae2",
+          "y": 9673,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: -99.16057691775944%; --branch-y: -90.51113663065789%; --branch-depth: 1.0570405757151478; --ridge-scale: 1.096979745653966; --ridge-track: -2.124318238134495%; --field-scale: 1.09;"
+        },
+        "equal": false
+      },
+      "paper": {
+        "forward": {
+          "shot": "alignment",
+          "pixels": "a8eba583dafd94613d1ca92bfe15cef78bc61c6d8de04442ca85faa4c6f19bcf",
+          "y": 1180,
+          "style": null
+        },
+        "reverse": {
+          "shot": "alignment",
+          "pixels": "a8eba583dafd94613d1ca92bfe15cef78bc61c6d8de04442ca85faa4c6f19bcf",
+          "y": 1180,
+          "style": null
+        },
+        "jump": {
+          "shot": "alignment",
+          "pixels": "a8eba583dafd94613d1ca92bfe15cef78bc61c6d8de04442ca85faa4c6f19bcf",
+          "y": 1180,
+          "style": null
+        },
+        "equal": true
+      },
+      "column": {
+        "forward": {
+          "shot": "column",
+          "pixels": "1636db26f0bc50abd01b9fbb8cf42e2837d0d42150ef759074dc5296ed104a4e",
+          "y": 3158,
+          "style": "--class-scale: 1; --cut-edge: 44.08844627752508%; --corridor-scale: 1.095698296412582; --corridor-x: -1.9209488923774638%; --desk-scale: 1; --jamb-angle: -1.3136786049944267deg; --jamb-light: 0.8501474104625418;"
+        },
+        "reverse": {
+          "shot": "column",
+          "pixels": "1636db26f0bc50abd01b9fbb8cf42e2837d0d42150ef759074dc5296ed104a4e",
+          "y": 3158,
+          "style": "--class-scale: 1; --cut-edge: 44.08844627752508%; --corridor-scale: 1.095698296412582; --corridor-x: -1.9209488923774638%; --desk-scale: 1; --jamb-angle: -1.3136786049944267deg; --jamb-light: 0.8501474104625418;"
+        },
+        "jump": {
+          "shot": "column",
+          "pixels": "1636db26f0bc50abd01b9fbb8cf42e2837d0d42150ef759074dc5296ed104a4e",
+          "y": 3158,
+          "style": "--class-scale: 1; --cut-edge: 44.08844627752508%; --corridor-scale: 1.095698296412582; --corridor-x: -1.9209488923774638%; --desk-scale: 1; --jamb-angle: -1.3136786049944267deg; --jamb-light: 0.8501474104625418;"
+        },
+        "equal": true
+      },
+      "monitor": {
+        "forward": {
+          "shot": "crossing",
+          "pixels": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+          "y": 6470,
+          "style": "--creator-x: -8.976964324413917%; --creator-y: 23.208737033850614%; --creator-scale: 2.2420515776097196; --farm-inset: 7.7617975129482275%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: 44%; --branch-y: -110%; --branch-depth: 1; --ridge-scale: 1; --ridge-track: 0%; --field-scale: 1;"
+        },
+        "reverse": {
+          "shot": "crossing",
+          "pixels": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+          "y": 6470,
+          "style": "--creator-x: -8.976964324413917%; --creator-y: 23.208737033850614%; --creator-scale: 2.2420515776097196; --farm-inset: 7.7617975129482275%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: 44%; --branch-y: -110%; --branch-depth: 1; --ridge-scale: 1; --ridge-track: 0%; --field-scale: 1;"
+        },
+        "jump": {
+          "shot": "crossing",
+          "pixels": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+          "y": 6470,
+          "style": "--creator-x: -8.976964324413917%; --creator-y: 23.208737033850614%; --creator-scale: 2.2420515776097196; --farm-inset: 7.7617975129482275%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: 44%; --branch-y: -110%; --branch-depth: 1; --ridge-scale: 1; --ridge-track: 0%; --field-scale: 1;"
+        },
+        "equal": true
+      },
+      "ridge": {
+        "forward": {
+          "shot": "terrain",
+          "pixels": "a6f127a9d3ca35db11c1785033e448f405e616e0b6f920cc08025dee7b0b51dc",
+          "y": 9571,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: -50.77587881554973%; --branch-y: -32.97575114607923%; --branch-depth: 1.2254368259139143; --ridge-scale: 1.0642030146815014; --ridge-track: -1.4063517501662217%; --field-scale: 1.09;"
+        },
+        "reverse": {
+          "shot": "terrain",
+          "pixels": "c05bb66fa6948b4ec79fd0d11f64d18a4189149fa4e549a8696b52bf321775b7",
+          "y": 9571,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: -50.77587881554973%; --branch-y: -32.97575114607923%; --branch-depth: 1.2254368259139143; --ridge-scale: 1.0642030146815014; --ridge-track: -1.4063517501662217%; --field-scale: 1.09;"
+        },
+        "jump": {
+          "shot": "terrain",
+          "pixels": "c05bb66fa6948b4ec79fd0d11f64d18a4189149fa4e549a8696b52bf321775b7",
+          "y": 9571,
+          "style": "--creator-x: -9.192825112107624%; --creator-y: 23.766816143497756%; --creator-scale: 2.295964125560538; --farm-inset: 10.986547085201792%; --screen-reflection: 0; --screen-glint: 2%; --branch-x: -50.77587881554973%; --branch-y: -32.97575114607923%; --branch-depth: 1.2254368259139143; --ridge-scale: 1.0642030146815014; --ridge-track: -1.4063517501662217%; --field-scale: 1.09;"
+        },
+        "equal": false
+      },
+      "return": {
+        "forward": {
+          "shot": "workspace",
+          "pixels": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+          "y": 15018,
+          "style": "--room-pose: translate(-32.50847457627119%, 15.779661016949154%) scale(2.3728813559322033); --desk-pose: translate(-7.721973094170403%, 17.735426008968613%) scale(1.928609865470852);"
+        },
+        "reverse": {
+          "shot": "workspace",
+          "pixels": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+          "y": 15018,
+          "style": "--room-pose: translate(-32.50847457627119%, 15.779661016949154%) scale(2.3728813559322033); --desk-pose: translate(-7.721973094170403%, 17.735426008968613%) scale(1.928609865470852);"
+        },
+        "jump": {
+          "shot": "workspace",
+          "pixels": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+          "y": 15018,
+          "style": "--room-pose: translate(-32.50847457627119%, 15.779661016949154%) scale(2.3728813559322033); --desk-pose: translate(-7.721973094170403%, 17.735426008968613%) scale(1.928609865470852);"
+        },
+        "equal": true
+      },
+      "door": {
+        "forward": {
+          "shot": "threshold",
+          "pixels": "8c94a094a263fed77d44aa58896e50d8c0951cc3d428341453c0a3dc50548a56",
+          "y": 18096,
+          "style": "--closing-room: translate(-31.2670513193531%, 10.16663066160044%) scale(2.198103254473078); --closing-sky: translate(-28.071910754524797%, -19.900997650748977%) scale(1.5090494022407948); --closing-window: inset(0% 0% 0% 11.57766464915902%); --closing-exposure: 0.9767315392152078; --hinge: -85.27524632207438deg; --glint: 84.57467772091437%; --reflection-x: 34.47297191743433%; --grass-x: 0%; --grass-y: 104%; --grass-angle: 0deg;"
+        },
+        "reverse": {
+          "shot": "threshold",
+          "pixels": "8c94a094a263fed77d44aa58896e50d8c0951cc3d428341453c0a3dc50548a56",
+          "y": 18096,
+          "style": "--closing-room: translate(-31.2670513193531%, 10.16663066160044%) scale(2.198103254473078); --closing-sky: translate(-28.071910754524797%, -19.900997650748977%) scale(1.5090494022407948); --closing-window: inset(0% 0% 0% 11.57766464915902%); --closing-exposure: 0.9767315392152078; --hinge: -85.27524632207438deg; --glint: 84.57467772091437%; --reflection-x: 34.47297191743433%; --grass-x: 0%; --grass-y: 104%; --grass-angle: 0deg;"
+        },
+        "jump": {
+          "shot": "threshold",
+          "pixels": "8c94a094a263fed77d44aa58896e50d8c0951cc3d428341453c0a3dc50548a56",
+          "y": 18096,
+          "style": "--closing-room: translate(-31.2670513193531%, 10.16663066160044%) scale(2.198103254473078); --closing-sky: translate(-28.071910754524797%, -19.900997650748977%) scale(1.5090494022407948); --closing-window: inset(0% 0% 0% 11.57766464915902%); --closing-exposure: 0.9767315392152078; --hinge: -85.27524632207438deg; --glint: 84.57467772091437%; --reflection-x: 34.47297191743433%; --grass-x: 0%; --grass-y: 104%; --grass-angle: 0deg;"
+        },
+        "equal": true
+      }
+    },
+    "preferenceChange": {
+      "mode": "stills",
+      "terrainTop": 75,
+      "reverseTop": 75
+    },
+    "routes": {
+      "firstTab": "Skip to content",
+      "skipTarget": "main-content",
+      "openFocus": "Close viewer",
+      "lastFocus": "Official journal, page 882 ↗",
+      "restored": "View publication record",
+      "cases": [
+        {
+          "id": "agronexus-ai",
+          "canonical": "AgroNexus AI",
+          "legacy": "AgroNexus AI"
+        },
+        {
+          "id": "multi-hazard-prediction-system",
+          "canonical": "Multi-Hazard Prediction System",
+          "legacy": "Multi-Hazard Prediction System"
+        },
+        {
+          "id": "caption-craft",
+          "canonical": "Caption Craft",
+          "legacy": "Caption Craft"
+        },
+        {
+          "id": "crop-connect-v1",
+          "canonical": "Crop Connect (v1)",
+          "legacy": "Crop Connect (v1)"
+        },
+        {
+          "id": "smart-heal",
+          "canonical": "Smart-Heal",
+          "legacy": "Smart-Heal"
+        },
+        {
+          "id": "crop-yield-predictor",
+          "canonical": "Crop-Yield-Predictor",
+          "legacy": "Crop-Yield-Predictor"
+        },
+        {
+          "id": "anonymous-ephemeral-chat",
+          "canonical": "Anonymous Ephemeral Chat",
+          "legacy": "Anonymous Ephemeral Chat"
+        },
+        {
+          "id": "lossless-image-compression",
+          "canonical": "Lossless Image Compression (CAP-RC+++)",
+          "legacy": "Lossless Image Compression (CAP-RC+++)"
+        },
+        {
+          "id": "webstore-ar-vr",
+          "canonical": "Webstore AR/VR",
+          "legacy": "Webstore AR/VR"
+        },
+        {
+          "id": "studymate",
+          "canonical": "Studymate",
+          "legacy": "Studymate"
+        },
+        {
+          "id": "adaptive-layout-engine",
+          "canonical": "Adaptive Layout Engine for Multi-Surface Ads",
+          "legacy": "Adaptive Layout Engine for Multi-Surface Ads"
+        },
+        {
+          "id": "hardware-shop-os",
+          "canonical": "Hardware Shop Operating System",
+          "legacy": "Hardware Shop Operating System"
+        },
+        {
+          "id": "chronowidget",
+          "canonical": "ChronoWidget",
+          "legacy": "ChronoWidget"
+        },
+        {
+          "id": "content-verse",
+          "canonical": "ContentVerse",
+          "legacy": "ContentVerse"
+        },
+        {
+          "id": "crop-connect-html",
+          "canonical": "Crop Connect · HTML Storefront",
+          "legacy": "Crop Connect · HTML Storefront"
+        }
+      ],
+      "empty": true,
+      "back": "Projects",
+      "forward": "AgroNexus AI",
+      "pdfs": {
+        "multi-hazard.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+        },
+        "multi%20hazard.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+        },
+        "Multi-Hazard-Patent-Report.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+        },
+        "Srikar-Yalamarthi-Resume.pdf": {
+          "status": 200,
+          "type": "application/pdf",
+          "header": "%PDF",
+          "sha256": "4aa3fbdca94aeaeb38b9f5b52d9fa9c47a36381feb06addd617244af05f7a185"
+        }
+      }
+    },
+    "narrow": {
+      "/work": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      },
+      "/journey#next": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      },
+      "/projects": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      },
+      "/projects/multi-hazard-prediction-system": {
+        "viewport": 320,
+        "document": 320,
+        "body": 320
+      }
+    },
+    "enlarged": {
+      "viewport": 1366,
+      "document": 1366,
+      "body": 1366
+    },
+    "failed": {
+      "mode": "stills",
+      "contact": 1,
+      "text": "07\nCAREER AND CONTACT\n\nWhat comes\nnext.\n\nI’m interested in roles in AI/ML engineering and software development.\n\nHorizon illustration unavailable.\n\nIllustrative landscape\n\nsrikaryalamarthi210704@gmail.com\n\nDownload résumé (PDF)\nCopy email address\nLinkedIn (may require sign-in)\nGitHub",
+      "excerpt": "/multi-hazard.pdf"
+    },
+    "offline": {
+      "evidence": "Close viewer\n\nPublished Indian patent application\n\nMulti-Hazard Prediction System Using Adaptive Terrain Graph\nPublication\nIN202641065384 A1\nFiled\nMay 24, 2026\nPublished\nJune 5, 2026 · Journal 23/2026\nApplicant\nVellore Institute of Technology\nContribution\nNamed as one of five inventors. The research case study documents my terrain graph and refinement work.\n\nPublication is verified. The current examination and grant status have not been verified.\n\nOpen public-safe excerpt (PDF) ↗\nOfficial journal, page 882 ↗\n\nPreview unavailable. The record and PDF link are still available.",
+      "mailto": "mailto:srikaryalamarthi210704@gmail.com"
+    },
+    "noJS": [
+      "/Srikar-Yalamarthi-Resume.pdf",
+      "mailto:srikaryalamarthi210704@gmail.com"
+    ],
+    "chunkFailure": "This page could not load",
+    "chunkRecovered": true
+  }
+}

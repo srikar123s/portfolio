@@ -1,0 +1,2643 @@
+[
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\cut-column.png",
+    "sha256": "4914a706e1ff4bcdd608d9f13ec090560fed1bcc5a5b9d1ae8aa4bc711685a59",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\cut-door.png",
+    "sha256": "96d3741d95b3322660dc9a4d479422049ae4857d7212ea52661208c1c0e3c01c",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\cut-monitor.png",
+    "sha256": "84ff4e6079180c706f96e353adb1f55051d3bd092b19a4cb7b5ce87ed3d5c8a4",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\cut-paper.png",
+    "sha256": "9db810426fa9d566fced00e313effff790613125d7d1c68bd1eb54589a02a649",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\cut-return.png",
+    "sha256": "cbe61f53ab626f3cf43b7ea4dd9b94e26ffdbd5e6fb64217a6010a4436bfa212",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\cut-ridge.png",
+    "sha256": "99a56202a73da84c5d21b53a12e693b5427b24d892a298d52a2f63ebe65c1630",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-agro-horizon.png",
+    "sha256": "a53382763ace8a1b9c64f4a55961290b5106841a92856cff7e008bf240213cbd",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-agro-method.png",
+    "sha256": "23dca8197b37ab7526f3f29c430ad0489242b76fc3b30d4f95ca5dfd8ff30a78",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-agronexus.png",
+    "sha256": "8e0f49fdbbe489016d388314874ea4ab421f941e9843905fd1cd78b01b006da6",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-akshara.png",
+    "sha256": "5951cb33616088b97e2e85d5b0cae05d289d1dfb4ecd289470179392ddcf3a48",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-caption-craft.png",
+    "sha256": "0a510aa99d86f54d90ad998ccb629e91702810b1a9f6ff0ce99703421826bbec",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-caption-process.png",
+    "sha256": "afeb2c0937ec5e91d98a77a51864e10cd1b253f8fde347007336e980aa75c730",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-education.png",
+    "sha256": "89c68c3341cd06b01741e8e861351ee694dbc12eabaadb5c3ed6a03c3d42aade",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-gallery-door.png",
+    "sha256": "c3c31e7c6f061751a015634ebf58b23ae0f16b493354971aba9034e7f458dfd0",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-happy-valley.png",
+    "sha256": "73e8c187d4fd00997f742e4aa332ffb6e4d866a575b1fd6d6b997f3e97556acb",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-intro.png",
+    "sha256": "f666e647c49a507d5788b9d75ce623f7db78302c7129e122233d62341fbd3d49",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-library.png",
+    "sha256": "402f7aa38c1027d1140feeba7bf964b099242ccaa85bbc0f4a6c959f7ef4a610",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-milestones.png",
+    "sha256": "fcbe744c94ed0e2c6dc9589aa529e4006d4aebfc74b88bbf8d6e0cac3b5eee8e",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-monitor.png",
+    "sha256": "586cbafef7724c7cb4bb12d7fa9a2e3e47aec16d8e150ccbee912a0d47f45cee",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-next.png",
+    "sha256": "deb17967e1dfc19a8383a9961174b2d8f87f2acab3db8adfacf46e32f5354a29",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-origins.png",
+    "sha256": "face28b9f0b437fb76b54d7d8b3f5dd0b86a51cdc083290881dd6b61f607e738",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-projects.png",
+    "sha256": "daec4e3fbfa2832e026d799c04f3d87d58c4443289b443299796f4d9030c5380",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-skills.png",
+    "sha256": "da0b54ae6ff4be37d38cf965e1cfcfc3fed83b6bc6b4ea71118a404afac1fa62",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-terrain-layers.png",
+    "sha256": "22933706f67bf6183761a1c968458c425579925f04dd4046f22337c8c3987868",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-terrain-publication.png",
+    "sha256": "16be683074996116b25ab368d3846be7cbb48425165e55169667122f07207c07",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-terrain.png",
+    "sha256": "d8ba8f8f4d589afa79494faeb89ed804aeaf52815498ddbd7dd2951d5667364f",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-vit-vellore.png",
+    "sha256": "1019ba11740758156591e097a228b0fa6195ef3338f7edfaca85b5ee9f31f279",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-work.png",
+    "sha256": "253f63b766e53f0fbfd783d0d4e869d895b7bba5e74200acf2379b830d9f22ee",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\desktop-workspace-return.png",
+    "sha256": "4322e2337e676ac66cbeff7a317814551c1927a06d1c4d4fa920393ac2a3d23b",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\door-forward.png",
+    "sha256": "3a8d7fb566f1e13c9bc6adfdb3daedd5e286fbd4a6b6400b1a22ed28125cc3d6",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\door-jump.png",
+    "sha256": "171595ad3e5871e7428349686c4993337a7bb78730c278beab618688d123c8cc",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\keyframes\\door-reverse.png",
+    "sha256": "171595ad3e5871e7428349686c4993337a7bb78730c278beab618688d123c8cc",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\motion-grid.jpg",
+    "sha256": "7c9b6eec493a2d2ae14526ad84d52ed4cba4dc53870c5930605400671d970b6a",
+    "size": [
+      1024,
+      972
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\motion.webm",
+    "sha256": "a1f236188ea5a2d408437176ae9d110255011913535625628562982ffe03669e",
+    "decoded": 389
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\multi-hazard.png",
+    "sha256": "c0ee587ea26d0f35104b30e3dc1297ebd393d96c53cc5de44d9446dc721c1c25",
+    "size": [
+      863,
+      1221
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-agronexus.jpg",
+    "sha256": "1c4b50774c1d6f2a65b7bb960bb9bfbd52595ab647a65432df7310524266f2d7",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-caption-craft.jpg",
+    "sha256": "e835afbcf86e22ddb2d865ae23fe81a5fc08b4a81606f3eda3c403b2c486dcbb",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-education.jpg",
+    "sha256": "ecbb9ead6b7bf162378182edc9584db18fa13a49673fac160da9ef576fa1b2a4",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-intro.jpg",
+    "sha256": "c1974366963e7a10af13e6914bd0a263fe7b68058f480276afcaf8d3e43741d8",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-milestones.jpg",
+    "sha256": "84d4c903acf51a0d0320117b7b7d6865db47b6d9e255c7d1b04b1bae94009052",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-next.jpg",
+    "sha256": "0be44d4918cfec50f0f3fd2a62445b84a59d33f9957901d67c9a7223ae077520",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-origins.jpg",
+    "sha256": "39911a42ff8392d949f251609ef71c9c7e23850a60ed749b3fb4dbeb925c7857",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-skills.jpg",
+    "sha256": "1e52a52207eae59f1a3414ff193f16f1c1178d4b141b276ed060531cbeca844e",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-terrain.jpg",
+    "sha256": "23df821a071285c8cba2cd75119a99d9604ab991517fb5e63501166434d2b400",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1366-work.jpg",
+    "sha256": "d8db0e945cacc6bd856cb114bf274d93976d0488dcd6aef6ba685350211e5576",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-agronexus.jpg",
+    "sha256": "7cc6cef601f6e7397c5e918879f8efd9bdb9cfe5627efc115e16b02e77179a0d",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-caption-craft.jpg",
+    "sha256": "4138e9c6baf5831c9045c1f7502f02b7924d225e208b1b9a57b0d252b7465a47",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-education.jpg",
+    "sha256": "5bbc9315ccfcf25a9f906917d3a442f6ec4e9a2f2a77299b8393139319a2a6b9",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-intro.jpg",
+    "sha256": "b4e17e2b71c0b03b7b6bf82f8b57b797243924a691dd06ac2871e1b849b09aa6",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-milestones.jpg",
+    "sha256": "e90a81b0b33eca65420d829d627604d01ec1dfc363fa9d4d91cc02dedd011197",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-next.jpg",
+    "sha256": "b280caa52b3d21ba3448200fe17dc1121d85f83708b12fa69a9382d10e414021",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-origins.jpg",
+    "sha256": "f1dd95cbbf2462d996bc854afbf766879340bc9c469b217a712cb35162a41293",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-skills.jpg",
+    "sha256": "d09c60af2b410254f0e5d59d2e960d2b291df3ca875390c1e9dfc5bdcdde29f8",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-terrain.jpg",
+    "sha256": "1582009eb7de044c7c2d688a208ec0bc23fc22cb2cb6fe761f15a9795a8f0938",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1440-work.jpg",
+    "sha256": "e7b5c61f60e73e39598b735c6e50c90c0972a2c8becf486f140211b46daeca08",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-agronexus.jpg",
+    "sha256": "11fe7bf7dff9988f0ccc00a3cefddb9d2f5122875122197e1df3a742b9fe46fe",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-caption-craft.jpg",
+    "sha256": "7cd5006aa3a887ef165f017bedae429aaf339c2bac9b104d66ebc1ad7198b4f6",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-education.jpg",
+    "sha256": "dd4268023fedf8bedb39f5132a6170c92b3706fb84f242c0de70d0ef404c165b",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-intro.jpg",
+    "sha256": "9a2141e00574431e4b2dd76ee802de5c6e5a90b92a989eb197526b2a1584dad8",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-milestones.jpg",
+    "sha256": "e91a94ca9bb7b8195d230ba94664f64516dad6acc58d1341bf7c884cf4b0b1b9",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-next.jpg",
+    "sha256": "cce553557b72154ca395830eb9a9f8043a713f25ffeb3d0c5203b134ae15faa7",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-origins.jpg",
+    "sha256": "b98d2da6cac15624a207419e272cb31733a2fc0fb4824b85ba56c59be1e81d6f",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-skills.jpg",
+    "sha256": "2ff9ccb37966deb39da37c1e2adf81ed14b31ec63cacc5c0c7952b9750ec5810",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-terrain.jpg",
+    "sha256": "8f8ac7bacea34954f7b22ca451e9b879392e7e69dcef336721410c90b78ad436",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\1920-work.jpg",
+    "sha256": "da869d0e8ccb41644f328a7d07d5d011a655238dd3c0889d57f55fa9a2f08912",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-agronexus.jpg",
+    "sha256": "4d01cb7015e5b842791371ee05e234af0708e324e38dc1700fbc5e2294fa96fd",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-caption-craft.jpg",
+    "sha256": "c0d13ced03120106e381e2c37a22ef85a70a42e8c59684d76f11739148237d58",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-education.jpg",
+    "sha256": "8357b1cdc21578f8f1d3ee22605bf2f074fbd7996b78ce61b296ae0e8b036aae",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-intro.jpg",
+    "sha256": "d70967aef07a24d38963655c5eb0477f3b42423bce0c887fc4c77a7e70e64520",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-milestones.jpg",
+    "sha256": "f929d31bf86c864dd313ef304b264ba4bbbac81301aa711f766f55c78c4eb2f4",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-next.jpg",
+    "sha256": "8f19b8b92d2122a8a8f020c99e33325239ece15dca01a471c57dfdc20c8a51a2",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-origins.jpg",
+    "sha256": "b244fa5a6b5d0d114e99c790d78437242d9d9ae09d476af519cac5d88448ef60",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-skills.jpg",
+    "sha256": "cccce4b67e1dcfcc270f2d7421506135f24342627d2fe49172e5f10506bcb506",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-terrain.jpg",
+    "sha256": "a087afe1a8b3abbac801078e50ae8092a5240bf59a2e74febe8baa720e011e70",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\320-work.jpg",
+    "sha256": "9243a54f307af777385dc7a847ddb6a00e340743822192926f43e4775d083fae",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-agronexus.jpg",
+    "sha256": "5398cbbf9a80a4eb6988622b5619156389d64497a947c3981cae2c9d94d854cc",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-caption-craft.jpg",
+    "sha256": "20c6b5c1889585f4d5941adb63040bd2c641d51a755f358b7e3f088b84c783c6",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-education.jpg",
+    "sha256": "9cc74d5e584f51cb2ca37928c464bc693add7b20700244c1e1a0439802f1d146",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-intro.jpg",
+    "sha256": "fc405174a0fb2fbf5d23213d6f7ce5ea526e6aff8bc6d658a871f22f67959641",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-milestones.jpg",
+    "sha256": "9b118337778319350e15a5315763e217d50955b73f6781c9c3a72527d0866475",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-next.jpg",
+    "sha256": "097c761168da96a573d08b61fb1e789c808e136d5d1a07805ef5dcea4da0975c",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-origins.jpg",
+    "sha256": "7e973411c2ddcebe53821e589daad9bdd11ad6c494b4966ef7e138e53455d268",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-skills.jpg",
+    "sha256": "4764ce572652f3520cd74054f10acbb54cbf22dd4a5ad4bde88d1839444b648e",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-terrain.jpg",
+    "sha256": "79dd2ef15bdfc326b0ac4de04930d950884c551492e18a1b6281588aa8b9ebdb",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\360-work.jpg",
+    "sha256": "05b15eda2e42f93307fd193bb00822de6b604a9a8b3b81af441aec8da77aa92a",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-agronexus.jpg",
+    "sha256": "1edfebba7a92bb14f2f90cc51e3b72c465936e2b01ad61c9dca9172f460d8e60",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-caption-craft.jpg",
+    "sha256": "3b9407bea54736d2190a193e4194a4d3a7ffdbdc6d6c7a105337e08c240b2f58",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-education.jpg",
+    "sha256": "d9e0905277c6baf2b0e869cfe3fd2697dd3be26d41a90980975ba16ef37892ed",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-intro.jpg",
+    "sha256": "0b868d08e33f38de51b42312284939210bbbb0b7a5cde1fd64b30f4631f91300",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-milestones.jpg",
+    "sha256": "109315bea901eda3d1106ff48e5db7c0e8cd813c98a9741a8aeae2556ea1c20e",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-next.jpg",
+    "sha256": "ea80d36449e31387aa04c2d0da250fc284a657edadc7103b34c8a546007d94ea",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-origins.jpg",
+    "sha256": "a4425ecedbb44d8adb024b88b6e2c1ae2da907397cf14b80d1aee57030280e19",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-skills.jpg",
+    "sha256": "68dbf4677a8d0850b04979097211d1274dfacb0da745740d6f457631782a3292",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-terrain.jpg",
+    "sha256": "40c7497c3d9cd21d81dc9dc46295cff94ac95a8e4740349fd367cda62193b31f",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\390-work.jpg",
+    "sha256": "f3c46481c31ded89429d2688daf9d304bdb28fb8f27e1bdd676c77f629a0b9f4",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-agronexus.jpg",
+    "sha256": "0e8b1359a51210b4c7c7966fe80a33b6a09038fbbc840bc8e19ea64e4e0ae05d",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-caption-craft.jpg",
+    "sha256": "2b1ccf2ab8d7e181e181c3bed8b03e507341653f75b485ce2ba56a0851ac56ed",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-education.jpg",
+    "sha256": "e51607362410bd7dfbfd5a1f300412b8b67933462e466d1f0a25dacb31020c78",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-intro.jpg",
+    "sha256": "3c6f31b3a19aead3a1458aab46f3dda6a1ab15c3c856f5f846b1b7a741107230",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-milestones.jpg",
+    "sha256": "3258be46a3388d7e9b0ba1f91e10b8c7e2e2998464a5e91caa18240c57753a7d",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-next.jpg",
+    "sha256": "8cb6442c815036d133847453dbb2a53083460258c11b13fbfadaa1494160c403",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-origins.jpg",
+    "sha256": "92c166fde0ee7e4bc76965c904aed1d5024adea2f37975c1728dd7faf7a7ff60",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-skills.jpg",
+    "sha256": "694be807ee39101878da50908edd8e280a477d3f6a55476d4b1323327e18b394",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-terrain.jpg",
+    "sha256": "089550592b5c3a1436eb2bfbd3676a860344ccfe28d16798a1d3263be5892b9e",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\430-work.jpg",
+    "sha256": "aeb5148ff8e322ac7a2a4cfc7dfac47a4165e3534a6a605ae69496b6b6c2d657",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-agronexus.jpg",
+    "sha256": "da5c7f0486009e9b39c914e419a478e10555ee6a6bda0b6a993550fc62ce53c8",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-caption-craft.jpg",
+    "sha256": "c7117aa84a6cafe32e5a7f1c8d16111c8c21fb91414c1578c2281c665edfb4aa",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-education.jpg",
+    "sha256": "057f8ef2fef83bde50ea5a50177d89c9fbb455185af1c22331a1a891ee77ae71",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-intro.jpg",
+    "sha256": "86e4a35f80393a4d18776630ebbc7ea362e1894bdf8a95cfb79e8ac77d348b2c",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-milestones.jpg",
+    "sha256": "050221b79413004b74741ffda3606b1c98c3f94172f2f4fee287f54fe8e4df01",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-next.jpg",
+    "sha256": "3b0bb961d53c99c06fd2c1b93e2db812d3c7c1726e40b9b92aaff4286b818853",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-origins.jpg",
+    "sha256": "cebf8114e1ed29a0c2c3cf5f03afbd9d828db91cf70f73f378e1840091947c4b",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-skills.jpg",
+    "sha256": "159ee574f2e1caa7357d3c62e3145ee2c5deb64da7126650275ebd6915d4dd4a",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-terrain.jpg",
+    "sha256": "c19c6fb0dff56aa0f09167935e8fa5ee1f16bc5e356becd6bc1e486c6f0e5467",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive\\768-work.jpg",
+    "sha256": "17824a6f38acf3581527f0e489b2da498827f07ad13d7abcf98d15c75d6efbcc",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\responsive-grid.jpg",
+    "sha256": "b082e6da487c44cd633ccf670bfe1ef5edc6be2a93a887a6d3d271e9e28a6959",
+    "size": [
+      1440,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-11\\evidence\\Srikar-Yalamarthi-Resume.png",
+    "sha256": "9c8374e3eae7ab46ed925424c7cf3cbfab62cf4c843f74efbbced5527a4e58e6",
+    "size": [
+      864,
+      1221
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\after-motion.jpg",
+    "sha256": "21a794c8d42fe14110066d341f6e94c4c4161ce812ed036a65bf90db8d56997f",
+    "size": [
+      1422,
+      1336
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\agro-horizon-0.68.jpg",
+    "sha256": "31aa2bd7fe43611bf749743a6329e945d88c9fc527f79ee778bfab39edfc3530",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\agro-horizon-0.75.jpg",
+    "sha256": "a692008c2aa31fc7327b933eaf3649ce13d0b5eaa5b18ab6158788bf9cec828f",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\agro-horizon-0.86.jpg",
+    "sha256": "3f599922a1bc86e33a22e05496e02880fb1bf7463719e383e7959f941d5d1758",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\agro-horizon.jpg",
+    "sha256": "f2096c1fbfc5fd1d6ec8d153137533ae67a57c11229679bd847d2d4ee0b07516",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\akshara.jpg",
+    "sha256": "e7badf9ee1067d889a1fb571721984718c6c5baa99e9a723cf283d0c442a8ac4",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\caption-process.jpg",
+    "sha256": "8d13594b449b0b81ce56773aa0f19b3ddd20132ab0d88a5e51077da7274280a0",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\education.jpg",
+    "sha256": "b3893eaf72c42efdfbe88de8b2e450b1af7ab4dff1e8d38d3300f72db1536ae0",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\gallery-door-0.18.jpg",
+    "sha256": "c322e3570c60899b86e5fcdc3e8067fa3d9eae8307122a5282eb9062ed8c9a78",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\gallery-door-0.55.jpg",
+    "sha256": "6bfe4dfc44cd9b76915e13cde2b66c9b28627f3add5eb78b08dbc113cce63289",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\gallery-door.jpg",
+    "sha256": "333332644ca34b122dd1d09e39e968b1fd6b8899954b4c7938b054dc34b251dd",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\happy-valley-0.63.jpg",
+    "sha256": "444274cb2005806ea723e2db7c99f194cccb883c2eb79bb7d152b0519945ab50",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\happy-valley.jpg",
+    "sha256": "a6968d3449992d602e5ad41b69bc6a635764a466e0856d486ba328d392382649",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\intro-0.84.jpg",
+    "sha256": "466346a8b7d50ce9e14947931a56f8dc53fe04e63ac73f34d572291d2fc59c7a",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\intro.jpg",
+    "sha256": "e68e029fe5b914d6dc43e0b6c657946e013613d451c7714aeb9de816af96344e",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\library.jpg",
+    "sha256": "50eefbeedf3ed27b09e19863058bcd09e447136968f976c45dab9f05e6784864",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\milestones.jpg",
+    "sha256": "4a2b52a82b48da35fe0f7c998273fc35c4e4611a64c4405e57e6654705ca391a",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\monitor-0.78.jpg",
+    "sha256": "93c1389a1e53effacd49825f93cd52446ec20ccf2ab9b9c63e60a40e73c2cf99",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\monitor.jpg",
+    "sha256": "9955cae6c3fe6e9cc1178e5c23408150d6ccee2a69bd7f2a0bcb0eb372835d8f",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\next.jpg",
+    "sha256": "8b26dc889838dce1f80af5cda5aeabf65b2dd608fa98e3dd94e989dd9673e5e3",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\origins-0.48.jpg",
+    "sha256": "bd4a6c121d9fe9581eeef7e3e229814ceb227c7c299545210a7ebb674a78bb09",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\origins.jpg",
+    "sha256": "3347893dcead8f0acd85db8653b014778069333d5d5b57b58a9ad22898c936d4",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\skills.jpg",
+    "sha256": "e905c3cccef287f5ae227db9e0f44bdce9650ebf96c8ece4f94d1d82f79a8b0b",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\terrain.jpg",
+    "sha256": "ebb78f715de94e1f27cac675cd8259007ab557fdcf3018986e997863612951a4",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\beats\\vit-vellore.jpg",
+    "sha256": "af00d1cb55cb3588d7f466c7005be64eaecf5f4f26be327223ce0c518fc0bced",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\before-motion.jpg",
+    "sha256": "5848438dbb6b8853e308dca9f50b85340d05cd0cbff8f931e880058cf6a0fbc3",
+    "size": [
+      1422,
+      1336
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\comparison.jpg",
+    "sha256": "e0935ae42caa982f14d7a3e84b73967197510243eaef4c9d3830ade36fe6b822",
+    "size": [
+      940,
+      1872
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\enlarged.png",
+    "sha256": "23a310ba5746f37696cffc6fc7ed4b2363f61131f71d11634f88f6fd0edfa268",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\column-forward.png",
+    "sha256": "060c7498f735aa4215347911344c88a90739afaf4e730d8aed06e2b0327be899",
+    "size": [
+      751,
+      477
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\column-jump.png",
+    "sha256": "060c7498f735aa4215347911344c88a90739afaf4e730d8aed06e2b0327be899",
+    "size": [
+      751,
+      477
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\column-reverse.png",
+    "sha256": "060c7498f735aa4215347911344c88a90739afaf4e730d8aed06e2b0327be899",
+    "size": [
+      751,
+      477
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-column.png",
+    "sha256": "9e6d0e2ff5a19c9309348bcc4a80ac3beb4495ca9e562c7ecb8a81d78b240ebc",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-door.png",
+    "sha256": "17cf97dbfdabd6bb7297ce2bf7f0540cadb2e24f25e974543940c9994c549948",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-glass.png",
+    "sha256": "3535f95636efaa26737791b32ef74d6cceb6e2f0760990477da1adf2ef5f9808",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-monitor.png",
+    "sha256": "7423dcebe595515bf77445354731ae35cb2422e3974d9ccf00b29b1326d7d347",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-page.png",
+    "sha256": "c20433a7c711832ad9eab72aae207a9bf88ba2302565803b1ce7f0d6a87d5319",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-paper.png",
+    "sha256": "bf06a3d55b43dc88bb1f935efa6d7f6b01820a550816f443a22db12d5b320668",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-return.png",
+    "sha256": "a09f0911f21038c15b148a7f0a579e60024bb04e4e5bdf1e3fe7e6cdb80f647c",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-ridge.png",
+    "sha256": "ccead037b081c261c6e9b1bb13dd4edeb0babcd8cce1c3207b31f06d7b85c459",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\cut-valley.png",
+    "sha256": "f5e4a7959105fd1a73466be73cdbb4938644fe1a12516954972bf74ac8975019",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-agro-horizon.png",
+    "sha256": "170611245cf259f024e6ec9d06ecc8120d639aea901723d65e345e9c7dc988e3",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-agro-method.png",
+    "sha256": "5161859534a9ffb0f9a14dada1844113087fbf031050a04d39d6518e38ea814a",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-agronexus.png",
+    "sha256": "053e974eb76d93d2075ad6e86e6fa1ab6fdbee0b3be910de6ff00776616816e0",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-akshara.png",
+    "sha256": "99c06be4a40e6c28d2f9f8205192c81931a190743197807460b3213e29b3e1a2",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-caption-craft.png",
+    "sha256": "c449036c406303f861eeb834aaa8d17a7ac5740046c46ece081db747140cd957",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-caption-process.png",
+    "sha256": "cc24e29cd8b736c62568fb2480c1cbcda1ddbd7be1801c311ac27f750ebf8487",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-education.png",
+    "sha256": "432a3bd531437f7558e7bbffd4303d5f4a07037b35d5ab898f7b1edea99d7ad8",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-gallery-door.png",
+    "sha256": "3535f95636efaa26737791b32ef74d6cceb6e2f0760990477da1adf2ef5f9808",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-happy-valley.png",
+    "sha256": "d78392f252c29ffe38cdad202520f1f2dafc7b1e8379af17285fd7788c79f893",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-intro.png",
+    "sha256": "d98e3272f8700600ab0dff3b08febfbe1042e66e7598ce8477331a1e246d5ce4",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-library.png",
+    "sha256": "bcd8a6ed716818e98c6e559ab8cb0c738a0be2e4f186a756e8834690376eb807",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-milestones.png",
+    "sha256": "2806488f2c9f9bd75d0816d34d6c8374883f150c895c48b4acf3bfe6588d540d",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-monitor.png",
+    "sha256": "d989b7e40b2f2f437afd383712b385ea7eb52435fbe06aabe1f55a77f4d3ca74",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-next.png",
+    "sha256": "b33966968b907b81c9593a04e719d0a302d3bed96dd577da4411344c2a671ea9",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-origins.png",
+    "sha256": "828ee7275ded87d803ae2b4b13e0e503dfa1068805383dd23a4b43f5d9814760",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-projects.png",
+    "sha256": "bc4540dce3060033371b75e7dc09a062d86dee9cf656a99ece143ef11f6bd6f2",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-skills.png",
+    "sha256": "1c2b10cd0cf32147bc27af16c5ff5ed05caa1a6667fd28ec377ace5dab92c4f8",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-terrain-layers.png",
+    "sha256": "5a3d448fc8c0635918660987b9f64d00d389d92f7a09981d37f777934c25c78f",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-terrain-publication.png",
+    "sha256": "d9f95b86fd61848a8cf31631f4abe15dc32a6c2443def819a28f01a45b3ca603",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-terrain.png",
+    "sha256": "88e88e194d569155dd9cc1f34050a37f848aac3720a7be1b8316828300221a71",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-vit-vellore.png",
+    "sha256": "be8f9e5bb85d5f378c2de2b246b636e9723a778faf0ea6bbe90ace22d944a5df",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-work.png",
+    "sha256": "a66ee9b77ef76c86e7e9c598b1a2e4afdccd63bfb1a500c10a23a732d91e5917",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\desktop-workspace-return.png",
+    "sha256": "a3e53685a731911f95aced22d0137f787f020c830a19dda4c0a248619b1947f9",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\door-forward.png",
+    "sha256": "8c94a094a263fed77d44aa58896e50d8c0951cc3d428341453c0a3dc50548a56",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\door-jump.png",
+    "sha256": "8c94a094a263fed77d44aa58896e50d8c0951cc3d428341453c0a3dc50548a56",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\door-reverse.png",
+    "sha256": "8c94a094a263fed77d44aa58896e50d8c0951cc3d428341453c0a3dc50548a56",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\edge-ending.png",
+    "sha256": "c928739aae173ea06ac18071c9de2a708d28bce32f053cae6752deb820c70f7a",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\firefox-ending.png",
+    "sha256": "fada2c2aa9a0cf6746c0f3aade9cabd8d39063f1162459d9909aaf26af38fdc2",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\glass-forward.png",
+    "sha256": "34e4a975fe12f34bfe4c537b6e8cfe06acc3db27910d9074694970ba4f2c8d10",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\glass-jump.png",
+    "sha256": "34e4a975fe12f34bfe4c537b6e8cfe06acc3db27910d9074694970ba4f2c8d10",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\glass-reverse.png",
+    "sha256": "34e4a975fe12f34bfe4c537b6e8cfe06acc3db27910d9074694970ba4f2c8d10",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\laptop-stills.png",
+    "sha256": "669b9db94b2d17aacae1ca5419f86f0bd0dcd278c8b9d2a2cb0faa9c9ae34a7b",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-agronexus.png",
+    "sha256": "73b438b76f955c9ccc71ae47960370093aea3146fa378946a12d9206fa9f514a",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-akshara.png",
+    "sha256": "4c83a21326d24b6948f5ae7545541a4084361b792cdf578527cef5ab9c45fa66",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-caption-craft.png",
+    "sha256": "5473aa297f57ce96c70a2c8cb28dc9175e22fea5f6158a7490ac0bb0ac1a4597",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-education.png",
+    "sha256": "766c5523762554ec902a78124e037c4af722a7c2a046c07cb02e0f34a82cc9d5",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-intro.png",
+    "sha256": "e08fd2c3d837286c1b7ee46fd1f8b47b38eb6154e0d825b04b3bdb3d3cffb3b1",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-milestones.png",
+    "sha256": "f5de96ae3029c376be724aca8622bbb62bff23e04d2e0030dbb8af226bb33258",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-next.png",
+    "sha256": "092c2d7f285f7e724a76462b6a2bd49c9642618df9b85b83b18674f0d3862573",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-origins.png",
+    "sha256": "a8d6d60e88906e301dbc06f0e999d960334b5b86975d4dc8e99094ccf5a321dc",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-projects.png",
+    "sha256": "0685864b82e1a351797c78151a630d562c3d22f457d47cda20c1b85e4838504b",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-skills.png",
+    "sha256": "26f49bb2620817b3d6b4008702ec408caab51345c9f365e11a97bddb29b0b04b",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-terrain.png",
+    "sha256": "263f41a6b207056278ec85d48acb4f5ef5755b19f1c6a202b070d65a86ff68a4",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\mobile-work.png",
+    "sha256": "2965092d2240ca1e01b91eb90d56594bdb11410c764bdc2f7aea1eb8da13360f",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\monitor-forward.png",
+    "sha256": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\monitor-jump.png",
+    "sha256": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\monitor-reverse.png",
+    "sha256": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\page-forward.png",
+    "sha256": "a20064737cf164ba5f52b3f30135220938c8112dfb5a9e8b4cd40b37df86dcff",
+    "size": [
+      751,
+      825
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\page-jump.png",
+    "sha256": "5ada0428011443cf15945177b06ead342b6cf14007551cf2277b8b5471d8606e",
+    "size": [
+      751,
+      825
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\page-reverse.png",
+    "sha256": "5ada0428011443cf15945177b06ead342b6cf14007551cf2277b8b5471d8606e",
+    "size": [
+      751,
+      825
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\paper-forward.png",
+    "sha256": "a8eba583dafd94613d1ca92bfe15cef78bc61c6d8de04442ca85faa4c6f19bcf",
+    "size": [
+      751,
+      477
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\paper-jump.png",
+    "sha256": "a8eba583dafd94613d1ca92bfe15cef78bc61c6d8de04442ca85faa4c6f19bcf",
+    "size": [
+      751,
+      477
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\paper-reverse.png",
+    "sha256": "a8eba583dafd94613d1ca92bfe15cef78bc61c6d8de04442ca85faa4c6f19bcf",
+    "size": [
+      751,
+      477
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\return-forward.png",
+    "sha256": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\return-jump.png",
+    "sha256": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\return-reverse.png",
+    "sha256": "77a776e892690f3fdbd81a3990c9f293e813190dfd99102e1e531f304f8fdbe3",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\ridge-forward.png",
+    "sha256": "c957289dde782e99a6102a77e9a95d93354b23e5843736cba3ca06c61c37c164",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\ridge-jump.png",
+    "sha256": "c1d552fa4b91dc3826de53903c80f7d8730b807cf8220999a6a67594584f50c2",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\ridge-reverse.png",
+    "sha256": "3602a3ff5d3a9da6147b0436108851a75725871d2992b020ff75ef92b6055a9c",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-agronexus.png",
+    "sha256": "734df5fa1a4c1920b843636ef9cb26e03340c83ae2f510a4da5f1534631cd693",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-akshara.png",
+    "sha256": "05575f457597d8a7a4111f9b5dc8b9251b52593877eb37774e55325817d2c8c9",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-caption-craft.png",
+    "sha256": "7af6acf9955c7298924dd79325e1d9266523bc14834049f1b77e56ff42aae761",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-education.png",
+    "sha256": "4bd65be8b4111cb9bdb72b7fdff0d4785510aaf52fe13d33c6de1b62c49d18a1",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-intro.png",
+    "sha256": "a6703a17e184e1c82e47c5bbe211ae0f343687d9e4680bb34a154801115b4f6e",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-milestones.png",
+    "sha256": "bafb5aa9b51b39680229e19494a8d68a2f80b30535ac2d1644ebb675e17f30fb",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-next.png",
+    "sha256": "b21783f53c3a7ccc0f8e1064ee27d233a17ab6f257a5167c14667cc9fe92e690",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-origins.png",
+    "sha256": "ccc4274749603968e975ab54be5323102dd629f4bfa327beab72c0fd9c792026",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-projects.png",
+    "sha256": "e07b360e557d293c426c06270ad5d338bce46d7b7fe9e3bde618b7942200a3bc",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-skills.png",
+    "sha256": "f9b4309540db67dbb03abbfcbd531115a200cf1fdbf65afd7783ea4bc57fc5e4",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-terrain.png",
+    "sha256": "0860c81309bbf7de269038dfd34e917bba3954f7151b7ffd19acc1b1d09d3a08",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\tablet-work.png",
+    "sha256": "8e05104604b629d9b270e489637a44c4b1998d7728517c915232728bb956f0ab",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\valley-forward.png",
+    "sha256": "cbfccfaf12bcc971b242be83092b22ef1ab03452ad0f884897735654c1115940",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\valley-jump.png",
+    "sha256": "be62d53847a093af7b46ffbfcc7f6ed57160f6360981cf489128d878d3d483e2",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\valley-reverse.png",
+    "sha256": "93ac59ee9aa576a31b27c97e4ad02d8ed66d6f829fd8b9f721a03595ce292fce",
+    "size": [
+      751,
+      501
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\frames\\webkit-ending.png",
+    "sha256": "4ef7d475d53b208c1313e9c877f9477e799280ef815586545404d16e898cc554",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\motion.webm",
+    "sha256": "f94bb06c14f8c01c48ed21d003039c5b55d3afba4af52d299aaa6af057ccd35b",
+    "decoded": 390
+  },
+  {
+    "file": "docs\\phase-12\\after\\paper-motion.jpg",
+    "sha256": "4d84e0373f522fbac5525322312b9804d2c5a86ab82e08ead850af9ad3c84890",
+    "size": [
+      1422,
+      1336
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\paper.webm",
+    "sha256": "9596c7a81d7513de12965575135b5805ade50249760412970b3186073b65742d",
+    "decoded": 257
+  },
+  {
+    "file": "docs\\phase-12\\after\\poses.jpg",
+    "sha256": "5ac8c909ec3e950796a3281d09d784f2ed4f4e8c90011dc7267b64b14d9033a8",
+    "size": [
+      1440,
+      1470
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-agronexus.jpg",
+    "sha256": "bdbdda7d798a7ea718f1c61cad206982e500f7fc04b728039baada2b128dfda3",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-caption-craft.jpg",
+    "sha256": "fed8e940b3704b67b4bdf6a0218da77e1f023d3104ae36980d4ac09ee55d37d7",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-education.jpg",
+    "sha256": "7ccbded5597c832ba9504486627168c2776494a6b5cf8a1b907cd78c24516dcf",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-intro.jpg",
+    "sha256": "b3b69fa43db6bb9ed6b094b8f8773a452bc4cb5fa68cd17bb5f793421dd97a2f",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-milestones.jpg",
+    "sha256": "3c2440246f7ca401a4f2b6c8452d2a1b3ba87ff18b0e9c796bec7d31fa238669",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-next.jpg",
+    "sha256": "e34fe44ef041478f3648041adc44a3753d4dc67f49218cd7022bcf6edbc444d4",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-origins.jpg",
+    "sha256": "78d74448ec8c2e3b085633fd45b44b5653127c6dbc3338dd57c2e3bca035eff1",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-skills.jpg",
+    "sha256": "8f69e20d8096ca3c0620bf5eb3d6eb24296de5212c08b8253a4dc60ec491b6fd",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-terrain.jpg",
+    "sha256": "d7ecdade7bf483712f9a89b5799e9cbbacdb52530a096c601cd40a220855cf9d",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1366-work.jpg",
+    "sha256": "b36a74ea428235b642f5d093b0791b6d3cd8fd77044d7fce2a0e933dcbd6cabf",
+    "size": [
+      1366,
+      768
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-agronexus.jpg",
+    "sha256": "f738c11559baee5d0421fbbb0de04ded145a91fba9e82d4558dff6f020fe1475",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-caption-craft.jpg",
+    "sha256": "9d45b3c3b21b9b86d31d519f909ca5672e0f4c217f5c6bcf91e71e7b2534177a",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-education.jpg",
+    "sha256": "6fc89392dc9b20629db4e3e2404d2c326d0b05104027bba91c62419951ed32ab",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-intro.jpg",
+    "sha256": "378aaf399247e9fe0ad99aac9c1e9474c009b6b17069b091a5499abe94ac0737",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-milestones.jpg",
+    "sha256": "45bd51fd7dcbd269a783b59547d62918850e4e23ba9ffd9e664518e6fdf8e498",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-next.jpg",
+    "sha256": "63c6867b5343e65918a23a6fa3b65f01778e993d85e467b1de9c53f783f4bb7b",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-origins.jpg",
+    "sha256": "431654e5c77df9fb640ca6aba8d69aa2a59675ba5eebb57e5c655538a1cee810",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-skills.jpg",
+    "sha256": "5b580cc145512b160c9cbaa96fadf37a4c401e435a911b045c1aadba8498475a",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-terrain.jpg",
+    "sha256": "ccdd4927847a94233aea1b01314a5eb37d5ff8396c6ac99e7e523e6289d98301",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1440-work.jpg",
+    "sha256": "3ce33c96f54779701dd0501d376e412e5e805407508aca647738885edfa649c8",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-agronexus.jpg",
+    "sha256": "fbc8936938e9e4fe73c6563b133a5df97e85ac0e0c8b1ae5df03785625bf478d",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-caption-craft.jpg",
+    "sha256": "4fda38dd5690a81008ba494dbe153c1c70aeb14ffa24cac1c93382780892b58e",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-education.jpg",
+    "sha256": "199b1e342e289c5735507cbcfc146590e41a2cf339ca1897807698b9f398fa11",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-intro.jpg",
+    "sha256": "f2f688426964c452628be6e46c2f3a2321082f36b265fc12b35e39610e36e182",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-milestones.jpg",
+    "sha256": "2761c86005385fb354645a1e8351a4c32dfe4939ad4dd197f3bf69d66b9de0f5",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-next.jpg",
+    "sha256": "8c481408b71c4df0b3db3e924ed210fc55042abad29c31da4c3845147e6c1a89",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-origins.jpg",
+    "sha256": "d1a1ad19f3a51fecbc57be009b708a2b337f82554c11a270b6152c9b3538d43a",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-skills.jpg",
+    "sha256": "3f8f1b5a156277e0fca9601a90a8d723a6fb3a95d9ffb0c0ee5f820758c3014a",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-terrain.jpg",
+    "sha256": "8914aac08ab6467ead7142de52bfab99183383599051367c7b832612257e3646",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\1920-work.jpg",
+    "sha256": "d437a64c40e5ba13693c5f3868c9c92641575b884a2cbe8a4ce4dd869170e127",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-agronexus.jpg",
+    "sha256": "cdcc4a8a3764d03239e65487b66fb4bcabbbb56fcc9c9c662ce1cc33114ba1d4",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-caption-craft.jpg",
+    "sha256": "6c8f9cb9e14273d19776bfe0e72b0970e51f2ec25a467a0e412622693ab944b4",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-education.jpg",
+    "sha256": "2ded5248c45bdd7ba3ae4ae5bfb62c15405cd85d21fd957ad3ec7f554db74f25",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-intro.jpg",
+    "sha256": "b02b0252ceee4b3c5662a72cac5e2a23267b8cc967e2c382161c5c09a953e8e0",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-milestones.jpg",
+    "sha256": "360b6d29b4cf492241ddcd42dd0defa70171a521f300b1c4ec860f1bf3f76ea1",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-next.jpg",
+    "sha256": "e4c6b90e69e282a9a9992a2d2f27d2ee7b6ac9d2feb383e5b18e2bc0d49d8c57",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-origins.jpg",
+    "sha256": "b3139353eb697d802c53946f3f7901a40a355fc29070e2c2995265e4dc55d453",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-skills.jpg",
+    "sha256": "8f305e4a3284dd4b00eba768a16888caf549eeb39d0cf6b58cd2399b25d5cf0e",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-terrain.jpg",
+    "sha256": "2e52a108825cf8aaf3df08a05d54151d417f4645ee1e2215bcdf0187087c45b9",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\320-work.jpg",
+    "sha256": "e4acbe5b943ccaec1f16e04f0bd68e3cfba58bcd8543564faccac72f5d3172b8",
+    "size": [
+      320,
+      700
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-agronexus.jpg",
+    "sha256": "996a0c70361818b707f780b59cf28acfb876ef416de1aff6cbd6641acaeca337",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-caption-craft.jpg",
+    "sha256": "c21512f0bb943679b12add1dae5cd15829afe95c24fd948dea7d3d50c96668a4",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-education.jpg",
+    "sha256": "f50a0aa236a9e4e2ea81e1b93ad5b8953bac9a45d015b2e8e938536035c7832e",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-intro.jpg",
+    "sha256": "c9e3c1293016766111ad72b40554adfae5266af9651a2dc656256342cd2a29d5",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-milestones.jpg",
+    "sha256": "b30d393f1b5adf4a74033f5e4c92a4fde5c64494d43dfac8cdd8b3b460ee90ce",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-next.jpg",
+    "sha256": "40ec505e83f9f3b5c0fa27d9139ad5c5b9b54aee4fb6b8442859c026bf4467b3",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-origins.jpg",
+    "sha256": "7a7759e47b396b6a75c8252f8af52bbea4214144b6de986243c09eb8438b1121",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-skills.jpg",
+    "sha256": "ebfc51e1ed19c7f7b093cf11d14f8eef6278752873e3ae26c4ab6c29fe12e1c5",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-terrain.jpg",
+    "sha256": "19b7b84d78592d93adccc6ff95b277c9082568132beeab4fd1db149733f77c66",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\360-work.jpg",
+    "sha256": "e87a62d8bb39ea30a518a0a02cd0b9f57d749234a2d3d8747c8ea5b3f38b9bc7",
+    "size": [
+      360,
+      800
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-agronexus.jpg",
+    "sha256": "a67fa8fa0f14bfefd337cccd51d558c32d10ffa3a32f5a31ea83924af3ee8d5e",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-caption-craft.jpg",
+    "sha256": "b560357e02c89052a4fd48475ff409c2bb19dc228cfcf95d2e14e143f48e8a1f",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-education.jpg",
+    "sha256": "ab44d114cf1376c5151739c7f0e9613d5858793c684502d43d7ffb5d3559b03e",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-intro.jpg",
+    "sha256": "7bea30125cec26311e42c4b1b7e2dcc42485d034601e658da58ee97c09e7cd6a",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-milestones.jpg",
+    "sha256": "f4e931881454889e1d0ef09d6bcb8c482675d230bece2b69b871092a13fc1613",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-next.jpg",
+    "sha256": "501ff94470124537f5310e5a99d03c0a7a07edc7600778f7e6c4c579ee99244a",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-origins.jpg",
+    "sha256": "6d45472edb82335d8ec0dd77195f8b6b2412b6cb465408b2a77783ba9159bdfc",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-skills.jpg",
+    "sha256": "7822cbd7e3d1807497ba5dd40127a35b495491b8ceeb767d056a42299e461ca3",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-terrain.jpg",
+    "sha256": "9af31f8758bdf782042aa9bdb20f2801cdf59218e7cc62e1902e8f814b5277e7",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\390-work.jpg",
+    "sha256": "d95815dd351294b2fb0af9cda7115119a6d42e50dd5c20babfd6482251ca90ee",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-agronexus.jpg",
+    "sha256": "01eb0150f53cf7ef58a753e66594e077c3aa6d7882dc318855f1525d41ca6112",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-caption-craft.jpg",
+    "sha256": "d15985f4fec0a386951f2802294680e281b01995614849fb01117f5b79207e3e",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-education.jpg",
+    "sha256": "9d4926efaa7fb2723733a5d93623e8acece7ba0e82a5c6e6f560b71a249226a7",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-intro.jpg",
+    "sha256": "90b041b3e7cbc35320711a657b93602c3cfda22f2301444a9e0b49e296aefd4a",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-milestones.jpg",
+    "sha256": "7aa174acdf4874f6d60e5f56f1bd5a7129eabad3fe4e9049a162296428c24c75",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-next.jpg",
+    "sha256": "466b314c43e107625d9182b8b0f78d69464c9703cdc90a7feb5ac1756078d72a",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-origins.jpg",
+    "sha256": "2fae92069a4f4c6e299d8c1c1546d9a170cfb91608f40a1c647a4bfe8bd5006e",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-skills.jpg",
+    "sha256": "1b13abc3744c34d5f6ec11af2a1d41fca2c910e7e880d180f2125bffecc56940",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-terrain.jpg",
+    "sha256": "2e3c2d14ecff2e5464b15877bad8c1ca0ee252273f20b0968902737c452ba373",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\430-work.jpg",
+    "sha256": "fe1ada3ed133d678763adc17557e164c316b5ac7fa7ea256c7dd674e2bb966f0",
+    "size": [
+      430,
+      932
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-agronexus.jpg",
+    "sha256": "29291406dcbe3e39a51fbbc90722c23b8ad15f3afd3256127ac27a39161662be",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-caption-craft.jpg",
+    "sha256": "f4ddb8f495522b1dc5b6b0976dd3405427f86940bec60b445f4152fb72069495",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-education.jpg",
+    "sha256": "f41d9a9c31742ef25c9498ee4a404005dfad1c9a7d6f0cc52e7421f1b906d205",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-intro.jpg",
+    "sha256": "18fd69f3a3ca3dc8c38e86c7b1dfa2e0cf2e5fdeb59501cf1e915897169051b6",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-milestones.jpg",
+    "sha256": "2794988e10e56415916dba89e0f39f05ca280e5303f6423fbefa936f834e3086",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-next.jpg",
+    "sha256": "46c851a425d867261a7079509d2a402b2969b20031b65a132abca92ce1abde33",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-origins.jpg",
+    "sha256": "d2ec2fe8ea5307f2be0e0c58afb04f18cd691fba411df324085c6e39ef7424a2",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-skills.jpg",
+    "sha256": "b91acd5f020f6a73a486c7a08ae2310d63c10e9e79d6daa590ac4d506e353d91",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-terrain.jpg",
+    "sha256": "0727e42b6a5114f9f749fd3c21a635abd66dc5a424b86afb12579a0d30720397",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\responsive\\768-work.jpg",
+    "sha256": "d12581fc469c7b5c0856b72894d461486bd6e0108638de8b7897f2ebb9476ec3",
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\resume.png",
+    "sha256": "5c615759639313ba22968b55609baf07c7dc68103fcb51d5abff3550a5793ebc",
+    "size": [
+      992,
+      1404
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\review-0-0.jpg",
+    "sha256": "7124413f4d0a173385c5f38189fbe2a1ca8b9370a86aca648b48d8a5730a7de5",
+    "size": [
+      1320,
+      1360
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\review-0-1.jpg",
+    "sha256": "6dc756c4309ebc7e54d8b836c3e51113f2011cc5473dcd943a8ab0606d5c199c",
+    "size": [
+      1320,
+      1360
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\review-1-0.jpg",
+    "sha256": "2d1d5f5948e9b87973b0699661d30c4ec1be30c7b1a01549952eb90fdf288c88",
+    "size": [
+      1295,
+      1670
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\review-1-1.jpg",
+    "sha256": "b36362c6c022d84035a7649df18075c7140a9a730ebc3ef46f9bf38d1d3e282e",
+    "size": [
+      1295,
+      1670
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\after\\touch-menu.png",
+    "sha256": "39571f4a98f7a7f9d4000744c1f231d5421057d4948ff6ba952cdfa0c884bae0",
+    "size": [
+      390,
+      844
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\cut-column.png",
+    "sha256": "4914a706e1ff4bcdd608d9f13ec090560fed1bcc5a5b9d1ae8aa4bc711685a59",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\cut-door.png",
+    "sha256": "96d3741d95b3322660dc9a4d479422049ae4857d7212ea52661208c1c0e3c01c",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\cut-monitor.png",
+    "sha256": "84ff4e6079180c706f96e353adb1f55051d3bd092b19a4cb7b5ce87ed3d5c8a4",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\cut-paper.png",
+    "sha256": "9db810426fa9d566fced00e313effff790613125d7d1c68bd1eb54589a02a649",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\cut-return.png",
+    "sha256": "cbe61f53ab626f3cf43b7ea4dd9b94e26ffdbd5e6fb64217a6010a4436bfa212",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\cut-ridge.png",
+    "sha256": "99a56202a73da84c5d21b53a12e693b5427b24d892a298d52a2f63ebe65c1630",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\desktop-origins.png",
+    "sha256": "face28b9f0b437fb76b54d7d8b3f5dd0b86a51cdc083290881dd6b61f607e738",
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\before\\motion.webm",
+    "sha256": "a1f236188ea5a2d408437176ae9d110255011913535625628562982ffe03669e",
+    "decoded": 389
+  },
+  {
+    "file": "docs\\phase-12\\classroom.png",
+    "sha256": "8d10522e698796fcd6a66af1f66de58dc892325ae34567bfb31a8f3eabfc6a47",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "file": "docs\\phase-12\\profile3\\motion.webm",
+    "sha256": "6a2ffe698ffdc050387e2b4cd9ba4a880d422811a7c1136d274938723c6349cb",
+    "decoded": 389
+  }
+]

@@ -1,0 +1,1356 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "trace": true,
+  "pairs": 6,
+  "rows": [
+    {
+      "pair": 1,
+      "build": "phase13",
+      "longTasks": [
+        {
+          "start": 440.79999999701977,
+          "duration": 89
+        },
+        {
+          "start": 551.6999999880791,
+          "duration": 76
+        }
+      ],
+      "lcp": 640,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373764,
+      "peakTask": 89.9,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.577
+        },
+        {
+          "duration": 3.2,
+          "objects": 12,
+          "caller": null,
+          "task": 10.48
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.947
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.947
+        },
+        {
+          "duration": 73.7,
+          "objects": 162,
+          "caller": null,
+          "task": 89.895
+        },
+        {
+          "duration": 0.4,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16552,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 89.895
+        },
+        {
+          "duration": 62.5,
+          "objects": 294,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 76.109
+        },
+        {
+          "duration": 10.2,
+          "objects": 152,
+          "caller": null,
+          "task": 13.764
+        },
+        {
+          "duration": 36.3,
+          "objects": 116,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 41.837
+        },
+        {
+          "duration": 8.9,
+          "objects": 112,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 14.443
+        },
+        {
+          "duration": 24.4,
+          "objects": 158,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 30.596
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 378.79999999701977,
+          "duration": 86
+        },
+        {
+          "start": 479.59999999403954,
+          "duration": 60
+        },
+        {
+          "start": 575,
+          "duration": 53
+        }
+      ],
+      "lcp": 504,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373747,
+      "peakTask": 86.2,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.811
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.158
+        },
+        {
+          "duration": 2.6,
+          "objects": 12,
+          "caller": null,
+          "task": 7.324
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 4.018
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 4.018
+        },
+        {
+          "duration": 64.6,
+          "objects": 162,
+          "caller": null,
+          "task": 86.246
+        },
+        {
+          "duration": 0.4,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16559,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11070/assets/JourneyPage-DskMXhCQ.js"
+          },
+          "task": 86.246
+        },
+        {
+          "duration": 54.2,
+          "objects": 294,
+          "caller": null,
+          "task": 60.558
+        },
+        {
+          "duration": 14.1,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 18.11
+        },
+        {
+          "duration": 45.3,
+          "objects": 116,
+          "caller": null,
+          "task": 52.924
+        },
+        {
+          "duration": 5.1,
+          "objects": 112,
+          "caller": null,
+          "task": 9.272
+        },
+        {
+          "duration": 14.7,
+          "objects": 158,
+          "caller": null,
+          "task": 19.781
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 391.3999999910593,
+          "duration": 152
+        },
+        {
+          "start": 577.2999999970198,
+          "duration": 110
+        }
+      ],
+      "lcp": 632,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373747,
+      "peakTask": 152.7,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.533
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 18.142
+        },
+        {
+          "duration": 3.4,
+          "objects": 12,
+          "caller": null,
+          "task": 7.584
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 4.235
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 4.235
+        },
+        {
+          "duration": 116.2,
+          "objects": 162,
+          "caller": null,
+          "task": 152.661
+        },
+        {
+          "duration": 0.5,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16559,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11070/assets/JourneyPage-DskMXhCQ.js"
+          },
+          "task": 152.661
+        },
+        {
+          "duration": 99,
+          "objects": 294,
+          "caller": null,
+          "task": 110.683
+        },
+        {
+          "duration": 10,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 13.716
+        },
+        {
+          "duration": 24.9,
+          "objects": 116,
+          "caller": null,
+          "task": 29.85
+        },
+        {
+          "duration": 4.5,
+          "objects": 112,
+          "caller": null,
+          "task": 8.288
+        },
+        {
+          "duration": 23.5,
+          "objects": 158,
+          "caller": null,
+          "task": 29.018
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "build": "phase13",
+      "longTasks": [
+        {
+          "start": 381,
+          "duration": 87
+        },
+        {
+          "start": 483.90000000596046,
+          "duration": 64
+        }
+      ],
+      "lcp": 512,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373764,
+      "peakTask": 87.5,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.728
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.043
+        },
+        {
+          "duration": 2.6,
+          "objects": 12,
+          "caller": null,
+          "task": 6.609
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.842
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.842
+        },
+        {
+          "duration": 69.1,
+          "objects": 162,
+          "caller": null,
+          "task": 87.502
+        },
+        {
+          "duration": 0.2,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16552,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 87.502
+        },
+        {
+          "duration": 56.8,
+          "objects": 294,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 64.417
+        },
+        {
+          "duration": 16,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 20.44
+        },
+        {
+          "duration": 38.8,
+          "objects": 116,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 44.709
+        },
+        {
+          "duration": 6,
+          "objects": 112,
+          "caller": null,
+          "task": 9.667
+        },
+        {
+          "duration": 12.9,
+          "objects": 158,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 17.445
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "build": "phase13",
+      "longTasks": [
+        {
+          "start": 377.90000000596046,
+          "duration": 57
+        }
+      ],
+      "lcp": 476,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373764,
+      "peakTask": 57.9,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.567
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.15
+        },
+        {
+          "duration": 4.4,
+          "objects": 12,
+          "caller": null,
+          "task": 10.463
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.231
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.231
+        },
+        {
+          "duration": 45.7,
+          "objects": 162,
+          "caller": null,
+          "task": 57.94
+        },
+        {
+          "duration": 0.2,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16552,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 57.94
+        },
+        {
+          "duration": 41,
+          "objects": 294,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 46.241
+        },
+        {
+          "duration": 14,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 16.714
+        },
+        {
+          "duration": 29.1,
+          "objects": 116,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 33.555
+        },
+        {
+          "duration": 6.1,
+          "objects": 112,
+          "caller": null,
+          "task": 9.484
+        },
+        {
+          "duration": 15.5,
+          "objects": 158,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 19.933
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 392.40000000596046,
+          "duration": 111
+        },
+        {
+          "start": 527.0999999940395,
+          "duration": 52
+        }
+      ],
+      "lcp": 568,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373747,
+      "peakTask": 111.5,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.563
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 16.475
+        },
+        {
+          "duration": 2.7,
+          "objects": 12,
+          "caller": null,
+          "task": 6.783
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.791
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.791
+        },
+        {
+          "duration": 85.7,
+          "objects": 162,
+          "caller": null,
+          "task": 111.532
+        },
+        {
+          "duration": 0.4,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16559,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11070/assets/JourneyPage-DskMXhCQ.js"
+          },
+          "task": 111.532
+        },
+        {
+          "duration": 44.2,
+          "objects": 294,
+          "caller": null,
+          "task": 52.084
+        },
+        {
+          "duration": 7.7,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 9.811
+        },
+        {
+          "duration": 27.1,
+          "objects": 116,
+          "caller": null,
+          "task": 31.39
+        },
+        {
+          "duration": 9.8,
+          "objects": 112,
+          "caller": null,
+          "task": 17.74
+        },
+        {
+          "duration": 22.3,
+          "objects": 158,
+          "caller": null,
+          "task": 30.208
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 386.1000000089407,
+          "duration": 99
+        },
+        {
+          "start": 511.5,
+          "duration": 86
+        }
+      ],
+      "lcp": 564,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373747,
+      "peakTask": 100,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.545
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 16.493
+        },
+        {
+          "duration": 2.6,
+          "objects": 12,
+          "caller": null,
+          "task": 6.977
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.604
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.604
+        },
+        {
+          "duration": 74.5,
+          "objects": 162,
+          "caller": null,
+          "task": 100.007
+        },
+        {
+          "duration": 0.5,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16559,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11070/assets/JourneyPage-DskMXhCQ.js"
+          },
+          "task": 100.007
+        },
+        {
+          "duration": 75,
+          "objects": 294,
+          "caller": null,
+          "task": 86.86
+        },
+        {
+          "duration": 9.8,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 13.804
+        },
+        {
+          "duration": 44.2,
+          "objects": 116,
+          "caller": null,
+          "task": 49.739
+        },
+        {
+          "duration": 5,
+          "objects": 112,
+          "caller": null,
+          "task": 10.075
+        },
+        {
+          "duration": 20.2,
+          "objects": 158,
+          "caller": null,
+          "task": 27.962
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "build": "phase13",
+      "longTasks": [
+        {
+          "start": 392,
+          "duration": 86
+        },
+        {
+          "start": 511.1000000089407,
+          "duration": 78
+        }
+      ],
+      "lcp": 556,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373764,
+      "peakTask": 86.7,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.554
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.763
+        },
+        {
+          "duration": 2.5,
+          "objects": 12,
+          "caller": null,
+          "task": 7.939
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.567
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.567
+        },
+        {
+          "duration": 62.2,
+          "objects": 162,
+          "caller": null,
+          "task": 86.737
+        },
+        {
+          "duration": 0.7,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16552,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 86.737
+        },
+        {
+          "duration": 67.2,
+          "objects": 294,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 78.236
+        },
+        {
+          "duration": 12.7,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 17.35
+        },
+        {
+          "duration": 38.8,
+          "objects": 116,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 44.213
+        },
+        {
+          "duration": 10.1,
+          "objects": 112,
+          "caller": null,
+          "task": 16.691
+        },
+        {
+          "duration": 17.8,
+          "objects": 158,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 22.797
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "build": "phase13",
+      "longTasks": [
+        {
+          "start": 398.20000000298023,
+          "duration": 119
+        },
+        {
+          "start": 546.9000000059605,
+          "duration": 99
+        }
+      ],
+      "lcp": 600,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373764,
+      "peakTask": 119.4,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.198
+        },
+        {
+          "duration": 2.9,
+          "objects": 12,
+          "caller": null,
+          "task": 7.265
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.488
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.488
+        },
+        {
+          "duration": 88.7,
+          "objects": 162,
+          "caller": null,
+          "task": 119.374
+        },
+        {
+          "duration": 0.7,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16552,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 119.374
+        },
+        {
+          "duration": 87.7,
+          "objects": 294,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 99.848
+        },
+        {
+          "duration": 19.2,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 25.244
+        },
+        {
+          "duration": 27.2,
+          "objects": 116,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 31.605
+        },
+        {
+          "duration": 4.5,
+          "objects": 112,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 7.894
+        },
+        {
+          "duration": 21.8,
+          "objects": 158,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 26.817
+        }
+      ]
+    },
+    {
+      "pair": 5,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 389.8999999910593,
+          "duration": 65
+        }
+      ],
+      "lcp": 504,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373747,
+      "peakTask": 65.9,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.545
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 17.072
+        },
+        {
+          "duration": 3,
+          "objects": 12,
+          "caller": null,
+          "task": 7.431
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.739
+        },
+        {
+          "duration": 0.1,
+          "objects": 2,
+          "caller": null,
+          "task": 3.739
+        },
+        {
+          "duration": 47.8,
+          "objects": 162,
+          "caller": null,
+          "task": 65.904
+        },
+        {
+          "duration": 0.2,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16559,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11070/assets/JourneyPage-DskMXhCQ.js"
+          },
+          "task": 65.904
+        },
+        {
+          "duration": 43.3,
+          "objects": 294,
+          "caller": null,
+          "task": 49.671
+        },
+        {
+          "duration": 8.6,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 10.563
+        },
+        {
+          "duration": 20.1,
+          "objects": 116,
+          "caller": null,
+          "task": 23.111
+        },
+        {
+          "duration": 4.1,
+          "objects": 112,
+          "caller": null,
+          "task": 7.706
+        },
+        {
+          "duration": 12.5,
+          "objects": 158,
+          "caller": null,
+          "task": 17.289
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 380.5,
+          "duration": 98
+        },
+        {
+          "start": 521.5,
+          "duration": 103
+        }
+      ],
+      "lcp": 592,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373747,
+      "peakTask": 103.7,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.651
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.302
+        },
+        {
+          "duration": 2.7,
+          "objects": 12,
+          "caller": null,
+          "task": 6.604
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.119
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.119
+        },
+        {
+          "duration": 70.5,
+          "objects": 162,
+          "caller": null,
+          "task": 99.064
+        },
+        {
+          "duration": 0.5,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16559,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11070/assets/JourneyPage-DskMXhCQ.js"
+          },
+          "task": 99.064
+        },
+        {
+          "duration": 87.4,
+          "objects": 294,
+          "caller": null,
+          "task": 103.744
+        },
+        {
+          "duration": 10,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 12.527
+        },
+        {
+          "duration": 43.8,
+          "objects": 116,
+          "caller": null,
+          "task": 48.118
+        },
+        {
+          "duration": 6.2,
+          "objects": 112,
+          "caller": null,
+          "task": 11.614
+        },
+        {
+          "duration": 29.1,
+          "objects": 158,
+          "caller": null,
+          "task": 37.978
+        }
+      ]
+    },
+    {
+      "pair": 6,
+      "build": "phase13",
+      "longTasks": [
+        {
+          "start": 398.09999999403954,
+          "duration": 64
+        }
+      ],
+      "lcp": 512,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373764,
+      "peakTask": 64,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.23
+        },
+        {
+          "duration": 2.8,
+          "objects": 12,
+          "caller": null,
+          "task": 7.113
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.15
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.15
+        },
+        {
+          "duration": 47,
+          "objects": 162,
+          "caller": null,
+          "task": 64.043
+        },
+        {
+          "duration": 0.2,
+          "objects": 17,
+          "caller": {
+            "columnNumber": 16552,
+            "functionName": "s",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 64.043
+        },
+        {
+          "duration": 4.8,
+          "objects": 28,
+          "caller": null,
+          "task": 5.209
+        },
+        {
+          "duration": 38.7,
+          "objects": 272,
+          "caller": {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "23",
+            "url": ""
+          },
+          "task": 42.058
+        },
+        {
+          "duration": 10,
+          "objects": 152,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 14.159
+        },
+        {
+          "duration": 26.6,
+          "objects": 116,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 31.476
+        },
+        {
+          "duration": 5.9,
+          "objects": 112,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 9.922
+        },
+        {
+          "duration": 13.7,
+          "objects": 158,
+          "caller": {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:11069/assets/JourneyPage-Bf6WQK90.js"
+          },
+          "task": 17.766
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+{
+  "cold": {
+    "total": {
+      "PrePaint": 2.1,
+      "Paint": 6.7,
+      "RasterTask": 7.1,
+      "UpdateLayoutTree": 14.5,
+      "Layout": 113.6,
+      "EvaluateScript": 9.7,
+      "ImageUploadTask": 0.9,
+      "FunctionCall": 164.1,
+      "FireAnimationFrame": 124.6
+    },
+    "summary": [
+      [
+        "RunTask",
+        39.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        37,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        36.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        35.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        35.4,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        35.4,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        35.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        35.3,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        35.2,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        35.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        35.2,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        35.2,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        32.5,
+        300,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "Layout",
+        31.9,
+        267,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "Layout",
+        31.7,
+        196,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        18.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        17.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        17.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        17.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        14.9,
+        264,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        13.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        11.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        10.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        10.5,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        10.4,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        9,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        7.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "EvaluateScript",
+        7.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        5.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        5.6,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "repeat": {
+    "total": {
+      "RasterTask": 5.1,
+      "UpdateLayoutTree": 12.8,
+      "EvaluateScript": 6.9,
+      "FunctionCall": 103.5,
+      "Layout": 99.7,
+      "PrePaint": 1.8,
+      "Paint": 5.8,
+      "ImageUploadTask": 0.5,
+      "FireAnimationFrame": 75.7
+    },
+    "summary": [
+      [
+        "RunTask",
+        40.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        36.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        36.2,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        36.2,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        34.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        32.7,
+        289,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        30.9,
+        196,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        21.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        21,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        21,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        21,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        19.3,
+        261,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        18.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        17.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        17.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        17.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        14.7,
+        264,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:45078/assets/JourneyPage-CEEMiTHm.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        12.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        10.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        7.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        7.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        7,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        6.9,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        6.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        6.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        6.1,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        6,
+        null,
+        "x",
+        null
+      ]
+    ]
+  }
+}

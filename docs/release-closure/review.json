@@ -1,0 +1,34 @@
+{
+  "browser": "160.0.8195.19",
+  "loopback": [
+    {
+      "base": "http://127.0.0.1:50323/",
+      "variant": "candidate",
+      "matchingRouteShells": 19,
+      "matchingFiles": 79
+    },
+    {
+      "base": "http://127.0.0.1:61897/",
+      "variant": "rollback-text",
+      "matchingRouteShells": 19,
+      "matchingFiles": 74
+    },
+    {
+      "base": "http://127.0.0.1:58422/",
+      "variant": "rollback-legacy",
+      "matchingRouteShells": 19,
+      "matchingFiles": 79
+    }
+  ],
+  "screenshots": [
+    {
+      "route": "crop-connect-v1",
+      "href": "https://raw.githubusercontent.com/srikar123s/crop-connect-v1/2bc934d1487eeeb64cc7f3e559344e5b789355bd/docs/screenshots/01-home-hero.png"
+    },
+    {
+      "route": "content-verse",
+      "href": "https://raw.githubusercontent.com/srikar123s/content-verse-/c7ce86a0a450b529fb385c67fed292810af2fe92/Screenshot%202026-12-12%20132140.png"
+    }
+  ],
+  "checklist": true
+}

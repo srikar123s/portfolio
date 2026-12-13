@@ -1,0 +1,151 @@
+{
+  "browser": "158.0.4370.61",
+  "problems": [],
+  "checks": [
+    "Forward/reverse/jump matrices, layer opacity and shot agree at shared positions.",
+    "Static preference, persistence, re-enable and direct Origins anchor.",
+    "Start action, chapter navigation and browser Back.",
+    "Résumé downloaded from the persistent header.",
+    "Cold Work route requested zero Journey assets or chunks.",
+    "Original homepage renders.",
+    "Runtime reduced-motion change selects normal-flow stills.",
+    "Blocked media falls back to a readable page and Work.",
+    "Touch at 390/320, art-directed mobile file, no horizontal overflow and first-screen Work.",
+    "Mobile Origins direct entry and image decode."
+  ],
+  "cold": {
+    "lcp": 528,
+    "cls": 0,
+    "glCalls": 0,
+    "events": [],
+    "viewport": [
+      1440,
+      900
+    ],
+    "navigation": 1402,
+    "resources": [
+      [
+        "/assets/index-BjIazKU8.js",
+        67322,
+        67622,
+        74
+      ],
+      [
+        "/assets/profile-C8FF8Z65.js",
+        5243,
+        5543,
+        69
+      ],
+      [
+        "/assets/index-Bbcs1I9l.css",
+        13142,
+        13442,
+        70
+      ],
+      [
+        "/assets/JourneyPage-DSE14rc7.js",
+        3627,
+        3927,
+        136
+      ],
+      [
+        "/assets/JourneyPage-DM_teRek.css",
+        2001,
+        2301,
+        134
+      ],
+      [
+        "/favicon.svg",
+        1409,
+        1709,
+        174
+      ],
+      [
+        "/journey/desk-wide.webp",
+        152272,
+        152572,
+        186
+      ]
+    ]
+  },
+  "allMedia": [
+    [
+      "/journey/desk-wide.webp",
+      152272,
+      152572
+    ],
+    [
+      "/journey/mat-detail.webp",
+      112432,
+      112732
+    ],
+    [
+      "/journey/leaf-light-small.webp",
+      66346,
+      66646
+    ]
+  ],
+  "motion": {
+    "n": 156,
+    "median": 16.699999999999818,
+    "p95": 16.90000000000009,
+    "max": 17.5,
+    "over50": 0
+  },
+  "interactions": [
+    [
+      "pointerdown",
+      56
+    ],
+    [
+      "pointerup",
+      56
+    ],
+    [
+      "click",
+      56
+    ],
+    [
+      "pointerdown",
+      24
+    ],
+    [
+      "pointerup",
+      24
+    ],
+    [
+      "click",
+      24
+    ],
+    [
+      "pointerdown",
+      24
+    ],
+    [
+      "pointerup",
+      24
+    ],
+    [
+      "click",
+      24
+    ],
+    [
+      "pointerdown",
+      16
+    ],
+    [
+      "pointerup",
+      16
+    ],
+    [
+      "click",
+      16
+    ]
+  ],
+  "mobile": [
+    [
+      "/journey/desk-mobile.webp",
+      43604
+    ]
+  ]
+}

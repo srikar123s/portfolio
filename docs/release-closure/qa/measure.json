@@ -1,0 +1,1300 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "result": {
+    "entries": {
+      "workDesktop": [
+        {
+          "state": "cold",
+          "bytes": 164312,
+          "shellBytes": 164312,
+          "entries": [
+            {
+              "url": "/work",
+              "transfer": 1188,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 24832,
+              "encoded": 24532
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 23248,
+              "encoded": 22948
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 15120,
+              "encoded": 14820
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 67910,
+              "encoded": 67610
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 6334,
+              "encoded": 6034
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 13811,
+              "encoded": 13511
+            },
+            {
+              "url": "/assets/WorkPage-DpikTh7O.js",
+              "transfer": 1228,
+              "encoded": 928
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 2066,
+              "encoded": 1766
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 1364,
+              "encoded": 1064
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 1008,
+              "encoded": 708
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 955,
+              "encoded": 655
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 3539,
+              "encoded": 3239
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 1709,
+              "encoded": 1409
+            }
+          ],
+          "lcpMs": 556,
+          "cls": 0,
+          "loadMs": 85,
+          "longTasksMs": []
+        },
+        {
+          "state": "warm",
+          "bytes": 4200,
+          "shellBytes": 4200,
+          "entries": [
+            {
+              "url": "/work",
+              "transfer": 300,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/WorkPage-DpikTh7O.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 300,
+              "encoded": 1409
+            }
+          ],
+          "lcpMs": 424,
+          "cls": 0,
+          "loadMs": 51,
+          "longTasksMs": []
+        }
+      ],
+      "journeyDesktop": [
+        {
+          "state": "cold",
+          "bytes": 373747,
+          "shellBytes": 221175,
+          "entries": [
+            {
+              "url": "/journey",
+              "transfer": 1188,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 24832,
+              "encoded": 24532
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 23248,
+              "encoded": 22948
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 15120,
+              "encoded": 14820
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 67910,
+              "encoded": 67610
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 6334,
+              "encoded": 6034
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 13811,
+              "encoded": 13511
+            },
+            {
+              "url": "/assets/JourneyPage-DskMXhCQ.js",
+              "transfer": 8021,
+              "encoded": 7721
+            },
+            {
+              "url": "/assets/JourneyPage-DN2ZJ5gh.css",
+              "transfer": 4329,
+              "encoded": 4029
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 1709,
+              "encoded": 1409
+            },
+            {
+              "url": "/journey/desk-wide.webp",
+              "transfer": 152572,
+              "encoded": 152272
+            },
+            {
+              "url": "/assets/LaterChapters-qAEwQOGb.js",
+              "transfer": 9147,
+              "encoded": 8847
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 3539,
+              "encoded": 3239
+            },
+            {
+              "url": "/assets/TerrainMapLayers-vsIiwToK.js",
+              "transfer": 6171,
+              "encoded": 5871
+            },
+            {
+              "url": "/assets/TerrainMapLayers-CJKSJsmA.css",
+              "transfer": 1393,
+              "encoded": 1093
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 2066,
+              "encoded": 1766
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 1364,
+              "encoded": 1064
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 1008,
+              "encoded": 708
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 955,
+              "encoded": 655
+            },
+            {
+              "url": "/assets/LaterChapters-BJ0ZaTjL.css",
+              "transfer": 4134,
+              "encoded": 3834
+            },
+            {
+              "url": "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+              "transfer": 24896,
+              "encoded": 24596
+            }
+          ],
+          "lcpMs": 680,
+          "cls": 0.0015957285772462278,
+          "loadMs": 79,
+          "longTasksMs": [
+            138,
+            99
+          ]
+        },
+        {
+          "state": "warm",
+          "bytes": 6300,
+          "shellBytes": 6000,
+          "entries": [
+            {
+              "url": "/journey",
+              "transfer": 300,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/JourneyPage-DskMXhCQ.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/JourneyPage-DN2ZJ5gh.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 300,
+              "encoded": 1409
+            },
+            {
+              "url": "/journey/desk-wide.webp",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/LaterChapters-qAEwQOGb.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/TerrainMapLayers-vsIiwToK.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/TerrainMapLayers-CJKSJsmA.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/LaterChapters-BJ0ZaTjL.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+              "transfer": 300,
+              "encoded": 0
+            }
+          ],
+          "lcpMs": 440,
+          "cls": 0.0015957285772462278,
+          "loadMs": 28,
+          "longTasksMs": []
+        }
+      ],
+      "workMobile": [
+        {
+          "state": "cold",
+          "bytes": 164312,
+          "shellBytes": 164312,
+          "entries": [
+            {
+              "url": "/work",
+              "transfer": 1188,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 24832,
+              "encoded": 24532
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 23248,
+              "encoded": 22948
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 15120,
+              "encoded": 14820
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 67910,
+              "encoded": 67610
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 6334,
+              "encoded": 6034
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 13811,
+              "encoded": 13511
+            },
+            {
+              "url": "/assets/WorkPage-DpikTh7O.js",
+              "transfer": 1228,
+              "encoded": 928
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 2066,
+              "encoded": 1766
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 1364,
+              "encoded": 1064
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 1008,
+              "encoded": 708
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 955,
+              "encoded": 655
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 3539,
+              "encoded": 3239
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 1709,
+              "encoded": 1409
+            }
+          ],
+          "lcpMs": 1636,
+          "cls": 0,
+          "loadMs": 1178,
+          "longTasksMs": []
+        },
+        {
+          "state": "warm",
+          "bytes": 4200,
+          "shellBytes": 4200,
+          "entries": [
+            {
+              "url": "/work",
+              "transfer": 300,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/WorkPage-DpikTh7O.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 300,
+              "encoded": 1409
+            }
+          ],
+          "lcpMs": 724,
+          "cls": 0,
+          "loadMs": 359,
+          "longTasksMs": []
+        }
+      ],
+      "journeyMobile": [
+        {
+          "state": "cold",
+          "bytes": 264779,
+          "shellBytes": 221175,
+          "entries": [
+            {
+              "url": "/journey",
+              "transfer": 1188,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 24832,
+              "encoded": 24532
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 23248,
+              "encoded": 22948
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 15120,
+              "encoded": 14820
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 67910,
+              "encoded": 67610
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 6334,
+              "encoded": 6034
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 13811,
+              "encoded": 13511
+            },
+            {
+              "url": "/assets/JourneyPage-DskMXhCQ.js",
+              "transfer": 8021,
+              "encoded": 7721
+            },
+            {
+              "url": "/assets/JourneyPage-DN2ZJ5gh.css",
+              "transfer": 4329,
+              "encoded": 4029
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 1709,
+              "encoded": 1409
+            },
+            {
+              "url": "/assets/LaterChapters-qAEwQOGb.js",
+              "transfer": 9147,
+              "encoded": 8847
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 3539,
+              "encoded": 3239
+            },
+            {
+              "url": "/assets/TerrainMapLayers-vsIiwToK.js",
+              "transfer": 6171,
+              "encoded": 5871
+            },
+            {
+              "url": "/assets/TerrainMapLayers-CJKSJsmA.css",
+              "transfer": 1393,
+              "encoded": 1093
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 2066,
+              "encoded": 1766
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 1364,
+              "encoded": 1064
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 1008,
+              "encoded": 708
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 955,
+              "encoded": 655
+            },
+            {
+              "url": "/assets/LaterChapters-BJ0ZaTjL.css",
+              "transfer": 4134,
+              "encoded": 3834
+            },
+            {
+              "url": "/journey/desk-mobile.webp",
+              "transfer": 43604,
+              "encoded": 43304
+            },
+            {
+              "url": "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+              "transfer": 24896,
+              "encoded": 24596
+            }
+          ],
+          "lcpMs": 2212,
+          "cls": 0.004305941189378219,
+          "loadMs": 1239,
+          "longTasksMs": [
+            55,
+            73,
+            83
+          ]
+        },
+        {
+          "state": "warm",
+          "bytes": 6300,
+          "shellBytes": 6000,
+          "entries": [
+            {
+              "url": "/journey",
+              "transfer": 300,
+              "encoded": 888
+            },
+            {
+              "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-Dwf7RcNG.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/chapters-BBj62H27.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/index-D40rFs3g.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/JourneyPage-DskMXhCQ.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/JourneyPage-DN2ZJ5gh.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/favicon.svg",
+              "transfer": 300,
+              "encoded": 1409
+            },
+            {
+              "url": "/journey/desk-mobile.webp",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/LaterChapters-qAEwQOGb.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/projectCatalog-C7ODmux4.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/TerrainMapLayers-vsIiwToK.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/TerrainMapLayers-CJKSJsmA.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/PublicContact-BgMrNniq.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/CopyControl-BKpvkFg7.js",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/LaterChapters-BJ0ZaTjL.css",
+              "transfer": 300,
+              "encoded": 0
+            },
+            {
+              "url": "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+              "transfer": 300,
+              "encoded": 0
+            }
+          ],
+          "lcpMs": 780,
+          "cls": 0.004305941189378219,
+          "loadMs": 352,
+          "longTasksMs": []
+        }
+      ]
+    },
+    "motion": {
+      "intro": {
+        "forward": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 34.64,
+          "over33ms": 1,
+          "over50ms": 0
+        },
+        "reverse": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "longTasksMs": []
+      },
+      "happy-valley": {
+        "forward": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 49.9,
+          "over33ms": 1,
+          "over50ms": 0
+        },
+        "reverse": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "longTasksMs": []
+      },
+      "monitor": {
+        "forward": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.9,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "reverse": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "longTasksMs": []
+      },
+      "agro-horizon": {
+        "forward": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.9,
+          "maxMs": 66.7,
+          "over33ms": 3,
+          "over50ms": 2
+        },
+        "reverse": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.9,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "longTasksMs": []
+      },
+      "gallery-door": {
+        "forward": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.8,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "reverse": {
+          "frames": 85,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "maxMs": 16.9,
+          "over33ms": 0,
+          "over50ms": 0
+        },
+        "longTasksMs": []
+      }
+    },
+    "cleanup": [
+      {
+        "pass": 1,
+        "dom": {
+          "documents": 1,
+          "nodes": 1012,
+          "jsEventListeners": 225
+        },
+        "usedHeapBytes": 4045864,
+        "documentImages": 4
+      },
+      {
+        "pass": 2,
+        "dom": {
+          "documents": 1,
+          "nodes": 1012,
+          "jsEventListeners": 225
+        },
+        "usedHeapBytes": 4205060,
+        "documentImages": 4
+      },
+      {
+        "pass": 3,
+        "dom": {
+          "documents": 1,
+          "nodes": 1012,
+          "jsEventListeners": 225
+        },
+        "usedHeapBytes": 4350316,
+        "documentImages": 4
+      },
+      {
+        "pass": 4,
+        "dom": {
+          "documents": 1,
+          "nodes": 1012,
+          "jsEventListeners": 225
+        },
+        "usedHeapBytes": 4506804,
+        "documentImages": 4
+      }
+    ],
+    "anchors": [
+      {
+        "id": "intro",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "origins",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "education",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "library",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "skills",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "monitor",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "agronexus",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "agro-horizon",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "terrain",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "terrain-layers",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "caption-craft",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "workspace-return",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "projects",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "milestones",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "gallery-door",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      },
+      {
+        "id": "next",
+        "offset": 75,
+        "margin": 75,
+        "header": 75
+      }
+    ],
+    "privacy": {},
+    "mobileScroll": {
+      "frames": 100,
+      "medianMs": 16.7,
+      "p95Ms": 16.9,
+      "maxMs": 17.1,
+      "over33ms": 0,
+      "over50ms": 0
+    },
+    "webgl": false,
+    "traversal": {
+      "bytes": 2137717,
+      "shellBytes": 221175,
+      "entries": [
+        {
+          "url": "/journey",
+          "transfer": 1188,
+          "encoded": 888
+        },
+        {
+          "url": "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+          "transfer": 24832,
+          "encoded": 24532
+        },
+        {
+          "url": "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+          "transfer": 23248,
+          "encoded": 22948
+        },
+        {
+          "url": "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+          "transfer": 15120,
+          "encoded": 14820
+        },
+        {
+          "url": "/assets/index-Dwf7RcNG.js",
+          "transfer": 67910,
+          "encoded": 67610
+        },
+        {
+          "url": "/assets/chapters-BBj62H27.js",
+          "transfer": 6334,
+          "encoded": 6034
+        },
+        {
+          "url": "/assets/index-D40rFs3g.css",
+          "transfer": 13811,
+          "encoded": 13511
+        },
+        {
+          "url": "/assets/JourneyPage-DskMXhCQ.js",
+          "transfer": 8021,
+          "encoded": 7721
+        },
+        {
+          "url": "/assets/JourneyPage-DN2ZJ5gh.css",
+          "transfer": 4329,
+          "encoded": 4029
+        },
+        {
+          "url": "/favicon.svg",
+          "transfer": 1709,
+          "encoded": 1409
+        },
+        {
+          "url": "/assets/LaterChapters-qAEwQOGb.js",
+          "transfer": 9147,
+          "encoded": 8847
+        },
+        {
+          "url": "/assets/projectCatalog-C7ODmux4.js",
+          "transfer": 3539,
+          "encoded": 3239
+        },
+        {
+          "url": "/assets/TerrainMapLayers-vsIiwToK.js",
+          "transfer": 6171,
+          "encoded": 5871
+        },
+        {
+          "url": "/assets/TerrainMapLayers-CJKSJsmA.css",
+          "transfer": 1393,
+          "encoded": 1093
+        },
+        {
+          "url": "/assets/EvidenceLibrary-CA8Pdusn.js",
+          "transfer": 2066,
+          "encoded": 1766
+        },
+        {
+          "url": "/assets/EvidenceLibrary-B2Qz8196.css",
+          "transfer": 1364,
+          "encoded": 1064
+        },
+        {
+          "url": "/assets/PublicContact-BgMrNniq.js",
+          "transfer": 1008,
+          "encoded": 708
+        },
+        {
+          "url": "/assets/CopyControl-BKpvkFg7.js",
+          "transfer": 955,
+          "encoded": 655
+        },
+        {
+          "url": "/assets/LaterChapters-BJ0ZaTjL.css",
+          "transfer": 4134,
+          "encoded": 3834
+        },
+        {
+          "url": "/journey/desk-wide.webp",
+          "transfer": 152572,
+          "encoded": 152272
+        },
+        {
+          "url": "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+          "transfer": 24896,
+          "encoded": 24596
+        },
+        {
+          "url": "/journey/mat-detail.webp",
+          "transfer": 112732,
+          "encoded": 112432
+        },
+        {
+          "url": "/journey/leaf-light-small.webp",
+          "transfer": 66646,
+          "encoded": 66346
+        },
+        {
+          "url": "/journey/classroom.webp",
+          "transfer": 122186,
+          "encoded": 121886
+        },
+        {
+          "url": "/journey/school.webp",
+          "transfer": 89452,
+          "encoded": 89152
+        },
+        {
+          "url": "/journey/university.webp",
+          "transfer": 100208,
+          "encoded": 99908
+        },
+        {
+          "url": "/journey/oak-jamb.webp",
+          "transfer": 14472,
+          "encoded": 14172
+        },
+        {
+          "url": "/journey/library.webp",
+          "transfer": 88610,
+          "encoded": 88310
+        },
+        {
+          "url": "/journey/creator-desk-small.webp",
+          "transfer": 34908,
+          "encoded": 34608
+        },
+        {
+          "url": "/journey/field-preview.webp",
+          "transfer": 182610,
+          "encoded": 182310
+        },
+        {
+          "url": "/journey/terrain-elevation.webp",
+          "transfer": 12342,
+          "encoded": 12042
+        },
+        {
+          "url": "/journey/maple.webp",
+          "transfer": 64638,
+          "encoded": 64338
+        },
+        {
+          "url": "/journey/farm-horizon-small.webp",
+          "transfer": 79742,
+          "encoded": 79442
+        },
+        {
+          "url": "/journey/river-valley-small.webp",
+          "transfer": 82334,
+          "encoded": 82034
+        },
+        {
+          "url": "/journey/recording-room.webp",
+          "transfer": 96696,
+          "encoded": 96396
+        },
+        {
+          "url": "/journey/creator-desk.webp",
+          "transfer": 113654,
+          "encoded": 113354
+        },
+        {
+          "url": "/journey/closing-gallery.webp",
+          "transfer": 137934,
+          "encoded": 137634
+        },
+        {
+          "url": "/journey/closing-horizon.webp",
+          "transfer": 239042,
+          "encoded": 238742
+        },
+        {
+          "url": "/journey/grass.webp",
+          "transfer": 82678,
+          "encoded": 82378
+        },
+        {
+          "url": "/journey/closing-gallery-small.webp",
+          "transfer": 43086,
+          "encoded": 42786
+        }
+      ],
+      "lcpMs": 1872,
+      "cls": 0.002796882870102452,
+      "loadMs": 61,
+      "longTasksMs": [
+        92,
+        112
+      ]
+    },
+    "navigation": [
+      {
+        "pass": 1,
+        "dom": {
+          "documents": 1,
+          "nodes": 1004,
+          "jsEventListeners": 228
+        },
+        "heap": 3404236
+      },
+      {
+        "pass": 2,
+        "dom": {
+          "documents": 1,
+          "nodes": 1004,
+          "jsEventListeners": 228
+        },
+        "heap": 3493316
+      },
+      {
+        "pass": 3,
+        "dom": {
+          "documents": 1,
+          "nodes": 1004,
+          "jsEventListeners": 228
+        },
+        "heap": 3390068
+      }
+    ]
+  }
+}

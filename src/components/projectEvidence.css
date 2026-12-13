@@ -1,0 +1,67 @@
+.terrain-layer-controls { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .95rem; }
+.terrain-layer-controls button {
+  padding: .42rem .7rem; min-height: 44px; border: 1px solid #808b80;
+  color: var(--v2-ink); background: transparent; font-size: .88rem; cursor: pointer;
+}
+.terrain-layer-controls button[aria-pressed="true"] { color: var(--v2-paper); background: var(--v2-forest); }
+.terrain-map-heading { display: grid; gap: .2rem; margin-bottom: .55rem; }
+.terrain-map-heading span, .terrain-map-scope, .terrain-legend {
+  color: var(--v2-forest); font: .77rem/1.5 var(--v2-caption);
+}
+.terrain-map-picture { position: relative; aspect-ratio: 740 / 510; background: #e7e2d6; }
+.terrain-map-picture img { display: block; width: 100%; height: 100%; }
+.terrain-map-picture > p { padding: 1rem; }
+.terrain-north, .terrain-scale {
+  position: absolute; color: var(--v2-ink); background: var(--v2-paper);
+  padding: .2rem .34rem; font: .73rem/1.3 var(--v2-caption);
+}
+.terrain-north { top: .7rem; right: .7rem; }
+.terrain-scale { bottom: .7rem; left: .7rem; text-align: center; border-bottom: 2px solid var(--v2-ink); }
+.terrain-legend { display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: .4rem 1.05rem; margin-block: .8rem; }
+.terrain-legend li { display: inline-flex; align-items: center; gap: .35rem; }
+.terrain-legend li > span { width: .84rem; aspect-ratio: 1; border: 1px solid rgb(35 38 36 / .25); }
+.terrain-map-note { margin-top: .5rem; max-width: 65ch; }
+.terrain-attribution { margin-top: .55rem; }
+.journey-book .terrain-attribution a { text-decoration: underline; text-underline-offset: .22em; }
+
+.caption-select {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: 1.3rem .7rem;
+  gap: .36rem;
+}
+.caption-select button {
+  min-height: 44px; padding: .35rem .45rem; text-align: center; cursor: pointer;
+  border: 1px solid #808b80; color: var(--v2-ink); font-size: .87rem;
+}
+.caption-select button[aria-pressed="true"] { background: var(--v2-forest); color: var(--v2-paper); }
+.caption-example {
+  min-height: 23rem; padding: clamp(.95rem, 2.25vw, 1.55rem); background: #e8e8dd;
+  border: 1px solid #c5c8ba;
+}
+.caption-example :is(h3, h4) { font: 400 1.55rem/1.12 var(--v2-display); }
+.caption-note {
+  color: var(--v2-forest); font: .76rem/1.55 var(--v2-caption);
+}
+.caption-note { margin-top: .52rem; }
+.caption-example blockquote { margin-block: 1.05rem; font: 400 1.28rem/1.43 var(--v2-display); }
+.caption-example blockquote p + p { margin-top: .6rem; }
+.caption-example dl { margin-block: .8rem; }
+.caption-example dl div {
+  display: grid; grid-template-columns: minmax(4.7rem, 1fr) minmax(0, 2.05fr); gap: .56rem;
+  border-bottom: 1px solid #c5c8ba; padding-block: .45rem;
+}
+.caption-example dt { font-weight: 650; }
+.caption-example > p:last-child { font-size: .91rem; }
+.caption-waveform { display: flex; align-items: center; gap: 2px; height: 3.15rem; margin-block: .85rem; }
+.caption-waveform span { flex: 1; background: var(--v2-forest); }
+.caption-example audio { width: 100%; max-width: 24rem; display: block; margin-bottom: .85rem; }
+
+.case-evidence {
+  background: var(--v2-paper); color: var(--v2-ink);
+  padding: clamp(1rem, 4vw, 2.4rem); margin-bottom: 2.5rem;
+}
+.case-evidence h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); margin-bottom: .65rem; }
+.case-evidence .terrain-maps { width: min(100%, 48rem); margin-top: 1rem; }
+.case-evidence .caption-beat { padding: 0; width: min(100%, 40rem); }
+.case-evidence .caption-example { min-height: 0; }
+.professional .deep-dive-page-shell .case-evidence :focus-visible { outline: 2px solid var(--v2-forest); outline-offset: 3px; }
+.case-evidence a { color: var(--v2-forest); }

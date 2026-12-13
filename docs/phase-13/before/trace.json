@@ -1,0 +1,501 @@
+{
+  "cold": {
+    "total": {
+      "PrePaint": 2.6,
+      "Paint": 7.4,
+      "RasterTask": 5.7,
+      "UpdateLayoutTree": 11.5,
+      "Layout": 81.2,
+      "EvaluateScript": 9.5,
+      "ImageUploadTask": 0.6,
+      "FunctionCall": 101.8,
+      "FireAnimationFrame": 70.2
+    },
+    "summary": [
+      [
+        "RunTask",
+        34.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        30.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        30.7,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        30.7,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        26.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        26.8,
+        162,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:37195/assets/JourneyPage-C3ScNZ4P.js"
+          }
+        ]
+      ],
+      [
+        "FireAnimationFrame",
+        25.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        25.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        25.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        23.7,
+        294,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:37195/assets/JourneyPage-C3ScNZ4P.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        19.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        17.1,
+        262,
+        null,
+        [
+          {
+            "columnNumber": 22,
+            "functionName": "eval",
+            "lineNumber": 1,
+            "scriptId": "22",
+            "url": ""
+          },
+          {
+            "columnNumber": 16,
+            "functionName": "evaluate",
+            "lineNumber": 379,
+            "scriptId": "9",
+            "url": ""
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        15.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        13.1,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        13,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        13,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        13,
+        null,
+        "c",
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        12,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        11,
+        264,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "7",
+            "url": "http://127.0.0.1:37195/assets/JourneyPage-C3ScNZ4P.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        7.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        7.8,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        7.6,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        7.6,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        7.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        6.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        6.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        6.4,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        6.1,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        5.7,
+        null,
+        null,
+        null
+      ],
+      [
+        "EvaluateScript",
+        5.4,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "repeat": {
+    "total": {
+      "UpdateLayoutTree": 14.8,
+      "EvaluateScript": 7.4,
+      "RasterTask": 5.4,
+      "FunctionCall": 116.1,
+      "Layout": 97.5,
+      "PrePaint": 1.7,
+      "Paint": 5.7,
+      "ImageUploadTask": 0.5,
+      "FireAnimationFrame": 84.6
+    },
+    "summary": [
+      [
+        "RunTask",
+        55.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        51,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        50.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        50.9,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        44.4,
+        162,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:37195/assets/JourneyPage-C3ScNZ4P.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        27.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        24.5,
+        294,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        19.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        18.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        18.4,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        18.4,
+        null,
+        "c",
+        null
+      ],
+      [
+        "Layout",
+        16.7,
+        262,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:37195/assets/JourneyPage-C3ScNZ4P.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        14.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "FireAnimationFrame",
+        13.6,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        13.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "FunctionCall",
+        13.6,
+        null,
+        "c",
+        null
+      ],
+      [
+        "RunTask",
+        12.2,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.evaluateModule",
+        10.4,
+        null,
+        null,
+        null
+      ],
+      [
+        "Layout",
+        10,
+        264,
+        null,
+        [
+          {
+            "columnNumber": 689,
+            "functionName": "c",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:37195/assets/JourneyPage-C3ScNZ4P.js"
+          }
+        ]
+      ],
+      [
+        "RunTask",
+        9,
+        null,
+        null,
+        null
+      ],
+      [
+        "TimerFire",
+        8.9,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        8.8,
+        null,
+        "Id",
+        null
+      ],
+      [
+        "FunctionCall",
+        8.7,
+        null,
+        "Id",
+        null
+      ],
+      [
+        "RunTask",
+        6.3,
+        null,
+        null,
+        null
+      ],
+      [
+        "v8.callFunction",
+        6.1,
+        null,
+        "x",
+        null
+      ],
+      [
+        "FunctionCall",
+        6.1,
+        null,
+        "x",
+        null
+      ],
+      [
+        "RunTask",
+        5.5,
+        null,
+        null,
+        null
+      ],
+      [
+        "RunTask",
+        5.4,
+        null,
+        null,
+        null
+      ]
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "browser": "160.0.8195.19",
+  "alignmentHash": "fa42ae72898682c4c822de98f891f2f0cf1184c5fdc9e8c090e1edb0ef2196cf",
+  "media": [
+    [
+      "/journey/school.webp",
+      89152
+    ],
+    [
+      "/journey/university.webp",
+      99908
+    ],
+    [
+      "/journey/oak-jamb.webp",
+      14172
+    ],
+    [
+      "/journey/library.webp",
+      88310
+    ]
+  ],
+  "checked": [
+    "Origins and education navigation",
+    "Five direct education fragments",
+    "History",
+    "Reverse and large jump pixel equality",
+    "Still preference retained position",
+    "Failed media",
+    "Original home",
+    "Work isolated",
+    "390/320 touch",
+    "Reduced motion",
+    "Keyboard skip link"
+  ]
+}

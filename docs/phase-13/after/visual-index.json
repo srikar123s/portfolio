@@ -1,0 +1,845 @@
+{
+  "candidate": "4b698a6458eaf6fe8c49da90bfdc07dac83763106814251b9610ec84cddeb58b",
+  "artifacts": {
+    "after-motion.jpg": {
+      "sha256": "d6147d4a5c76fd7f615aed7c41e1e127c75bba61de68f744802994680e4853b5",
+      "modifiedUTC": "2026-12-13T10:19:48.627584+00:00"
+    },
+    "before-motion.jpg": {
+      "sha256": "21a794c8d42fe14110066d341f6e94c4c4161ce812ed036a65bf90db8d56997f",
+      "modifiedUTC": "2026-12-13T10:19:46.929586+00:00"
+    },
+    "comparison.jpg": {
+      "sha256": "3d774a3e6b3dec07392eea1bd79935f2a83f2901b57ef2783ec4f694c6f80aba",
+      "modifiedUTC": "2026-12-13T10:19:43.662562+00:00"
+    },
+    "enlarged.png": {
+      "sha256": "23a310ba5746f37696cffc6fc7ed4b2363f61131f71d11634f88f6fd0edfa268",
+      "modifiedUTC": "2026-12-13T10:13:10.930549+00:00"
+    },
+    "motion.webm": {
+      "sha256": "4a0078b28c1370c76ea74f23c89b5ff98f05d15be888155195011bde65526a2f",
+      "modifiedUTC": "2026-12-13T10:19:39.634622+00:00"
+    },
+    "paper-motion.jpg": {
+      "sha256": "fbb6484b7311c113763c38b45a5b2104472ca407fe840043d897f88f907794ab",
+      "modifiedUTC": "2026-12-13T10:19:50.409082+00:00"
+    },
+    "paper.webm": {
+      "sha256": "77ff118b7585f2d9415f39b6bbf90b736f57479d3c33e7edc658f651f7dd44a2",
+      "modifiedUTC": "2026-12-13T10:15:48.755860+00:00"
+    },
+    "poses.jpg": {
+      "sha256": "77ce9edc8cf067e64d737e0bd3610815da7ad65b7d4c98e0a66471f62be75984",
+      "modifiedUTC": "2026-12-13T10:19:43.012002+00:00"
+    },
+    "review-0-0.jpg": {
+      "sha256": "8ec5c56540f233460770d87f7752ccc74a91e117bdd93b4fa1c1bc54edcdeac0",
+      "modifiedUTC": "2026-12-13T10:19:40.828680+00:00"
+    },
+    "review-0-1.jpg": {
+      "sha256": "d204a924a9034858e32a8531bc88c220d61f5274c0204d6f581be865484a734b",
+      "modifiedUTC": "2026-12-13T10:19:41.368190+00:00"
+    },
+    "review-1-0.jpg": {
+      "sha256": "4fcbb52a28ba88d4c9fbbf6f4c83d7d24d23268c3f2832257901b540af14525b",
+      "modifiedUTC": "2026-12-13T10:19:41.971691+00:00"
+    },
+    "review-1-1.jpg": {
+      "sha256": "b36362c6c022d84035a7649df18075c7140a9a730ebc3ef46f9bf38d1d3e282e",
+      "modifiedUTC": "2026-12-13T10:19:42.467903+00:00"
+    },
+    "touch-menu.png": {
+      "sha256": "4c7cebdce3b92793d20c860a4c274f831a518241fe0ec3fab979d25c42f78204",
+      "modifiedUTC": "2026-12-13T10:13:13.315359+00:00"
+    },
+    "zoom-1-journey.png": {
+      "sha256": "975c6bd19b2702c2ce110757ec1e0b9a42d53fc8b42f7de09be4f54d42fc3dd3",
+      "modifiedUTC": "2026-12-13T10:16:17.426886+00:00"
+    },
+    "zoom-1-work.png": {
+      "sha256": "8aff55c8feed8e05f64d32d0ec3223ca8bd36ddaac8f11b2008b3af52503d36b",
+      "modifiedUTC": "2026-12-13T10:16:18.398672+00:00"
+    },
+    "zoom-2-journey.png": {
+      "sha256": "0613230f64011c5cd57a7c169922c0f9712694146ac2e8f4bb38dac54abe5ad0",
+      "modifiedUTC": "2026-12-13T10:16:26.016501+00:00"
+    },
+    "zoom-2-work.png": {
+      "sha256": "da615410c882a532379854b118ed0143817d0a770c6f7a229a173acaf0601c60",
+      "modifiedUTC": "2026-12-13T10:16:26.967782+00:00"
+    },
+    "zoom-4-journey.png": {
+      "sha256": "af01363c7bca6e27dea2c71a8dda1bd6867d117190043f271f6d772c1ad4ab74",
+      "modifiedUTC": "2026-12-13T10:16:40.677762+00:00"
+    },
+    "zoom-4-work.png": {
+      "sha256": "295e47b3a3acf4fc727598ce7f7be8510cb8bc73fa959f751e9b68070cc3e888",
+      "modifiedUTC": "2026-12-13T10:16:41.636263+00:00"
+    },
+    "beats/agro-horizon-0.68.jpg": {
+      "sha256": "2834b15985c34ac4af76582b9ca808714092e83c236c93df28ba81c5b00e4f30",
+      "modifiedUTC": "2026-12-13T10:15:29.557470+00:00"
+    },
+    "beats/agro-horizon-0.75.jpg": {
+      "sha256": "534089a0a99bbbb67a27c29f60a72cb3d8b9f30ddf30baf0165bb02cdc65df6a",
+      "modifiedUTC": "2026-12-13T10:15:30.018316+00:00"
+    },
+    "beats/agro-horizon-0.86.jpg": {
+      "sha256": "4e189132c68433ee9f841857bcaa490e4e2c82cb4b3a65a401b4e25afd7005af",
+      "modifiedUTC": "2026-12-13T10:15:30.449244+00:00"
+    },
+    "beats/agro-horizon.jpg": {
+      "sha256": "f2096c1fbfc5fd1d6ec8d153137533ae67a57c11229679bd847d2d4ee0b07516",
+      "modifiedUTC": "2026-12-13T10:15:22.789436+00:00"
+    },
+    "beats/akshara.jpg": {
+      "sha256": "e7badf9ee1067d889a1fb571721984718c6c5baa99e9a723cf283d0c442a8ac4",
+      "modifiedUTC": "2026-12-13T10:15:26.442765+00:00"
+    },
+    "beats/caption-process.jpg": {
+      "sha256": "8d13594b449b0b81ce56773aa0f19b3ddd20132ab0d88a5e51077da7274280a0",
+      "modifiedUTC": "2026-12-13T10:15:23.236710+00:00"
+    },
+    "beats/education.jpg": {
+      "sha256": "b3893eaf72c42efdfbe88de8b2e450b1af7ab4dff1e8d38d3300f72db1536ae0",
+      "modifiedUTC": "2026-12-13T10:15:25.989936+00:00"
+    },
+    "beats/gallery-door-0.18.jpg": {
+      "sha256": "c322e3570c60899b86e5fcdc3e8067fa3d9eae8307122a5282eb9062ed8c9a78",
+      "modifiedUTC": "2026-12-13T10:15:31.802976+00:00"
+    },
+    "beats/gallery-door-0.55.jpg": {
+      "sha256": "8dcc1fdc8015b4d7ae1e6c7458b3c1050521b3dc745497a13dfd1e130b6fc205",
+      "modifiedUTC": "2026-12-13T10:15:32.252273+00:00"
+    },
+    "beats/gallery-door.jpg": {
+      "sha256": "334120bd926b4801288842c300162c3ee08128d327206ddf80df5abf7b56ceb8",
+      "modifiedUTC": "2026-12-13T10:15:31.361333+00:00"
+    },
+    "beats/happy-valley-0.63.jpg": {
+      "sha256": "be1b00b77b850654dfbb19b5aac96f734d7f715cb38c160bbb6613a2a4a164a2",
+      "modifiedUTC": "2026-12-13T10:15:27.338039+00:00"
+    },
+    "beats/happy-valley.jpg": {
+      "sha256": "a6968d3449992d602e5ad41b69bc6a635764a466e0856d486ba328d392382649",
+      "modifiedUTC": "2026-12-13T10:15:26.891202+00:00"
+    },
+    "beats/intro-0.84.jpg": {
+      "sha256": "466346a8b7d50ce9e14947931a56f8dc53fe04e63ac73f34d572291d2fc59c7a",
+      "modifiedUTC": "2026-12-13T10:15:28.680475+00:00"
+    },
+    "beats/intro.jpg": {
+      "sha256": "e68e029fe5b914d6dc43e0b6c657946e013613d451c7714aeb9de816af96344e",
+      "modifiedUTC": "2026-12-13T10:15:24.590796+00:00"
+    },
+    "beats/library.jpg": {
+      "sha256": "50eefbeedf3ed27b09e19863058bcd09e447136968f976c45dab9f05e6784864",
+      "modifiedUTC": "2026-12-13T10:15:28.245476+00:00"
+    },
+    "beats/milestones.jpg": {
+      "sha256": "4a2b52a82b48da35fe0f7c998273fc35c4e4611a64c4405e57e6654705ca391a",
+      "modifiedUTC": "2026-12-13T10:15:23.700638+00:00"
+    },
+    "beats/monitor-0.78.jpg": {
+      "sha256": "93c1389a1e53effacd49825f93cd52446ec20ccf2ab9b9c63e60a40e73c2cf99",
+      "modifiedUTC": "2026-12-13T10:15:29.115778+00:00"
+    },
+    "beats/monitor.jpg": {
+      "sha256": "9955cae6c3fe6e9cc1178e5c23408150d6ccee2a69bd7f2a0bcb0eb372835d8f",
+      "modifiedUTC": "2026-12-13T10:15:22.342084+00:00"
+    },
+    "beats/next.jpg": {
+      "sha256": "1b0619bfa0e46bd4d9a93032826c930537a61b9903509e1864d158548c8650cd",
+      "modifiedUTC": "2026-12-13T10:15:32.690127+00:00"
+    },
+    "beats/origins-0.48.jpg": {
+      "sha256": "899a04a5606a33f22dcc3909476196c27a8258d504593de73e69f64818c5d043",
+      "modifiedUTC": "2026-12-13T10:15:25.529273+00:00"
+    },
+    "beats/origins.jpg": {
+      "sha256": "3347893dcead8f0acd85db8653b014778069333d5d5b57b58a9ad22898c936d4",
+      "modifiedUTC": "2026-12-13T10:15:25.068299+00:00"
+    },
+    "beats/skills.jpg": {
+      "sha256": "52d743be0c73be4c24a5d17c4287e29c06cfb599e01de2d5c1eae7d9aa7c8721",
+      "modifiedUTC": "2026-12-13T10:15:21.896134+00:00"
+    },
+    "beats/terrain.jpg": {
+      "sha256": "a7d3c6399c112637eec7e32730d9a2c130fd8d0c4cf193a6d5d51c1e64da47fe",
+      "modifiedUTC": "2026-12-13T10:15:30.891030+00:00"
+    },
+    "beats/vit-vellore.jpg": {
+      "sha256": "af00d1cb55cb3588d7f466c7005be64eaecf5f4f26be327223ce0c518fc0bced",
+      "modifiedUTC": "2026-12-13T10:15:27.793285+00:00"
+    },
+    "frames/column-forward.png": {
+      "sha256": "1636db26f0bc50abd01b9fbb8cf42e2837d0d42150ef759074dc5296ed104a4e",
+      "modifiedUTC": "2026-12-13T10:14:36.301904+00:00"
+    },
+    "frames/column-jump.png": {
+      "sha256": "1636db26f0bc50abd01b9fbb8cf42e2837d0d42150ef759074dc5296ed104a4e",
+      "modifiedUTC": "2026-12-13T10:14:37.874310+00:00"
+    },
+    "frames/column-reverse.png": {
+      "sha256": "1636db26f0bc50abd01b9fbb8cf42e2837d0d42150ef759074dc5296ed104a4e",
+      "modifiedUTC": "2026-12-13T10:14:37.240925+00:00"
+    },
+    "frames/cut-column.png": {
+      "sha256": "06fc070fa7f9763c9da4ed0675f9d5a6251ee9354f5fa80fa8984242a88602f9",
+      "modifiedUTC": "2026-12-13T10:14:36.577193+00:00"
+    },
+    "frames/cut-door.png": {
+      "sha256": "a2a9101c97e4afcb32c94687269fe1e1bb73f2caf4c57bfdfc3e66743a816eda",
+      "modifiedUTC": "2026-12-13T10:14:44.782824+00:00"
+    },
+    "frames/cut-glass.png": {
+      "sha256": "c7533ce5073f5959ed951c5df445afefede08dad12d3ae69bd3d033aa2b1bee3",
+      "modifiedUTC": "2026-12-13T10:14:30.193345+00:00"
+    },
+    "frames/cut-monitor.png": {
+      "sha256": "7423dcebe595515bf77445354731ae35cb2422e3974d9ccf00b29b1326d7d347",
+      "modifiedUTC": "2026-12-13T10:14:38.665012+00:00"
+    },
+    "frames/cut-page.png": {
+      "sha256": "2f1c5e25d5409d1b3c7417c0119a9434d727d36f8a6aa339bd7b5c844e8382ca",
+      "modifiedUTC": "2026-12-13T10:14:27.859831+00:00"
+    },
+    "frames/cut-paper.png": {
+      "sha256": "2e9f97264c20c20d7b9372a08f777402d2fc502181d71cef90e79b63991a1e52",
+      "modifiedUTC": "2026-12-13T10:14:34.249197+00:00"
+    },
+    "frames/cut-return.png": {
+      "sha256": "ec42f6669de3345ad5ff95b06b862884c577f4f0b9035894048eae34866c4d20",
+      "modifiedUTC": "2026-12-13T10:14:42.735682+00:00"
+    },
+    "frames/cut-ridge.png": {
+      "sha256": "f9f16505db5aeb5f4cde7d5cf7b1bb0c5a740de1d7a75b65994cba5c42c063c4",
+      "modifiedUTC": "2026-12-13T10:14:40.693690+00:00"
+    },
+    "frames/cut-valley.png": {
+      "sha256": "8056a95a4d47aff8b972bdcd640f6206733fb85fc843e2c5b1a70bf3b5b7ade9",
+      "modifiedUTC": "2026-12-13T10:14:32.207657+00:00"
+    },
+    "frames/desktop-agro-horizon.png": {
+      "sha256": "170611245cf259f024e6ec9d06ecc8120d639aea901723d65e345e9c7dc988e3",
+      "modifiedUTC": "2026-12-13T10:14:23.039237+00:00"
+    },
+    "frames/desktop-agro-method.png": {
+      "sha256": "5161859534a9ffb0f9a14dada1844113087fbf031050a04d39d6518e38ea814a",
+      "modifiedUTC": "2026-12-13T10:14:22.664756+00:00"
+    },
+    "frames/desktop-agronexus.png": {
+      "sha256": "053e974eb76d93d2075ad6e86e6fa1ab6fdbee0b3be910de6ff00776616816e0",
+      "modifiedUTC": "2026-12-13T10:14:22.294156+00:00"
+    },
+    "frames/desktop-akshara.png": {
+      "sha256": "99c06be4a40e6c28d2f9f8205192c81931a190743197807460b3213e29b3e1a2",
+      "modifiedUTC": "2026-12-13T10:14:19.823886+00:00"
+    },
+    "frames/desktop-caption-craft.png": {
+      "sha256": "c449036c406303f861eeb834aaa8d17a7ac5740046c46ece081db747140cd957",
+      "modifiedUTC": "2026-12-13T10:14:24.453444+00:00"
+    },
+    "frames/desktop-caption-process.png": {
+      "sha256": "cc24e29cd8b736c62568fb2480c1cbcda1ddbd7be1801c311ac27f750ebf8487",
+      "modifiedUTC": "2026-12-13T10:14:24.899726+00:00"
+    },
+    "frames/desktop-education.png": {
+      "sha256": "432a3bd531437f7558e7bbffd4303d5f4a07037b35d5ab898f7b1edea99d7ad8",
+      "modifiedUTC": "2026-12-13T10:14:19.368133+00:00"
+    },
+    "frames/desktop-gallery-door.png": {
+      "sha256": "c7533ce5073f5959ed951c5df445afefede08dad12d3ae69bd3d033aa2b1bee3",
+      "modifiedUTC": "2026-12-13T10:14:26.348925+00:00"
+    },
+    "frames/desktop-happy-valley.png": {
+      "sha256": "d78392f252c29ffe38cdad202520f1f2dafc7b1e8379af17285fd7788c79f893",
+      "modifiedUTC": "2026-12-13T10:14:20.266166+00:00"
+    },
+    "frames/desktop-intro.png": {
+      "sha256": "d98e3272f8700600ab0dff3b08febfbe1042e66e7598ce8477331a1e246d5ce4",
+      "modifiedUTC": "2026-12-13T10:14:18.400897+00:00"
+    },
+    "frames/desktop-library.png": {
+      "sha256": "bcd8a6ed716818e98c6e559ab8cb0c738a0be2e4f186a756e8834690376eb807",
+      "modifiedUTC": "2026-12-13T10:14:21.143604+00:00"
+    },
+    "frames/desktop-milestones.png": {
+      "sha256": "153b4a81ddcd13a2803f01335a6a988f921c7db00a888ad7319b869a8c232aab",
+      "modifiedUTC": "2026-12-13T10:14:25.921891+00:00"
+    },
+    "frames/desktop-monitor.png": {
+      "sha256": "d989b7e40b2f2f437afd383712b385ea7eb52435fbe06aabe1f55a77f4d3ca74",
+      "modifiedUTC": "2026-12-13T10:14:21.929374+00:00"
+    },
+    "frames/desktop-next.png": {
+      "sha256": "85e4e590fb440a26993b69599290cdeadf22d25729b25a054207753ee77c963f",
+      "modifiedUTC": "2026-12-13T10:14:26.749286+00:00"
+    },
+    "frames/desktop-origins.png": {
+      "sha256": "828ee7275ded87d803ae2b4b13e0e503dfa1068805383dd23a4b43f5d9814760",
+      "modifiedUTC": "2026-12-13T10:14:18.921087+00:00"
+    },
+    "frames/desktop-projects.png": {
+      "sha256": "bc4540dce3060033371b75e7dc09a062d86dee9cf656a99ece143ef11f6bd6f2",
+      "modifiedUTC": "2026-12-13T10:14:25.479293+00:00"
+    },
+    "frames/desktop-skills.png": {
+      "sha256": "b47177f910b37ce8f65fcf54001f42b431b6e730ab79a67fa1e1c600f9d270ac",
+      "modifiedUTC": "2026-12-13T10:14:21.547552+00:00"
+    },
+    "frames/desktop-terrain-layers.png": {
+      "sha256": "5a3d448fc8c0635918660987b9f64d00d389d92f7a09981d37f777934c25c78f",
+      "modifiedUTC": "2026-12-13T10:14:23.718701+00:00"
+    },
+    "frames/desktop-terrain-publication.png": {
+      "sha256": "d9f95b86fd61848a8cf31631f4abe15dc32a6c2443def819a28f01a45b3ca603",
+      "modifiedUTC": "2026-12-13T10:14:24.000858+00:00"
+    },
+    "frames/desktop-terrain.png": {
+      "sha256": "88e88e194d569155dd9cc1f34050a37f848aac3720a7be1b8316828300221a71",
+      "modifiedUTC": "2026-12-13T10:14:23.435844+00:00"
+    },
+    "frames/desktop-vit-vellore.png": {
+      "sha256": "be8f9e5bb85d5f378c2de2b246b636e9723a778faf0ea6bbe90ace22d944a5df",
+      "modifiedUTC": "2026-12-13T10:14:20.701782+00:00"
+    },
+    "frames/desktop-work.png": {
+      "sha256": "a66ee9b77ef76c86e7e9c598b1a2e4afdccd63bfb1a500c10a23a732d91e5917",
+      "modifiedUTC": "2026-12-13T10:15:16.180682+00:00"
+    },
+    "frames/desktop-workspace-return.png": {
+      "sha256": "a3e53685a731911f95aced22d0137f787f020c830a19dda4c0a248619b1947f9",
+      "modifiedUTC": "2026-12-13T10:14:25.196687+00:00"
+    },
+    "frames/door-forward.png": {
+      "sha256": "ec994df117a2d5c7e0b8ead47ff354c990326de1fab3e2433499932eea50ff86",
+      "modifiedUTC": "2026-12-13T10:14:44.491552+00:00"
+    },
+    "frames/door-jump.png": {
+      "sha256": "ec994df117a2d5c7e0b8ead47ff354c990326de1fab3e2433499932eea50ff86",
+      "modifiedUTC": "2026-12-13T10:14:46.042688+00:00"
+    },
+    "frames/door-reverse.png": {
+      "sha256": "ec994df117a2d5c7e0b8ead47ff354c990326de1fab3e2433499932eea50ff86",
+      "modifiedUTC": "2026-12-13T10:14:45.408710+00:00"
+    },
+    "frames/edge-ending.png": {
+      "sha256": "f902f2fdf2b636d1f984a1fc7fd1a548abd1cc58c31c8c477007f9b296adf561",
+      "modifiedUTC": "2026-12-13T10:16:34.533557+00:00"
+    },
+    "frames/firefox-ending.png": {
+      "sha256": "edb347bddca9941ad9ed1abc7e398a5975c9641de9dd500365ef597a1f2174a2",
+      "modifiedUTC": "2026-12-13T10:16:56.337855+00:00"
+    },
+    "frames/glass-forward.png": {
+      "sha256": "a457f8f60eccf44f2141c8c923ae15b5713077ce9b5ff4531689f81a13065c83",
+      "modifiedUTC": "2026-12-13T10:14:29.921200+00:00"
+    },
+    "frames/glass-jump.png": {
+      "sha256": "4b71eee68b1aeccaebf9c9240076b2bfeaef2d9eb51ffb4d90cde700b629dbb2",
+      "modifiedUTC": "2026-12-13T10:14:31.422855+00:00"
+    },
+    "frames/glass-reverse.png": {
+      "sha256": "a457f8f60eccf44f2141c8c923ae15b5713077ce9b5ff4531689f81a13065c83",
+      "modifiedUTC": "2026-12-13T10:14:30.792363+00:00"
+    },
+    "frames/laptop-stills.png": {
+      "sha256": "669b9db94b2d17aacae1ca5419f86f0bd0dcd278c8b9d2a2cb0faa9c9ae34a7b",
+      "modifiedUTC": "2026-12-13T10:15:36.518091+00:00"
+    },
+    "frames/mobile-agronexus.png": {
+      "sha256": "73b438b76f955c9ccc71ae47960370093aea3146fa378946a12d9206fa9f514a",
+      "modifiedUTC": "2026-12-13T10:15:28.498543+00:00"
+    },
+    "frames/mobile-akshara.png": {
+      "sha256": "4c83a21326d24b6948f5ae7545541a4084361b792cdf578527cef5ab9c45fa66",
+      "modifiedUTC": "2026-12-13T10:15:27.260082+00:00"
+    },
+    "frames/mobile-caption-craft.png": {
+      "sha256": "5473aa297f57ce96c70a2c8cb28dc9175e22fea5f6158a7490ac0bb0ac1a4597",
+      "modifiedUTC": "2026-12-13T10:15:29.638431+00:00"
+    },
+    "frames/mobile-education.png": {
+      "sha256": "766c5523762554ec902a78124e037c4af722a7c2a046c07cb02e0f34a82cc9d5",
+      "modifiedUTC": "2026-12-13T10:15:26.949638+00:00"
+    },
+    "frames/mobile-intro.png": {
+      "sha256": "e08fd2c3d837286c1b7ee46fd1f8b47b38eb6154e0d825b04b3bdb3d3cffb3b1",
+      "modifiedUTC": "2026-12-13T10:15:26.422168+00:00"
+    },
+    "frames/mobile-milestones.png": {
+      "sha256": "f5de96ae3029c376be724aca8622bbb62bff23e04d2e0030dbb8af226bb33258",
+      "modifiedUTC": "2026-12-13T10:15:30.462774+00:00"
+    },
+    "frames/mobile-next.png": {
+      "sha256": "092c2d7f285f7e724a76462b6a2bd49c9642618df9b85b83b18674f0d3862573",
+      "modifiedUTC": "2026-12-13T10:15:30.863364+00:00"
+    },
+    "frames/mobile-origins.png": {
+      "sha256": "a8d6d60e88906e301dbc06f0e999d960334b5b86975d4dc8e99094ccf5a321dc",
+      "modifiedUTC": "2026-12-13T10:15:26.696606+00:00"
+    },
+    "frames/mobile-projects.png": {
+      "sha256": "0685864b82e1a351797c78151a630d562c3d22f457d47cda20c1b85e4838504b",
+      "modifiedUTC": "2026-12-13T10:15:30.202618+00:00"
+    },
+    "frames/mobile-skills.png": {
+      "sha256": "adb1d06b181f04b7615e5edfc0672b95d1591316e1cafdac638c13cb35842977",
+      "modifiedUTC": "2026-12-13T10:15:28.068537+00:00"
+    },
+    "frames/mobile-terrain.png": {
+      "sha256": "263f41a6b207056278ec85d48acb4f5ef5755b19f1c6a202b070d65a86ff68a4",
+      "modifiedUTC": "2026-12-13T10:15:29.035315+00:00"
+    },
+    "frames/mobile-work.png": {
+      "sha256": "2965092d2240ca1e01b91eb90d56594bdb11410c764bdc2f7aea1eb8da13360f",
+      "modifiedUTC": "2026-12-13T10:15:31.917689+00:00"
+    },
+    "frames/monitor-forward.png": {
+      "sha256": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+      "modifiedUTC": "2026-12-13T10:14:38.446927+00:00"
+    },
+    "frames/monitor-jump.png": {
+      "sha256": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+      "modifiedUTC": "2026-12-13T10:14:39.824811+00:00"
+    },
+    "frames/monitor-reverse.png": {
+      "sha256": "b20c33625e33d902e4c1fbaddd31cbe553e4a4d50c5f65ac3ee249eb71f37f32",
+      "modifiedUTC": "2026-12-13T10:14:39.230069+00:00"
+    },
+    "frames/page-forward.png": {
+      "sha256": "45a5266fee51eb69b4bae9ed76df397bbe12029a5f839bd47c07906b2a20c5a1",
+      "modifiedUTC": "2026-12-13T10:14:27.565063+00:00"
+    },
+    "frames/page-jump.png": {
+      "sha256": "c1055fc8fb69a5bfe89cf8a318cce95860594f0148e9e6ba122c0f38c1eae98e",
+      "modifiedUTC": "2026-12-13T10:14:29.245404+00:00"
+    },
+    "frames/page-reverse.png": {
+      "sha256": "c1055fc8fb69a5bfe89cf8a318cce95860594f0148e9e6ba122c0f38c1eae98e",
+      "modifiedUTC": "2026-12-13T10:14:28.527805+00:00"
+    },
+    "frames/paper-forward.png": {
+      "sha256": "ad0515514199e1a18abf02383e355e067e8a7a51f52818ad738f7b4022f632e9",
+      "modifiedUTC": "2026-12-13T10:14:34.004011+00:00"
+    },
+    "frames/paper-jump.png": {
+      "sha256": "ad0515514199e1a18abf02383e355e067e8a7a51f52818ad738f7b4022f632e9",
+      "modifiedUTC": "2026-12-13T10:14:35.574243+00:00"
+    },
+    "frames/paper-reverse.png": {
+      "sha256": "ad0515514199e1a18abf02383e355e067e8a7a51f52818ad738f7b4022f632e9",
+      "modifiedUTC": "2026-12-13T10:14:34.909728+00:00"
+    },
+    "frames/return-forward.png": {
+      "sha256": "7a257884ee6181d14e17f95747a51d810b4d60fd63d8020abaad59e28c947fe2",
+      "modifiedUTC": "2026-12-13T10:14:42.517024+00:00"
+    },
+    "frames/return-jump.png": {
+      "sha256": "7a257884ee6181d14e17f95747a51d810b4d60fd63d8020abaad59e28c947fe2",
+      "modifiedUTC": "2026-12-13T10:14:43.824585+00:00"
+    },
+    "frames/return-reverse.png": {
+      "sha256": "7a257884ee6181d14e17f95747a51d810b4d60fd63d8020abaad59e28c947fe2",
+      "modifiedUTC": "2026-12-13T10:14:43.287041+00:00"
+    },
+    "frames/ridge-forward.png": {
+      "sha256": "5f9367ef3da42aa931b7a1116757791455165cb03562df04211b2f3ec26af706",
+      "modifiedUTC": "2026-12-13T10:14:40.466534+00:00"
+    },
+    "frames/ridge-jump.png": {
+      "sha256": "162afeb030b11dde52f0354bb38e3a64cff8c681b648757d19b1506ccc676c00",
+      "modifiedUTC": "2026-12-13T10:14:41.899220+00:00"
+    },
+    "frames/ridge-reverse.png": {
+      "sha256": "5f9367ef3da42aa931b7a1116757791455165cb03562df04211b2f3ec26af706",
+      "modifiedUTC": "2026-12-13T10:14:41.293116+00:00"
+    },
+    "frames/tablet-agronexus.png": {
+      "sha256": "f59195901928cbfee98a803b60fb5e58632cb5b39ed1f737335359db83de26a3",
+      "modifiedUTC": "2026-12-13T10:15:20.459500+00:00"
+    },
+    "frames/tablet-akshara.png": {
+      "sha256": "05575f457597d8a7a4111f9b5dc8b9251b52593877eb37774e55325817d2c8c9",
+      "modifiedUTC": "2026-12-13T10:15:19.063178+00:00"
+    },
+    "frames/tablet-caption-craft.png": {
+      "sha256": "7af6acf9955c7298924dd79325e1d9266523bc14834049f1b77e56ff42aae761",
+      "modifiedUTC": "2026-12-13T10:15:21.931412+00:00"
+    },
+    "frames/tablet-education.png": {
+      "sha256": "4bd65be8b4111cb9bdb72b7fdff0d4785510aaf52fe13d33c6de1b62c49d18a1",
+      "modifiedUTC": "2026-12-13T10:15:18.623825+00:00"
+    },
+    "frames/tablet-intro.png": {
+      "sha256": "a6703a17e184e1c82e47c5bbe211ae0f343687d9e4680bb34a154801115b4f6e",
+      "modifiedUTC": "2026-12-13T10:15:17.757443+00:00"
+    },
+    "frames/tablet-milestones.png": {
+      "sha256": "bafb5aa9b51b39680229e19494a8d68a2f80b30535ac2d1644ebb675e17f30fb",
+      "modifiedUTC": "2026-12-13T10:15:22.958183+00:00"
+    },
+    "frames/tablet-next.png": {
+      "sha256": "b21783f53c3a7ccc0f8e1064ee27d233a17ab6f257a5167c14667cc9fe92e690",
+      "modifiedUTC": "2026-12-13T10:15:23.515023+00:00"
+    },
+    "frames/tablet-origins.png": {
+      "sha256": "ccc4274749603968e975ab54be5323102dd629f4bfa327beab72c0fd9c792026",
+      "modifiedUTC": "2026-12-13T10:15:18.219985+00:00"
+    },
+    "frames/tablet-projects.png": {
+      "sha256": "e07b360e557d293c426c06270ad5d338bce46d7b7fe9e3bde618b7942200a3bc",
+      "modifiedUTC": "2026-12-13T10:15:22.502849+00:00"
+    },
+    "frames/tablet-skills.png": {
+      "sha256": "d5434b13e14476a4c2eaec1f84520baf070200a987e6e256582f908198a1f360",
+      "modifiedUTC": "2026-12-13T10:15:19.958437+00:00"
+    },
+    "frames/tablet-terrain.png": {
+      "sha256": "0860c81309bbf7de269038dfd34e917bba3954f7151b7ffd19acc1b1d09d3a08",
+      "modifiedUTC": "2026-12-13T10:15:21.169471+00:00"
+    },
+    "frames/tablet-work.png": {
+      "sha256": "8e05104604b629d9b270e489637a44c4b1998d7728517c915232728bb956f0ab",
+      "modifiedUTC": "2026-12-13T10:15:24.714543+00:00"
+    },
+    "frames/valley-forward.png": {
+      "sha256": "048d5d00e18cb683a657a50c8c7a579b4254be0a0e8506eb0b67b48888be9850",
+      "modifiedUTC": "2026-12-13T10:14:32.016583+00:00"
+    },
+    "frames/valley-jump.png": {
+      "sha256": "7ae75b4bb9a3af1262e322290e2e15bc1bf5c7a8c50526b94e8af449bc862ae2",
+      "modifiedUTC": "2026-12-13T10:14:33.293832+00:00"
+    },
+    "frames/valley-reverse.png": {
+      "sha256": "58b1d06d9072a46ed07b9c5a65a899f2268e06ebedb15aa1782b82d9e9218767",
+      "modifiedUTC": "2026-12-13T10:14:32.751240+00:00"
+    },
+    "frames/webkit-ending.png": {
+      "sha256": "732783fa4667a6c984e67243936d216713d0e96a11348fcb7881caa561a3c1c8",
+      "modifiedUTC": "2026-12-13T10:17:08.839107+00:00"
+    },
+    "responsive/1366-agronexus.jpg": {
+      "sha256": "a914e09964f8bf855ce4c8ab374feac98ea1375ea1eb5a4d1fe8ccfc37c98e3a",
+      "modifiedUTC": "2026-12-13T10:13:38.790037+00:00"
+    },
+    "responsive/1366-caption-craft.jpg": {
+      "sha256": "fed8e940b3704b67b4bdf6a0218da77e1f023d3104ae36980d4ac09ee55d37d7",
+      "modifiedUTC": "2026-12-13T10:13:39.643646+00:00"
+    },
+    "responsive/1366-education.jpg": {
+      "sha256": "7ccbded5597c832ba9504486627168c2776494a6b5cf8a1b907cd78c24516dcf",
+      "modifiedUTC": "2026-12-13T10:13:37.943110+00:00"
+    },
+    "responsive/1366-intro.jpg": {
+      "sha256": "b3b69fa43db6bb9ed6b094b8f8773a452bc4cb5fa68cd17bb5f793421dd97a2f",
+      "modifiedUTC": "2026-12-13T10:13:37.046960+00:00"
+    },
+    "responsive/1366-milestones.jpg": {
+      "sha256": "3c2440246f7ca401a4f2b6c8452d2a1b3ba87ff18b0e9c796bec7d31fa238669",
+      "modifiedUTC": "2026-12-13T10:13:40.038040+00:00"
+    },
+    "responsive/1366-next.jpg": {
+      "sha256": "5472ce810a896642668ff7173872965b73fba1065844f5465f6bfc40114a852d",
+      "modifiedUTC": "2026-12-13T10:13:40.444086+00:00"
+    },
+    "responsive/1366-origins.jpg": {
+      "sha256": "78d74448ec8c2e3b085633fd45b44b5653127c6dbc3338dd57c2e3bca035eff1",
+      "modifiedUTC": "2026-12-13T10:13:37.526843+00:00"
+    },
+    "responsive/1366-skills.jpg": {
+      "sha256": "6a3df631e002e65eac112d63dcec849770b4e8f5962969bd85dc2aca2d8733cf",
+      "modifiedUTC": "2026-12-13T10:13:38.388484+00:00"
+    },
+    "responsive/1366-terrain.jpg": {
+      "sha256": "0ade59f4dd4a859d0c3d052c0bb2a22fac303708674bc2035662097a8e524ad0",
+      "modifiedUTC": "2026-12-13T10:13:39.225047+00:00"
+    },
+    "responsive/1366-work.jpg": {
+      "sha256": "b36a74ea428235b642f5d093b0791b6d3cd8fd77044d7fce2a0e933dcbd6cabf",
+      "modifiedUTC": "2026-12-13T10:13:40.970402+00:00"
+    },
+    "responsive/1440-agronexus.jpg": {
+      "sha256": "f738c11559baee5d0421fbbb0de04ded145a91fba9e82d4558dff6f020fe1475",
+      "modifiedUTC": "2026-12-13T10:13:33.535455+00:00"
+    },
+    "responsive/1440-caption-craft.jpg": {
+      "sha256": "9d45b3c3b21b9b86d31d519f909ca5672e0f4c217f5c6bcf91e71e7b2534177a",
+      "modifiedUTC": "2026-12-13T10:13:34.363455+00:00"
+    },
+    "responsive/1440-education.jpg": {
+      "sha256": "6fc89392dc9b20629db4e3e2404d2c326d0b05104027bba91c62419951ed32ab",
+      "modifiedUTC": "2026-12-13T10:13:32.725398+00:00"
+    },
+    "responsive/1440-intro.jpg": {
+      "sha256": "378aaf399247e9fe0ad99aac9c1e9474c009b6b17069b091a5499abe94ac0737",
+      "modifiedUTC": "2026-12-13T10:13:31.878971+00:00"
+    },
+    "responsive/1440-milestones.jpg": {
+      "sha256": "45bd51fd7dcbd269a783b59547d62918850e4e23ba9ffd9e664518e6fdf8e498",
+      "modifiedUTC": "2026-12-13T10:13:34.763463+00:00"
+    },
+    "responsive/1440-next.jpg": {
+      "sha256": "1ffdfa43b49fc5f3080fa7f4a16befa934c23a4871a3ac8556083755320990a4",
+      "modifiedUTC": "2026-12-13T10:13:35.170147+00:00"
+    },
+    "responsive/1440-origins.jpg": {
+      "sha256": "431654e5c77df9fb640ca6aba8d69aa2a59675ba5eebb57e5c655538a1cee810",
+      "modifiedUTC": "2026-12-13T10:13:32.314499+00:00"
+    },
+    "responsive/1440-skills.jpg": {
+      "sha256": "c033fa2a056c43a7b45818e0c4d1b585871738d8921088990ed4b77fe1e879bd",
+      "modifiedUTC": "2026-12-13T10:13:33.121123+00:00"
+    },
+    "responsive/1440-terrain.jpg": {
+      "sha256": "ccdd4927847a94233aea1b01314a5eb37d5ff8396c6ac99e7e523e6289d98301",
+      "modifiedUTC": "2026-12-13T10:13:33.955869+00:00"
+    },
+    "responsive/1440-work.jpg": {
+      "sha256": "3ce33c96f54779701dd0501d376e412e5e805407508aca647738885edfa649c8",
+      "modifiedUTC": "2026-12-13T10:13:35.749995+00:00"
+    },
+    "responsive/1920-agronexus.jpg": {
+      "sha256": "fbc8936938e9e4fe73c6563b133a5df97e85ac0e0c8b1ae5df03785625bf478d",
+      "modifiedUTC": "2026-12-13T10:13:28.306413+00:00"
+    },
+    "responsive/1920-caption-craft.jpg": {
+      "sha256": "4fda38dd5690a81008ba494dbe153c1c70aeb14ffa24cac1c93382780892b58e",
+      "modifiedUTC": "2026-12-13T10:13:29.180079+00:00"
+    },
+    "responsive/1920-education.jpg": {
+      "sha256": "199b1e342e289c5735507cbcfc146590e41a2cf339ca1897807698b9f398fa11",
+      "modifiedUTC": "2026-12-13T10:13:27.422457+00:00"
+    },
+    "responsive/1920-intro.jpg": {
+      "sha256": "f2f688426964c452628be6e46c2f3a2321082f36b265fc12b35e39610e36e182",
+      "modifiedUTC": "2026-12-13T10:13:26.486374+00:00"
+    },
+    "responsive/1920-milestones.jpg": {
+      "sha256": "b0b755362ecf4fdc5ea9ed33adf8a82d704f32e486a1c81917fe2d4ab9f9620a",
+      "modifiedUTC": "2026-12-13T10:13:29.637798+00:00"
+    },
+    "responsive/1920-next.jpg": {
+      "sha256": "88751f94027ac1ab2d81a6f71885c5f9a243f61f78f928ad1b33990b54bbf0f8",
+      "modifiedUTC": "2026-12-13T10:13:30.041405+00:00"
+    },
+    "responsive/1920-origins.jpg": {
+      "sha256": "416292424827a7257a82b12175851c22fd7e2cfb129f4b9a542cc30d07b53987",
+      "modifiedUTC": "2026-12-13T10:13:26.990406+00:00"
+    },
+    "responsive/1920-skills.jpg": {
+      "sha256": "f8ac0428af539395786034a106c015b6af1186e2375af8356b8d1735798188c4",
+      "modifiedUTC": "2026-12-13T10:13:27.886009+00:00"
+    },
+    "responsive/1920-terrain.jpg": {
+      "sha256": "8914aac08ab6467ead7142de52bfab99183383599051367c7b832612257e3646",
+      "modifiedUTC": "2026-12-13T10:13:28.737900+00:00"
+    },
+    "responsive/1920-work.jpg": {
+      "sha256": "d437a64c40e5ba13693c5f3868c9c92641575b884a2cbe8a4ce4dd869170e127",
+      "modifiedUTC": "2026-12-13T10:13:30.574100+00:00"
+    },
+    "responsive/320-agronexus.jpg": {
+      "sha256": "cdcc4a8a3764d03239e65487b66fb4bcabbbb56fcc9c9c662ce1cc33114ba1d4",
+      "modifiedUTC": "2026-12-13T10:14:03.574301+00:00"
+    },
+    "responsive/320-caption-craft.jpg": {
+      "sha256": "6c8f9cb9e14273d19776bfe0e72b0970e51f2ec25a467a0e412622693ab944b4",
+      "modifiedUTC": "2026-12-13T10:14:04.382824+00:00"
+    },
+    "responsive/320-education.jpg": {
+      "sha256": "2ded5248c45bdd7ba3ae4ae5bfb62c15405cd85d21fd957ad3ec7f554db74f25",
+      "modifiedUTC": "2026-12-13T10:14:02.779489+00:00"
+    },
+    "responsive/320-intro.jpg": {
+      "sha256": "b02b0252ceee4b3c5662a72cac5e2a23267b8cc967e2c382161c5c09a953e8e0",
+      "modifiedUTC": "2026-12-13T10:14:01.995422+00:00"
+    },
+    "responsive/320-milestones.jpg": {
+      "sha256": "360b6d29b4cf492241ddcd42dd0defa70171a521f300b1c4ec860f1bf3f76ea1",
+      "modifiedUTC": "2026-12-13T10:14:04.792604+00:00"
+    },
+    "responsive/320-next.jpg": {
+      "sha256": "e4c6b90e69e282a9a9992a2d2f27d2ee7b6ac9d2feb383e5b18e2bc0d49d8c57",
+      "modifiedUTC": "2026-12-13T10:14:05.198896+00:00"
+    },
+    "responsive/320-origins.jpg": {
+      "sha256": "b3139353eb697d802c53946f3f7901a40a355fc29070e2c2995265e4dc55d453",
+      "modifiedUTC": "2026-12-13T10:14:02.393964+00:00"
+    },
+    "responsive/320-skills.jpg": {
+      "sha256": "a233ebf2a7d2e6e4fb7946ffb91ff984e94c157b5bae73ada95a4cb273267db7",
+      "modifiedUTC": "2026-12-13T10:14:03.205270+00:00"
+    },
+    "responsive/320-terrain.jpg": {
+      "sha256": "2e52a108825cf8aaf3df08a05d54151d417f4645ee1e2215bcdf0187087c45b9",
+      "modifiedUTC": "2026-12-13T10:14:03.988579+00:00"
+    },
+    "responsive/320-work.jpg": {
+      "sha256": "e4acbe5b943ccaec1f16e04f0bd68e3cfba58bcd8543564faccac72f5d3172b8",
+      "modifiedUTC": "2026-12-13T10:14:05.668958+00:00"
+    },
+    "responsive/360-agronexus.jpg": {
+      "sha256": "996a0c70361818b707f780b59cf28acfb876ef416de1aff6cbd6641acaeca337",
+      "modifiedUTC": "2026-12-13T10:13:58.490171+00:00"
+    },
+    "responsive/360-caption-craft.jpg": {
+      "sha256": "c21512f0bb943679b12add1dae5cd15829afe95c24fd948dea7d3d50c96668a4",
+      "modifiedUTC": "2026-12-13T10:13:59.216887+00:00"
+    },
+    "responsive/360-education.jpg": {
+      "sha256": "f50a0aa236a9e4e2ea81e1b93ad5b8953bac9a45d015b2e8e938536035c7832e",
+      "modifiedUTC": "2026-12-13T10:13:57.729531+00:00"
+    },
+    "responsive/360-intro.jpg": {
+      "sha256": "c9e3c1293016766111ad72b40554adfae5266af9651a2dc656256342cd2a29d5",
+      "modifiedUTC": "2026-12-13T10:13:56.975302+00:00"
+    },
+    "responsive/360-milestones.jpg": {
+      "sha256": "b30d393f1b5adf4a74033f5e4c92a4fde5c64494d43dfac8cdd8b3b460ee90ce",
+      "modifiedUTC": "2026-12-13T10:13:59.596956+00:00"
+    },
+    "responsive/360-next.jpg": {
+      "sha256": "40ec505e83f9f3b5c0fa27d9139ad5c5b9b54aee4fb6b8442859c026bf4467b3",
+      "modifiedUTC": "2026-12-13T10:13:59.960785+00:00"
+    },
+    "responsive/360-origins.jpg": {
+      "sha256": "7a7759e47b396b6a75c8252f8af52bbea4214144b6de986243c09eb8438b1121",
+      "modifiedUTC": "2026-12-13T10:13:57.353304+00:00"
+    },
+    "responsive/360-skills.jpg": {
+      "sha256": "bf5f7e0d1c0d7093845a5bea2182eecbeb8b4f95ba0e812c6ed5cbbd38105f0d",
+      "modifiedUTC": "2026-12-13T10:13:58.119781+00:00"
+    },
+    "responsive/360-terrain.jpg": {
+      "sha256": "19b7b84d78592d93adccc6ff95b277c9082568132beeab4fd1db149733f77c66",
+      "modifiedUTC": "2026-12-13T10:13:58.855353+00:00"
+    },
+    "responsive/360-work.jpg": {
+      "sha256": "e87a62d8bb39ea30a518a0a02cd0b9f57d749234a2d3d8747c8ea5b3f38b9bc7",
+      "modifiedUTC": "2026-12-13T10:14:00.466169+00:00"
+    },
+    "responsive/390-agronexus.jpg": {
+      "sha256": "a67fa8fa0f14bfefd337cccd51d558c32d10ffa3a32f5a31ea83924af3ee8d5e",
+      "modifiedUTC": "2026-12-13T10:13:53.781734+00:00"
+    },
+    "responsive/390-caption-craft.jpg": {
+      "sha256": "b560357e02c89052a4fd48475ff409c2bb19dc228cfcf95d2e14e143f48e8a1f",
+      "modifiedUTC": "2026-12-13T10:13:54.527741+00:00"
+    },
+    "responsive/390-education.jpg": {
+      "sha256": "ab44d114cf1376c5151739c7f0e9613d5858793c684502d43d7ffb5d3559b03e",
+      "modifiedUTC": "2026-12-13T10:13:53.078953+00:00"
+    },
+    "responsive/390-intro.jpg": {
+      "sha256": "7bea30125cec26311e42c4b1b7e2dcc42485d034601e658da58ee97c09e7cd6a",
+      "modifiedUTC": "2026-12-13T10:13:52.318338+00:00"
+    },
+    "responsive/390-milestones.jpg": {
+      "sha256": "f4e931881454889e1d0ef09d6bcb8c482675d230bece2b69b871092a13fc1613",
+      "modifiedUTC": "2026-12-13T10:13:54.913899+00:00"
+    },
+    "responsive/390-next.jpg": {
+      "sha256": "501ff94470124537f5310e5a99d03c0a7a07edc7600778f7e6c4c579ee99244a",
+      "modifiedUTC": "2026-12-13T10:13:55.290883+00:00"
+    },
+    "responsive/390-origins.jpg": {
+      "sha256": "6d45472edb82335d8ec0dd77195f8b6b2412b6cb465408b2a77783ba9159bdfc",
+      "modifiedUTC": "2026-12-13T10:13:52.691304+00:00"
+    },
+    "responsive/390-skills.jpg": {
+      "sha256": "8c912f46a0105835fc1c4ccd3cca50435b9b68a03d70f877aae61c94962f0238",
+      "modifiedUTC": "2026-12-13T10:13:53.425704+00:00"
+    },
+    "responsive/390-terrain.jpg": {
+      "sha256": "9af31f8758bdf782042aa9bdb20f2801cdf59218e7cc62e1902e8f814b5277e7",
+      "modifiedUTC": "2026-12-13T10:13:54.151287+00:00"
+    },
+    "responsive/390-work.jpg": {
+      "sha256": "d95815dd351294b2fb0af9cda7115119a6d42e50dd5c20babfd6482251ca90ee",
+      "modifiedUTC": "2026-12-13T10:13:55.783448+00:00"
+    },
+    "responsive/430-agronexus.jpg": {
+      "sha256": "b8ecc62e68a8249a893962820e3bb03b30bde6054fcebbe8a8ac7680de583a71",
+      "modifiedUTC": "2026-12-13T10:13:48.903959+00:00"
+    },
+    "responsive/430-caption-craft.jpg": {
+      "sha256": "d15985f4fec0a386951f2802294680e281b01995614849fb01117f5b79207e3e",
+      "modifiedUTC": "2026-12-13T10:13:49.672774+00:00"
+    },
+    "responsive/430-education.jpg": {
+      "sha256": "9d4926efaa7fb2723733a5d93623e8acece7ba0e82a5c6e6f560b71a249226a7",
+      "modifiedUTC": "2026-12-13T10:13:48.123384+00:00"
+    },
+    "responsive/430-intro.jpg": {
+      "sha256": "90b041b3e7cbc35320711a657b93602c3cfda22f2301444a9e0b49e296aefd4a",
+      "modifiedUTC": "2026-12-13T10:13:47.333376+00:00"
+    },
+    "responsive/430-milestones.jpg": {
+      "sha256": "7aa174acdf4874f6d60e5f56f1bd5a7129eabad3fe4e9049a162296428c24c75",
+      "modifiedUTC": "2026-12-13T10:13:50.026895+00:00"
+    },
+    "responsive/430-next.jpg": {
+      "sha256": "466b314c43e107625d9182b8b0f78d69464c9703cdc90a7feb5ac1756078d72a",
+      "modifiedUTC": "2026-12-13T10:13:50.385898+00:00"
+    },
+    "responsive/430-origins.jpg": {
+      "sha256": "2fae92069a4f4c6e299d8c1c1546d9a170cfb91608f40a1c647a4bfe8bd5006e",
+      "modifiedUTC": "2026-12-13T10:13:47.720906+00:00"
+    },
+    "responsive/430-skills.jpg": {
+      "sha256": "0b0cd0f015d269e93f06fc3e6b431e2bac76183a32d5a389c8688959c0ef3642",
+      "modifiedUTC": "2026-12-13T10:13:48.537845+00:00"
+    },
+    "responsive/430-terrain.jpg": {
+      "sha256": "2e3c2d14ecff2e5464b15877bad8c1ca0ee252273f20b0968902737c452ba373",
+      "modifiedUTC": "2026-12-13T10:13:49.288272+00:00"
+    },
+    "responsive/430-work.jpg": {
+      "sha256": "fe1ada3ed133d678763adc17557e164c316b5ac7fa7ea256c7dd674e2bb966f0",
+      "modifiedUTC": "2026-12-13T10:13:50.842218+00:00"
+    },
+    "responsive/768-agronexus.jpg": {
+      "sha256": "29291406dcbe3e39a51fbbc90722c23b8ad15f3afd3256127ac27a39161662be",
+      "modifiedUTC": "2026-12-13T10:13:43.935966+00:00"
+    },
+    "responsive/768-caption-craft.jpg": {
+      "sha256": "f4ddb8f495522b1dc5b6b0976dd3405427f86940bec60b445f4152fb72069495",
+      "modifiedUTC": "2026-12-13T10:13:44.767267+00:00"
+    },
+    "responsive/768-education.jpg": {
+      "sha256": "f41d9a9c31742ef25c9498ee4a404005dfad1c9a7d6f0cc52e7421f1b906d205",
+      "modifiedUTC": "2026-12-13T10:13:43.134074+00:00"
+    },
+    "responsive/768-intro.jpg": {
+      "sha256": "18fd69f3a3ca3dc8c38e86c7b1dfa2e0cf2e5fdeb59501cf1e915897169051b6",
+      "modifiedUTC": "2026-12-13T10:13:42.316289+00:00"
+    },
+    "responsive/768-milestones.jpg": {
+      "sha256": "2794988e10e56415916dba89e0f39f05ca280e5303f6423fbefa936f834e3086",
+      "modifiedUTC": "2026-12-13T10:13:45.164161+00:00"
+    },
+    "responsive/768-next.jpg": {
+      "sha256": "46c851a425d867261a7079509d2a402b2969b20031b65a132abca92ce1abde33",
+      "modifiedUTC": "2026-12-13T10:13:45.541815+00:00"
+    },
+    "responsive/768-origins.jpg": {
+      "sha256": "d2ec2fe8ea5307f2be0e0c58afb04f18cd691fba411df324085c6e39ef7424a2",
+      "modifiedUTC": "2026-12-13T10:13:42.736863+00:00"
+    },
+    "responsive/768-skills.jpg": {
+      "sha256": "070ac9491b0f23258a1bfb5fe3c4a2af31e112e1dbd991508ec5d09bdc41a2ee",
+      "modifiedUTC": "2026-12-13T10:13:43.534441+00:00"
+    },
+    "responsive/768-terrain.jpg": {
+      "sha256": "0727e42b6a5114f9f749fd3c21a635abd66dc5a424b86afb12579a0d30720397",
+      "modifiedUTC": "2026-12-13T10:13:44.355278+00:00"
+    },
+    "responsive/768-work.jpg": {
+      "sha256": "d12581fc469c7b5c0856b72894d461486bd6e0108638de8b7897f2ebb9476ec3",
+      "modifiedUTC": "2026-12-13T10:13:46.063201+00:00"
+    }
+  }
+}

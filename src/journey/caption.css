@@ -1,0 +1,37 @@
+#caption-craft, #caption-process, #caption-implementation, #workspace-return { scroll-margin-top: var(--journey-nav); }
+.caption-world { width: min(100%, var(--spread)); margin-inline: auto; padding-inline: var(--margin); }
+.caption-layout { border-top: 1px solid var(--fine-line); }
+.caption-beat { padding-block: clamp(2.5rem, 7vh, 5.25rem); }
+.caption-beat + .caption-beat { border-top: 1px solid var(--fine-line); }
+.caption-beat h3 { font: 400 clamp(2rem, 4vw, 3.7rem)/1.06 var(--v2-display); letter-spacing: -.04em; margin-bottom: .65rem; }
+.caption-beat h4 { font-weight: 680; }
+.caption-beat > p, .caption-method p { max-width: 54ch; }
+.caption-frame figcaption { color: var(--v2-forest); font: .76rem/1.55 var(--v2-caption); }
+.caption-method { list-style: none; padding: 0; margin-block: 1.4rem; }
+.caption-method li { padding-block: .85rem; border-top: 1px solid var(--fine-line); }
+.caption-method p, .caption-beat > h4 + p { margin-top: .28rem; }
+.caption-still { margin-top: 1.5rem; }
+.caption-still img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.caption-frame figcaption { padding-block: .7rem; border-bottom: 1px solid var(--fine-line); }
+.caption-frame > p, .caption-aperture > p { padding: 1rem; background: #e8e8dd; color: var(--v2-ink); }
+.caption-aperture { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 3 / 2; background: #d9d2bd; }
+.caption-aperture img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.caption-room-layer { transform: var(--room-pose, none); }
+.caption-desk-layer { transform: var(--desk-pose, none); opacity: 0; }
+.caption-aperture[data-shot="workspace"] .caption-desk-layer { opacity: 1; }
+.caption-moving figcaption span:last-child, .caption-moving:has([data-shot="workspace"]) figcaption span:first-child { display: none; }
+.caption-moving:has([data-shot="workspace"]) figcaption span:last-child { display: inline; }
+
+.journey-book[data-mode="camera"] .caption-layout {
+  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: clamp(1.5rem, 3.1vw, 3.5rem);
+}
+.caption-moving {
+  position: sticky; top: var(--journey-nav); align-self: start; min-width: 0;
+  min-height: calc(100svh - var(--journey-nav)); display: grid; align-content: center;
+}
+.journey-book[data-mode="camera"] #caption-craft {
+  min-height: calc(100svh - var(--journey-nav)); align-content: center;
+}
+.journey-book[data-mode="camera"] .caption-return { min-height: calc(122svh - var(--journey-nav)); }
+.journey-book[data-mode="camera"] .caption-return-content { position: sticky; top: max(var(--journey-nav), 36vh); }
+.journey-book[data-mode="stills"] .caption-layout { max-width: 48rem; }

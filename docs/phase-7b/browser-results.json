@@ -1,0 +1,11 @@
+{
+  "browser": "160.0.8195.19",
+  "crossingHash": "b89fd2bee709c26593bf438516507470afd4be747e94b8314a3829adc140d5c9",
+  "checks": [
+    "Matched farm and valley from the same aperture, pixel-identical reverse crossing and direct entry",
+    "All four sourced maps, units and six legend keys, keyboard and touch switching",
+    "Published application PDF, reciprocal case-study route and removal of unsupported results",
+    "Readable missing-valley and missing-map fallbacks, working alternate map, isolated Work and original home",
+    "390px reduced-motion touch and 320px reflow, WebGL disabled"
+  ]
+}
