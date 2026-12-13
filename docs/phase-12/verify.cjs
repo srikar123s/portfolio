@@ -73,7 +73,7 @@ fs.mkdirSync(dir, { recursive: true })
     check(
       "Downloaded résumé digest",
       hash(fs.readFileSync(await (await download).path())) ===
-        hash(fs.readFileSync("public/Srikar-Yalamarthi-Resume.pdf")),
+        hash(fs.readFileSync("public/Srikar-Yalamarthi.pdf")),
     )
     await open(p, "/journey#terrain")
     check("direct terrain", (await active(p)) === "#terrain", await active(p))

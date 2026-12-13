@@ -241,8 +241,10 @@ export default function EvidenceLibrary({
                 </p>
                 <p>{active.description}</p>
                 <p>
-                  Recorded from the portfolio’s source materials. Public issuer
-                  verification of this individual award remains unavailable.
+                  {active.id === "qualcomm-ai"
+                    ? "The supplied certificate text confirms the recipient and date. The course title comes from the submitted résumé and issuer program page."
+                    : "The supplied certificate confirms the title, recipient and date."}{" "}
+                  The link below describes the program.
                 </p>
                 <div className="evidence-actions">
                   <a href={active.url} target="_blank" rel="noreferrer">

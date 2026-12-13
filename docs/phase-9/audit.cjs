@@ -310,7 +310,7 @@ async function focusAndRoutes(p, base) {
     "multi-hazard.pdf",
     "multi%20hazard.pdf",
     "Multi-Hazard-Patent-Report.pdf",
-    "Srikar-Yalamarthi-Resume.pdf",
+    "Srikar-Yalamarthi.pdf",
   ]) {
     const r = await p.request.get(base + "/" + name)
     const body = await r.body()
