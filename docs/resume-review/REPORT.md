@@ -13,6 +13,8 @@
 
 ## Build and privacy boundary
 
+The document-only overlay has been rebuilt with the approved submitted résumé. It uses the legacy URL filename for the four-file in-place replacement. The private candidate continues to use the new name. [Current hotfix and rollout verification](../release-closure/HOTFIX.md).
+
 - Website entry points share the new filename. The no-JavaScript shell and README also use it. The current build and both newly built fallback variants contain exactly four PDFs. The three research aliases match the existing public-safe digest. The obsolete résumé route served no PDF in the local verification. Historical artifacts and the former four-document hotfix are archival and contain the older résumé.
 - The new résumé includes a phone number, four Drive links, an unqualified CGPA and claims about real-time hazard probability mapping. The site keeps its narrower verification limits. Publishing this exact PDF would expose its existing contents, so public approval must explicitly cover the file as supplied or authorize a different user-provided public copy. Earlier deployment and document privacy gates also remain open.
 - [Browser link and download checks](browser.json) · [File manifest and archive digests](manifest.json) · [Updated requirements matrix](../REQUIREMENTS_TRACEABILITY_MATRIX.md). No deployment occurred.

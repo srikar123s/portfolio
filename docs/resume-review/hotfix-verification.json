@@ -1,0 +1,84 @@
+{
+  "archiveSha256": "766e70f117345589889e4ec9506caa96bcc1e95946039bd7e68b72210e3f0849",
+  "entries": {
+    "multi-hazard.pdf": {
+      "source": "multi-hazard.pdf",
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+      "bytes": 63208
+    },
+    "multi hazard.pdf": {
+      "source": "multi hazard.pdf",
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+      "bytes": 63208
+    },
+    "Multi-Hazard-Patent-Report.pdf": {
+      "source": "Multi-Hazard-Patent-Report.pdf",
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+      "bytes": 63208
+    },
+    "Srikar-Yalamarthi-Resume.pdf": {
+      "source": "Srikar-Yalamarthi.pdf",
+      "sha256": "eb12c38ba9b17b6ca89166f92f268a0479b903e2ba64fda21491c5b7731c60a1",
+      "bytes": 69939
+    }
+  },
+  "originalResumeMatched": true,
+  "local": [
+    {
+      "path": "/multi-hazard.pdf",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 63208,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/multi-hazard.pdf?review=approved-resume",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 63208,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/multi%20hazard.pdf",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 63208,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/multi%20hazard.pdf?review=approved-resume",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 63208,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/Multi-Hazard-Patent-Report.pdf",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 63208,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/Multi-Hazard-Patent-Report.pdf?review=approved-resume",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 63208,
+      "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435"
+    },
+    {
+      "path": "/Srikar-Yalamarthi-Resume.pdf",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 69939,
+      "sha256": "eb12c38ba9b17b6ca89166f92f268a0479b903e2ba64fda21491c5b7731c60a1"
+    },
+    {
+      "path": "/Srikar-Yalamarthi-Resume.pdf?review=approved-resume",
+      "status": 200,
+      "mime": "application/pdf",
+      "bytes": 69939,
+      "sha256": "eb12c38ba9b17b6ca89166f92f268a0479b903e2ba64fda21491c5b7731c60a1"
+    }
+  ]
+}

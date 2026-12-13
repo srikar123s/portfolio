@@ -1,10 +1,10 @@
 # Document-only privacy hotfix
 
-**Historical package.** The résumé in this ZIP was superseded by the submitted replacement. Use the [current document report](../resume-review/REPORT.md) before authorizing any document update.
+The current overlay contains the approved résumé and the three unchanged public-safe patent excerpts. The ZIP SHA-256 is
+`766e70f117345589889e4ec9506caa96bcc1e95946039bd7e68b72210e3f0849`.
+[Download the current overlay](../../.tmp-resume-review/privacy-hotfix.zip) · [Per-file digests and local readback](../resume-review/hotfix-verification.json).
 
-The overlay contains the four approved PDFs. Its SHA-256 is
-`b4ffeb6816b0b726ea09120c1fa50f7fc09f85c1e8edb6bdd9170eb3d89f4c6a`.
-[Download the overlay](../phase-13/privacy-hotfix.zip) · [Per-file digests](../phase-13/after/documents.json) · [Local response verification](hotfix-local.json).
+The overlay packages the approved PDF under the existing live résumé filename to replace the old bytes in place. It matches the submitted original byte for byte and retains its phone number and credential links. Earlier hotfix archives are historical.
 
 ## Before touching the service
 
@@ -17,7 +17,7 @@ The overlay contains the four approved PDFs. Its SHA-256 is
 | `/multi-hazard.pdf` | 63,208 B | `9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435` |
 | `/multi%20hazard.pdf` | 63,208 B | same excerpt digest |
 | `/Multi-Hazard-Patent-Report.pdf` | 63,208 B | same excerpt digest |
-| `/Srikar-Yalamarthi-Resume.pdf` | 5,502 B | `4aa3fbdca94aeaeb38b9f5b52d9fa9c47a36381feb06addd617244af05f7a185` |
+| `/Srikar-Yalamarthi-Resume.pdf` | 69,939 B | `eb12c38ba9b17b6ca89166f92f268a0479b903e2ba64fda21491c5b7731c60a1` |
 
 ## After authorization and replacement
 
@@ -25,7 +25,7 @@ Invalidate the four paths at the serving cache and check known previews and alia
 
 ```powershell
 $env:PYTHONPATH = '.tmp-phase12/tools'
-python docs/phase-13/hotfix.py --verify $approvedOrigin
+python docs/resume-review/hotfix.py --verify $approvedOrigin
 ```
 
 If any URL serves unexpected bytes, restrict that path at the serving layer under the operator's authorization, correct the staged overlay and repeat validation. Keep the obsolete PDFs out of recovery artifacts. Review and restrict any unintended Drive sharing separately with the account owner. A successful document-only replacement clears the obsolete PDF exposure on checked origins. A13 and R03 still require matching verification of the intended site artifact.
