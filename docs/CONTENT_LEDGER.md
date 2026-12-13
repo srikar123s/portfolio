@@ -1,4 +1,12 @@
-# Targeted release closure · 13 December 2026
+# Résumé and document review · 13 December 2026
+
+The sole current résumé is the exact user-supplied [PDF](../public/Srikar-Yalamarthi.pdf). VIT now shows September 2022 to expected July 2027. School aggregates remain résumé-listed. The website excludes the unverified CGPA and retains the narrower research claims supported by the publication and implementation evidence. The supplied PDF is unchanged.
+
+The private official journal and application cover confirm patent publication IN202641065384 A1. Connected Drive certificate reads confirm the recipient and date on all four documents and the title on the Microsoft and both Cisco documents. The Qualcomm title has résumé and issuer-program support. The site viewer keeps recipient-specific certificate URLs out of its HTML records. [Document review, source inventory and publication limits](resume-review/REPORT.md).
+
+The historical ledger below refers to the résumé and supporting evidence available at those phases. Its old résumé URL is archived.
+
+## Targeted release closure
 
 Crop Connect v1 and Content Verse now link to two existing product captures at their exact source revisions. Each is labeled as a later capture to keep the image separate from the reviewed implementation and contribution history. [Project image evidence](release-closure/source-evidence.md).
 

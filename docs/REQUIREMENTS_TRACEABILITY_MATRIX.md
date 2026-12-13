@@ -1,10 +1,10 @@
-# Requirements traceability matrix · Release closure
+# Requirements traceability matrix · Résumé and document review
 
-13 December 2026 · **81/107 verified (75.7%)**. 81 PASS · 16 PARTIAL · 2 FAIL · 5 BLOCKED · 3 NOT TESTED. Three original N/A exclusions remain outside the denominator. Every applicable criterion has equal weight. Only full passes count.
+13 December 2026 · **77/107 verified (72.0%)**. 77 PASS · 19 PARTIAL · 3 FAIL · 5 BLOCKED · 3 NOT TESTED. Three original N/A exclusions remain outside the denominator. Every applicable criterion has equal weight. Only full passes count.
 
 [Master brief](../SRIKAR_A_Story_in_Progress_Master_Prompt_V2.md) · [Phase 11 criteria](phase-12/baseline/REQUIREMENTS_TRACEABILITY_MATRIX.md) · [Phase 12 freeze](phase-13/before/REQUIREMENTS_TRACEABILITY_MATRIX.md) · [review and verdict](PHASE_13_COMPLETION_REPORT.md) · [machine reconciliation](phase-13/after/reconciliation.json)
 
-[Release closure evidence](release-closure/REPORT.md) · [Exact dependencies for all 26 open IDs](release-closure/DEPENDENCIES.md) · [Interactive owner checklist](release-closure/checklist.html)
+[Current résumé and document review](resume-review/REPORT.md) · [Release closure evidence](release-closure/REPORT.md) · [Exact dependencies for all 26 open IDs](release-closure/DEPENDENCIES.md) · [Interactive owner checklist](release-closure/checklist.html)
 
 Short evidence names refer to [current observations](phase-13/after/) or the [Phase 13 scripts and manifest](phase-13/). Previously accepted creative, source and historical decisions retain [prior evidence](phase-12/after/). No new approval inferred. Individual gaps and required evidence are in the [owner checklist](PHASE_13_USER_CHECKLIST.md). All 27 original open IDs are enumerated in [closure.txt](phase-13/closure.txt). P08 is scoped to measured short cycles.
 
@@ -19,9 +19,9 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | G07 | §1, §14 | Persist state, QA, migration and handoff | `docs/PROJECT_STATE.md` and all ten phase reports present | PASS |
 | G08 | §0, §4 | Original autobiographical documentary with identifiable art direction | The first-person record still lacks a specific approved recollection. Retained the verified school-to-publication arc and improved the material continuity in WorkspacePlate.tsx. See beats/origins.jpg and paper.webm. Do not invent a memory. | PARTIAL |
 | G09 | §0, §9 | Independent Journey and recruiter entry with access to professional content | `JourneyPage.tsx`, `WorkPage.tsx`; cold requests and interactions | PASS |
-| G10 | §2.2 | Exact supported education and credential claims | Rechecked academicTimeline and the pinned one-page résumé, qualified school marks and expected graduation. Four program URLs responded in links.json. Individual award evidence remains unavailable. | PARTIAL |
-| G11 | §2.2 | Leave unsupported facts out or qualify them across every released artifact | Rebuilt résumé and checked public copy, publications and project qualifications. See resume.png, documents.json and CONTENT_LEDGER. Older host tracked under A13. | PASS |
-| G12 | §2.2 | Avoid exposure of private IDs, addresses, phone, GPS and retained original evidence in candidate | Checked PDFs, links, retained portrait metadata and production output. Local candidate only. See documents.json and privacy.json. | PASS |
+| G10 | §2.2 | Exact supported education and credential claims | Authoritative résumé dates and three credential title/date/holder matches rechecked. Qualcomm readable text supports the recipient and date. Institution verification of grades remains missing. | PARTIAL |
+| G11 | §2.2 | Leave unsupported facts out or qualify them across every released artifact | Site claims remain qualified. The unaltered submitted résumé includes a CGPA and broader hazard claims that lack corroboration. | PARTIAL |
+| G12 | §2.2 | Avoid exposure of private IDs, addresses, phone, GPS and retained original evidence in candidate | The submitted résumé includes a telephone number and four credential Drive links. The exact file is in the private review build and requires an explicit public release decision. Other originals remain outside the build. | FAIL |
 | G13 | §2.2 | Verify creator contribution distinctly from team or dependencies | Checked all 15 public histories in authorship.json. Added three account-linked commit examples and narrowed the shared Crop Connect role in collectionDossiers.ts. Team boundaries and unlinked author identities remain open. | PARTIAL |
 | G14 | §2.2 | Avoid fabricated personal likeness or campus identity | Generated scenes visibly labeled. Real portrait limited to original view | PASS |
 | G15 | §2.3 | Consolidate missing facts/assets and make optional content optional | `docs/OPEN_INPUTS.md` and documented alternates | PASS |
@@ -42,7 +42,7 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | C05 | Ch 02 | Authentic autobiographical context and progression | Paper now moves through to the schoolroom in one lighting treatment. See paper.webm. School names and years provide chronology but cannot supply an autobiographical detail. | PARTIAL |
 | C06 | Ch 02 | Deliberate transition from memory to school | Bound paper turns toward the classroom in the same aperture. See paper.webm and page poses in pixel-deltas.json. | PASS |
 | C07 | Ch 03 | Chronological exact institutions, qualifications and expected dates | Runtime copy compared to private original résumé. University CGPA omitted from timeline | PASS |
-| C08 | Ch 03 | Publish only institution-verified or precisely qualified grades | Qualified school grades in both modes and the PDF. Excluded undated CGPA. See resume.png and the shared academicTimeline. | PASS |
+| C08 | Ch 03 | Publish only institution-verified or precisely qualified grades | Site school aggregates remain résumé-listed. The newly submitted, unaltered PDF includes an unqualified CGPA. No independent academic result was found. | PARTIAL |
 | C09 | Ch 03 | School-to-university architectural match and library exit | `EducationChapter.tsx`, `educationCamera.ts`, jamb and library frames | PASS |
 | C10 | Ch 03 | Authentic or labeled scenes and readable mobile chronology | Timeline at 320–768 widths, labeled illustration | PASS |
 | C11 | Ch 03 | Story visibly distinguishes the two school stages | Class X opens in a sunlit classroom. Class XII reaches the corridor. See beats/akshara.jpg and beats/happy-valley.jpg. Both illustrative. | PASS |
@@ -57,9 +57,9 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | C20 | Ch 05B | Landscape and clear methodological explanation | `TerrainChapter.tsx`, `multiHazard.ts` and source graph/refinement inspection | PASS |
 | C21 | Ch 05B | Verified elevations, rainfall, accumulation, model index and legends | Four bounded map renders, chronology/unit scope and simulation labels | PASS |
 | C22 | Ch 05B | Farm-to-valley match without distracting overlap | At the shared ridge, a single field of view replaces double exposure. See comparison.jpg, ridge and valley deltas, and both directions in motion.webm. | PASS |
-| C23 | Ch 05B/06 | Correct dated Indian application and listed inventor | Official cached issue p. 882 and rendered excerpt compared | PASS |
+| C23 | Ch 05B/06 | Correct dated Indian application and listed inventor | Recovered the official journal p. 882 and source application cover. Rechecked exact number, dates, institution and named inventor. The three existing excerpts remain byte-identical. | PASS |
 | C24 | Ch 05B/06 | Newer examination or grant status independently established | Journal publication is verified. Official search still requested CAPTCHA in access.json. A later examination or grant event needs dated official evidence. | BLOCKED |
-| C25 | Ch 05B | Validated risk outcomes separate from simulation in every public file | PDF and case distinguish a simulation index from validated probability. See resume.png, public excerpt, source verification and research entry in CONTENT_LEDGER. | PASS |
+| C25 | Ch 05B | Validated risk outcomes separate from simulation in every public file | The app and publication excerpt still distinguish simulations and validated outcomes. The unchanged résumé uses real-time probability-mapping language without calibration evidence. | PARTIAL |
 | C26 | Ch 05C | Realistic recording setting and accurate stages | `CaptionChapter.tsx`, `CaptionExample.tsx`, source ASR and retrieval pipeline | PASS |
 | C27 | Ch 05C | Evidence and demonstration that remains usable without sound | Synthetic script, recorded sample, ASR and hand-authored fields documented and labeled | PASS |
 | C28 | Ch 05C | Redistribution permission for shipped voice | Replaced uncertain voice with offline synthetic formant output using original text. See speech.py, speech.json, smoke.json and ASSET_MANIFEST. | PASS |
@@ -69,10 +69,10 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | C32 | Ch 05D | Search/filter/reset, URL state, refresh/history and empty state | `ProjectIndexPage.tsx`, `projectFilters.ts`, browser route suite and unit checks | PASS |
 | C33 | Ch 05D, §9 | Dossier architecture, contribution, evidence, stage and limits consistently available | All 15 dossier fields and dates verified in Phase 13. Two existing product screenshots now link to pinned later repository revisions with that label. See release-closure/review.json. Other cases still need product captures and individual scope corroboration. | PARTIAL |
 | C34 | Ch 06 | Professional gallery with useful document viewer | Gallery still, search, dialog, extract and labeled program links | PASS |
-| C35 | Ch 06 | Authentic public-safe credential scans or independently checkable awarded credentials | Rechecked all four issuer programs and local public documents in links.json and privacy.json. Program pages cannot authenticate personal awards. Redacted issuer proofs are still missing. | PARTIAL |
+| C35 | Ch 06 | Authentic public-safe credential scans or independently checkable awarded credentials | The four private certificates are accessible via the submitted résumé. Three titles and all four recipients and dates were readable. No approved public-safe personal scan or public issuer verification was established. | PARTIAL |
 | C36 | Ch 06/07 | Seamless actual doorway release with believable exposure | Articulated glass and handle, registered landscape and exposure. See beats/gallery-door.jpg, door and glass poses and both passes in motion.webm. | PASS |
 | C37 | Ch 07 | Readable realistic horizon, stable stop and truthful career goal | `ClosingChapter.tsx` and horizon ending | PASS |
-| C38 | Ch 07 | Approved email/LinkedIn/GitHub/résumé actions | smoke.json confirms résumé download and mail link. GitHub responded. The LinkedIn URL returned 999 and a browser probe could not verify identity. Keep the sign-in disclosure. | PARTIAL |
+| C38 | Ch 07 | Approved email/LinkedIn/GitHub/résumé actions | The current site links to the exact submitted PDF. LinkedIn identity still needs owner confirmation. | PARTIAL |
 | C39 | Ch 07 | Real form only if submission backend needed | Mail action is approved path. No contact form required | N/A |
 | A01 | §6 | Maintain asset pipeline and documented source reproducibility | Production recipes, generated masters, map script and PDF derivative script | PASS |
 | A02 | §6–7 | Optimize textures/models/PBR/GLB and renderer disposal | No shipped mesh, 3D renderer, shaders or context. Still approach allowed | N/A |
@@ -116,7 +116,7 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | Q16 | §10 | Advisory check and basic public-bundle privacy/security | advisories.json had zero known npm findings. privacy.json checked each distributed artifact. No claim of a comprehensive security assessment. | PASS |
 | Q17 | §10 / Phase 11 | Manual scrollbar drag and trusted mobile swipe with interrupted loads | interaction.json records an automated native thumb drag, interrupted loads and trusted emulated swipe. A manual drag and real mobile swipe remain outstanding. | PARTIAL |
 | R01 | §11 | Clean release handover, source fingerprint and two rollback options | phase-13/release-manifest.json, RELEASE.md, loopback.json and smoke.json. Two tested fallbacks preserve all safer PDF aliases. | PASS |
-| R02 | §11 | Document licensed assets and approved publication evidence | Runtime media and approved document checksums retained. The exact four-PDF overlay passed eight fresh local requests. Owner publication permissions and previously shared live PDFs remain open. | PARTIAL |
+| R02 | §11 | Document licensed assets and approved publication evidence | The replacement is explicitly authoritative for local review. Public disclosure of the phone and Drive links requires separate review. The earlier résumé hotfix is historical. | PARTIAL |
 | R03 | §11 | Public deployment gated and actual origin validated before approval | Ten current public responses match the earlier development shell and obsolete PDFs. An isolated four-document overlay is staged with verified hashes. See release-closure/HOTFIX.md. Actual publication and artifact parity await explicit authorization. | FAIL |
 | R04 | Phase 11 | Locate independent original pre-V2 prompt and companion | V2 and companion retained. No independently identifiable earlier source. Owner provenance or the original document is required. | BLOCKED |
 | R05 | §11 / Phase 11 | Confine audit to evidence and retain implementation | Historical audit, previous matrix and before captures retained. Only targeted changes to existing source. No deployment. | PASS |

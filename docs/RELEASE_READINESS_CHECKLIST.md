@@ -1,5 +1,7 @@
 # Release checklist · 13 December 2026
 
+**Current verdict · Hold public release.** The exact submitted résumé replaces all prior copies in the current candidate and its fallbacks. The user has authorized an unmodified local replacement. The PDF contains a phone number and four certificate links, and its grade and hazard claims need separate review for public release. The older résumé archives and four-document hotfix are historical. Current release evidence and candidate hashes are in the [document review](resume-review/REPORT.md).
+
 For the targeted follow-up, use the [current candidate and QA evidence](release-closure/REPORT.md), the [interactive evidence checklist](release-closure/checklist.html) and the [four-document operator instructions](release-closure/HOTFIX.md).
 
 ## Phase 13 handoff

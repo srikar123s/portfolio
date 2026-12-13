@@ -1,4 +1,8 @@
-# Current state · Targeted release closure · 13 December 2026
+# Current state · Résumé and document review · 13 December 2026
+
+The private candidate now serves the exact user-supplied résumé. Patent originals and the existing public-safe excerpts were retained, and the credential viewer identifies the individual supporting evidence available. Public release remains on hold. [Current document report](resume-review/REPORT.md).
+
+## Targeted release closure
 
 **Public release on hold.** The new private candidate isolates the director timing fix and two project screenshot links. The eight local PDF verifications passed, and current public hashes still match the obsolete files. Approval for the four-document overlay is the immediate release decision. [Closure report](release-closure/REPORT.md) · [Interactive checklist](release-closure/checklist.html) · [Privacy hotfix runbook](release-closure/HOTFIX.md).
 

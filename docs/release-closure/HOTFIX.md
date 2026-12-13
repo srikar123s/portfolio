@@ -1,5 +1,7 @@
 # Document-only privacy hotfix
 
+**Historical package.** The résumé in this ZIP was superseded by the submitted replacement. Use the [current document report](../resume-review/REPORT.md) before authorizing any document update.
+
 The overlay contains the four approved PDFs. Its SHA-256 is
 `b4ffeb6816b0b726ea09120c1fa50f7fc09f85c1e8edb6bdd9170eb3d89f4c6a`.
 [Download the overlay](../phase-13/privacy-hotfix.zip) · [Per-file digests](../phase-13/after/documents.json) · [Local response verification](hotfix-local.json).

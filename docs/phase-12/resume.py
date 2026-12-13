@@ -1,4 +1,4 @@
-"""Generate the single public résumé from the site's approved data and scoped project descriptions."""
+"""Reproduce the historical Phase 12 résumé in a private output directory."""
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
@@ -9,7 +9,8 @@ js="import * as data from './src/data/profile.ts'; console.log(JSON.stringify(da
 data=json.loads(subprocess.check_output(['node','--input-type=module','-e',js]))
 p=data['profile']
 pub=data['publication']
-file=Path('public')/p['resumeFile']
+file=Path('.tmp-phase12/recreated-private-resume.pdf')
+file.parent.mkdir(exist_ok=True)
 c=Canvas(str(file),pagesize=(595,842),invariant=True)
 c.setTitle(p['name']+' | '+p['focus'])
 c.setAuthor(p['name'])
@@ -77,7 +78,9 @@ print('bottom',y)
 assert y>18
 c.save()
 results={}
-for path in file.parent.glob('*.pdf'):
+for path in [file, *(Path('public') / name for name in (
+    'multi-hazard.pdf', 'multi hazard.pdf', 'Multi-Hazard-Patent-Report.pdf',
+))]:
     r=PdfReader(path)
     assert len(r.pages)==1 and not r.attachments
     page=r.pages[0]
@@ -90,4 +93,4 @@ for path in file.parent.glob('*.pdf'):
     else: assert pub['publicationNumber'] in txt and 'grant status' in txt
     results[path.name]=dict(links=len(links),bytes=path.stat().st_size,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),pages=len(r.pages),attachments=len(r.attachments))
 assert len(results)==4 and len({i['sha256'] for i in results.values()})==2
-Path('docs/phase-12/after/documents.json').write_text(json.dumps(results,indent=2))
+(file.parent / 'recreated-private-documents.json').write_text(json.dumps(results,indent=2))
