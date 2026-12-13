@@ -1,0 +1,92 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "trace": false,
+  "pairs": 4,
+  "rows": [
+    {
+      "pair": 1,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 404.20000000298023,
+          "duration": 55
+        }
+      ],
+      "lcp": 540,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373798
+    },
+    {
+      "pair": 1,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 377.09999999403954,
+          "duration": 50
+        }
+      ],
+      "lcp": 508,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379759
+    },
+    {
+      "pair": 2,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 757,
+          "duration": 57
+        }
+      ],
+      "lcp": 476,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379759
+    },
+    {
+      "pair": 2,
+      "build": "before",
+      "longTasks": [],
+      "lcp": 460,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373798
+    },
+    {
+      "pair": 3,
+      "build": "before",
+      "longTasks": [],
+      "lcp": 444,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373798
+    },
+    {
+      "pair": 3,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 739.2999999970198,
+          "duration": 65
+        }
+      ],
+      "lcp": 440,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379759
+    },
+    {
+      "pair": 4,
+      "build": "candidate",
+      "longTasks": [],
+      "lcp": 436,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379759
+    },
+    {
+      "pair": 4,
+      "build": "before",
+      "longTasks": [],
+      "lcp": 440,
+      "cls": 0.0015957285772462278,
+      "transferBytes": 373798
+    }
+  ]
+}

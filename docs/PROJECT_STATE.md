@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+Local review candidate on codex/phase14 from 818661e. The seven-chapter camera is at /journey. Original /, /work, deep links, content, assets and provider settings retained. [Checkpoint and rollback](phase-14/RELEASE.md). No public deployment. The authorized PDF overlay is separate and still needs provider access. Next review the films, assess physical devices and spoken output, and resolve the open startup and authenticity items.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Current state · Résumé and document review · 13 December 2026
 
 The private candidate now serves the exact user-supplied résumé. Patent originals and the existing public-safe excerpts were retained, and the credential viewer identifies the individual supporting evidence available. Public release remains on hold. [Current document report](resume-review/REPORT.md).

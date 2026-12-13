@@ -1,21 +1,32 @@
+import { useSizes } from "./Screen"
+
 import { useState, type RefObject } from "react"
+
 import { agronexus } from "../data/agronexus"
+
 import { getProjectSummary } from "../data/projectCatalog"
+
 import { projectPath, sitePath } from "../navigation"
+
 import { asset } from "./WorkspacePlate"
+
 import "./agro.css"
 
 export const agroProject = getProjectSummary("agronexus-ai")
+
 export const fieldAlt =
   "Low view along green crop rows toward a distant tree line."
+
 export const horizonAlt =
   "A low farm plot opens toward rolling hills in the distance."
 
 export function FarmHorizon({
   onError,
+
   onLoad,
 }: {
   onError?: () => void
+
   onLoad?: () => void
 }) {
   return (
@@ -29,7 +40,7 @@ export function FarmHorizon({
         asset("farm-horizon") +
         " 1440w"
       }
-      sizes="(max-width: 60em) 90vw, 52vw"
+      sizes={useSizes("(max-width: 60em) 90vw, 52vw")}
       alt={horizonAlt}
       loading="lazy"
       decoding="async"
@@ -41,6 +52,7 @@ export function FarmHorizon({
 
 function FarmStill({ horizon = false }: { horizon?: boolean }) {
   const [failed, setFailed] = useState(false)
+
   return (
     <figure className="agro-still">
       {failed ? (
@@ -67,11 +79,15 @@ function FarmStill({ horizon = false }: { horizon?: boolean }) {
 
 export default function AgroNexusChapter({
   moving,
+
   entry,
+
   horizon,
 }: {
   moving: boolean
+
   entry: RefObject<HTMLElement | null>
+
   horizon: RefObject<HTMLElement | null>
 }) {
   return (

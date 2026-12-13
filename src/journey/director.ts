@@ -63,12 +63,26 @@ export function startDirector(
 
   let samples: number[] = []
 
+  let mode = root.dataset.mode
+
   function run(time: number) {
     frame = 0
 
     if (document.hidden) return
 
-    if (scrolling) {
+    // A fresh camera attempt must earn its own sample window. Do not
+
+    // include static reading, tab restores or previous slow traversals.
+
+    if (root.dataset.mode !== mode) {
+      previous = 0
+
+      samples = []
+
+      mode = root.dataset.mode
+    }
+
+    if (scrolling && mode === "camera") {
       const delta = time - previous
 
       if (delta > 250 || !previous) samples = []
@@ -124,13 +138,20 @@ export function startDirector(
   }
 
   // React can mount the next chapter earlier in the same animation frame.
+
   // A geometry read in that frame would force the browser to lay it out.
+
   // Reobserve to get a post-layout sample even when the root size is unchanged.
+
   const refresh = () => {
     dirty = true
+
     cancelAnimationFrame(frame)
+
     frame = 0
+
     observer.unobserve(root)
+
     observer.observe(root)
   }
 
@@ -152,11 +173,14 @@ export function startDirector(
 
   const observer = new ResizeObserver(() => {
     dirty = true
+
     cancelAnimationFrame(frame)
+
     run(performance.now())
   })
 
   active = refresh
+
   observer.observe(root)
 
   window.addEventListener("scroll", scroll, { passive: true })

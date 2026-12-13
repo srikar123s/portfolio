@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+[Desktop comparison](phase-14/qa/before-after.jpg) · [phone comparison](phase-14/qa/before-after-mobile.jpg) · [motion](phase-14/qa/reversals-samples.jpg) · [scene register](phase-14/SCENES.md). Current rubric in the report. Source-image detail, disocclusion and hard cuts limit the result.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Cinematic and responsive review · Phase 13
 
 13 December 2026 · **17/20 for realism and art direction, 13/15 for transitions**. Editorial assessment against the V2 benchmark. The foreground crossing and material interaction read more convincingly at the ridge and doorway. The desk, school and recording room still behave like fixed surfaces when the camera moves. The visual target remains open.

@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+No additions to personal claims. [Document checks](phase-14/documents.json) corroborate the approved résumé and published application. See [prior source review](resume-review/REPORT.md) for unresolved discrepancies. Hotfix scope now authorizes the supplied PDF on the two specified targets. Private originals remain excluded. No new childhood, campus or SABER-IDS claim.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Résumé and document review · 13 December 2026
 
 The sole current résumé is the exact user-supplied [PDF](../public/Srikar-Yalamarthi.pdf). VIT now shows September 2022 to expected July 2027. School aggregates remain résumé-listed. The website excludes the unverified CGPA and retains the narrower research claims supported by the publication and implementation evidence. The supplied PDF is unchanged.

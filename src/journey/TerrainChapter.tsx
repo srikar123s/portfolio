@@ -1,17 +1,28 @@
+import { useSizes } from "./Screen"
+
 import { useState, type RefObject } from "react"
+
 import { multiHazard } from "../data/multiHazard"
+
 import { publication } from "../data/profile"
+
 import TerrainMapLayers from "../components/TerrainMapLayers"
+
 import { projectPath, sitePath } from "../navigation"
+
 import { asset } from "./WorkspacePlate"
+
 import "./terrain.css"
 
 const projectId = "multi-hazard-prediction-system"
+
 export function RiverValley({
   onLoad,
+
   onError,
 }: {
   onLoad?: () => void
+
   onError?: () => void
 }) {
   return (
@@ -25,7 +36,7 @@ export function RiverValley({
         asset("river-valley") +
         " 1440w"
       }
-      sizes="(max-width: 60em) 90vw, 52vw"
+      sizes={useSizes("(max-width: 60em) 90vw, 52vw")}
       loading="lazy"
       decoding="async"
       onLoad={onLoad}
@@ -37,12 +48,15 @@ export function RiverValley({
 
 export function TerrainIntro({
   moving,
+
   entry,
 }: {
   moving: boolean
+
   entry: RefObject<HTMLElement | null>
 }) {
   const [failed, setFailed] = useState(false)
+
   return (
     <section
       id="terrain"

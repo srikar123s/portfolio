@@ -1,3 +1,5 @@
+import { useSizes, Screen } from "./Screen"
+
 import { registerShot, position } from "./director"
 
 import {
@@ -73,6 +75,8 @@ function CreatorFrame({
 
   onOpen: (skill: WorkspaceSkill, trigger: HTMLButtonElement) => void
 }) {
+  const textureSizes = useSizes("(max-width: 60em) 90vw, 52vw")
+
   const frame = useRef<HTMLDivElement>(null)
 
   const [loaded, setLoaded] = useState(false)
@@ -136,6 +140,8 @@ function CreatorFrame({
 
     if (!aperture || !exit || !moving) return
 
+    let deskStart = 0
+
     let end = 0
 
     let length = 1
@@ -188,6 +194,22 @@ function CreatorFrame({
 
       const camera = bridge > 0 ? fieldCamera : deskCamera
 
+      const pull = 1 - clamp((camera.scale - 1) / 1.1)
+
+      aperture!.parentElement!.style.setProperty(
+        "--track-start",
+        Math.max(0, deskStart - scrollY) + "px",
+      )
+
+      aperture!.parentElement!.style.setProperty("--pull", String(pull))
+
+      aperture!.style.setProperty("--truck", String(pull))
+
+      aperture!.style.setProperty(
+        "--film-fill",
+        String(1 + fieldCamera.inset * 0.028),
+      )
+
       aperture!.style.setProperty("--creator-x", camera.x * 100 + "%")
 
       aperture!.style.setProperty("--creator-y", camera.y * 100 + "%")
@@ -230,9 +252,11 @@ function CreatorFrame({
     }
 
     function measure() {
+      deskStart = position(exit!.closest(".creator-layout")!)
+
       end = position(exit!)
 
-      length = innerHeight * 0.49
+      length = innerHeight * 0.75
 
       fieldStart = entry.current ? position(entry.current) : end + innerHeight
 
@@ -291,7 +315,7 @@ function CreatorFrame({
                   asset("creator-desk") +
                   " 1440w"
                 }
-                sizes="(max-width: 60em) 90vw, 52vw"
+                sizes={textureSizes}
                 loading="lazy"
                 decoding="async"
                 onLoad={() => setLoaded(true)}
@@ -369,6 +393,26 @@ function CreatorFrame({
           </div>
         )}
       </div>
+      {moving && (
+        <>
+          <a
+            className="plot-link frame-pin"
+            href="#agro-evidence"
+            aria-label="District check from the documented crop screening workflow"
+          >
+            <span>+</span>
+            <b>District check</b>
+          </a>
+          <a
+            className="valley-link frame-pin"
+            href="#terrain-layers"
+            aria-label="Explore maps and inspect the terrain layers"
+          >
+            <span>+</span>
+            <b>Explore maps</b>
+          </a>
+        </>
+      )}
       <figcaption>
         <span className="creator-credit">Illustrative workspace</span>
         <span className="creator-credit">
@@ -553,7 +597,11 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
           <AgroNexusChapter moving={moving} entry={farm} horizon={horizon} />
           <TerrainIntro moving={moving} entry={terrain} />
         </div>
-        {moving && <div className="creator-visual">{scene}</div>}
+        {moving && (
+          <Screen>
+            <div className="creator-visual">{scene}</div>
+          </Screen>
+        )}
       </div>
       <dialog
         ref={panel}

@@ -24,10 +24,16 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
     let last = -1
 
+    let length = 1
+
     const root = control.current!.closest<HTMLElement>(".journey-book")!
+
+    const meter = root.querySelector<HTMLElement>(".film-progress")
 
     const update = (changed: boolean) => {
       if (changed) {
+        length = Math.max(1, root.offsetHeight - innerHeight)
+
         const horizon = document.getElementById("agro-horizon")
 
         ridge =
@@ -52,6 +58,11 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
         if (atValley || scrollY + innerHeight * 0.12 >= anchors[i]) index = i
       }
+
+      meter?.style.setProperty(
+        "transform",
+        "scaleX(" + Math.min(1, Math.max(0, scrollY / length)) + ")",
+      )
 
       if (last === index) return
 

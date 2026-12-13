@@ -1,0 +1,62 @@
+[
+  {
+    "tasks": [],
+    "cls": 0.001660078015618098,
+    "lcp": 2244,
+    "node": "IMG",
+    "width": 390,
+    "fullBytes": 588780,
+    "images": [
+      [
+        "/journey/desk-small.webp",
+        59890,
+        2180.4000000059605
+      ],
+      [
+        "/journey/mat-detail.webp",
+        112732,
+        5387.70000000298
+      ],
+      [
+        "/journey/classroom.webp",
+        122186,
+        5451.4000000059605
+      ],
+      [
+        "/journey/leaf-light-small.webp",
+        66646,
+        4887.0999999940395
+      ]
+    ]
+  },
+  {
+    "tasks": [],
+    "cls": 0.002631373778292181,
+    "lcp": 512,
+    "node": "IMG",
+    "width": 1440,
+    "fullBytes": 681462,
+    "images": [
+      [
+        "/journey/desk-wide.webp",
+        152572,
+        81.8999999910593
+      ],
+      [
+        "/journey/mat-detail.webp",
+        112732,
+        2583.199999988079
+      ],
+      [
+        "/journey/classroom.webp",
+        122186,
+        2583.5
+      ],
+      [
+        "/journey/leaf-light-small.webp",
+        66646,
+        2584.5
+      ]
+    ]
+  }
+]

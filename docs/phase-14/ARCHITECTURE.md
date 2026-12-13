@@ -1,0 +1,19 @@
+# Phase 14A • Direction and engineering decision
+
+14 December 2026. Main 818661e, existing untracked docs/resume-review/hotfix-live-preflight.json included. Before editing, archived tracked and untracked nonignored files and checked ZIP CRCs. [.tmp-phase14/source-before.zip](../../.tmp-phase14/source-before.zip) SHA256 60c8068c0e28b39001ecb8c1552da5937cd1471590ea954d0117baf351b333b4. Private archive. Generated output, dependencies and ignored private archives stay in place. Clean production compilation to .tmp-phase14/before. Candidate branch codex/phase14. No hosting changes.
+
+## Diagnosis
+The owner's first recording (1819, 0–3.62s) holds copy still beside a shrinking field of view. At 7.25s and 10.87s the edge of the right column breaks the scene changes. The monitor nearly fills its frame at 14.50s but occupies only half the window. The end holds that same composition at 28.99s. In 1823 the moving viewpoint passes architecture from 7–11s. Between 14.69 and 29.38s one persistent object supports multiple selections. At 36.73s the project selector is still accessible. Adopt spatial continuity, persistent bearings and object exploration. Discard its vegetation, tree taxonomy and floating card styling. Sampled frames only, no audio judgement.
+
+Constraints from V2 §§2–8 and release checklist, PROJECT_STATE phases 1–10, STORYBOARD, ASSET_MANIFEST, CONTENT_LEDGER, Phase 11 audit, 12/13 reports, release-closure profiling and newer resume-review. Latest matrix starts at 77/107. Keep /, /work, /projects, old hashes, direct paths and fallback flags. The supplied PDF supersedes older archives. Publication only. No supporting SABER-IDS implementation. No approved crop or childhood photograph. Use the existing illustrative empty room and factual school chronology.
+
+## Rendering trial plan
+Use the browser compositor as a pinhole camera. Register the desk, insert, mask, hinge and far room in source coordinates. Project the near and far planes at distinct distances. Change occlusion and perspective as the leaf turns. Test a contiguous full window field and measured edges, including in reverse. Keep readable selectable HTML on a directional exposure gradient and a static edition. Call the pilot unsuccessful if it merely enlarges the old plate, shows a loose edge, degrades the available photographic detail or blocks links.
+
+* Continuous depth maps would stretch the baked chair, branches and window edges without disoccluded pixels. Trial a discrete depth field with measured apertures and foreground alpha instead. No invented unseen wall.
+* CSS projected photo planes, hinged object and independent backgrounds can run without WebGL. Photographic texture and cast shade are retained. Physically based relighting of a single baked view lacks normals, albedo and HDR lighting.
+* Compare selective mesh projection with the above where perspective actually changes, especially the corridor. A Three/R3F scene graph would be justified for a scanned room or orbitable exhibit. None in the source inventory. Avoid shipping a second render loop.
+* No rights-cleared traveling footage or matching end frames. The two supplied screen recordings are review inputs only. Scrubbed video introduces seeking and decoder cost. Keep native scrolling, existing ResizeObserver director and per-frame transforms. GSAP adds no missing geometry.
+* Next only after the rendered gate: extend registration to monitor and gallery. Use close occluders across matched horizons and thresholds. Alternate long takes with a readable cartographic study, listening desk and searchable project index. Keep the existing evidence viewers and synthetic demo. No camera in Work.
+
+See [source brief](../../SRIKAR_A_Story_in_Progress_Master_Prompt_V2.md), [previous audit](../FINAL_MASTER_AUDIT.md), [later corrections](../resume-review/REPORT.md), [startup traces](../release-closure/PERFORMANCE.md).

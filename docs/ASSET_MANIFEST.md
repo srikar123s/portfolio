@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+All public files compared against the pre-edit snapshot. No new external art, licenses or documentary imagery. [Shot reuse and limitations](phase-14/SCENES.md) · [distribution SHA-256](phase-14/assets.json) · [document evidence](phase-14/documents.json). Review captures are private engineering output. The supplied recordings are references only.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Phase 13 · 13 December 2026
 
 [New master sources, exact generation prompts, usage and export settings](phase-13/ASSETS.md) · [per-file distribution hashes](phase-13/release-manifest.json) · [privacy scan](phase-13/after/privacy.json). Two new camera-only transparent generated assets, maple.webp (64,338 bytes) and grass.webp (82,378 bytes), based on original natural elements and the existing horizon light reference. No synthetic likeness or invented personal location. Public-approved document bytes and synthetic speech remain unchanged. All three builds include both WebPs as static assets. Direct Work requests neither. Publication approval remains open.

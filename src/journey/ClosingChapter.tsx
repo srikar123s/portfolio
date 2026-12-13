@@ -1,3 +1,5 @@
+import { useSizes, Screen } from "./Screen"
+
 import { registerShot, position } from "./director"
 
 import {
@@ -10,9 +12,11 @@ import {
 
 import EvidenceLibrary from "../components/EvidenceLibrary"
 
+import { sitePath } from "../navigation"
+
 import PublicContact from "../components/PublicContact"
 
-import { profile } from "../data/profile"
+import { profile, publication } from "../data/profile"
 
 import { asset } from "./WorkspacePlate"
 
@@ -54,7 +58,9 @@ function ClosingPlate({
       className={"closing-plate closing-" + plate + "-plate"}
       src={asset(name + "-small")}
       srcSet={asset(name + "-small") + " 768w, " + asset(name) + " 1440w"}
-      sizes={decorative ? "(min-width: 60em) min(100vw, 1440px), 90vw" : "90vw"}
+      sizes={useSizes(
+        decorative ? "(min-width: 60em) min(100vw, 1440px), 90vw" : "90vw",
+      )}
       width="1440"
       height="960"
       alt={decorative ? "" : plateAlt[plate]}
@@ -79,6 +85,7 @@ function ClosingStill({ plate }: { plate: Plate }) {
       ) : (
         <ClosingPlate plate={plate} onError={() => setFailed(true)} />
       )}
+
       <figcaption>
         {plate === "gallery"
           ? "Illustrative gallery"
@@ -136,6 +143,7 @@ function ClosingFrame({
   useLayoutEffect(() => {
     const aperture = frame.current!
 
+    let entry = 0
     let start = 0
 
     let length = 1
@@ -187,10 +195,17 @@ function ClosingFrame({
         4 * Math.sin(travel * Math.PI * 2) + "deg",
       )
 
+      aperture.style.setProperty(
+        "--entry",
+        String(1 - Math.max(0, Math.min(1, progress * 1.8))),
+      )
+
+      aperture.dataset.overlay = scrollY - entry > innerHeight * 0.12 ? "covered" : "clear"
       aperture.dataset.shot = pose.shot
     }
 
     function measure() {
+      entry = position(document.getElementById("milestones")!)
       start = position(door.current!) - innerHeight * 0.18
 
       length = Math.max(1, position(next.current!) - start - innerHeight * 0.04)
@@ -261,6 +276,25 @@ function ClosingFrame({
           </div>
         )}
       </div>
+      {galleryReady && (
+        <a
+          className="proof-link frame-pin"
+          href={sitePath(publication.document)}
+          aria-label="Publication · PDF of the published application excerpt"
+        >
+          <span>+</span>
+          <b>Publication · PDF</b>
+        </a>
+      )}
+      {galleryReady && horizonReady && (
+        <a
+          className="door-link frame-pin"
+          href="#next"
+          aria-label="Step through the gallery door"
+        >
+          <span>→</span>
+        </a>
+      )}
       <figcaption>
         {horizonFailed ? (
           "Horizon illustration unavailable"
@@ -339,9 +373,16 @@ export default function ClosingChapter({ moving }: { moving: boolean }) {
             <p className="journey-degree">{profile.careerInterest}</p>
             {!moving && <ClosingStill plate="horizon" />}
             <PublicContact />
+            <div className="academic-jumps">
+              <a href={sitePath("/work")}>Explore my work ↗</a>
+            </div>
           </section>
         </div>
-        {moving && <ClosingFrame door={door} next={next} />}
+        {moving && (
+          <Screen>
+            <ClosingFrame door={door} next={next} />
+          </Screen>
+        )}
       </div>
     </div>
   )

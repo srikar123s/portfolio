@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+[Scene checks](phase-14/qa/scenes.json) · [routes](phase-14/qa/routes.json) · [interaction](phase-14/qa/interaction.json) · [axe](phase-14/qa/axe.json) · [engines](phase-14/qa/engines.json) · [résumé and fallback builds](phase-14/browser.json). Automated and emulated only. Physical device and human checks remain open.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Phase 13 · 13 December 2026
 
 [Latest QA results and verdict](PHASE_13_COMPLETION_REPORT.md) · [reconciliation](phase-13/after/reconciliation.json) · [browser regression](phase-13/after/regression.log) · [rendered dossiers and missing foregrounds](phase-13/after/dossiers.json) · [zoom](phase-13/after/zoom.json) · [timings](PERFORMANCE_AUDIT.md) · [frame index with hashes and UTC modification times](phase-13/after/visual-index.json).

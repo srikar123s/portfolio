@@ -1,0 +1,67 @@
+{
+  "public/Srikar-Yalamarthi.pdf": {
+    "sha256": "eb12c38ba9b17b6ca89166f92f268a0479b903e2ba64fda21491c5b7731c60a1",
+    "pages": 1,
+    "page": 1,
+    "terms": [
+      "srikar",
+      "yalamarthi",
+      "202641065384",
+      "vellore",
+      "2027",
+      "2026",
+      "agronexus",
+      "patent",
+      "caption",
+      "akshara"
+    ]
+  },
+  "public/multi-hazard.pdf": {
+    "sha256": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "pages": 1,
+    "page": 1,
+    "terms": [
+      "srikar",
+      "yalamarthi",
+      "202641065384",
+      "vellore",
+      "2026",
+      "patent",
+      "grant"
+    ]
+  },
+  ".tmp-phase8/source/application-original.pdf": {
+    "sha256": "1f54865cc4d51ca2417329b3aaa0fa2183bd07ceaee32ae697a2c69ee698a76e",
+    "pages": 41,
+    "page": 1,
+    "terms": [
+      "srikar",
+      "yalamarthi",
+      "202641065384",
+      "vit",
+      "vellore",
+      "2026",
+      "patent"
+    ]
+  },
+  ".tmp-phase8/source/official-issue-23-part1.pdf": {
+    "sha256": "2b59a3b080513e160adc91884bb4f5f5d197f33ef36e5eca357b814eaae1f108",
+    "pages": 1592,
+    "page": 882,
+    "terms": [
+      "srikar",
+      "yalamarthi",
+      "202641065384",
+      "vit",
+      "vellore",
+      "2026",
+      "patent"
+    ]
+  },
+  "approved-overlay": {
+    "multi-hazard.pdf": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "multi hazard.pdf": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "Multi-Hazard-Patent-Report.pdf": "9eda2d6fe990d0aa6815242d779e929c2772b27571a410367097b224232e2435",
+    "Srikar-Yalamarthi-Resume.pdf": "eb12c38ba9b17b6ca89166f92f268a0479b903e2ba64fda21491c5b7731c60a1"
+  }
+}

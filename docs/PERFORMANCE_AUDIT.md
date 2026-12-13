@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+[New measurements and limitations](phase-14/PERFORMANCE.md). The longer cold mobile observation improved from 2772 to 2244 ms. P07 remains partial.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Performance audit · Phase 13
 
 13 December 2026 · [Cold and warm measurements](phase-13/after/measure.json) · [Phase 12](phase-13/before/measure.json) · [Original instrument](phase-9/measure.cjs) · [Earlier analysis](phase-13/before/PERFORMANCE_AUDIT.md)

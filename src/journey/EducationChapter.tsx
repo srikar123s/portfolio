@@ -1,3 +1,7 @@
+import { corridor } from "./projection"
+
+import { useSizes } from "./Screen"
+
 import { registerShot, position } from "./director"
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
@@ -66,7 +70,7 @@ function AcademicImage({
       alt={still ? plates[name].alt : ""}
       src={asset(name + "-small")}
       srcSet={asset(name + "-small") + " 768w, " + asset(name) + " 1200w"}
-      sizes="(max-width: 60em) 90vw, 54vw"
+      sizes={useSizes("(max-width: 60em) 90vw, 54vw")}
       loading={still ? "lazy" : "eager"}
       decoding="async"
       onError={onError}
@@ -135,6 +139,13 @@ function EducationCamera({ chapter }: { chapter: HTMLElement }) {
 
     let marks: number[] = []
 
+    let width = 1,
+      height = 1
+
+    const planes = Array.from(
+      box.querySelectorAll<HTMLElement>(".academic-corridor img"),
+    )
+
     function paint() {
       const scroll = window.scrollY + 1
 
@@ -150,7 +161,17 @@ function EducationCamera({ chapter }: { chapter: HTMLElement }) {
 
       const shot = educationCameraAt(progress)
 
-      box!.style.setProperty("--class-scale", String(shot.classScale))
+      box!.style.setProperty("--class-scale", String(2.19 - shot.classScale))
+
+      if (progress >= 1.54 && progress < 4.05) {
+        const poses = corridor(
+          width,
+          height,
+          Math.min(1, Math.max(0, (progress - 1.55) / 2.45)),
+        )
+
+        planes.forEach((plane, i) => (plane.style.transform = poses[i % 4]))
+      }
 
       box!.style.setProperty("--cut-edge", shot.edge + "%")
 
@@ -185,6 +206,9 @@ function EducationCamera({ chapter }: { chapter: HTMLElement }) {
     }
 
     function measure() {
+      width = box!.clientWidth
+      height = box!.clientHeight
+
       marks = anchors.map(position)
     }
 
@@ -212,10 +236,14 @@ function EducationCamera({ chapter }: { chapter: HTMLElement }) {
           <AcademicImage name="classroom" onError={onError} />
         </div>
         <div className="academic-corridor">
-          <AcademicImage name="school" onError={onError} />
+          {[0, 1, 2, 3].map((i) => (
+            <AcademicImage key={i} name="school" onError={onError} />
+          ))}
         </div>
         <div className="academic-corridor academic-university">
-          <AcademicImage name="university" onError={onError} />
+          {[0, 1, 2, 3].map((i) => (
+            <AcademicImage key={i} name="university" onError={onError} />
+          ))}
         </div>
         <img
           className="academic-jamb"
@@ -253,9 +281,7 @@ export function AcademicTrack() {
       ([entry]) => {
         if (entry.isIntersecting) {
           ready()
-
-          observer.disconnect()
-        }
+        } else setChapter(null)
       },
 
       { rootMargin: "480px 0px 1100px" },

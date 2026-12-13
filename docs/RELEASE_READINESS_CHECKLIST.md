@@ -1,3 +1,9 @@
+# Phase 14 · 14 December 2026
+
+**Hold.** Local review and two offline fallback builds only. See [recovery instructions](phase-14/RELEASE.md). Owner authorized the PDF-only hotfix independently. The redesigned public site has no deployment approval.
+
+[Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
+
 # Release checklist · 13 December 2026
 
 **Current verdict · Hold public release.** The exact submitted résumé replaces all prior copies in the current candidate and its fallbacks. The user has authorized an unmodified local replacement. The PDF contains a phone number and four certificate links, and its grade and hazard claims need separate review for public release. The older résumé archives and four-document hotfix are historical. Current release evidence and candidate hashes are in the [document review](resume-review/REPORT.md).

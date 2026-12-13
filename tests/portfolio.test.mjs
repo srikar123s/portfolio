@@ -557,3 +557,37 @@ test("publication copies and new speech match reviewed bytes", async () => {
 
   assert.equal(captionSample.waveform.length, 60)
 })
+
+test("the paper insert closes the aperture at portrait and landscape aspect ratios", async () => {
+  const { project } = await vite.ssrLoadModule("/src/journey/Passage.tsx")
+  const { opening } = await vite.ssrLoadModule("/src/journey/camera.ts")
+  for (const [width,height] of [[390,844],[1366,768],[1440,900],[1920,1080]]) {
+    const at = progress => project(width,height,opening,progress)
+    const positions = [0,.18,.46,.55,.88,1]
+    const poses = positions.map(at)
+    assert.deepEqual(positions.toReversed().map(at).reverse(),poses)
+    assert.ok(poses.at(-1).l <= 0 && poses.at(-1).t <= 0)
+    assert.ok(poses.at(-1).width >= width && poses.at(-1).height >= height)
+    assert.ok(poses.every((p,i)=>!i || p.width > poses[i-1].width))
+  }
+})
+
+test("adjacent corridor planes agree at corners and the vanishing point",async()=>{
+  const {corridor}=await vite.ssrLoadModule("/src/journey/projection.ts")
+  const w=1440,h=960
+  for (const f of [0,.3,.75,1]){
+    const faces=corridor(w,h,f).map(p=>p.slice(9,-1).split(",").map(Number))
+    function project(m,x,y){
+      const d=x*m[3]+y*m[7]+m[15]
+      assert.ok(d>0)
+      return [(x*m[0]+y*m[4]+m[12])/d,(x*m[1]+y*m[5]+m[13])/d]
+    }
+    for (const [i,[x,y]] of [[w,0],[w,h],[0,h],[0,0]].entries()){
+      for(const t of [0,.5,1]){
+        const at=m=>project(m,x*(1-t)+w*.62*t,y*(1-t)+h*.5*t)
+        const a=at(faces[i]),b=at(faces[(i+1)%4])
+        assert.ok(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-6)
+      }
+    }
+  }
+})
