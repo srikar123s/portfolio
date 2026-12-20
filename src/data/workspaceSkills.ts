@@ -14,7 +14,7 @@ export const workspaceSkills = [
   },
   {
     id: "skill-web",
-    object: "Monitor",
+    object: "Laptop",
     title: "Full-stack development",
     techniques: "React · Express · MongoDB",
     summary:

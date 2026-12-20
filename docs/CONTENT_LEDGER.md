@@ -1,4 +1,10 @@
+# Phase 15B · 17 December 2026
+
+Chapters 2–3 use the existing résumé chronology and the supplied campus photographs. The three generated clips are labeled. The VIT study desk remains an illustration. See [Phase 15B sources](phase-15b/REVIEW.md#assets-content-and-privacy).
+
 # Phase 14 · 14 December 2026
+
+The selectable AgroNexus district example reproduces the [stored resolver output](phase-12/after/agro.json) from the [earlier preprocessing check](phase-12/agro.py). One district candidate, no alias, boundary_review. No crop rank, live API, forecast or validation claim. Other biographical claims unchanged.
 
 No additions to personal claims. [Document checks](phase-14/documents.json) corroborate the approved résumé and published application. See [prior source review](resume-review/REPORT.md) for unresolved discrepancies. Hotfix scope now authorizes the supplied PDF on the two specified targets. Private originals remain excluded. No new childhood, campus or SABER-IDS claim.
 

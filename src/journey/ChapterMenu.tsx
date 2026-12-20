@@ -5,6 +5,7 @@ import { chapters, rememberChapter } from "../data/chapters"
 import { terrainBlendAt } from "./terrainCamera"
 
 import { startDirector, position } from "./director"
+import { openingStops, openingTimeline } from "./openingTimeline"
 
 export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
   const control = useRef<HTMLDetailsElement>(null)
@@ -19,6 +20,7 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
   useLayoutEffect(() => {
     let anchors: number[] = []
+    let openingMarks: number[] = []
 
     let ridge = Infinity
 
@@ -30,7 +32,7 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
     const meter = root.querySelector<HTMLElement>(".film-progress")
 
-    const update = (changed: boolean) => {
+    const update = (changed: boolean, y: number) => {
       if (changed) {
         length = Math.max(1, root.offsetHeight - innerHeight)
 
@@ -46,6 +48,10 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
           return el ? position(el) : Infinity
         })
+        openingMarks = openingStops.flatMap(id => {
+          const element = document.getElementById(id)
+          return element ? [position(element)] : []
+        })
       }
 
       let index = 0
@@ -54,14 +60,18 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
         const atValley =
           chapters[i][0] === "terrain" &&
           Number.isFinite(ridge) &&
-          terrainBlendAt(scrollY, ridge, anchors[i], innerHeight * 0.72) >= 0.5
+          terrainBlendAt(y, ridge, anchors[i], innerHeight * 0.72) >= 0.5
 
-        if (atValley || scrollY + innerHeight * 0.12 >= anchors[i]) index = i
+        if (atValley || y + innerHeight * 0.12 >= anchors[i]) index = i
+      }
+      if (root.dataset.mode === "camera" && openingMarks.length === openingStops.length && y < anchors[3] - 1) {
+        const { index: shot } = openingTimeline(y, openingMarks, anchors[3])
+        index = shot < 2 ? 0 : shot < 4 ? 1 : 2
       }
 
       meter?.style.setProperty(
         "transform",
-        "scaleX(" + Math.min(1, Math.max(0, scrollY / length)) + ")",
+        "scaleX(" + Math.min(1, Math.max(0, y / length)) + ")",
       )
 
       if (last === index) return

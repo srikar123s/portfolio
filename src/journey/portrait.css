@@ -1,0 +1,138 @@
+/* The portrait is composited over the workspace until the latter takes over. */
+.portrait-opening {
+  --portrait-cut: 0;
+  --portrait-edge: -18%;
+  color: #fff8e9;
+  position: relative;
+  scroll-margin-top: var(--journey-nav);
+}
+.immersive .portrait-opening { scroll-margin-top: 0; }
+.journey-book[data-mode="stills"] .portrait-opening {
+  margin-inline: calc(-1 * var(--margin));
+}
+.portrait-track { position: absolute; inset: 0; pointer-events: none; }
+.immersive .portrait-track { bottom: -100svh; }
+.portrait-stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #30291f;
+}
+.immersive .portrait-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  --portrait-direction: 90deg;
+  mask-image: linear-gradient(var(--portrait-direction),
+    transparent calc(var(--portrait-edge) - 8%), #000 calc(var(--portrait-edge) + 8%));
+}
+.immersive .portrait-stage :is(img, video) {
+  top: var(--journey-nav);
+  height: calc(100% - var(--journey-nav));
+}
+.portrait-stage :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 76% top;
+}
+.portrait-stage img { color: #fff8e9; }
+.portrait-video { opacity: 0; }
+.portrait-video[data-ready=true] { opacity: 1; }
+.portrait-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #181b14ed 0%, #1c1b13d4 25%, #272114a8 39%, transparent 68%),
+    linear-gradient(0deg, #211910bd, transparent 26%);
+  pointer-events: none;
+}
+.immersive .portrait-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(86deg, #25180be8, #241a1022 83%);
+  opacity: calc(var(--portrait-cut) * .75);
+
+}
+.portrait-content {
+  position: relative;
+  pointer-events: auto;
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--journey-nav));
+  padding: 4rem 6.5vw 6rem;
+}
+.immersive .portrait-content {
+  min-height: 100svh;
+  padding-top: calc(var(--journey-nav) + 2.5rem);
+}
+.portrait-content .journey-copy { max-width: min(45vw, 41rem); }
+.portrait-opening :is(h2, .journey-degree, a) { color: inherit; }
+.portrait-opening :is(em, .journey-chapter-label) { color: #ffdda4; }
+.portrait-opening #intro-title {
+  font-size: clamp(3.1rem, min(8.2vw, 14svh), 9rem);
+  line-height: .91;
+  letter-spacing: -.055em;
+}
+.portrait-opening .journey-primary { background: #fff8e9; color: #19211e; }
+.portrait-opening .journey-primary:hover { background: #ffdda4; color: #171916; }
+.portrait-opening :focus-visible { outline: 2px solid #ffdda4; outline-offset: 3px; }
+.portrait-credit {
+  position: absolute;
+  inset: auto 6.5vw 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .85rem;
+  min-height: 44px;
+  font: .72rem/1.4 var(--v2-caption);
+}
+.portrait-credit span, .portrait-credit button {
+  padding: .45rem .7rem;
+  background: #212018e8;
+}
+.portrait-credit button { min-height: 44px; cursor: pointer; border: 1px solid #f6e5bd8a; }
+.portrait-credit button:hover { background: #4a3825; }
+.immersive .portrait-content:not(:focus-within) { opacity: var(--portrait-copy, 1); }
+.immersive #workspace .journey-copy:not(:focus-within) { opacity: var(--workspace-copy, 1); }
+
+@media (max-width: 50em), (max-aspect-ratio: 6/5) {
+  .portrait-stage :is(img, video) {
+    top: var(--portrait-top, 0px);
+    height: 64%;
+    object-position: 77% top;
+  }
+  .immersive .portrait-stage {
+    --portrait-top: var(--journey-nav);
+    --portrait-direction: 0deg;
+  }
+  .immersive .portrait-stage :is(img, video) { height: 61%; }
+  .portrait-stage::after {
+    background: linear-gradient(0deg, #181a15 20%, #181a15f5 36%, #181a1594 49%, transparent 67%);
+  }
+  .portrait-content { align-content: end; padding: max(16.5rem, 46svh) 6.5vw 1rem; }
+  .portrait-credit {
+    position: static;
+    margin-top: .5rem;
+    gap: .35rem;
+    font-size: .64rem;
+  }
+  .portrait-credit span, .portrait-credit button { padding-inline: .45rem; }
+  .immersive .portrait-content { padding-top: max(19rem, 53svh); }
+  .portrait-content .journey-copy { max-width: min(100%, 35rem); }
+  .portrait-opening #intro-title { font-size: clamp(2.85rem, min(13vw, 7svh), 5.4rem); }
+  .portrait-opening .journey-chapter-label { margin-bottom: .65rem; }
+  .portrait-opening .journey-focus { font-size: 1.23rem; margin-top: .65rem; }
+  .portrait-opening .journey-degree { margin-top: .25rem; font-size: .86rem; }
+  .portrait-opening .journey-actions { margin-top: .65rem; gap: .15rem .85rem; }
+  .portrait-opening .journey-actions a { font-size: .82rem; }
+  .portrait-opening .journey-primary { padding: .48rem .7rem; }
+}
+

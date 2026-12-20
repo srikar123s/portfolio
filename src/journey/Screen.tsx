@@ -21,9 +21,11 @@ export function useSizes(still: string) {
 export function Screen({
   children,
   initial = false,
+  overscan = "1200px 0px",
 }: {
   children: ReactNode
   initial?: boolean
+  overscan?: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(initial)
@@ -33,11 +35,11 @@ export function Screen({
       return
     }
     const io = new IntersectionObserver(([e]) => setMounted(e.isIntersecting), {
-      rootMargin: "1200px 0px",
+      rootMargin: overscan,
     })
     io.observe(ref.current!)
     return () => io.disconnect()
-  }, [])
+  }, [overscan])
   return (
     <div className="screen-track" ref={ref}>
       {mounted && children}

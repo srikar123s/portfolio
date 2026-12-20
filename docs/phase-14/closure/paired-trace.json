@@ -1,0 +1,964 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "trace": true,
+  "pairs": 4,
+  "rows": [
+    {
+      "pair": 1,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 462,
+          "duration": 118
+        },
+        {
+          "start": 614.8999999999069,
+          "duration": 90
+        },
+        {
+          "start": 940.7000000001863,
+          "duration": 62
+        }
+      ],
+      "lcp": 860,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898,
+      "peakTask": 118.2,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.339
+        },
+        {
+          "duration": 2.7,
+          "objects": 12,
+          "caller": null,
+          "task": 7.991
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.591
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.591
+        },
+        {
+          "duration": 93.8,
+          "objects": 120,
+          "caller": null,
+          "task": 118.17
+        },
+        {
+          "duration": 0.3,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11526,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:21172/assets/JourneyPage-DIIBJRDT.js"
+          },
+          "task": 118.17
+        },
+        {
+          "duration": 0.3,
+          "objects": 17,
+          "caller": null,
+          "task": 118.17
+        },
+        {
+          "duration": 86.2,
+          "objects": 104,
+          "caller": null,
+          "task": 90.615
+        },
+        {
+          "duration": 0.2,
+          "objects": 6,
+          "caller": null,
+          "task": 3.916
+        },
+        {
+          "duration": 55.4,
+          "objects": 258,
+          "caller": null,
+          "task": 62.189
+        },
+        {
+          "duration": 13.2,
+          "objects": 152,
+          "caller": null,
+          "task": 16.619
+        },
+        {
+          "duration": 11.9,
+          "objects": 112,
+          "caller": null,
+          "task": 16.738
+        },
+        {
+          "duration": 9,
+          "objects": 112,
+          "caller": null,
+          "task": 15.866
+        },
+        {
+          "duration": 16.9,
+          "objects": 155,
+          "caller": null,
+          "task": 23.043
+        }
+      ]
+    },
+    {
+      "pair": 1,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 393.39999999990687,
+          "duration": 134
+        },
+        {
+          "start": 573.0999999996275,
+          "duration": 81
+        },
+        {
+          "start": 911.5,
+          "duration": 114
+        }
+      ],
+      "lcp": 648,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156,
+      "peakTask": 134.6,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.743
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.518
+        },
+        {
+          "duration": 6.3,
+          "objects": 12,
+          "caller": null,
+          "task": 18.317
+        },
+        {
+          "duration": 0.2,
+          "objects": 4,
+          "caller": null,
+          "task": 6.567
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 6.567
+        },
+        {
+          "duration": 100.1,
+          "objects": 120,
+          "caller": null,
+          "task": 134.616
+        },
+        {
+          "duration": 0.6,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11739,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:21173/assets/JourneyPage-Diyy_BZQ.js"
+          },
+          "task": 134.616
+        },
+        {
+          "duration": 0.5,
+          "objects": 17,
+          "caller": null,
+          "task": 134.616
+        },
+        {
+          "duration": 76.2,
+          "objects": 104,
+          "caller": null,
+          "task": 81.532
+        },
+        {
+          "duration": 0.3,
+          "objects": 6,
+          "caller": null,
+          "task": 5.815
+        },
+        {
+          "duration": 100.9,
+          "objects": 280,
+          "caller": null,
+          "task": 114.508
+        },
+        {
+          "duration": 9.2,
+          "objects": 152,
+          "caller": null,
+          "task": 12.36
+        },
+        {
+          "duration": 31.8,
+          "objects": 112,
+          "caller": null,
+          "task": 40.916
+        },
+        {
+          "duration": 11.1,
+          "objects": 112,
+          "caller": null,
+          "task": 18.517
+        },
+        {
+          "duration": 30,
+          "objects": 155,
+          "caller": null,
+          "task": 38.569
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 420.60000000009313,
+          "duration": 98
+        },
+        {
+          "start": 534.3999999999069,
+          "duration": 51
+        },
+        {
+          "start": 872,
+          "duration": 120
+        }
+      ],
+      "lcp": 588,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156,
+      "peakTask": 120.2,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.892
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.471
+        },
+        {
+          "duration": 3.3,
+          "objects": 12,
+          "caller": null,
+          "task": 7.839
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.731
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.731
+        },
+        {
+          "duration": 76,
+          "objects": 120,
+          "caller": null,
+          "task": 98.695
+        },
+        {
+          "duration": 0.3,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11739,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:21173/assets/JourneyPage-Diyy_BZQ.js"
+          },
+          "task": 98.695
+        },
+        {
+          "duration": 0.3,
+          "objects": 17,
+          "caller": null,
+          "task": 98.695
+        },
+        {
+          "duration": 49.7,
+          "objects": 104,
+          "caller": null,
+          "task": 51.519
+        },
+        {
+          "duration": 0.2,
+          "objects": 6,
+          "caller": null,
+          "task": 5.964
+        },
+        {
+          "duration": 106.6,
+          "objects": 280,
+          "caller": null,
+          "task": 120.217
+        },
+        {
+          "duration": 24.8,
+          "objects": 152,
+          "caller": null,
+          "task": 32.146
+        },
+        {
+          "duration": 22.3,
+          "objects": 112,
+          "caller": null,
+          "task": 29.241
+        },
+        {
+          "duration": 6,
+          "objects": 112,
+          "caller": null,
+          "task": 10.698
+        },
+        {
+          "duration": 26.8,
+          "objects": 155,
+          "caller": null,
+          "task": 36.194
+        }
+      ]
+    },
+    {
+      "pair": 2,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 393.89999999990687,
+          "duration": 115
+        },
+        {
+          "start": 553.5,
+          "duration": 87
+        },
+        {
+          "start": 879.5,
+          "duration": 116
+        }
+      ],
+      "lcp": 648,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898,
+      "peakTask": 116.9,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.563
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.495
+        },
+        {
+          "duration": 2.6,
+          "objects": 12,
+          "caller": null,
+          "task": 7.117
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.554
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.554
+        },
+        {
+          "duration": 84.2,
+          "objects": 120,
+          "caller": null,
+          "task": 115.555
+        },
+        {
+          "duration": 0.2,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11526,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:21172/assets/JourneyPage-DIIBJRDT.js"
+          },
+          "task": 115.555
+        },
+        {
+          "duration": 0.4,
+          "objects": 17,
+          "caller": null,
+          "task": 115.555
+        },
+        {
+          "duration": 83.9,
+          "objects": 104,
+          "caller": null,
+          "task": 87.968
+        },
+        {
+          "duration": 0.2,
+          "objects": 6,
+          "caller": null,
+          "task": 5.024
+        },
+        {
+          "duration": 105.7,
+          "objects": 258,
+          "caller": null,
+          "task": 116.86
+        },
+        {
+          "duration": 16.7,
+          "objects": 152,
+          "caller": null,
+          "task": 21.529
+        },
+        {
+          "duration": 17,
+          "objects": 112,
+          "caller": null,
+          "task": 23.088
+        },
+        {
+          "duration": 10.5,
+          "objects": 112,
+          "caller": null,
+          "task": 18.588
+        },
+        {
+          "duration": 16.8,
+          "objects": 155,
+          "caller": null,
+          "task": 23.189
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 390.70000000018626,
+          "duration": 106
+        },
+        {
+          "start": 524,
+          "duration": 95
+        },
+        {
+          "start": 846.5,
+          "duration": 102
+        }
+      ],
+      "lcp": 616,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898,
+      "peakTask": 106.8,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.517
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.212
+        },
+        {
+          "duration": 2.5,
+          "objects": 12,
+          "caller": null,
+          "task": 7.524
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 3.424
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 3.424
+        },
+        {
+          "duration": 80.1,
+          "objects": 120,
+          "caller": null,
+          "task": 106.826
+        },
+        {
+          "duration": 0.3,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11526,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:21172/assets/JourneyPage-DIIBJRDT.js"
+          },
+          "task": 106.826
+        },
+        {
+          "duration": 0.4,
+          "objects": 17,
+          "caller": null,
+          "task": 106.826
+        },
+        {
+          "duration": 91.8,
+          "objects": 104,
+          "caller": null,
+          "task": 95.41
+        },
+        {
+          "duration": 0.3,
+          "objects": 6,
+          "caller": null,
+          "task": 5.471
+        },
+        {
+          "duration": 89.8,
+          "objects": 258,
+          "caller": null,
+          "task": 102.596
+        },
+        {
+          "duration": 31.8,
+          "objects": 152,
+          "caller": null,
+          "task": 41.528
+        },
+        {
+          "duration": 34.7,
+          "objects": 112,
+          "caller": null,
+          "task": 43.238
+        },
+        {
+          "duration": 5,
+          "objects": 112,
+          "caller": null,
+          "task": 8.543
+        },
+        {
+          "duration": 28.6,
+          "objects": 155,
+          "caller": null,
+          "task": 38.096
+        }
+      ]
+    },
+    {
+      "pair": 3,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 395.10000000009313,
+          "duration": 104
+        },
+        {
+          "start": 532.6000000000931,
+          "duration": 89
+        },
+        {
+          "start": 860.9000000003725,
+          "duration": 88
+        },
+        {
+          "start": 1128.6000000000931,
+          "duration": 50
+        }
+      ],
+      "lcp": 628,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156,
+      "peakTask": 104.6,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.545
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.701
+        },
+        {
+          "duration": 3,
+          "objects": 12,
+          "caller": null,
+          "task": 8.226
+        },
+        {
+          "duration": 0.2,
+          "objects": 4,
+          "caller": null,
+          "task": 5.26
+        },
+        {
+          "duration": 0.1,
+          "objects": 2,
+          "caller": null,
+          "task": 5.26
+        },
+        {
+          "duration": 81.2,
+          "objects": 120,
+          "caller": null,
+          "task": 104.595
+        },
+        {
+          "duration": 0.2,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11739,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "9",
+            "url": "http://127.0.0.1:21173/assets/JourneyPage-Diyy_BZQ.js"
+          },
+          "task": 104.595
+        },
+        {
+          "duration": 0.2,
+          "objects": 17,
+          "caller": null,
+          "task": 104.595
+        },
+        {
+          "duration": 86.3,
+          "objects": 104,
+          "caller": null,
+          "task": 89.907
+        },
+        {
+          "duration": 0.2,
+          "objects": 6,
+          "caller": null,
+          "task": 6.931
+        },
+        {
+          "duration": 78,
+          "objects": 280,
+          "caller": null,
+          "task": 88.882
+        },
+        {
+          "duration": 24.2,
+          "objects": 152,
+          "caller": null,
+          "task": 30.637
+        },
+        {
+          "duration": 34.1,
+          "objects": 112,
+          "caller": null,
+          "task": 44.362
+        },
+        {
+          "duration": 23.2,
+          "objects": 112,
+          "caller": null,
+          "task": 37.018
+        },
+        {
+          "duration": 38.5,
+          "objects": 155,
+          "caller": null,
+          "task": 50.81
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 394.3000000002794,
+          "duration": 106
+        },
+        {
+          "start": 534.2000000001863,
+          "duration": 79
+        },
+        {
+          "start": 853.2000000001863,
+          "duration": 103
+        }
+      ],
+      "lcp": 620,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156,
+      "peakTask": 106.4,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 3,
+          "caller": null,
+          "task": 0.533
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 1.941
+        },
+        {
+          "duration": 3.2,
+          "objects": 12,
+          "caller": null,
+          "task": 8.203
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 5.697
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 5.697
+        },
+        {
+          "duration": 83.3,
+          "objects": 120,
+          "caller": null,
+          "task": 106.391
+        },
+        {
+          "duration": 0.2,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11739,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:21173/assets/JourneyPage-Diyy_BZQ.js"
+          },
+          "task": 106.391
+        },
+        {
+          "duration": 0.3,
+          "objects": 17,
+          "caller": null,
+          "task": 106.391
+        },
+        {
+          "duration": 75.5,
+          "objects": 104,
+          "caller": null,
+          "task": 79.448
+        },
+        {
+          "duration": 0.3,
+          "objects": 6,
+          "caller": null,
+          "task": 5.834
+        },
+        {
+          "duration": 91.8,
+          "objects": 280,
+          "caller": null,
+          "task": 103.674
+        },
+        {
+          "duration": 21.5,
+          "objects": 152,
+          "caller": null,
+          "task": 27.142
+        },
+        {
+          "duration": 32,
+          "objects": 112,
+          "caller": null,
+          "task": 41.673
+        },
+        {
+          "duration": 8,
+          "objects": 112,
+          "caller": null,
+          "task": 12.126
+        },
+        {
+          "duration": 33.7,
+          "objects": 155,
+          "caller": null,
+          "task": 41.75
+        }
+      ]
+    },
+    {
+      "pair": 4,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 408.5,
+          "duration": 98
+        },
+        {
+          "start": 536,
+          "duration": 79
+        },
+        {
+          "start": 888.3999999999069,
+          "duration": 101
+        },
+        {
+          "start": 1055.6000000000931,
+          "duration": 59
+        }
+      ],
+      "lcp": 608,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898,
+      "peakTask": 101.5,
+      "layouts": [
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 16.847
+        },
+        {
+          "duration": 2.8,
+          "objects": 12,
+          "caller": null,
+          "task": 7.709
+        },
+        {
+          "duration": 0.1,
+          "objects": 4,
+          "caller": null,
+          "task": 2.97
+        },
+        {
+          "duration": 0,
+          "objects": 2,
+          "caller": null,
+          "task": 2.97
+        },
+        {
+          "duration": 74.8,
+          "objects": 120,
+          "caller": null,
+          "task": 98.413
+        },
+        {
+          "duration": 0.2,
+          "objects": 10,
+          "caller": {
+            "columnNumber": 11526,
+            "functionName": "",
+            "lineNumber": 2,
+            "scriptId": "8",
+            "url": "http://127.0.0.1:21172/assets/JourneyPage-DIIBJRDT.js"
+          },
+          "task": 98.413
+        },
+        {
+          "duration": 0.2,
+          "objects": 17,
+          "caller": null,
+          "task": 98.413
+        },
+        {
+          "duration": 74.4,
+          "objects": 104,
+          "caller": null,
+          "task": 79.612
+        },
+        {
+          "duration": 0.2,
+          "objects": 6,
+          "caller": null,
+          "task": 6.96
+        },
+        {
+          "duration": 86.2,
+          "objects": 258,
+          "caller": null,
+          "task": 101.545
+        },
+        {
+          "duration": 25.7,
+          "objects": 152,
+          "caller": null,
+          "task": 35.312
+        },
+        {
+          "duration": 48.7,
+          "objects": 112,
+          "caller": null,
+          "task": 59.504
+        },
+        {
+          "duration": 6,
+          "objects": 112,
+          "caller": null,
+          "task": 12.417
+        },
+        {
+          "duration": 12.7,
+          "objects": 155,
+          "caller": null,
+          "task": 21.015
+        }
+      ]
+    }
+  ]
+}

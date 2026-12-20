@@ -1,5 +1,7 @@
 # Phase 14 · 14 December 2026
 
+[Closure profile](phase-14/PERFORMANCE.md) supersedes the numbers below. Journey extended LCP 616 ms desktop and 2356 ms emulated phone. Repeated startup blocking and mobile frame outliers remain open.
+
 [New measurements and limitations](phase-14/PERFORMANCE.md). The longer cold mobile observation improved from 2772 to 2244 ms. P07 remains partial.
 
 [Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.

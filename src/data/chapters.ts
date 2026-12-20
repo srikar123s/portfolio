@@ -2,7 +2,7 @@ export const chapters = [
   ["intro", "01", "This is me"],
   ["origins", "02", "Origins"],
   ["education", "03", "Education"],
-  ["skills", "04", "Learning to create"],
+  ["skills", "04", "Engineering studio"],
   ["agronexus", "05", "AgroNexus AI"],
   ["terrain", "05", "Digital Twin"],
   ["caption-craft", "05", "Caption Craft"],

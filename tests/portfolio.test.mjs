@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { access } from "node:fs/promises"
+import { access, readFile } from "node:fs/promises"
 import { after, test } from "node:test"
 import { createServer } from "vite"
 
@@ -590,4 +590,14 @@ test("adjacent corridor planes agree at corners and the vanishing point",async()
       }
     }
   }
+})
+
+test("the Journey district trace matches the saved resolver output", async () => {
+  const { agronexus } = await vite.ssrLoadModule("/src/data/agronexus.ts")
+  const run = JSON.parse(await readFile("docs/phase-12/after/agro.json", "utf8"))
+  for (const [key, value] of Object.entries(agronexus.resolver)) {
+    assert.deepEqual(value, run[key])
+  }
+  assert.equal(run.state_key, "andhrapradesh")
+  assert.equal(run.match_status, "boundary_review")
 })

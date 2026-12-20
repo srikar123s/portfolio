@@ -1,0 +1,74 @@
+
+/* Keep active copy on the viewport so the browser can scroll its scene
+   independently. The director only selects the visible copy and its fade. */
+.immersive .early-years .opening-copy {
+  position: fixed;
+  top: var(--journey-nav);
+  inset-inline-start: var(--gutter);
+  width: min(36vw, 36rem);
+  visibility: hidden;
+}
+.immersive .early-years .opening-copy[data-reading-active] { visibility: visible; }
+.immersive .early-years .portrait-content {
+  top: 0;
+  inset-inline: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.immersive .portrait-content :is(a, button) { pointer-events: auto; }
+.immersive .early-years #workspace .opening-copy { top: 0; width: min(44vw, 40rem); }
+.journey-book.immersive[data-mode] .early-years #intro { min-height: 68svh; }
+.journey-book.immersive[data-mode="camera"] .early-years .journey-narrative #workspace {
+  margin-bottom: 0;
+  min-height: max(300px, 60svh);
+  align-content: start;
+  padding-block: 0;
+}
+.immersive .early-years #workspace .opening-copy,
+.immersive .early-years .campus-beat .opening-copy {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--journey-nav));
+  padding-block: 1.5rem;
+}
+.immersive .early-years #workspace .opening-copy {
+  min-height: 100svh;
+  padding-block-start: calc(var(--journey-nav) + 1.5rem);
+}
+.immersive .early-years[data-opening-shot="intro"] .passage::before { visibility: hidden; }
+.immersive .passage .near-room {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 65% 50%;
+}
+.immersive .passage .near-room img { inset: 0; object-fit: cover; object-position: 58% center; }
+.immersive .portrait-stage {
+  mask-image: linear-gradient(var(--portrait-direction),
+    transparent calc(var(--portrait-edge) - 3%), #000 calc(var(--portrait-edge) + 3%));
+}
+.immersive .portrait-stage::before {
+  opacity: var(--portrait-cut);
+  background: linear-gradient(var(--portrait-direction),
+    #2f2517d0 calc(var(--portrait-edge) - 1%),
+    #392d1bbc var(--portrait-edge), transparent calc(var(--portrait-edge) + 9%));
+}
+@media (max-width: 57em), (max-aspect-ratio: 6/5) {
+  .immersive .early-years .campus-beat .opening-copy {
+    width: min(calc(100% - 2 * var(--gutter)), 38rem);
+    align-content: end;
+    padding-block: min(28svh, 14rem) 1.4rem;
+  }
+  .immersive .early-years #workspace .opening-copy {
+    align-content: start;
+    padding-block-start: calc(var(--journey-nav) + 5svh);
+  }
+}
+@media (max-height: 46em) and (max-width: 43em) {
+  .immersive .early-years .campus-beat .opening-copy { padding-block-start: min(23svh, 10rem); }
+}
+
+
+@media (max-width: 43em) {
+  .immersive .early-years #workspace .opening-copy { width: calc(100% - 2 * var(--gutter)); }
+}

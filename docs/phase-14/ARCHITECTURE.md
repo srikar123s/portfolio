@@ -17,3 +17,20 @@ Use the browser compositor as a pinhole camera. Register the desk, insert, mask,
 * Next only after the rendered gate: extend registration to monitor and gallery. Use close occluders across matched horizons and thresholds. Alternate long takes with a readable cartographic study, listening desk and searchable project index. Keep the existing evidence viewers and synthetic demo. No camera in Work.
 
 See [source brief](../../SRIKAR_A_Story_in_Progress_Master_Prompt_V2.md), [previous audit](../FINAL_MASTER_AUDIT.md), [later corrections](../resume-review/REPORT.md), [startup traces](../release-closure/PERFORMANCE.md).
+
+## Closure experiment · 14 December 2026
+
+The earlier trial plan has now been run in an isolated [R3F study](lab/study.jsx). [Reproduction script](lab/run.cjs) · [pinned dependencies](lab/package-lock.json) · [measurements](closure/lab.json). This experiment never ships on a site route. To rerun, copy lab/package.json and lab/package-lock.json to .tmp-phase14/finish/lab, run npm ci --prefix .tmp-phase14/finish/lab --ignore-scripts from the project root and run node docs/phase-14/lab/run.cjs. The seek probe also needs the local reversals recording. The first measurement used the previous 43.32 s recording, retained under .tmp-phase14/finish.
+
+| Requested approach | Experiment and production choice |
+| --- | --- |
+| Depth maps | Built an analytical inverse-depth map with a distant tree line and increasing disparity toward the bottom of field-preview.webp. Unprojected 12,717 samples in camera space. This approximates the surface of the rows. Neither an elevation survey nor recovered foliage depth. |
+| 2.5D camera | Retained the paper opening, screen plane, corridor and glass. Added an equivalent ground-plane homography for the field. The 238/624 horizon stays stationary and the nearer rows fan out. The projected pass shares the existing file. Low uses the fixed view. |
+| Three and React Three Fiber | WebGL2 via Chrome SwiftShader, demand rendering, projected texture, camera dolly and lateral shift. [Initial](closure/lab-start.jpg), [movement](closure/lab-travel.jpg), [object](closure/lab-hinge.jpg), [return](closure/lab-return.jpg). The pointer picked the paper. The conventional button reversed it. Start and return JPEG hashes matched. Gzipped standalone scripts totalled 282,328 B including React. This number is not the incremental production cost. No hardware GPU benchmark. |
+| PBR | Tested a light-responsive paper insert with a rough dielectric material and the existing leaf texture. The printed shadow stays baked into the texture. No physical basis for relighting the entire scene. Keep this trial outside production. |
+| Camera projection | A calibrated perspective lens projects the texture onto the test mesh. In the website the ground transform uses a CSS perspective length proportional to the monitor height. The tree line remains the reference during a truck and pitch. |
+| Video | Tested ten forward, reverse and discontinuous decoded frame seeks using a local WebM of the existing transitions. Observed 85–514 ms to a matching presented frame in the lab. This is a screen-capture proxy for seeking. No appropriately licensed live-action take is available for a production sequence. Different encoding and keyframe spacing could change the result. |
+| Interactive foreground | Tested the physical material and hinged object independently of the background. Retained the accessible paper link and screen objects. The lab paper hovering over the field is a diagnostic object only. |
+| Scroll | Retain native input, a single frame scheduler and early static fallback. No GSAP or WebGL dependency. See the [new checks](closure/checks.json) for return geometry, adaptation and unsupported-engine fallback. |
+
+The visible travel is limited. The single photograph has no pixels behind the plants or beyond the frame. Increasing the angle further would stretch nearby leaves and break the illusion. A moving camera take with clean plates and a measured lens is the next meaningful realism upgrade.

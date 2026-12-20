@@ -7,7 +7,7 @@ type Shot = {
 
   measure: () => void
 
-  paint: () => void
+  paint: (scroll: number) => void
 
   top: number
 
@@ -25,7 +25,7 @@ export function registerShot(
 
   measure: () => void,
 
-  paint: () => void,
+  paint: (scroll: number) => void,
 ) {
   const shot = { section, measure, paint, top: 0, bottom: 0, dirty: true }
 
@@ -52,7 +52,7 @@ export function frameStress(samples: readonly number[]) {
 export function startDirector(
   root: HTMLElement,
 
-  update: (remeasure: boolean) => void,
+  update: (remeasure: boolean, scroll: number) => void,
 
   downgrade: () => void,
 ) {
@@ -100,6 +100,8 @@ export function startDirector(
     }
 
     const changed = dirty
+    const y = scrollY
+    const height = innerHeight
 
     dirty = false
 
@@ -109,14 +111,14 @@ export function startDirector(
       if (changed) {
         const rect = shot.section.getBoundingClientRect()
 
-        shot.top = scrollY + rect.top
+        shot.top = y + rect.top
 
-        shot.bottom = scrollY + rect.bottom
+        shot.bottom = y + rect.bottom
 
         shot.dirty = true
       }
 
-      if (scrollY + innerHeight + 96 < shot.top || scrollY - 96 > shot.bottom)
+      if (y + height + 96 < shot.top || y - 96 > shot.bottom)
         continue
 
       if (shot.dirty) {
@@ -128,31 +130,18 @@ export function startDirector(
       visible.push(shot)
     }
 
-    update(changed)
+    update(changed, y)
 
-    for (const shot of visible) shot.paint()
+    for (const shot of visible) shot.paint(y)
   }
 
   function schedule() {
-    if (!dirty && !frame && !document.hidden) frame = requestAnimationFrame(run)
+    if (!frame && !document.hidden) frame = requestAnimationFrame(run)
   }
-
-  // React can mount the next chapter earlier in the same animation frame.
-
-  // A geometry read in that frame would force the browser to lay it out.
-
-  // Reobserve to get a post-layout sample even when the root size is unchanged.
 
   const refresh = () => {
     dirty = true
-
-    cancelAnimationFrame(frame)
-
-    frame = 0
-
-    observer.unobserve(root)
-
-    observer.observe(root)
+    schedule()
   }
 
   const scroll = () => {
@@ -171,17 +160,17 @@ export function startDirector(
     } else refresh()
   }
 
-  const observer = new ResizeObserver(() => {
-    dirty = true
-
-    cancelAnimationFrame(frame)
-
-    run(performance.now())
-  })
+  // Older engines use the reading layout. Keep chapter tracking available
+  // as deferred sections arrive without requiring either observer API.
+  const observer = typeof ResizeObserver === "function" ? new ResizeObserver(refresh) : null
+  const changes = !observer && typeof MutationObserver === "function"
+    ? new MutationObserver(refresh)
+    : null
 
   active = refresh
-
-  observer.observe(root)
+  observer?.observe(root)
+  changes?.observe(root.querySelector("main")!, {childList: true, subtree: true})
+  refresh()
 
   window.addEventListener("scroll", scroll, { passive: true })
 
@@ -198,7 +187,8 @@ export function startDirector(
 
     cancelAnimationFrame(frame)
 
-    observer.disconnect()
+    observer?.disconnect()
+    changes?.disconnect()
 
     window.removeEventListener("scroll", scroll)
 

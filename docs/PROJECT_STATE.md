@@ -1,6 +1,30 @@
+# Chapters 1–4 continuity correction · 18 December 2026
+
+The local review candidate moves directly through the three existing campus videos, holds the study desk into the studio, and uses a single approach into the AgroNexus monitor. Standalone education photos are reserved for fallbacks. The preceding builds, approved assets and existing routes remain available. Visual approval for Chapters 1–4 is pending. [Review and evidence](continuity-review/REVIEW.md).
+
+# Chapter 4 engineering studio · 18 December 2026
+
+The local review build now connects the study desk to a photographic engineering studio and passes the monitor view into the existing AgroNexus scene. The studio uses linked, verified project samples. The preceding visual review build stays available for comparison and rollback. [Scope, evidence and local review](phase-16/REVIEW.md).
+
+# Chapters 1–3 continuity · 17 December 2026
+
+The local candidate synchronizes the original portrait, paper frame and education sequence through one scroll timeline. The 28 opening media assets match the Phase 15C output by hash. The original portfolio, Work and later chapters remain available through their existing routes. The previous local production build remains available for rollback. [Review and recordings](phase-15d/REVIEW.md).
+
+# Phase 15B · 17 December 2026
+
+The current Chapters 2–3 review uses looping campus footage and improved web encodes. [Updated review](phase-15b/LOOP_REVIEW.md).
+
+Chapters 2–3 now use the four supplied campus photographs and three trimmed reconstructions. Local visual review is pending. [Phase 15B review and recovery](phase-15b/REVIEW.md).
+
+# Phase 15A · 16 December 2026
+
+Chapter 1 now starts with the approved portrait video before the Phase 14 workspace. Visual approval is pending. [Phase 15A review](phase-15a/REVIEW.md).
+
 # Phase 14 · 14 December 2026
 
-Local review candidate on codex/phase14 from 818661e. The seven-chapter camera is at /journey. Original /, /work, deep links, content, assets and provider settings retained. [Checkpoint and rollback](phase-14/RELEASE.md). No public deployment. The authorized PDF overlay is separate and still needs provider access. Next review the films, assess physical devices and spoken output, and resolve the open startup and authenticity items.
+Follow-up on codex/phase14 preserved the previous source, tested the rendering alternatives and corrected field perspective, district lookup, quality changes and mobile anchor alignment. [Review](PHASE_14_COMPLETION_REPORT.md) · [latest evidence](phase-14/closure/checks.json). No push or deployment.
+
+Local review candidate on codex/phase14 from 818661e. The seven-chapter camera is at /journey. Original /, /work, deep links, content, assets and provider settings retained. [Checkpoint and rollback](phase-14/RELEASE.md). No deployment performed here. On resumption main and codex/phase14 both pointed to f7d7dca. [Render observation](phase-14/render-visible.json) shows the new controls on the development server. The authorized PDF overlay is separate and still needs provider access. Next review the films, assess physical devices and spoken output, and resolve the open startup and authenticity items.
 
 [Review report](PHASE_14_COMPLETION_REPORT.md) · Earlier entries below are historical.
 

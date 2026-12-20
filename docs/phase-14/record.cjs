@@ -47,6 +47,11 @@ const stops=cuts?['intro','origins','intro','happy-valley','vit-vellore','happy-
  await p.locator(".creator-pin.skill-web").click()
  await p.waitForTimeout(620);await shoot("dialog");await p.keyboard.press("Escape")
  }
+ if(id==="agro-evidence"){
+ const choices=await p.locator(".district-trace button").all()
+ for(const item of choices.slice(1)){await item.click();await p.waitForTimeout(550)}
+ await shoot("district")
+ }
  if(id==="terrain-layers"||id==="caption-process"){
  const controls=await p.locator(id==="terrain-layers"?".terrain-layer-controls button":".caption-select button").all()
  for(const item of controls.slice(1)){await item.click();await p.waitForTimeout(375)}

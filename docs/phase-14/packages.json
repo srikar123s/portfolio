@@ -1,0 +1,43 @@
+{
+  "phase14-review": {
+    "bytes": 4526379,
+    "files": 79,
+    "sha256": "f96ce5a2e9b3a71205a1b6472a2d6b88ca76a474d56e87731ea7033e352b3d81"
+  },
+  "rollback-journey": {
+    "bytes": 4517979,
+    "files": 79,
+    "sha256": "cde81466cedaa55d5e36c889c16f6b6d4fd53050739dd743738ebdd4facee63e"
+  },
+  "rollback-original": {
+    "bytes": 4524540,
+    "files": 79,
+    "sha256": "4f1a3df0f9a65898a8fc148aeb74437e1f5a26048fa20329de21c7944a08080a"
+  },
+  "source-before": {
+    "bytes": 299128583,
+    "sha256": "60c8068c0e28b39001ecb8c1552da5937cd1471590ea954d0117baf351b333b4",
+    "files": 1223
+  },
+  "desktop.webm": {
+    "bytes": 18546122,
+    "sha256": "f6c84aef680015b5f1962a31c7a58447574fe97610a80ec1796c5d8944dcb7c2"
+  },
+  "mobile.webm": {
+    "bytes": 7172383,
+    "sha256": "9504aca5377f3a4782b83550a8e51c22aa3c7a70e535193b5b84f423eb41174b"
+  },
+  "reversals.webm": {
+    "bytes": 15308172,
+    "sha256": "6b803b92f9cc59182d55446738b555858b91861fb89b989aa1b2ff0e2a435162"
+  },
+  "frames.zip": {
+    "bytes": 10951652,
+    "sha256": "f53617b4b2d6c440ac443044a72acbe4385b0e83bb44d68520714d7e52c5325b"
+  },
+  "phase14-source": {
+    "bytes": 302329668,
+    "files": 1324,
+    "sha256": "5ee6a5241cb51435a8f5d84b8ca37280a143031c0ce29dfe35b155e9f0dc51f4"
+  }
+}

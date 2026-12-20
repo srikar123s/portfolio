@@ -1,0 +1,168 @@
+{
+  "browser": "160.0.8195.19",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-1235U",
+  "trace": false,
+  "pairs": 4,
+  "rows": [
+    {
+      "pair": 1,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 434.70000000018626,
+          "duration": 132
+        },
+        {
+          "start": 901.5,
+          "duration": 50
+        }
+      ],
+      "lcp": 736,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898
+    },
+    {
+      "pair": 1,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 421.89999999990687,
+          "duration": 91
+        },
+        {
+          "start": 544.8000000002794,
+          "duration": 55
+        },
+        {
+          "start": 866,
+          "duration": 89
+        }
+      ],
+      "lcp": 600,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156
+    },
+    {
+      "pair": 2,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 389.40000000037253,
+          "duration": 82
+        },
+        {
+          "start": 832.1000000000931,
+          "duration": 102
+        }
+      ],
+      "lcp": 568,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156
+    },
+    {
+      "pair": 2,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 388.20000000018626,
+          "duration": 58
+        },
+        {
+          "start": 784.6000000000931,
+          "duration": 51
+        }
+      ],
+      "lcp": 536,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898
+    },
+    {
+      "pair": 3,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 389.5,
+          "duration": 116
+        },
+        {
+          "start": 533.2000000001863,
+          "duration": 85
+        },
+        {
+          "start": 868.5,
+          "duration": 89
+        },
+        {
+          "start": 1118.6000000000931,
+          "duration": 50
+        }
+      ],
+      "lcp": 620,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898
+    },
+    {
+      "pair": 3,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 387.3000000002794,
+          "duration": 106
+        },
+        {
+          "start": 516.3000000002794,
+          "duration": 73
+        },
+        {
+          "start": 842.7000000001863,
+          "duration": 133
+        }
+      ],
+      "lcp": 576,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156
+    },
+    {
+      "pair": 4,
+      "build": "candidate",
+      "longTasks": [
+        {
+          "start": 391.39999999990687,
+          "duration": 68
+        },
+        {
+          "start": 487,
+          "duration": 53
+        },
+        {
+          "start": 813.5999999996275,
+          "duration": 106
+        }
+      ],
+      "lcp": 548,
+      "cls": 0.002631373778292181,
+      "transferBytes": 381156
+    },
+    {
+      "pair": 4,
+      "build": "before",
+      "longTasks": [
+        {
+          "start": 385.60000000009313,
+          "duration": 120
+        },
+        {
+          "start": 539.7999999998137,
+          "duration": 72
+        },
+        {
+          "start": 883.2999999998137,
+          "duration": 78
+        }
+      ],
+      "lcp": 620,
+      "cls": 0.002631373778292181,
+      "transferBytes": 379898
+    }
+  ]
+}

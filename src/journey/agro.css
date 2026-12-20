@@ -39,7 +39,19 @@
 .journey-book[data-mode="camera"] .agro-exit { min-height: 76svh; align-content: center; }
 .creator-world { position: absolute; inset: 0; clip-path: inset(var(--farm-inset, 0%) 0); }
 .creator-aperture:is([data-shot="crossing"], [data-shot="field"], [data-shot="horizon"]) { background: var(--v2-paper); }
-.creator-screen img { transform: scale(var(--field-scale, 1)); transform-origin: 50% 38%; }
+/* 238 / 624 is the tree line. Keep it fixed as the near crop rows
+   expand and move laterally. Cancel the pitch foreshortening so ray
+   displacement grows with distance below the horizon. */
+.creator-screen img.crop-plane { display:none; }
+@supports (perspective: 36cqh) and (transform:scaleY(calc(1 / cos(5deg)))) {
+  .creator-screen { container-type:size; }
+  .creator-aperture[data-shot="field"] .creator-screen .crop-plane {
+    display:block; position:absolute; inset:0;
+    transform-origin:48% 38.14%; clip-path:inset(38.14% 0 0);
+    transform:perspective(36cqh) skewX(var(--row-truck)) rotateX(var(--row-pitch))
+      scaleY(calc(1 / cos(var(--row-pitch))));
+  }
+}
 .agro-horizon-layer, .terrain-valley-layer { position:absolute; visibility:hidden; overflow:hidden; }
 .creator-aperture[data-shot="horizon"] .agro-horizon-layer,
 .creator-aperture[data-shot="terrain"] .terrain-valley-layer { visibility:visible; }
@@ -64,3 +76,17 @@
   transform:translate(var(--branch-x),var(--branch-y)) scale(var(--branch-depth));
   filter:blur(2px);
 }
+
+.district-trace {margin:0 0 1rem;padding-block:1rem;border-block:1px solid currentColor}
+.district-trace figcaption {font:.78rem/1.6 var(--v2-caption)}
+.district-trace ol {display:flex;gap:.75rem;margin:.65rem 0;padding:0;list-style:none}
+.district-trace li {flex:1;min-width:0}
+.district-trace button {
+  cursor:pointer;min-height:44px;width:100%;font-size:.88rem;color:inherit;
+  border-bottom:1px solid currentColor;overflow-wrap:anywhere
+}
+.district-trace button[aria-pressed=true] {font-weight:700;border-bottom-width:4px}
+.district-trace p {min-height:6.25em}
+.district-trace strong {display:block;font:1.25rem/1.6 var(--v2-caption);overflow-wrap:anywhere}
+.district-trace a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.immersive .district-trace :is(strong,button[aria-pressed=true]){color:var(--sun)}

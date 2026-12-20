@@ -77,6 +77,42 @@ function FarmStill({ horizon = false }: { horizon?: boolean }) {
   )
 }
 
+// A recorded resolver run, not a live model or a plot recommendation.
+function DistrictTrace() {
+  const [step, setStep] = useState(0)
+  const stages = [
+    ["Input", "Kakinada", "The example starts with a district in Andhra Pradesh. District boundaries matter when comparing records across years."],
+    ["Match", agronexus.resolver.district_candidates.join(", "), "The resolver kept one district candidate. It used the normalized name directly, without an alias."],
+    ["Decision", agronexus.resolver.match_status, "Check the district split before using older records. This run ends at the location check, before any crop ranking."],
+  ]
+  return (
+    <figure className="district-trace">
+      <figcaption>Recorded district lookup · Andhra Pradesh</figcaption>
+      <ol aria-label="Inspect the district lookup">
+        {stages.map(([label], i) => (
+          <li key={label}>
+            <button
+              type="button"
+              aria-pressed={step === i}
+              aria-controls="district-result"
+              onClick={() => setStep(i)}
+            >
+              {label}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p id="district-result" aria-live="polite" aria-atomic="true">
+        <strong>{stages[step][1]}</strong>
+        {stages[step][2]}
+      </p>
+      <a href={agroProject.githubUrl + "/blob/e0535f86175bd4669e6d7fb1bcaac1aa8d043491/src/preprocessing.py"}>
+        Inspect the resolver source ↗
+      </a>
+    </figure>
+  )
+}
+
 export default function AgroNexusChapter({
   moving,
 
@@ -140,6 +176,7 @@ export default function AgroNexusChapter({
         aria-labelledby="agro-evidence-title"
       >
         <h3 id="agro-evidence-title">What the code supports</h3>
+        <DistrictTrace />
         <dl className="agro-evidence-list">
           <div>
             <dt>Implemented</dt>

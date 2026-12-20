@@ -1,0 +1,25 @@
+# Phase 14 follow-up · 14 December 2026
+
+**Seven chapters implemented. Local review only. Release held.** The previous source archive was read against all 1,287 members before changes. The one extra checkout file was its digest record. Both were preserved under .tmp-phase14/finish. The local branch remains codex/phase14. No provider operations, uploads or branch pushes during this follow-up.
+
+## Request reconciliation
+
+| Brief | Disposition | Verifiable scope and exceptions |
+| --- | --- | --- |
+| 1–2 · Reference and photographic standard | Partial | [Original comparison and study](ARCHITECTURE.md) plus [current images](qa/before-after.jpg). Seven full-screen chapter environments. Static lighting and repeated textures remain visible during moves. No new portrait, campus attribution or invented event. |
+| 3 · Eight approaches | Tested with limits | [Running comparison](lab/run.cjs), [results](closure/lab.json) and [decision](ARCHITECTURE.md). Analytical depth and a projected photographic mesh, textured PBR insert, input handling and a video seek proxy. There is no licensed traveling plate to grade or test as final footage. No shipping WebGL runtime. |
+| 4–5 · Continuous world and chapters | Partial | [Shots and content](SCENES.md). The field now uses a measured tree line for perspective, with one image transfer. Three buttons expose a recorded district check. See [desktop](closure/desktop-district.jpg), [phone](closure/phone-district.jpg) and [static](closure/reduced-district.jpg). Three supported flagships and 15 project routes remain. No supported SABER-IDS source. The atlas and directory are editorial interludes. The scenes do not provide unrestricted camera movement. |
+| 6 · Interaction | Passed tested scope | [47 focused assertions](closure/checks.json) and [23 native navigation checks](qa/interaction.json). Manual tier survives resize, Auto recalculates, Low skips two foreground downloads, stills and missing-observer fallback work. Deep link in static mode was 20.33 px behind the header on a 390 px viewport and now lands within 0.33 px. The district hotspot hides after the field opening. |
+| 7 · Asset strategy | Partial | [Manifest](../ASSET_MANIFEST.md). All public artwork reused. [Distribution digests](assets.json). No new source of personal photos, release permissions, authenticated credential checks or moving footage. |
+| 8 · Performance | Partial | [Cold, warm, memory and frame results](PERFORMANCE.md). Measured LCP and CLS met the specified lab thresholds. Callback outliers and cold layout tasks persisted in multiple runs. |
+| 9–10 · Preservation and privacy | Local checks passed, hosting open | [Résumé and rollback](browser.json) · [routes and PDFs](qa/routes.json) · [88 readbacks](loopback.json). Exact résumé plus three approved publication aliases only. Historical résumé filename emits HTML locally. No production configuration edits. The separate public document operation remains unresolved. See [host notes](RELEASE.md). |
+| 11 · Execution gates | Documented | 14A comparison extended in this follow-up. 14B original and second pilot frames retained. 14C and 14D implemented. 14E and 14F have remaining hardware, human and performance limits. |
+| 12 · Quality | Below target | [Scored review](../PHASE_14_COMPLETION_REPORT.md). Retained 83/100. The code changes and extra tests alone do not establish 95/100 or 18/20 in the two principal creative categories. |
+| 13 · Test scope | Automated coverage with limitations | [103 scene checks](qa/scenes.json) · [23 axe states](qa/axe.json) · [other engines](qa/engines.json) · [nine district control states](closure/district-a11y.json). Camera-mode backgrounds returned inconclusive color contrast for six states. [Eight sampled pixels](closure/contrast.json) from the phone and desktop Decision captures gave 5.53–12.49 to 1 for #ffdda4. Color over all possible frames remains unproven. No physical phone, power, spoken AT or external reviewer. |
+| 14–15 · Handoff | Local artifacts complete | [Deliverable index](../PHASE_14_COMPLETION_REPORT.md) · [packages](packages.json) · [runbook](RELEASE.md). The original routes and independently recoverable packages remain. Release is on hold. |
+
+## Remaining decisions
+
+1. Review the two tours and the six cuts. A rights-cleared corridor move, a matched insert take and a gallery passage with clean foreground passes would add missing parallax and preserve source detail. The [existing shot checklist](../release-closure/checklist.html) specifies capture and consent. Personal photos remain optional.
+2. Test on a real mid-range phone and with spoken assistive technology. Confirm focus, interrupted swipes, contrast, sustained frame cadence and heat. Retest startup with a stable hardware profile. Current evidence cannot establish field performance.
+3. For the separately authorized four-file overlay, authenticated provider access and exact active artifacts are still needed. Earlier readbacks showed the legacy Render résumé path returning HTML and Vercel redirecting. No redesign deployment is authorized. Avoid using a branch push as a document update.

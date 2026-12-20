@@ -1,8 +1,9 @@
-import { useSizes, Screen } from "./Screen"
+import { useSizes, Screen, Quality } from "./Screen"
 
 import { registerShot, position } from "./director"
 
 import {
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -106,6 +107,7 @@ function ClosingFrame({
 }) {
   const frame = useRef<HTMLDivElement>(null)
 
+  const detail = useContext(Quality)
   const [near, setNear] = useState(false)
 
   const [galleryReady, setGalleryReady] = useState(false)
@@ -247,7 +249,7 @@ function ClosingFrame({
                 setHorizonFailed(true)
               }}
             />
-            {horizonReady && (
+            {horizonReady && detail !== "low" && (
               <img
                 className="meadow-grass"
                 alt=""
@@ -267,7 +269,7 @@ function ClosingFrame({
               <div className="glass-leaf">
                 <div
                   className="glass-reflection"
-                  style={{
+                  style={detail === "low" ? undefined : {
                     backgroundImage: `url("${asset("closing-gallery-small")}")`,
                   }}
                 />

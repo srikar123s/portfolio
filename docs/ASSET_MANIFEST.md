@@ -1,4 +1,24 @@
+# Campus delivery encodes · 18 December 2026
+
+`public/journey/delivery/{akshara,happy-valley,vit-block}-1080.mp4` are H.264, 1920 × 1080, 24 fps, silent fast-start derivatives of the corresponding approved 4K delivery files. File sizes are 3,230,700, 2,156,653 and 2,937,068 bytes. The existing portrait and campus source media were preserved. [Delivery, selection and loop evidence](continuity-review/REVIEW.md).
+
+# Chapter 4 engineering studio · 18 December 2026
+
+The illustrative studio uses `public/journey/studio-workstation.webp` (1536 × 1024, 104,360 bytes) and `public/journey/studio-workstation-small.webp` (768 × 512, 25,256 bytes). The built-in ImageGen edit is derived from the previously approved studio plate with the study desk as a continuity reference. The original studio plate remains the image-failure fallback. The screen presents the existing recorded AgroNexus district check, Western Ghats elevation map, a Crop Connect source excerpt, and the authorized synthetic Caption Craft example. [Provenance and source links](phase-16/REVIEW.md).
+
+# Phase 15B · 17 December 2026
+
+The Phase 15B loop build uses replacement 720p desktop and 540p mobile copies of the supplied school and VIT footage. The visible corner marks were cleaned on those copies. [Provenance and quality checks](phase-15b/LOOP_REVIEW.md).
+
+Phase 15B adds four owner-supplied campus photographs and three silent campus motion clips. The delivery copies are responsive WebP, silent MP4 and silent VP9. The private originals and per-file hashes are in the [review inventory](phase-15b/REVIEW.md#assets-content-and-privacy).
+
+# Phase 15A · 16 December 2026
+
+Phase 15A adds silent VP9 and H.264 copies of the owner-supplied Gemini video, an opening frame poster and two crops of the attached original JPEG. Source files remain private. Public-use permission is pending. [Phase 15A details and digests](phase-15a/REVIEW.md).
+
 # Phase 14 · 14 December 2026
+
+Closure pass reuses field-preview.webp and grass.webp. The [GPU experiment](phase-14/lab/study.jsx) also uses leaf-light-small.webp in isolated local testing only. No new public imagery, hosting dependency, external model or license was added. [Final asset digests](phase-14/assets.json).
 
 All public files compared against the pre-edit snapshot. No new external art, licenses or documentary imagery. [Shot reuse and limitations](phase-14/SCENES.md) · [distribution SHA-256](phase-14/assets.json) · [document evidence](phase-14/documents.json). Review captures are private engineering output. The supplied recordings are references only.
 

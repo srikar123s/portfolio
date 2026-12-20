@@ -6,7 +6,9 @@ import { asset } from "./WorkspacePlate"
 
 import { registerShot, position } from "./director"
 
-import { opening, mat, clamp } from "./camera"
+import { opening, clamp } from "./camera"
+import { openingStops, openingTimeline, smoothCue } from "./openingTimeline"
+import { campusClips, campusScenes, type CampusClip, type CampusScene } from "./campusMedia"
 
 export type Detail = "low" | "medium" | "high"
 
@@ -109,197 +111,101 @@ export function Passage({
   timeline: boolean
 }) {
   const root = useRef<HTMLDivElement>(null)
-
-  const full = detail !== "low"
-
-  const [travel, setTravel] = useState(
-    () => scrollY > 0 || location.hash.length > 1,
-  )
-
-  useLayoutEffect(() => {
-    if (travel) return
-
-    const begin = () => setTravel(true)
-
-    const timeout = window.setTimeout(begin, 2200)
-
-    window.addEventListener("scroll", begin, { once: true, passive: true })
-
-    return () => {
-      clearTimeout(timeout)
-      window.removeEventListener("scroll", begin)
-    }
-  }, [travel])
+  const [film, setFilm] = useState<{ scene: CampusScene | null; upcoming: CampusClip | null }>({
+    scene: null, upcoming: null,
+  })
 
   useLayoutEffect(() => {
     const stage = root.current!
-
-    const get = (s: string) => stage.querySelector<HTMLElement>(s)!
-
-    const mount = get(".page-mount"),
-      near = get(".near-room"),
-      far = get(".far-room"),
-      leaf = get(".paper-leaf"),
-      windowMask = get(".window-mask"),
-      pin = get(".frame-pin"),
-      edge = get(".close-paper")
-
-    let end = 1,
-      w = 1,
-      h = 1,
-      previous = -1
+    const years = stage.closest<HTMLElement>(".early-years")!
+    const desk = stage.querySelector<HTMLElement>(".near-room")!
+    let stops: HTMLElement[] = []
+    let marks: number[] = []
+    let copies: (HTMLElement | null)[] = []
+    let finish = 1
+    let previousY = -1
+    let direction = 1
+    let scene: CampusScene | null = null
+    let upcoming: CampusClip | null = null
 
     function measure() {
-      previous = -1
-      w = stage.clientWidth
-      h = stage.clientHeight
-
-      end = position(document.getElementById("origins")!)
-
-      const scale = Math.max(w / 1536, h / 1024)
-
-      near.style.width = 1536 * scale + "px"
-
-      near.style.height = 1024 * scale + "px"
+      const y = scrollY
+      stops = openingStops.flatMap(id => {
+        const element = document.getElementById(id)
+        return element ? [element] : []
+      })
+      marks = stops.map(position)
+      copies = stops.map(stop => stop.querySelector<HTMLElement>(".opening-copy"))
+      const skills = document.getElementById("skills")
+      finish = skills ? position(skills) : y + years.getBoundingClientRect().bottom
     }
 
-    function paint() {
-      const p = clamp(scrollY / Math.max(1, end))
+    function paint(y: number) {
+      if (marks.length < 2) return
+      if (y > finish + innerHeight) {
+        // The early stage stays available across near jumps into the studio
+        // and farm. Its media must still pause on a direct jump past the arc.
+        if (scene !== null || upcoming !== null) {
+          scene = upcoming = null
+          setFilm({ scene, upcoming })
+        }
+        return
+      }
+      if (previousY >= 0 && Math.abs(y - previousY) > 3) direction = Math.sign(y - previousY)
+      previousY = y
 
-      if (previous === p) return
+      const cue = openingTimeline(y, marks, finish)
+      if (years.dataset.openingShot !== cue.stop) years.dataset.openingShot = cue.stop
+      const campus = campusScenes[cue.index - 2] ?? null
+      const preloading = cue.index === 1 && cue.progress > .16 ? campusClips[0]
+        : cue.index >= 2 && cue.progress > (direction > 0 ? .12 : 0)
+          ? campusClips[cue.index - 2 + direction] ?? null : null
+      if (scene !== campus || upcoming !== preloading) {
+        scene = campus
+        upcoming = preloading
+        setFilm({ scene, upcoming })
+      }
 
-      previous = p
+      for (let i = 0; i < copies.length; i++) {
+        const copy = copies[i]
+        if (!copy) continue
+        const visible = i === cue.index && cue.opacity > .01
+        if (copy.inert === visible) copy.inert = !visible
+        copy.toggleAttribute("data-reading-active", visible)
+        copy.style.opacity = visible ? String(cue.opacity) : "0"
+      }
 
-      const r = project(
-        w,
-        h,
-        opening,
-        p,
-        w < h ? Math.min(0, w * 0.23 - (174 * h) / 1024) : 0,
-      )
+      const intro = stops[0]
+      // Start uncovering the desk with the first scroll input. Playback
+      // continues independently and never gates this transition.
+      const cut = cue.stop === "intro" ? 1 - (1 - cue.progress) ** 2 : 1
+      intro.style.setProperty("--portrait-cut", String(cut))
+      intro.style.setProperty("--portrait-edge", (-4 + 108 * cut) + "%")
 
-      near.style.transform = r.near
-
-      Object.assign(mount.style, {
-        width: r.width + "px",
-        height: r.height + "px",
-        left: r.l + "px",
-        top: r.t + "px",
-        visibility: p > 0.65 ? "hidden" : "visible",
-      })
-
-      near.style.visibility = p > 0.97 ? "hidden" : "visible"
-
-      Object.assign(edge.style, {
-        left: r.l - (opening.x - mat.x) * r.start * r.k + "px",
-        top: r.t - (opening.y - mat.y) * r.start * r.k + "px",
-        width: mat.width * r.start * r.k + "px",
-        height: mat.height * r.start * r.k + "px",
-        opacity: String(ease(p / 0.19)),
-      })
-
-      const angle = ease((p - 0.33) / 0.31)
-
-      leaf.style.transform =
-        "perspective(" +
-        Math.max(w, h) * 1.8 +
-        "px) rotateY(" +
-        -100 * angle +
-        "deg)"
-
-      leaf.style.filter = "brightness(" + (1 - 0.44 * angle) + ")"
-
-      windowMask.style.clipPath = r.mask
-
-      windowMask.style.visibility = angle === 0 ? "hidden" : "visible"
-
-      const distance = 1 - ease((p - 0.36) / 0.64)
-
-      const fill = Math.max(r.width / 1.5, r.height)
-
-      const height = Math.max(h, w / 1.5)
-
-      const k = Math.max(Math.min(1, fill / height), 1 - 0.66 * distance)
-
-      far.style.transform =
-        "translate3d(" +
-        (r.x - w / 2) +
-        "px," +
-        (r.y - h / 2) +
-        "px,0) scale(" +
-        k +
-        ")"
-
-      far.style.filter = "brightness(" + (1 - 0.48 * (1 - angle)) + ")"
-
-      pin.style.left = r.x + "px"
-      pin.style.top = r.y + "px"
-
-      pin.hidden = p > 0.26
-
-      stage.style.setProperty(
-        "--read",
-        String(1 - ease((p - 0.31) / 0.11) + ease((p - 0.63) / 0.18)),
-      )
-
-      stage
-        .closest<HTMLElement>(".early-years")!
-        .style.setProperty("--arrival", String(ease((p - 0.78) / 0.14)))
-
-      stage.dataset.shot =
-        p >= 0.97 ? "classroom" : angle > 0 ? "hinge" : "desk"
+      const approach = cue.index === 0 ? 0 : cue.index === 1 ? smoothCue(.13, .98, cue.progress) : 1
+      desk.style.transform = `translate3d(${-1.2 * approach}%,0,0) scale(${1 + .035 * approach})`
+      const shot = campus ? "classroom" : "desk"
+      if (stage.dataset.shot !== shot) stage.dataset.shot = shot
     }
 
-    return registerShot(document.querySelector(".early-years")!, measure, paint)
+    const stop = registerShot(years.closest("main")!, measure, paint)
+    return () => {
+      stop()
+      delete years.dataset.openingShot
+      for (const copy of copies) {
+        if (!copy) continue
+        copy.inert = false
+        copy.style.removeProperty("opacity")
+        copy.removeAttribute("data-reading-active")
+      }
+    }
   }, [])
 
-  return (
-    <div className="film-stage passage" ref={root}>
-      <div className="near-room">
-        <img
-          className="plate"
-          alt=""
-          fetchPriority="high"
-          src={asset(detail === "high" ? "desk-wide" : "desk-small")}
-          onError={fail}
-        />
-      </div>
-      <img
-        onError={fail}
-        className="close-paper"
-        src={travel ? asset("mat-detail") : undefined}
-        alt=""
-      />
-      <div className="window-mask">
-        <img
-          className="far-room"
-          src={
-            travel ? asset(full ? "classroom" : "classroom-small") : undefined
-          }
-          alt=""
-          decoding="async"
-          onError={fail}
-        />
-      </div>
-      <div className="page-mount" aria-hidden="true">
-        <img
-          className="paper-leaf"
-          onError={fail}
-          alt=""
-          src={travel ? asset("leaf-light-small") : undefined}
-        />
-      </div>
-      {timeline && <AcademicTrack />}
-      <a
-        className="frame-pin"
-        href="#origins"
-        onPointerEnter={() => setTravel(true)}
-        onFocus={() => setTravel(true)}
-        aria-label="Open the frame and enter Origins"
-      >
-        <span>+</span>
-        <b>Open the frame</b>
-      </a>
+  return <div className="film-stage passage" ref={root}>
+    <div className="near-room">
+      <img className="plate" alt="" fetchPriority="low"
+        src={asset(detail === "high" ? "desk-wide" : "desk-small")} onError={fail} />
     </div>
-  )
+    {timeline && <AcademicTrack scene={film.scene} upcoming={film.upcoming} />}
+  </div>
 }

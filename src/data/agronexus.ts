@@ -2,6 +2,12 @@
 export const agronexus = {
   problem:
     "Farmers need to narrow their crop options using local evidence before committing land and budget. District records often have gaps, especially for cultivation costs and plot-level soil.",
+  // Recorded output from docs/phase-12/after/agro.json, revision e0535f8.
+  resolver: {
+    district_candidates: ["kakinada"],
+    match_status: "boundary_review",
+    alias_used: false,
+  },
   boundaryCheck:
     "A local check passed Kakinada, Andhra Pradesh, to the project’s district resolver. It returned boundary_review and kept only kakinada as a candidate. The lookup flags a district split before older records can be used. This check tests location matching alone.",
   architecture: [

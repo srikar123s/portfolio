@@ -1,4 +1,26 @@
+# Chapters 1–4 continuity correction · 18 December 2026
+
+[Review and measured evidence](continuity-review/REVIEW.md) covers comparable desktop and emulated-phone recordings, normal and rapid passage, reverse navigation, source clip wrapping, pause/resume, alias routes and photo failure behavior. Rapid desktop frame pacing and physical-device verification remain open.
+
+# Chapter 4 engineering studio · 18 December 2026
+
+[Studio review](phase-16/REVIEW.md) covers the study-desk and AgroNexus handoffs in both directions, desktop and emulated mobile footage, narrow viewport layout, keyboard focus, touch dialogs, verified project links, missing images and reduced motion. Physical phone and human screen-reader review remain open.
+
+# Chapters 1–3 continuity · 17 December 2026
+
+[Continuity review](phase-15d/REVIEW.md) links to the final desktop and mobile recordings, forward and reverse state checks, direct chapter entry, touch, keyboard, photo fallback, four-clip playback, and the route, PDF and axe regressions. Phone and tablet work was emulated. Physical phone and spoken screen-reader review remain open.
+
+# Phase 15B · 17 December 2026
+
+[Phase 15B review](phase-15b/REVIEW.md) adds desktop, tablet and emulated-phone evidence, the media-fallback suite and a baseline comparison. This is a local visual-approval candidate.
+
+# Phase 15A · 16 December 2026
+
+Phase 15A covers the opening and the existing recall transition. The previous scene, navigation and route suites passed against the Chapter 1 candidate. [Review and browser evidence](phase-15a/REVIEW.md).
+
 # Phase 14 · 14 December 2026
+
+[47 additional assertions](phase-14/closure/checks.json) cover projected ground, low-detail requests, camera resizing, keyboard and touch district exploration, mobile anchors, missing observers and reduced motion. See the [review](PHASE_14_COMPLETION_REPORT.md) and [latest performance results](phase-14/PERFORMANCE.md).
 
 [Scene checks](phase-14/qa/scenes.json) · [routes](phase-14/qa/routes.json) · [interaction](phase-14/qa/interaction.json) · [axe](phase-14/qa/axe.json) · [engines](phase-14/qa/engines.json) · [résumé and fallback builds](phase-14/browser.json). Automated and emulated only. Physical device and human checks remain open.
 

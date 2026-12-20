@@ -15,6 +15,8 @@ import { Still } from "../journey/WorkspacePlate"
 
 import EducationChapter from "../journey/EducationChapter"
 
+import { CampusPlayback } from "../journey/CampusPlayback"
+
 import ChapterMenu from "../journey/ChapterMenu"
 
 import "../journey/journey.css"
@@ -22,8 +24,11 @@ import "../journey/journey.css"
 import { Passage, type Detail } from "../journey/Passage"
 
 import "../journey/film.css"
+import "../journey/opening-continuity.css"
 
 import { Quality, Screen } from "../journey/Screen"
+
+import PortraitOpening from "../journey/PortraitOpening"
 
 const LaterChapters = lazy(() => import("../journey/LaterChapters"))
 
@@ -31,8 +36,16 @@ const motionQuery =
   "(min-width: 22em) and (min-height: 36em) and (prefers-reduced-motion: no-preference)"
 
 const preferenceKey = "portfolio-motion"
+const videoQualityKey = "portfolio-video-quality"
+type QualityChoice = Detail | "auto" | "4k"
 
-const [givenName, ...familyName] = profile.name.split(" ")
+function initialQuality(): QualityChoice {
+  try {
+    return sessionStorage.getItem(videoQualityKey) === "4k" ? "4k" : "auto"
+  } catch {
+    return "auto"
+  }
+}
 
 function readPreference() {
   try {
@@ -51,8 +64,18 @@ interface Connection extends EventTarget {
 const connection = (navigator as Navigator & { connection?: Connection })
   .connection
 
+function automaticDetail(): Detail {
+  if (navigator.hardwareConcurrency <= 4 || connection?.effectiveType === "3g")
+    return "low"
+  return innerWidth * devicePixelRatio > 1200 ? "high" : "medium"
+}
+
 function permitsCamera() {
   return (
+    typeof ResizeObserver === "function" &&
+    typeof IntersectionObserver === "function" &&
+    CSS.supports("selector(:has(*))") &&
+    CSS.supports("position", "sticky") &&
     matchMedia(motionQuery).matches &&
     !connection?.saveData &&
     !["slow-2g", "2g"].includes(connection?.effectiveType ?? "")
@@ -68,7 +91,7 @@ function Arrow({ down = false }: { down?: boolean }) {
 }
 
 function readingAnchor(headerHeight: number) {
-  const origins = document.getElementById("origins")!
+  const origins = document.getElementById("origins")
 
   const landmarks = Array.from(
     document.querySelectorAll<HTMLElement>(
@@ -80,23 +103,20 @@ function readingAnchor(headerHeight: number) {
     landmarks.find(
       (anchor) => anchor.getBoundingClientRect().top <= headerHeight + 4,
     )?.id ??
-    (origins.getBoundingClientRect().top < innerHeight * 0.65
+    (origins && origins.getBoundingClientRect().top < innerHeight * 0.65
       ? "origins"
-      : "intro")
+      : document.getElementById("workspace")!.getBoundingClientRect().top < innerHeight * 0.5
+        ? "workspace"
+        : "intro")
   )
 }
 
 export default function JourneyPage() {
-  const [quality, setQuality] = useState<Detail | "auto">("auto")
+  const [quality, setQuality] = useState(initialQuality)
 
-  const detail =
-    quality === "auto"
-      ? navigator.hardwareConcurrency <= 4 || connection?.effectiveType === "3g"
-        ? "low"
-        : innerWidth * devicePixelRatio > 1200
-          ? "high"
-          : "medium"
-      : quality
+  const [automatic, setAutomatic] = useState(automaticDetail)
+  const ultraVideo = quality === "4k"
+  const detail = quality === "auto" || quality === "4k" ? automatic : quality
 
   const header = useRef<HTMLElement>(null)
 
@@ -108,9 +128,12 @@ export default function JourneyPage() {
 
   const [posterFailed, setPosterFailed] = useState(false)
 
-  const [overloaded, setOverloaded] = useState(false)
-
-  const moving = !staticMode && canMove && !posterFailed && !overloaded
+  const moving = !staticMode && canMove && !posterFailed
+  const compactVideo = innerWidth <= 720 || navigator.hardwareConcurrency <= 4 ||
+    connection?.effectiveType === "3g"
+  const campusTier = !moving ? null : ultraVideo ? "4k"
+    : quality === "low" || (quality === "auto" && compactVideo) ? "mobile"
+    : quality === "medium" ? "standard" : "1080"
 
   const pendingAnchor = useRef<string | null>(null)
 
@@ -145,6 +168,7 @@ export default function JourneyPage() {
     let allowed = permitsCamera()
 
     const update = () => {
+      setAutomatic(automaticDetail())
       const next = permitsCamera()
 
       if (next === allowed) return
@@ -179,20 +203,31 @@ export default function JourneyPage() {
         const sticky =
           h < innerHeight * 0.35 && !matchMedia("(max-height:30em)").matches
 
-        header.current!.dataset.sticky = String(sticky)
+        // The first hash jump can precede measurement of the wrapped bar.
+        // Correct only a target still parked at its original scroll margin.
+        const nav = sticky ? h : 0
+        const root = story.current!
+        const target = location.hash && document.getElementById(location.hash.slice(1))
+        const prior = target ? parseFloat(getComputedStyle(root).getPropertyValue("--journey-nav")) : nav
+        const docked = target && prior !== nav &&
+          Math.abs(target.getBoundingClientRect().top - prior) < 2 &&
+          Math.abs(parseFloat(getComputedStyle(target).scrollMarginTop) - prior) < 2
 
-        story.current?.style.setProperty(
-          "--journey-nav",
-          (sticky ? h : 0) + "px",
-        )
+        header.current!.dataset.sticky = String(sticky)
+        root.style.setProperty("--journey-nav", nav + "px")
+        if (docked) window.scrollBy({top: prior - nav, behavior: "instant"})
       })
     }
 
     window.addEventListener("resize", sizeHeader)
 
-    const resize = new ResizeObserver(sizeHeader)
+    window.addEventListener("resize", update)
+    const resize = typeof ResizeObserver === "function"
+      ? new ResizeObserver(sizeHeader)
+      : null
 
-    resize.observe(header.current!)
+    if (resize) resize.observe(header.current!)
+    else sizeHeader()
 
     if (location.hash) scrollToFragment()
 
@@ -207,7 +242,8 @@ export default function JourneyPage() {
 
       cancelAnimationFrame(headerFrame)
 
-      resize.disconnect()
+      window.removeEventListener("resize", update)
+      resize?.disconnect()
     }
   }, [])
 
@@ -228,8 +264,6 @@ export default function JourneyPage() {
       pendingAnchor.current = readingAnchor(header.current!.offsetHeight)
     }
 
-    setOverloaded(false)
-
     setStaticMode(checked)
 
     try {
@@ -239,7 +273,7 @@ export default function JourneyPage() {
     }
   }
 
-  function visitOrigins(event: MouseEvent<HTMLAnchorElement>) {
+  function visitOpeningStop(event: MouseEvent<HTMLAnchorElement>) {
     if (
       !moving ||
       event.metaKey ||
@@ -252,9 +286,10 @@ export default function JourneyPage() {
 
     event.preventDefault()
 
-    const target = document.getElementById("origins")!
+    const hash = event.currentTarget.hash
+    const target = document.getElementById(hash.slice(1))!
 
-    if (location.hash !== "#origins") history.pushState(null, "", "#origins")
+    if (location.hash !== hash) history.pushState(null, "", hash)
 
     target.focus({ preventScroll: true })
 
@@ -283,17 +318,7 @@ export default function JourneyPage() {
             </span>
             <span>A Story in Progress</span>
           </a>
-          <ChapterMenu
-            onSlow={() => {
-              if (!moving) return
-
-              pendingAnchor.current = readingAnchor(
-                header.current!.offsetHeight,
-              )
-
-              setOverloaded(true)
-            }}
-          />
+          <ChapterMenu onSlow={() => setAutomatic("low")} />
           <div className="journey-navlinks">
             <a href="#intro" aria-current="page">
               Journey
@@ -311,30 +336,34 @@ export default function JourneyPage() {
               aria-label="Graphics quality"
               className="film-quality"
               value={quality}
-              onChange={(e) => setQuality(e.target.value as typeof quality)}
+              onChange={(event) => {
+                const next = event.target.value as QualityChoice
+                setQuality(next)
+                try {
+                  if (next === "4k") sessionStorage.setItem(videoQualityKey, next)
+                  else sessionStorage.removeItem(videoQualityKey)
+                } catch {
+                  // The current selection still applies without storage.
+                }
+              }}
             >
               <option value="auto">Auto</option>
               <option value="low">Low</option>
               <option value="medium">Medium</option>
-              <option value="high">High</option>
+              <option value="high">High · 1080p</option>
+              <option value="4k">4K video</option>
             </select>
           )}
           <label className="journey-preference">
             <input
               type="checkbox"
-              checked={staticMode || overloaded}
+              checked={staticMode}
               onChange={(event) => preferStatic(event.target.checked)}
             />{" "}
             Prefer stills
           </label>
         </nav>
         <div aria-hidden="true" className="film-progress" />
-        {overloaded && (
-          <p className="quality-note" role="status">
-            Using stills for smoother reading. Clear “Prefer stills” to retry
-            motion.
-          </p>
-        )}
       </header>
       <Quality.Provider value={moving ? detail : null}>
         <main
@@ -371,9 +400,10 @@ export default function JourneyPage() {
           }}
         >
           <h1 className="sr-only">{profile.name} · A Story in Progress</h1>
+          <CampusPlayback tier={campusTier}>
           <div className="early-years">
             {moving && (
-              <Screen initial>
+              <Screen initial overscan={Math.round(innerHeight * 7) + "px 0px 1200px"}>
                 <Passage
                   timeline={timeline}
                   detail={detail}
@@ -388,79 +418,34 @@ export default function JourneyPage() {
             )}
             <div className="journey-spread">
               <div className="journey-narrative">
+                <PortraitOpening
+                  key={ultraVideo ? "4k" : "standard"}
+                  ultraVideo={ultraVideo}
+                  allowVideo={moving}
+                  onExplore={visitOpeningStop}
+                />
                 <section
                   className="journey-chapter"
-                  id="intro"
-                  aria-labelledby="intro-title"
+                  id="workspace"
+                  tabIndex={-1}
+                  aria-labelledby="workspace-title"
                 >
-                  <div className="journey-copy">
-                    <p className="journey-chapter-label">
-                      <span>01</span>Present day
-                    </p>
-                    <h2 id="intro-title">
-                      {givenName}
-                      <br />
-                      <em>{familyName.join(" ")}</em>
-                    </h2>
-                    <p className="journey-focus">{profile.focus}</p>
-                    <p className="journey-degree">
-                      {profile.degree}
-                      <br />
-                      {profile.university}
-                    </p>
+                  <div className="journey-copy opening-copy">
+                    <p className="journey-chapter-label"><span>01</span>Present day</p>
+                    <h2 id="workspace-title">At my <em>desk.</em></h2>
                     <div className="journey-actions">
-                      <a
-                        className="journey-primary"
-                        href="#origins"
-                        onClick={visitOrigins}
-                      >
-                        Explore my journey <Arrow down />
-                      </a>
-                      <a href={sitePath("/work")}>
-                        Explore my work <Arrow />
+                      <a className="journey-primary" href="#akshara">
+                        Continue to the school years <Arrow down />
                       </a>
                     </div>
                   </div>
                   {!moving && <Still />}
                 </section>
-                <section
-                  className="journey-chapter"
-                  id="origins"
-                  aria-labelledby="origins-title"
-                  tabIndex={-1}
-                >
-                  <div className="journey-copy">
-                    <p className="journey-chapter-label">
-                      <span>02</span>Origins
-                    </p>
-                    <h2 id="origins-title">
-                      Where it
-                      <br />
-                      <em>all began.</em>
-                    </h2>
-                    <p className="journey-focus">
-                      From a schoolbook to a terrain graph.
-                    </p>
-                    <p className="journey-degree">
-                      In 2020 I finished Class X at Akshara School. Six years
-                      later, my name appeared on a published Indian patent
-                      application for modelling floods and landslides.
-                    </p>
-                    <p className="archive-note">
-                      Illustrated school years · 2019–2022
-                    </p>
-                    <div className="journey-actions">
-                      <a className="journey-primary" href="#education">
-                        Continue to education <Arrow down />
-                      </a>
-                    </div>
-                  </div>
-                  {!moving && <Still origins />}
-                </section>
               </div>
             </div>
             {timeline && <EducationChapter moving={moving} />}
           </div>
+          </CampusPlayback>
           {timeline && (
             <Suspense
               fallback={

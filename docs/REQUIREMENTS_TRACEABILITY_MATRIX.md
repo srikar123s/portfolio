@@ -2,6 +2,8 @@
 
 14 December 2026 · **Private review only.** [Phase 14 assessment](PHASE_14_COMPLETION_REPORT.md) · [Scene evidence](phase-14/qa/scenes.json) · [Profiles](phase-14/PERFORMANCE.md) · [Recovery](phase-14/RELEASE.md).
 
+[Closure review](phase-14/CLOSURE.md) maps the current request separately. The 47 focused checks supplement the earlier evidence on C15, C17, A06, A09, P09, Q03, Q06 and Q07. The [comparison study](phase-14/ARCHITECTURE.md) runs only in a private lab so A02 and A03 still do not apply to shipped code.
+
 The 107 original dispositions below carry forward the latest document review. The evidence updates cover the new Journey and the regression scope in the report. Scores have not been extended to unobserved physical devices, external credentials or deployment. The latest snapshot has 30 open items. References to 26 or 27 are earlier snapshots. No blanket re-certification. Phase 14 artistic goals use their own rubric.
 
 13 December 2026 · **77/107 verified (72.0%)**. 77 PASS · 19 PARTIAL · 3 FAIL · 5 BLOCKED · 3 NOT TESTED. Three original N/A exclusions remain outside the denominator. Every applicable criterion has equal weight. Only full passes count.
@@ -55,7 +57,7 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | C14 | Ch 04 | Link technical skills to actual project examples | Named examples for supported skills in profile.ts and ordinary overview links. Self-listed study areas stay separate. See automated checks and cases in visual.json. | PASS |
 | C15 | Ch 04 | Monitor matches project world using identical field media | `CreatorChapter.tsx`, `agroCamera.ts`, inspected bezel match [14](phase-14/SCENES.md) | PASS |
 | C16 | Ch 05A | Realistic farm visuals with honest illustration label | Farm frames show natural field lighting and a consistent perspective | PASS |
-| C17 | Ch 05A | Actual workflow and limits, no manufactured forecast/results | Source checkout e0535f8, matching case study. District screening, cultivation, harvest and limitations | PASS |
+| C17 | Ch 05A | Actual workflow and limits, no manufactured forecast/results | Recorded input, single district match and boundary_review displayed by the new selectable trace. [Source](phase-12/after/agro.json) · [interaction](phase-14/closure/checks.json) · unit test 17. No rank or price claim. | PASS |
 | C18 | Ch 05A | Scope of individual effort and genuine output | Scoped data preparation work and reproduced the district resolution result at the reviewed revision. agro.json shows the actual review flag. No field outcome claimed. | PASS |
 | C19 | Ch 05A | Direct functional case and working public repository | Case refresh, source HEAD, no proxy demo | PASS |
 | C20 | Ch 05B | Landscape and clear methodological explanation | `TerrainChapter.tsx`, `multiHazard.ts` and source graph/refinement inspection | PASS |
@@ -90,15 +92,15 @@ Short evidence names refer to [current observations](phase-13/after/) or the [Ph
 | A10 | §7.5 | Performance-driven downgrade under sustained long frames | Sustained slow scroll samples trigger stills at the current chapter. Explicit retry verified. See director.ts, interaction.json and threshold tests. [14](phase-14/qa/interaction.json) | PASS |
 | A11 | §7 | Cleanup on navigation and hidden-tab policy | Offscreen and hidden guards, visibility reset and cleanup in director.ts. Fixed document count and stable settled navigation counters, measure.json. [14](phase-14/qa/interaction.json) | PASS |
 | A12 | §7 | Direct paths, useful not-found and legacy hash routes | Browser preserved case routes and loaded recovery UI on missing chunks [14](phase-14/qa/routes.json) | PASS |
-| A13 | §7 | Host direct navigation and matching actual served artifact | Loopback checks only for Phase 14. Prior hotfix preflight found the safe Render patent aliases and current canonical résumé, HTML on the old résumé alias and redirects from Vercel. No public parity established. See resume-review/hotfix-live-preflight.json. | FAIL |
+| A13 | §7 | Host direct navigation and matching actual served artifact | Render exposes the new controls via the development shell and serves the safe patent aliases and canonical résumé. The old résumé alias returns HTML. Vercel redirects. No public build parity established. See phase-14/render-visible.json, phase-14/render-retry.json and phase-14/readback.json. | FAIL |
 | A14 | §7, §9 | No cinematic runtime on direct Work | Chrome request list had no Journey JS or plates [14](phase-14/PERFORMANCE.md) | PASS |
 | P01 | §8 | Initial recruiter transfer ≤500 kB | Both cold Work transfers below 500 kB in measure.json. [14](phase-14/PERFORMANCE.md) | PASS |
 | P02 | §8 | Journey shell ≤700 kB plus opening image ≤500 kB | Journey shell and first poster separately measured below budget. See PERFORMANCE_AUDIT. [14](phase-14/PERFORMANCE.md) | PASS |
-| P03 | §8 | LCP ≤2.5 s and CLS ≤.1 as lab reference | Final extended cold Journey values 512 ms / .00263 desktop and 2244 ms / .00166 network-shaped mobile. Work 456 and 1544 ms with zero observed shifts. Single lab observations. See phase-14/PERFORMANCE.md. | PASS |
+| P03 | §8 | LCP ≤2.5 s and CLS ≤.1 as lab reference | Final extended cold Journey values 616 ms / .00263 desktop and 2356 ms / .00166 network-shaped mobile. Work 536 and 1692 ms with zero observed shifts. Single lab observations. See phase-14/PERFORMANCE.md. | PASS |
 | P04 | §8 | Field p75 vitals including INP | No representative authorized field sample. Local paint metrics cannot establish p75 INP. | NOT TESTED |
-| P05 | §8 | Desktop animation cadence around 50–60 fps | Five warm transitions, both directions, median 16.7 ms and p95 16.8–16.9 ms in Chrome rAF sampling. See phase-14/qa/measure.json. | PASS |
+| P05 | §8 | Desktop animation cadence around 50–60 fps | Five warm transitions, both directions, median 16.7 ms and p95 16.8–17.0 ms in Chrome rAF sampling. A single interval reached 83.6 ms. See phase-14/qa/measure.json. | PASS |
 | P06 | §8 | Physical mobile cadence and power/thermal impact | No physical phone. Emulation cannot measure mobile thermal load, battery or actual cadence. | BLOCKED |
-| P07 | §8 | No harmful main-thread blocking during entrance and motion | Four untraced candidate opens produced 50, 57 and 65 ms tasks in three opens. The largest traced native layout lasted 59.8 ms. No long tasks during five sampled warm cuts. See phase-14/PERFORMANCE.md. | PARTIAL |
+| P07 | §8 | No harmful main-thread blocking during entrance and motion | Four untraced candidate opens all recorded long tasks, up to 133 ms. The largest traced native layout took 106.6 ms. No long tasks during five sampled warm cuts. See phase-14/PERFORMANCE.md. | PARTIAL |
 | P08 | §8 | Stable short route/mode cycles and bounded use | Four mode cycles and three route cycles with stable end node and listener counts. Short tests only. See phase-14/qa/measure.json. | PASS |
 | P09 | §8 | Responsive images, lazy first and next loading, no all-route preload | Intrinsic dimensions, variants and lazy requests verified. Public plate filenames remain fixed [14](phase-14/PERFORMANCE.md) | PASS |
 | P10 | §8 | Verify CDN revalidation, asset cache and compression | Prior host has mismatched files. CDN validation, encoding and cache revalidation on the intended build require an authorized target. See host.json and phase-13/RELEASE.md. | BLOCKED |

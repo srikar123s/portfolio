@@ -102,7 +102,7 @@ async function enter(page, url, waitMs) {
 ;(async () => {
   const { preview } = await import("vite")
   const builds = {
-    before: ".tmp-phase14/before",
+    before: process.env.QA_BASELINE || ".tmp-phase14/before",
     candidate: ".tmp-phase14/candidate",
   }
   const servers = {}
@@ -147,7 +147,7 @@ async function enter(page, url, waitMs) {
     }
   } finally {
     fs.writeFileSync(
-      "docs/phase-14/" +
+      (process.env.QA_TRACE_PATH || "docs/phase-14/") +
         (trace ? "paired-trace" : "paired-lab") +
         ".json",
       JSON.stringify(report, null, 2),

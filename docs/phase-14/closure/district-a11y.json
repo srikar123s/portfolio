@@ -1,0 +1,86 @@
+[
+  {
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "choice": "Input",
+    "pressed": "true",
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "choice": "Match",
+    "pressed": "true",
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 1440,
+    "reducedMotion": "no-preference",
+    "choice": "Decision",
+    "pressed": "true",
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "choice": "Input",
+    "pressed": "true",
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "choice": "Match",
+    "pressed": "true",
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 390,
+    "reducedMotion": "no-preference",
+    "choice": "Decision",
+    "pressed": "true",
+    "violations": [],
+    "manual": [
+      "color-contrast"
+    ]
+  },
+  {
+    "width": 390,
+    "reducedMotion": "reduce",
+    "choice": "Input",
+    "pressed": "true",
+    "violations": [],
+    "manual": []
+  },
+  {
+    "width": 390,
+    "reducedMotion": "reduce",
+    "choice": "Match",
+    "pressed": "true",
+    "violations": [],
+    "manual": []
+  },
+  {
+    "width": 390,
+    "reducedMotion": "reduce",
+    "choice": "Decision",
+    "pressed": "true",
+    "violations": [],
+    "manual": []
+  }
+]

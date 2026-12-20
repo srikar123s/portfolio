@@ -1,8 +1,9 @@
-import { useSizes, Screen } from "./Screen"
+import { useSizes, Screen, Quality } from "./Screen"
 
 import { registerShot, position } from "./director"
 
 import {
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -25,6 +26,7 @@ import { asset } from "./WorkspacePlate"
 import { creatorCameraAt, monitorPlane } from "./creatorCamera"
 
 import { clamp } from "./camera"
+import { smoothCue } from "./openingTimeline"
 
 import { agroHandoffAt, fieldInset } from "./agroCamera"
 
@@ -34,7 +36,11 @@ import { RiverValley, TerrainIntro } from "./TerrainChapter"
 
 import { terrainBlendAt } from "./terrainCamera"
 
+import StudioDisplay, { StudioEvidence, studioEvidence } from "./StudioDisplay"
+import { studioStops, studioTimeline } from "./studioTimeline"
+
 import "./creator.css"
+import "./studio.css"
 
 const screenStyle = {
   left: monitorPlane.left * 100 + "%",
@@ -75,6 +81,7 @@ function CreatorFrame({
 
   onOpen: (skill: WorkspaceSkill, trigger: HTMLButtonElement) => void
 }) {
+  const detail = useContext(Quality)
   const textureSizes = useSizes("(max-width: 60em) 90vw, 52vw")
 
   const frame = useRef<HTMLDivElement>(null)
@@ -82,6 +89,7 @@ function CreatorFrame({
   const [loaded, setLoaded] = useState(false)
 
   const [failed, setFailed] = useState(false)
+  const [useExistingDesk, setUseExistingDesk] = useState(false)
 
   const [fieldFailed, setFieldFailed] = useState(false)
 
@@ -144,7 +152,13 @@ function CreatorFrame({
 
     let end = 0
 
-    let length = 1
+    let marks: number[] = []
+    let captions: (HTMLElement | null)[] = []
+    const layout = exit.closest<HTMLElement>(".creator-layout")!
+    const figure = aperture.parentElement!
+    const sceneFrame = aperture.closest<HTMLElement>(".creator-visual")!
+    const room = aperture.querySelector<HTMLElement>(".creator-camera-plate")!
+    const display = aperture.querySelector<HTMLElement>(".studio-display")
 
     let fieldStart = 0
 
@@ -152,19 +166,30 @@ function CreatorFrame({
 
     let terrainStart = 0
 
-    function paint() {
+    let compactSize = 1
+    let fullSize = 1
+    let compactOffset = 0
+
+    function marker(element: HTMLElement, key: string, value: string) {
+      if (element.dataset[key] !== value) element.dataset[key] = value
+    }
+
+    function paint(y: number) {
       if (document.querySelector(".creator-panel[open]")) return
 
-      const scroll = window.scrollY + 1
+      // Snapshot scroll before any style write. Reading it again mid-paint
+      // can flush the pending style changes on each motion frame.
+      const scroll = y + .35
+      const height = innerHeight
 
-      const bridgeStart = end + innerHeight * 0.25
+      const bridgeStart = end + (fieldStart - end) * 0.2
 
       const bridge = clamp(
         (scroll - bridgeStart) / Math.max(1, fieldStart - bridgeStart),
       )
 
       const onRidge =
-        horizonReady && scroll >= horizonStart - innerHeight * 0.12
+        horizonReady && scroll >= horizonStart - height * 0.12
 
       const ridge = terrainBlendAt(
         scroll,
@@ -173,7 +198,7 @@ function CreatorFrame({
 
         terrainStart,
 
-        innerHeight * 0.72,
+        height * 0.72,
       )
 
       // The two skies and ridge lines register at 39% of image height.
@@ -182,13 +207,41 @@ function CreatorFrame({
 
       const inValley = terrainReady && ridge >= 0.5
 
-      const fieldHold = fieldStart + innerHeight * 0.35
+      const fieldHold = fieldStart + Math.min(height * 0.35, (horizonStart - fieldStart) * 0.2)
 
       const dolly = clamp(
         (scroll - fieldHold) / Math.max(1, horizonStart - fieldHold),
       )
 
-      const deskCamera = creatorCameraAt((scroll - end + length) / length)
+      const cue = studioTimeline(scroll, marks, fieldStart, height)
+      const deskCamera = creatorCameraAt(cue.approach)
+      const studioVisible = cue.arrival > 0 && scroll < fieldStart
+      const station = studioStops[cue.index]
+      marker(sceneFrame, "studioVisible", String(studioVisible))
+      marker(sceneFrame, "studioWaiting", String(scroll < deskStart && cue.arrival === 0))
+      marker(sceneFrame, "studioEntering", String(cue.arrival > 0 && cue.arrival < 1))
+      marker(aperture!, "studioView", station)
+      marker(aperture!, "studioPins", String(cue.index === 0 && cue.arrival === 1 && cue.approach < 0.07))
+      display?.style.setProperty("--studio-screen-open", (cue.screenOpen * 100) + "%")
+      display?.style.setProperty("--studio-screen-shade", String(cue.screenShade))
+      sceneFrame.style.setProperty("--studio-entry-edge", (100 - cue.arrival * 100) + "%")
+      const widen = smoothCue(0.56, 1, cue.approach)
+      figure.style.setProperty("--studio-fit", String((compactSize + (fullSize - compactSize) * widen) / fullSize))
+      figure.style.setProperty("--studio-offset-y", (compactOffset * (1 - widen)) + "px")
+      aperture!.style.setProperty("--studio-parallax", String(cue.approach))
+
+
+      captions.forEach((caption, index) => {
+        if (!caption) return
+        const shown = index === cue.index && cue.opacity > 0.01 && studioVisible
+        if (caption.inert === shown) caption.inert = !shown
+        caption.toggleAttribute("data-reading-active", shown)
+        if (shown) {
+          caption.style.setProperty("--studio-copy-opacity", String(cue.opacity))
+        } else if (caption.style.getPropertyValue("--studio-copy-opacity") !== "0") {
+          caption.style.setProperty("--studio-copy-opacity", "0")
+        }
+      })
 
       const fieldCamera = agroHandoffAt(bridge)
 
@@ -196,12 +249,8 @@ function CreatorFrame({
 
       const pull = 1 - clamp((camera.scale - 1) / 1.1)
 
-      aperture!.parentElement!.style.setProperty(
-        "--track-start",
-        Math.max(0, deskStart - scrollY) + "px",
-      )
-
-      aperture!.parentElement!.style.setProperty("--pull", String(pull))
+      figure.style.setProperty("--track-start", Math.max(0, deskStart - y) + "px")
+      figure.style.setProperty("--pull", String(pull))
 
       aperture!.style.setProperty("--truck", String(pull))
 
@@ -210,11 +259,11 @@ function CreatorFrame({
         String(1 + fieldCamera.inset * 0.028),
       )
 
-      aperture!.style.setProperty("--creator-x", camera.x * 100 + "%")
-
-      aperture!.style.setProperty("--creator-y", camera.y * 100 + "%")
-
-      aperture!.style.setProperty("--creator-scale", String(camera.scale))
+      const x = camera.x * 100
+      const yPlane = camera.y * 100
+      room.style.transform = `translate3d(${x}%,${yPlane}%,0) scale(${camera.scale})`
+      // Pins are available while the initial workstation composition is held.
+      // Screen, bezel and room share the same transform after that hold.
 
       aperture!.style.setProperty("--farm-inset", fieldCamera.inset + "%")
 
@@ -238,9 +287,14 @@ function CreatorFrame({
 
       aperture!.style.setProperty("--ridge-track", -2.3 * ridge + "%")
 
-      aperture!.style.setProperty("--field-scale", String(1 + 0.09 * dolly))
+      // Travel on the ground below the measured tree line. The distant
+      // texture stays registered with the monitor even in reverse.
+      const advance = dolly * dolly * (3 - 2 * dolly)
+      aperture!.style.setProperty("--row-pitch", 4.9 * advance + "deg")
+      aperture!.style.setProperty("--row-truck", -2.6 * advance + "deg")
 
-      aperture!.dataset.shot = inValley
+      marker(aperture!, "lookup", scroll > fieldHold ? "covered" : "clear")
+      const shot = inValley
         ? "terrain"
         : onRidge
           ? "horizon"
@@ -249,14 +303,20 @@ function CreatorFrame({
             : bridge > 0
               ? "crossing"
               : deskCamera.shot
+      marker(aperture!, "shot", shot)
     }
 
     function measure() {
-      deskStart = position(exit!.closest(".creator-layout")!)
+      const stations = studioStops.map(id => layout.querySelector<HTMLElement>("#" + id)!)
+      marks = stations.map(position)
+      captions = stations.map(station => station.querySelector<HTMLElement>(".studio-reading"))
+      deskStart = marks[0]
+      end = marks[4]
 
-      end = position(exit!)
-
-      length = innerHeight * 0.75
+      compactSize = Math.min(innerWidth, innerHeight * 0.85)
+      fullSize = Math.max(innerWidth, innerHeight * 1.5)
+      const header = parseFloat(getComputedStyle(layout).getPropertyValue("--journey-nav")) || 0
+      compactOffset = header + compactSize / 3 - innerHeight / 2
 
       fieldStart = entry.current ? position(entry.current) : end + innerHeight
 
@@ -269,9 +329,19 @@ function CreatorFrame({
         : horizonStart + innerHeight
     }
 
-    return registerShot(exit.closest(".creator-layout")!, measure, paint)
+    const unregister = registerShot(layout, measure, paint)
+    return () => {
+      unregister()
+      for (const caption of captions) {
+        if (!caption) continue
+        caption.inert = false
+        caption.removeAttribute("data-reading-active")
+        caption.style.removeProperty("--studio-copy-opacity")
+      }
+    }
   }, [moving, monitor, entry, horizon, terrain, horizonReady, terrainReady])
 
+  const desk = useExistingDesk ? "creator-desk" : "studio-workstation"
   const initial = creatorCameraAt(aligned ? 1 : 0)
 
   const pose = {
@@ -288,6 +358,8 @@ function CreatorFrame({
         className="creator-aperture"
         ref={frame}
         data-shot={initial.shot}
+        data-studio-pins={moving ? "true" : undefined}
+        data-studio-view={moving ? "skills" : undefined}
         style={pose}
       >
         {failed && (
@@ -305,25 +377,26 @@ function CreatorFrame({
             {!failed && (
               <img
                 className="creator-desk"
-                width="1440"
-                height="960"
-                alt="A notebook, monitor and microphone on an oak desk in afternoon light."
-                src={asset("creator-desk-small")}
-                srcSet={
-                  asset("creator-desk-small") +
-                  " 768w, " +
-                  asset("creator-desk") +
-                  " 1440w"
-                }
+                width={useExistingDesk ? 1440 : 1536}
+                height={useExistingDesk ? 960 : 1024}
+                alt={useExistingDesk
+                  ? "A notebook, monitor and microphone on an oak desk in afternoon light."
+                  : "A laptop, external monitor, notebook and microphone on an oak desk in afternoon light."}
+                src={asset(desk + "-small")}
+                srcSet={asset(desk + "-small") + " 768w, " +
+                  asset(desk) + (useExistingDesk ? " 1440w" : " 1536w")}
                 sizes={textureSizes}
                 loading="lazy"
                 decoding="async"
                 onLoad={() => setLoaded(true)}
-                onError={() => setFailed(true)}
+                onError={() => useExistingDesk ? setFailed(true) : setUseExistingDesk(true)}
               />
             )}
-            {!fieldFailed && (
-              <div className="creator-screen" style={screenStyle}>
+            {moving && <div className="studio-window-light" aria-hidden="true" />}
+            {moving && !useExistingDesk && <div className="studio-laptop-glass" aria-hidden="true" />}
+            <div className="creator-screen" style={screenStyle}>
+              {!fieldFailed && <>
+
                 <img
                   width="1200"
                   height="624"
@@ -332,8 +405,18 @@ function CreatorFrame({
                   loading="lazy"
                   onError={() => setFieldFailed(true)}
                 />
-              </div>
-            )}
+                {moving && detail !== "low" && (
+                  <img
+                    className="crop-plane"
+                    src={asset("field-preview")}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+              </>}
+              {moving && <StudioDisplay />}
+            </div>
           </div>
           {moving && horizonNear && (
             <div
@@ -351,7 +434,7 @@ function CreatorFrame({
               <RiverValley onLoad={() => setTerrainReady(true)} />
             </div>
           )}
-          {moving && horizonNear && (
+          {moving && detail !== "low" && horizonNear && (
             <div
               className="hedgerow"
               style={{ inset: `${fieldInset}% 0` }}
@@ -377,17 +460,17 @@ function CreatorFrame({
           >
             {workspaceSkills.map((skill) => (
               <button
-                className={"creator-pin " + skill.id}
+                className={"creator-pin " + skill.id + (useExistingDesk ? " legacy-desk-pin" : "")}
                 key={skill.id}
                 type="button"
-                aria-label={skill.object + " · " + skill.title}
+                aria-label={(useExistingDesk && skill.id === "skill-web" ? "Monitor" : skill.object) + " · " + skill.title}
                 aria-haspopup="dialog"
                 onClick={(event) => onOpen(skill, event.currentTarget)}
               >
                 <span className="creator-pin-mark" aria-hidden="true">
                   +
                 </span>
-                <span aria-hidden="true">{skill.object}</span>
+                <span aria-hidden="true">{useExistingDesk && skill.id === "skill-web" ? "Monitor" : skill.object}</span>
               </button>
             ))}
           </div>
@@ -448,6 +531,14 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
   const opener = useRef<HTMLButtonElement | null>(null)
 
   const [selection, setSelection] = useState<WorkspaceSkill | null>(null)
+  const [paused, setPaused] = useState(false)
+
+  const motionControl = moving && (
+    <button className="studio-motion-toggle" type="button" aria-pressed={paused}
+      onClick={() => setPaused(value => !value)}>
+      Pause screen motion
+    </button>
+  )
 
   useLayoutEffect(() => {
     if (selection && panel.current && !panel.current.open) {
@@ -469,11 +560,15 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
     const backup = document.getElementById(selection?.id + "-details")
 
     const visible =
-      trigger?.isConnected && getComputedStyle(trigger).visibility === "visible"
+      trigger?.isConnected && !trigger.closest("[inert]") &&
+      getComputedStyle(trigger).visibility === "visible"
 
     const target = visible ? trigger : backup
-
-    target?.focus({ preventScroll: true })
+    if (target?.closest("[inert]")) {
+      document.getElementById("skills")?.focus({ preventScroll: true })
+    } else {
+      target?.focus({ preventScroll: true })
+    }
 
     setSelection(null)
   }
@@ -505,23 +600,22 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
 
   return (
     <div className="creator-chapter">
-      <div className="creator-layout">
+      <div className="creator-layout" data-studio-paused={paused} data-studio-live={moving}>
         <div className="creator-copy">
           <section id="skills" tabIndex={-1} aria-labelledby="creator-heading">
-            <header className="creator-heading journey-copy">
+            <div className="studio-intro">
+            <header className="creator-heading journey-copy studio-reading">
               <p className="journey-chapter-label">
-                <span>04</span>Creator workspace
+                <span>04</span>Engineering studio
               </p>
               <h2 id="creator-heading">
-                Learning
+                Where ideas
                 <br />
-                <em>to create.</em>
+                <em>take shape.</em>
               </h2>
               <p className="journey-degree">
-                At VIT, I worked on modelling how water moves downhill. A
-                terrain graph turns that question into a programming problem.
-                Which cells connect, and where should the model look more
-                closely?
+                Terrain modelling, full-stack software and speech systems.
+                Open the desk objects to see the work behind each project.
               </p>
               <a className="study-record" href={sitePath(publication.document)}>
                 <span>Research record · {publication.published}</span>
@@ -534,17 +628,21 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
                 className="academic-jumps"
                 aria-label="Creator workspace sections"
               >
-                <a href="#skill-terrain">Skills overview</a>
-                <a href="#monitor">Monitor exit ↓</a>
+                <a href="#skill-terrain">Skills and projects ↓</a>
+                <a href="#monitor">Through the monitor</a>
               </nav>
+              {motionControl}
             </header>
+            </div>
             {!moving && scene}
             <ul
               className="creator-skills"
               aria-label="Skills and project evidence"
             >
-              {workspaceSkills.map((skill) => (
+              {workspaceSkills.map((skill, i) => (
                 <li id={skill.id} key={skill.id}>
+                  <div className="studio-reading">
+                  <p className="studio-kicker">{skill.object}</p>
                   <h3>{skill.title}</h3>
                   <p className="creator-techniques">{skill.techniques}</p>
                   <p>{skill.summary}</p>
@@ -562,6 +660,11 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
                       Details +
                     </button>
                   </div>
+                  <div className="academic-jumps">
+                    <a href={"#" + studioStops[i + 2]}>{i === workspaceSkills.length - 1 ? "Through the monitor" : "Next project"} ↓</a>
+                  </div>
+                  {motionControl}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -572,6 +675,7 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
               ref={monitor}
               tabIndex={-1}
             >
+              <div className="studio-reading">
               <h3 id="monitor-heading">Through the monitor</h3>
               <p className="journey-degree">
                 The field on the screen introduces AgroNexus AI, a project for
@@ -592,6 +696,7 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
                 <a href="#agronexus">Enter AgroNexus AI ↓</a>
                 <a href={sitePath("/work#skills")}>All skills in Work ↗</a>
               </div>
+              </div>
             </section>
           </section>
           <AgroNexusChapter moving={moving} entry={farm} horizon={horizon} />
@@ -599,7 +704,20 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
         </div>
         {moving && (
           <Screen>
-            <div className="creator-visual">{scene}</div>
+            <div className="creator-visual" data-studio-waiting="true">
+              {scene}
+              <div className="studio-arrival" aria-hidden="true"
+                style={{
+                  "--studio-wood-compact": "url(" + asset("studio-workstation-small") + ")",
+                  "--studio-wood-wide": "url(" + asset("studio-workstation") + ")",
+                } as CSSProperties}>
+                <img
+                  src={asset("library-small")}
+                  srcSet={asset("library-small") + " 768w, " + asset("library") + " 1200w"}
+                  sizes="100vw" alt="" loading="lazy" decoding="async" width="1200" height="800"
+                />
+              </div>
+            </div>
           </Screen>
         )}
       </div>
@@ -615,6 +733,13 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
             <p className="creator-techniques">{selection.object}</p>
             <h3 id="creator-panel-title">{selection.title}</h3>
             <p>{selection.detail}</p>
+            <figure className="studio-panel-evidence">
+              <StudioEvidence view={selection.id} />
+              <figcaption>
+                <strong>{studioEvidence[selection.id].label}</strong>
+                <span>{studioEvidence[selection.id].note}</span>
+              </figcaption>
+            </figure>
             <a ref={caseStudyLink} href={projectPath(selection.projectId)}>
               Read the {getProjectSummary(selection.projectId).title} case study
               ↗

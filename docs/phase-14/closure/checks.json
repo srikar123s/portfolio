@@ -1,0 +1,303 @@
+{
+  "checks": [
+    {
+      "key": "auto responds to resize",
+      "ok": true,
+      "details": [
+        "high",
+        "medium"
+      ]
+    },
+    {
+      "key": "low survives resize",
+      "ok": true
+    },
+    {
+      "key": "auto restores desktop",
+      "ok": true
+    },
+    {
+      "key": "desktop ground perspective",
+      "ok": true,
+      "details": {
+        "matrix": "matrix3d(1, 0, 0, 0, -0.021892, 1, 0.0412748, -0.00035140000000000003, 0.0009028, -0.041239700000000004, 0.999149, -0.008507, 0, 0, 0, 1)",
+        "photo": 1200,
+        "near": 1.0763381607110165,
+        "far": 15.65,
+        "shot": "field"
+      }
+    },
+    {
+      "key": "desktop ground reverses",
+      "ok": true
+    },
+    {
+      "key": "desktop lookup not obstructed",
+      "ok": true
+    },
+    {
+      "key": "desktop step 0",
+      "ok": true
+    },
+    {
+      "key": "desktop step 1",
+      "ok": true
+    },
+    {
+      "key": "desktop step 2",
+      "ok": true
+    },
+    {
+      "key": "desktop reflow",
+      "ok": true
+    },
+    {
+      "key": "meadow light wind",
+      "ok": true
+    },
+    {
+      "key": "reduced drops camera",
+      "ok": true
+    },
+    {
+      "key": "phone ground perspective",
+      "ok": true,
+      "details": {
+        "matrix": "matrix3d(1, 0, 0, 0, -0.020898200000000002, 1, 0.03939960000000001, -0.00038150000000000006, 0.0008227000000000001, -0.039369100000000004, 0.999225, -0.0096769, 0, 0, 0, 1)",
+        "photo": 1200,
+        "near": 1.0726180075344542,
+        "far": 13.16,
+        "shot": "field"
+      }
+    },
+    {
+      "key": "phone ground reverses",
+      "ok": true
+    },
+    {
+      "key": "phone lookup not obstructed",
+      "ok": true
+    },
+    {
+      "key": "phone step 0",
+      "ok": true
+    },
+    {
+      "key": "phone step 1",
+      "ok": true
+    },
+    {
+      "key": "phone step 2",
+      "ok": true
+    },
+    {
+      "key": "phone reflow",
+      "ok": true
+    },
+    {
+      "key": "tablet ground perspective",
+      "ok": true,
+      "details": {
+        "matrix": "matrix3d(1, 0, 0, 0, -0.0276727, 1, 0.05218640000000001, -0.00041650000000000004, 0.0014421000000000002, -0.052115400000000006, 0.998641, -0.007971200000000001, 0, 0, 0, 1)",
+        "photo": 1200,
+        "near": 1.0985069020907747,
+        "far": 20.88,
+        "shot": "field"
+      }
+    },
+    {
+      "key": "tablet ground reverses",
+      "ok": true
+    },
+    {
+      "key": "tablet lookup not obstructed",
+      "ok": true
+    },
+    {
+      "key": "tablet step 0",
+      "ok": true
+    },
+    {
+      "key": "tablet step 1",
+      "ok": true
+    },
+    {
+      "key": "tablet step 2",
+      "ok": true
+    },
+    {
+      "key": "tablet reflow",
+      "ok": true
+    },
+    {
+      "key": "noObservers reads static",
+      "ok": true
+    },
+    {
+      "key": "noObservers static anchor",
+      "ok": true,
+      "details": -0.328125
+    },
+    {
+      "key": "noObservers lookup not obstructed",
+      "ok": true
+    },
+    {
+      "key": "noObservers step 0",
+      "ok": true
+    },
+    {
+      "key": "noObservers step 1",
+      "ok": true
+    },
+    {
+      "key": "noObservers step 2",
+      "ok": true
+    },
+    {
+      "key": "noObservers reflow",
+      "ok": true
+    },
+    {
+      "key": "reduced reads static",
+      "ok": true
+    },
+    {
+      "key": "reduced static anchor",
+      "ok": true,
+      "details": -0.328125
+    },
+    {
+      "key": "reduced lookup not obstructed",
+      "ok": true
+    },
+    {
+      "key": "reduced step 0",
+      "ok": true
+    },
+    {
+      "key": "reduced step 1",
+      "ok": true
+    },
+    {
+      "key": "reduced step 2",
+      "ok": true
+    },
+    {
+      "key": "reduced reflow",
+      "ok": true
+    },
+    {
+      "key": "low skips foreground downloads",
+      "ok": true,
+      "details": []
+    },
+    {
+      "key": "low lookup not obstructed",
+      "ok": true
+    },
+    {
+      "key": "low step 0",
+      "ok": true
+    },
+    {
+      "key": "low step 1",
+      "ok": true
+    },
+    {
+      "key": "low step 2",
+      "ok": true
+    },
+    {
+      "key": "low reflow",
+      "ok": true
+    },
+    {
+      "key": "no page errors",
+      "ok": true,
+      "details": []
+    }
+  ],
+  "errors": [],
+  "poses": [
+    {
+      "mode": "desktop",
+      "samples": [
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.021892, 1, 0.0412748, -0.00035140000000000003, 0.0009028, -0.041239700000000004, 0.999149, -0.008507, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0763381607110165,
+          "far": 15.65,
+          "shot": "field"
+        },
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.021892, 1, 0.0412748, -0.00035140000000000003, 0.0009028, -0.041239700000000004, 0.999149, -0.008507, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0763381607110165,
+          "far": 15.65,
+          "shot": "field"
+        },
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.021892, 1, 0.0412748, -0.00035140000000000003, 0.0009028, -0.041239700000000004, 0.999149, -0.008507, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0763381607110165,
+          "far": 15.65,
+          "shot": "field"
+        }
+      ]
+    },
+    {
+      "mode": "phone",
+      "samples": [
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.020898200000000002, 1, 0.03939960000000001, -0.00038150000000000006, 0.0008227000000000001, -0.039369100000000004, 0.999225, -0.0096769, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0726180075344542,
+          "far": 13.16,
+          "shot": "field"
+        },
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.020898200000000002, 1, 0.03939960000000001, -0.00038150000000000006, 0.0008227000000000001, -0.039369100000000004, 0.999225, -0.0096769, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0726180075344542,
+          "far": 13.16,
+          "shot": "field"
+        },
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.020898200000000002, 1, 0.03939960000000001, -0.00038150000000000006, 0.0008227000000000001, -0.039369100000000004, 0.999225, -0.0096769, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0726180075344542,
+          "far": 13.16,
+          "shot": "field"
+        }
+      ]
+    },
+    {
+      "mode": "tablet",
+      "samples": [
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.0276727, 1, 0.05218640000000001, -0.00041650000000000004, 0.0014421000000000002, -0.052115400000000006, 0.998641, -0.007971200000000001, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0985069020907747,
+          "far": 20.88,
+          "shot": "field"
+        },
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.0276727, 1, 0.05218640000000001, -0.00041650000000000004, 0.0014421000000000002, -0.052115400000000006, 0.998641, -0.007971200000000001, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0985069020907747,
+          "far": 20.88,
+          "shot": "field"
+        },
+        {
+          "matrix": "matrix3d(1, 0, 0, 0, -0.0276727, 1, 0.05218640000000001, -0.00041650000000000004, 0.0014421000000000002, -0.052115400000000006, 0.998641, -0.007971200000000001, 0, 0, 0, 1)",
+          "photo": 1200,
+          "near": 1.0985069020907747,
+          "far": 20.88,
+          "shot": "field"
+        }
+      ]
+    }
+  ],
+  "browser": "160.0.8195.19"
+}

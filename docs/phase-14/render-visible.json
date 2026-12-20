@@ -1,0 +1,11 @@
+{
+  "url": "https://portfolio-2ba9.onrender.com/journey",
+  "title": "A Story in Progress · Srikar Yalamarthi",
+  "heading": "Srikar Yalamarthi · A Story in Progress",
+  "qualitySelector": true,
+  "frame": true,
+  "entry": [
+    "/@vite/client",
+    "/src/main.tsx"
+  ]
+}
