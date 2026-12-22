@@ -76,7 +76,7 @@
  display:grid;position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;place-items:center;align-content:center;
  grid-template-columns:minmax(0,1fr);margin:0;background:#171914;
 }
-.immersive .screen-track :is(.creator-frame,.caption-aperture,.closing-aperture){position:absolute;width:max(100vw,150svh);max-width:none;aspect-ratio:1.5}
+.immersive .screen-track :is(.caption-aperture,.closing-aperture){position:absolute;width:max(100vw,150svh);max-width:none;aspect-ratio:1.5}
 .immersive .screen-track figcaption {display:none}
 .immersive .screen-track :is(.creator-visual,.caption-moving,.closing-frame)::before{
  content:"Illustrative setting";position:absolute;right:4vw;bottom:1.4rem;background:#171813bb;
@@ -90,23 +90,18 @@
  position:relative;z-index:2;pointer-events:none;display:block;max-width:none;padding-inline:var(--gutter);border:0
 }
 .immersive :is(.education-layout,.creator-copy,.caption-copy,.closing-copy) :is(a,input,button,dialog,audio,select,label,textarea){pointer-events:auto}
-.journey-book.immersive[data-mode] :is(.education-heading,.academic-record,.academic-exit,.creator-heading,.creator-skills li,.creator-exit,.agro-intro,.agro-panel,.terrain-intro,.caption-beat,.closing-beat) {
+.journey-book.immersive[data-mode] :is(.education-heading,.academic-record,.academic-exit,.agro-intro,.agro-panel,.terrain-intro,.caption-beat,.closing-beat) {
  display:block;width:min(36vw,36rem);max-width:none;min-height:calc(100svh - var(--journey-nav));padding-block:9svh;align-content:center;border:0;
 }
-.journey-book.immersive[data-mode] .creator-heading,.journey-book.immersive[data-mode] .creator-skills li {width:min(31vw,31rem)}
-.journey-book.immersive[data-mode] :is(.academic-record,.creator-skills li){min-height:73svh}
+.journey-book.immersive[data-mode] .academic-record{min-height:73svh}
 .journey-book.immersive[data-mode] .agro-chapter {border:0}
-.journey-book.immersive[data-mode] .creator-exit,.journey-book.immersive[data-mode] .closing-threshold{min-height:135svh;align-content:start;padding-top:16svh}
-.journey-book.immersive[data-mode] .closing-threshold {min-height:155svh}
+.journey-book.immersive[data-mode] .closing-threshold {min-height:155svh;align-content:start;padding-top:16svh}
 .journey-book.immersive[data-mode] #milestones {padding-block:14svh}
-.immersive :is(.education-layout,.creator-copy,.caption-copy,.closing-copy) :is(h2,.academic-result,.journey-degree,.creator-skill-links button,a,.study-record span,.copy-control button){color:inherit}
-.immersive :is(.education-layout,.creator-copy,.caption-copy,.closing-copy) :is(.journey-chapter-label,.academic-period,.creator-techniques,.agro-evidence-list dt,em){color:var(--sun)}
+.immersive :is(.education-layout,.creator-copy,.caption-copy,.closing-copy) :is(h2,.academic-result,.journey-degree,a,.copy-control button){color:inherit}
+.immersive :is(.education-layout,.creator-copy,.caption-copy,.closing-copy) :is(.journey-chapter-label,.academic-period,.agro-evidence-list dt,em){color:var(--sun)}
 .immersive .agro-process li::marker{color:var(--sun)}
-.immersive .creator-copy :is(.journey-primary,.study-record){border-color:var(--sun)}
-.immersive .creator-copy .creator-heading h2{font-size:min(5.6vw,5.5rem)}
-.immersive .creator-skills h3{font-size:min(3vw,3.35rem)}
-.immersive .creator-skills li {padding-right:1rem}
-.immersive .creator-skill-links button,.immersive .academic-jumps a,.immersive .agro-links a {font-weight:600}
+.immersive .creator-copy .journey-primary{border-color:var(--sun)}
+.immersive .academic-jumps a,.immersive .agro-links a {font-weight:600}
 .journey-book.immersive .agro-links a.journey-primary,.journey-book.immersive .caption-copy a.journey-primary,.immersive .closing-copy .editorial-actions .editorial-button {color:#151712;background:var(--cream);border-color:transparent}
 .immersive .caption-copy .caption-method {padding-left:0}
 .immersive .closing-copy .evidence-library,.immersive .caption-copy #caption-process{
@@ -120,50 +115,22 @@
 .immersive .screen-track .frame-pin{position:absolute}
 
 .immersive .creator-visual:after {z-index:1}
-.immersive .creator-aperture {overflow:visible;isolation:auto;background:transparent;transform:translateX(calc(min(13vw, (50vw - 48svh)) * var(--truck,1))) scale(var(--film-fill,1))}
-.immersive .creator-frame {transform:none}
-.immersive .creator-pins {z-index:3}
-.immersive .creator-pin {padding:.2rem;gap:0;background:#171e18ef;border:1px solid #fff9e2;color:#fff;min-width:44px;justify-content:center}
-.immersive .creator-pin span:last-child {position:absolute;white-space:nowrap;top:115%;font:.75rem var(--v2-caption);background:#191b16ed;padding:.27rem .5rem;color:white}
-.immersive .creator-pin-mark{background:none}
-.immersive .creator-pin.skill-speech {left:81.5%;top:58%}
-.immersive .creator-pin:hover,.immersive .creator-pin:focus-visible {background:#7d5e36;outline:2px solid white}
-
-.immersive .creator-world {background:#191b16}
-.immersive .creator-visual:has([data-shot=desk])::after{background:linear-gradient(90deg,#111710 13%,rgba(15,18,13,.84) 30%,transparent 55%)}
-.immersive .creator-pin.skill-web {top:41%}
 .immersive .studio-link {top:46%;left:63%}
 .immersive .valley-link {top:69%;left:65%}
 .immersive .door-link {top:51%;left:67%}
 .immersive .caption-aperture:not([data-shot=recording]) .studio-link,
 .immersive .creator-frame:not(:has([data-shot=terrain])) .valley-link,
 .immersive .closing-frame:not(:has([data-shot=gallery])) .door-link{display:none}
-.immersive[data-detail=low] :is(.hedgerow,.meadow-grass,.glass-reflection){display:none}
-@media(max-width:70em){
- .immersive .creator-aperture{transform:translateX(calc(9vw * var(--truck,1))) scale(var(--film-fill,1))}
- .immersive .creator-visual:has([data-shot=desk])::after{background:linear-gradient(90deg,#111710 9%,rgba(15,18,13,.8) 33%,transparent 60%)}
-}
+.immersive[data-detail=low] :is(.meadow-grass,.glass-reflection){display:none}
 @media(max-aspect-ratio:13/10),(max-width:58em){
  .immersive .screen-track :is(.creator-visual,.caption-moving,.closing-frame)::after,.immersive .passage[data-shot=classroom]::after{background:linear-gradient(0deg,#101610 1%,#101610ee 27%,#101610a8 56%,transparent 80%)}
- .journey-book.immersive[data-mode] :is(.education-heading,.academic-record,.academic-exit,.creator-heading,.creator-skills li,.creator-exit,.agro-intro,.agro-panel,.terrain-intro,.caption-beat,.closing-beat){
+ .journey-book.immersive[data-mode] :is(.education-heading,.academic-record,.academic-exit,.agro-intro,.agro-panel,.terrain-intro,.caption-beat,.closing-beat){
  width:min(100%,36rem);padding:2rem 0 4rem;min-height:calc(100svh - var(--journey-nav));align-content:end;text-shadow:0 2px 8px #12150d
  }
- .journey-book.immersive[data-mode] :is(.creator-heading,.creator-skills li){width:100%;max-width:36rem}
- .immersive .creator-copy .creator-heading h2,.immersive #milestones h2{font-size:clamp(2.65rem,10vw,4rem)}
- .immersive .creator-skills h3{font-size:2rem}
- .journey-book.immersive[data-mode] :is(.creator-exit,.closing-threshold){min-height:145svh;align-content:start;padding-top:46svh}
+ .immersive #milestones h2{font-size:clamp(2.65rem,10vw,4rem)}
+ .journey-book.immersive[data-mode] .closing-threshold{min-height:145svh;align-content:start;padding-top:46svh}
  .journey-book.immersive[data-mode] #milestones{padding-top:50svh}
  .immersive .evidence-library,.immersive #caption-process,.immersive .journey-primary,.immersive .editorial-button {text-shadow:none}
- .immersive .creator-aperture {transform:scale(var(--film-fill,1))}
- .immersive .creator-visual:has([data-shot=desk])::after{background:linear-gradient(transparent 26%,#111710 47%)}
- .immersive .screen-track .creator-frame {--full:max(100vw,150svh);--compact:min(100vw,85svh);width:calc(var(--full) - (var(--full) - var(--compact)) * var(--pull,1));top:calc(50svh + (var(--journey-nav) + var(--compact)/3 - 50svh) * var(--pull,1));transform:translateY(-50%)}
- .immersive .creator-aperture[data-shot=desk]{z-index:2}
- .immersive .creator-aperture[data-shot=desk] .creator-world{mask-image:linear-gradient(black 76%,transparent)}
- .immersive .creator-visual:has([data-shot=desk])::after {z-index:-1}
- .immersive .creator-pin.skill-terrain{top:68%}
- .journey-book.immersive[data-mode] .creator-copy .creator-heading {padding-top:min(74vw,58svh)}
- .immersive .creator-heading .study-record{margin:1rem 0 0}
- .immersive .creator-pin span:last-child{font-size:.66rem}
  .immersive .studio-link{top:27%;left:55%}
  .immersive .valley-link{left:53%;top:27%}
  .immersive .door-link{top:26%;left:72%}
@@ -172,9 +139,6 @@
 }
 
 
-.immersive .plot-link {top:61%;left:70%}
-.immersive .creator-frame:not(:has([data-shot=field])) .plot-link,
-.immersive .creator-frame:has([data-lookup=covered]) .plot-link:not(:focus-visible){display:none}
 .immersive .studio-link{
  position:absolute;transform:translate(-50%,-50%);left:63.5%;top:45%;pointer-events:auto;z-index:3;display:grid;justify-items:center;
  color:#ffeecc;font:clamp(.8rem,1vw,1.12rem) var(--v2-caption)
@@ -189,13 +153,9 @@
  .immersive #milestones {margin-left:auto}
  .immersive .closing-frame:has([data-shot=gallery])::after {background:linear-gradient(-90deg,#111710f7,#151913e3 33%,transparent 69%)}
  .immersive .closing-frame:has([data-shot=gallery]) .door-link {left:50%}
- .immersive .screen-track .creator-frame {width:max(100vw,150svh)}
- .immersive .creator-aperture {transform:translateX(calc(min(13vw, (45vw - 47.25svh)) * var(--truck,1))) scale(var(--film-fill,1))}
- .immersive .creator-visual:has([data-shot=desk])::after {background:linear-gradient(90deg,#111710 13%,rgba(15,18,13,.85) 30%,transparent 49%)}
- .immersive #agro-method,.immersive #agro-evidence {font-size:1.01rem}
+ .immersive :is(#agro-method,#agro-evidence).agro-panel {font-size:1.01rem}
 }
 @media(max-aspect-ratio:13/10),(max-width:58em){
- .immersive .plot-link {left:54%;top:27%}
  .immersive .proof-link {display:block;left:45%;top:37%}
  .immersive .closing-frame .door-link{display:none}
  .immersive .studio-link {top:35%;left:61%;background:#13201df2;font:.78rem var(--v2-caption);padding:.3rem .7rem}
@@ -205,14 +165,9 @@
  .immersive .screen-track .caption-aperture:has(.studio-link){transform:translateX(calc(-11% * var(--studio-offset,1)))}
  .journey-book.immersive[data-mode] #caption-craft{padding-top:43svh}
  .journey-book.immersive[data-mode] .caption-copy #caption-process{margin-top:36svh}
- .journey-book.immersive[data-mode] :is(#agro-method,#agro-evidence,#caption-implementation){background:#151914eb;padding:1.5rem;margin-block:24svh}
- .immersive .creator-pin span:last-child{top:100%}
+ .journey-book.immersive[data-mode] :is(#agro-method,#agro-evidence,#caption-implementation):where(.agro-panel,.caption-beat){background:#151914eb;padding:1.5rem;margin-block:24svh}
 }
-@media(prefers-reduced-motion:no-preference) {
- .immersive[data-detail=high] .near-room::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 76% 34%,#ffdd9233,transparent 45%);animation:window-light 8s ease-in-out alternate infinite;will-change:opacity}
- @keyframes window-light{from{opacity:0}to{opacity:.6}}
- .immersive[data-detail=high] .film-stage:not([data-shot=desk]) .near-room::after,.immersive[data-detail=high][data-suspended=true] .near-room::after{animation-play-state:paused}
-}
+
 
 
 .journey-book.immersive[data-mode] #gallery-door {min-height:148svh;align-content:start;padding-top:22svh;padding-bottom:calc(var(--journey-nav) + 4rem)}
@@ -220,13 +175,12 @@
 .immersive .journey-header .journey-preference{min-height:44px}
 @media(max-aspect-ratio:13/10),(max-width:58em){
  .journey-book.immersive[data-mode] #gallery-door {padding-top:54svh}
- .immersive .screen-track .creator-frame{top:calc(50svh + (max(0px,var(--journey-nav) - var(--track-start,0px)) + var(--compact)/3 - 50svh) * var(--pull,1))}
 }
 .immersive {--journey-nav:69px}
 @media(max-width:43em){.immersive{--journey-nav:94px}}
 
 /* Shorten camera-only holds. Document and project panels still size to their content. */
-.journey-book.immersive[data-mode="camera"] :is(.agro-intro,.agro-panel,.terrain-intro,.caption-beat:not(#caption-process),#milestones) {
+.journey-book.immersive[data-mode="camera"] :is(.agro-intro,.agro-panel,.terrain-intro,.caption-beat,#milestones):not(:where(#caption-process)) {
  min-height:max(360px, 65svh);
  padding-block:clamp(2.25rem, 6svh, 4rem);
 }
@@ -236,11 +190,12 @@
  padding-block:16svh calc(var(--journey-nav) + 2rem);
 }
 @media(max-aspect-ratio:13/10),(max-width:58em){
- .journey-book.immersive[data-mode="camera"] :is(.agro-intro,.terrain-intro,#caption-craft,#workspace-return,#milestones,#gallery-door) {
+ .journey-book.immersive[data-mode="camera"] :is(.agro-intro,.terrain-intro,#caption-craft,#workspace-return,#gallery-door) {
   padding-block-start:clamp(10rem, 34svh, 18rem);
  }
+ .journey-book.immersive[data-mode="camera"] #milestones {padding-block-start:39svh}
  .journey-book.immersive[data-mode="camera"] .caption-copy #caption-process {margin-block:10svh 5svh}
- .journey-book.immersive[data-mode="camera"] :is(#agro-method,#agro-evidence,#caption-implementation) {
+ .journey-book.immersive[data-mode="camera"] :is(#agro-method,#agro-evidence,#caption-implementation):where(.agro-panel,.caption-beat) {
   padding:1.5rem;
   margin-block:9svh;
  }

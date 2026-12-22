@@ -37,44 +37,92 @@
 .agro-still figcaption { padding-block: .6rem; }
 .journey-book[data-mode="camera"] .agro-intro,
 .journey-book[data-mode="camera"] .agro-exit { min-height: 76svh; align-content: center; }
-.creator-world { position: absolute; inset: 0; clip-path: inset(var(--farm-inset, 0%) 0); }
-.creator-aperture:is([data-shot="crossing"], [data-shot="field"], [data-shot="horizon"]) { background: var(--v2-paper); }
-/* 238 / 624 is the tree line. Keep it fixed as the near crop rows
-   expand and move laterally. Cancel the pitch foreshortening so ray
-   displacement grows with distance below the horizon. */
-.creator-screen img.crop-plane { display:none; }
-@supports (perspective: 36cqh) and (transform:scaleY(calc(1 / cos(5deg)))) {
-  .creator-screen { container-type:size; }
-  .creator-aperture[data-shot="field"] .creator-screen .crop-plane {
-    display:block; position:absolute; inset:0;
-    transform-origin:48% 38.14%; clip-path:inset(38.14% 0 0);
-    transform:perspective(36cqh) skewX(var(--row-truck)) rotateX(var(--row-pitch))
-      scaleY(calc(1 / cos(var(--row-pitch))));
-  }
-}
-.agro-horizon-layer, .terrain-valley-layer { position:absolute; visibility:hidden; overflow:hidden; }
-.creator-aperture[data-shot="horizon"] .agro-horizon-layer,
+.immersive .creator-visual .creator-world { position: absolute; inset: 0; background: transparent; }
+.terrain-valley-layer { position:absolute; inset:0; visibility:hidden; overflow:hidden; }
 .creator-aperture[data-shot="terrain"] .terrain-valley-layer { visibility:visible; }
-.agro-horizon-layer img, .terrain-valley-layer img {
+.terrain-valley-layer img {
   backface-visibility:hidden;
   transform-origin:50% 39%; transform:translateX(var(--ridge-track,0%)) scale(var(--ridge-scale,1));
 }
-.agro-horizon-layer img { width: 100%; height: 100%; object-fit: cover; }
-.creator-frame .agro-credit, .agro-image-error { display: none; }
-.creator-frame:has([data-shot="field"], [data-shot="horizon"]) .creator-credit,
-.creator-frame:has([data-shot="field"], [data-shot="horizon"]) .creator-image-error { display: none; }
-.creator-frame:has([data-shot="field"], [data-shot="horizon"]) .agro-credit,
-.creator-aperture:is([data-shot="field"], [data-shot="horizon"]) .agro-image-error {
-  display: block;
-}
-.agro-image-error { position: absolute; z-index: 1; inset: 34% 12% auto; color: var(--v2-ink); }
 
-.hedgerow {position:absolute; overflow:hidden; pointer-events:none; visibility:hidden;}
-.creator-aperture:is([data-shot="horizon"],[data-shot="terrain"]) .hedgerow {visibility:visible;}
-.hedgerow img {
-  position:absolute; width:73%; top:0; left:0; transform-origin:0 0;
-  transform:translate(var(--branch-x),var(--branch-y)) scale(var(--branch-depth));
-  filter:blur(2px);
+.agro-lifecycle { border-top: 0; }
+.agro-film-run { position: relative; min-height: max(650px, 160svh); }
+.agro-harvest-hold { min-height: max(240px, 64svh); }
+.agro-film-bookmark { position: absolute; inset-inline-start: 0; scroll-margin-top: var(--journey-nav); }
+#agro-horizon { scroll-margin-top: var(--journey-nav); }
+.immersive .agro-film-copy {
+  position: fixed;
+  z-index: 2;
+  top: max(calc(var(--journey-nav) + 1rem), 37svh);
+  left: var(--gutter);
+  width: min(31vw, 28rem);
+  opacity: var(--agro-opacity, 0);
+  visibility: hidden;
+  color: var(--cream);
+  text-shadow: 0 2px 12px #18180ee6;
+}
+.immersive .agro-film-copy[data-reading-active] { visibility: visible; }
+.agro-film-copy h2 { font-size: clamp(2.65rem, 4.75vw, 4.75rem); line-height: .97; text-wrap: balance; }
+.agro-film-copy h2 em { color: var(--sun); }
+.agro-film-copy .journey-chapter-label { margin-bottom: .8rem; }
+.agro-film-cues { display: grid; list-style: none; padding: 0; margin: 1rem 0 .4rem; }
+.agro-film-cues li { grid-area: 1 / 1; visibility: hidden; max-width: 33ch; }
+.agro-film-cues li p:first-child { margin-bottom: .26rem; color: var(--sun); font: 500 .73rem/1.35 var(--v2-caption); }
+.agro-film-cues li p + p { line-height: 1.44; }
+.agro-film-copy[data-reading-active] [data-cue="0"],
+[data-agro-cue="1"] .agro-film-copy[data-reading-active] [data-cue="1"],
+[data-agro-cue="2"] .agro-film-copy[data-reading-active] [data-cue="2"],
+[data-agro-cue="3"] .agro-film-copy[data-reading-active] [data-cue="3"] { visibility: visible; }
+.creator-layout:is([data-agro-cue="1"], [data-agro-cue="2"], [data-agro-cue="3"]) .agro-film-copy [data-cue="0"] { visibility: hidden; }
+.immersive .agro-film-copy .agro-case-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .28em;
+  color: inherit;
+  pointer-events: auto;
+}
+.agro-case-link:focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
+
+.agro-video-plane { top: 0; left: 0; transform-origin: 0 0; overflow: hidden; }
+.immersive .creator-visual[data-stage="desk"] .agro-video-plane { will-change: transform; }
+.agro-video-plane :is(img,video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center var(--harvest-look, 50%); }
+.agro-video-plane video, .agro-video-plane .agro-harvest-poster { visibility: hidden; }
+.immersive[data-scene="agronexus"] [data-agro-media="video"]:not([data-entry]) .agro-video-plane video,
+.creator-aperture[data-shot="horizon"] .agro-harvest-poster { visibility: visible; }
+.creator-aperture[data-shot="terrain"] .agro-video-plane { display: none; }
+.creator-aperture[data-shot="terrain"] .agro-video-plane :is(video,.agro-harvest-poster) { visibility: hidden; }
+.immersive .creator-visual[data-stage="world"]:has([data-shot="field"], [data-shot="horizon"])::before { visibility: hidden; }
+.immersive:not([data-scene="terrain"]) .creator-layout .terrain-intro { visibility: hidden; }
+.immersive .creator-layout #terrain { opacity: var(--terrain-arrival, 1); }
+.journey-book.immersive[data-mode="camera"] .creator-layout #terrain { min-height: max(360px, calc(100svh - var(--journey-nav))); }
+
+@media (max-aspect-ratio: 13/10), (max-width: 58em) {
+  .immersive .screen-track .creator-visual:has(.creator-aperture:is([data-shot="field"], [data-shot="horizon"]))::after {
+    background: linear-gradient(0deg, #1b1a1370 0%, #1b1a1335 20%, transparent 38%);
+  }
+  .immersive .agro-film-copy {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: .3rem var(--gutter) max(.4rem, env(safe-area-inset-bottom));
+    background: #1b1a13;
+  }
+  .agro-film-copy::before {
+    content: "";
+    position: absolute;
+    inset: -2.6rem 0 auto;
+    height: 2.6rem;
+    background: linear-gradient(transparent, #1b1a13);
+    pointer-events: none;
+  }
+  .agro-film-copy h2 { font-size: clamp(2.15rem, 8vw, 3.3rem); }
+  .agro-film-copy .journey-chapter-label { margin-bottom: .35rem; }
+  .agro-film-cues { margin-block: .5rem 0; font-size: .86rem; }
+  .agro-film-cues li { max-width: 76%; }
+  .agro-film-copy .agro-case-link { font-size: .82rem; }
 }
 
 .district-trace {margin:0 0 1rem;padding-block:1rem;border-block:1px solid currentColor}

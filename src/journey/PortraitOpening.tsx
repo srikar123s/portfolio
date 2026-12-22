@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react"
+import { registerShot } from "./director"
 import { profile } from "../data/profile"
 import { sitePath } from "../navigation"
 import { standardVideoFormat, type VideoFormat } from "./videoFormat"
@@ -33,25 +34,18 @@ export default function PortraitOpening({
 
   useEffect(() => {
     if (!videoAllowed || !posterReady) return
-    // Let the opening image paint first. Deep links only request video when
-    // the visitor actually returns to the portrait.
     const opening = section.current!
-    let frame = 0
-    const observer = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame)
-      setInView(entry.intersectionRatio >= 0.08)
-      if (!requested && entry.intersectionRatio >= 0.55) {
-        frame = requestAnimationFrame(() => {
-          frame = requestAnimationFrame(() => setRequested(true))
-        })
-      }
-    }, { threshold: [0.08, 0.55] })
-    observer.observe(opening)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-    }
-  }, [videoAllowed, requested, posterReady])
+    let last: boolean | undefined
+    const stop = registerShot(opening.closest("main")!, () => {}, (_, story) => {
+      const active = story.owner === "intro"
+      if (active === last) return
+      last = active
+      setInView(active)
+      if (active) setRequested(true)
+      else video.current?.pause()
+    })
+    return stop
+  }, [videoAllowed, posterReady])
 
   useEffect(() => {
     const clip = video.current
@@ -166,7 +160,7 @@ export default function PortraitOpening({
           <p className="journey-focus">{profile.focus}</p>
           <p className="journey-degree">{profile.degree}<br />{profile.university}</p>
           <div className="journey-actions">
-            <a className="journey-primary" href="#workspace" onClick={onExplore}>
+            <a className="journey-primary" href="#akshara" onClick={onExplore}>
               Explore My Journey <span aria-hidden="true">↓</span>
             </a>
             <a href={sitePath("/work")}>Explore My Work <span aria-hidden="true">↗</span></a>

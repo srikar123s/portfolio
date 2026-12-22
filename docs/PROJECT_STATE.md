@@ -1,3 +1,19 @@
+# Journey continuity correction · local visual approval pending
+
+The rejected recording is superseded. The camera now goes directly from portrait through Akshara, Happy Valley and VIT to one engineering desk, through the monitor to rice and up to the existing Digital Twin entry. [Recordings, QA, trace results and remaining limitations](continuity-review/OWNERSHIP.md). No push, deployment or further chapter development.
+
+# Chapter 5 AgroNexus rice sequence · awaiting visual approval
+
+The supplied rice footage replaces the field stills in the moving chapter. The clip starts at the first fully agricultural image, which also appears in the approved desk monitor. The final harvest frame holds into the existing Digital Twin cut. The candidate and rendered recordings are local. [Review, measurements and rollback](chapter-5-review/REVIEW.md).
+
+# Chapter 5 AgroNexus lifecycle · original asset brief
+
+The portfolio and AgroNexus checkout contain no continuous lifecycle clip. The Chapter 5 asset brief specifies a 14.5-second illustrative soybean sequence, verified editorial cues and both match cuts. The approved implementation remains in place while the clip and its review recordings are pending. [Generation prompt and approval checks](chapter-5-review/AGRONEXUS_LIFECYCLE.md).
+
+# Chapter 4 study desk · awaiting visual approval
+
+The local candidate replaces the studio stations with one engineering desk and a reversible monitor approach. The edited desk plate carries the existing agricultural image, terrain maps and Caption Craft transcript. The incoming image is registered to the existing AgroNexus opening crop. Implementation stops at the Chapter 4 review gate. [Review, verification and rollback](chapter-4-review/REVIEW.md).
+
 # Chapters 1–4 continuity correction · 18 December 2026
 
 The local review candidate moves directly through the three existing campus videos, holds the study desk into the studio, and uses a single approach into the AgroNexus monitor. Standalone education photos are reserved for fallbacks. The preceding builds, approved assets and existing routes remain available. Visual approval for Chapters 1–4 is pending. [Review and evidence](continuity-review/REVIEW.md).

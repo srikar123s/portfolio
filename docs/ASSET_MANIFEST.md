@@ -1,3 +1,11 @@
+# Chapter 5 AgroNexus rice sequence
+
+The original user-supplied `gemini_generated_video (3).mp4` remains private and unmodified. `public/journey/agronexus` contains the silent 1280 × 720 and 960 × 540 delivery copies trimmed from source frame 20 at 0.833 seconds, plus the extracted opening and harvest frames. The opening still is shared by the desk monitor and Chapter 5. The imagery is labeled AI-generated in the site. [Source digest, byte sizes and review recordings](chapter-5-review/REVIEW.md).
+
+# Chapter 4 study desk
+
+The illustrative desk uses `public/journey/engineering-desk.webp` (1536 × 1024, 86,576 bytes) and `public/journey/engineering-desk-small.webp` (768 × 512, 21,472 bytes). These are derivatives of a built-in ImageGen edit of `public/journey/creator-desk-small.webp`. The scene reuses `field-preview.webp`, `terrain-elevation.webp`, `terrain-flow.webp` and the verified transcript and waveform from `src/data/captionCraft.ts`. The simulated flow map retains its original scope. The field image is illustrative and shared with the Chapter 5 opening. [Production notes and recordings](chapter-4-review/REVIEW.md).
+
 # Campus delivery encodes · 18 December 2026
 
 `public/journey/delivery/{akshara,happy-valley,vit-block}-1080.mp4` are H.264, 1920 × 1080, 24 fps, silent fast-start derivatives of the corresponding approved 4K delivery files. File sizes are 3,230,700, 2,156,653 and 2,937,068 bytes. The existing portrait and campus source media were preserved. [Delivery, selection and loop evidence](continuity-review/REVIEW.md).

@@ -11,7 +11,7 @@ import { profile, resumePath } from "../data/profile"
 
 import { scrollToFragment, sitePath } from "../navigation"
 
-import { Still } from "../journey/WorkspacePlate"
+
 
 import EducationChapter from "../journey/EducationChapter"
 
@@ -91,23 +91,17 @@ function Arrow({ down = false }: { down?: boolean }) {
 }
 
 function readingAnchor(headerHeight: number) {
-  const origins = document.getElementById("origins")
 
   const landmarks = Array.from(
     document.querySelectorAll<HTMLElement>(
-      "#education, .academic-record, #library, #skills, .creator-skills > li, #monitor, #agronexus, .agro-panel, #terrain, #terrain-layers, #terrain-publication, #caption-craft, #caption-process, #caption-implementation, #workspace-return, #projects, #milestones, #gallery-door, #next",
+      "#education, .academic-record, #skills, #monitor, #agronexus, .agro-panel, .agro-film-bookmark, #agro-horizon, #terrain, #terrain-layers, #terrain-publication, #caption-craft, #caption-process, #caption-implementation, #workspace-return, #projects, #milestones, #gallery-door, #next",
     ),
   ).reverse()
 
   return (
     landmarks.find(
       (anchor) => anchor.getBoundingClientRect().top <= headerHeight + 4,
-    )?.id ??
-    (origins && origins.getBoundingClientRect().top < innerHeight * 0.65
-      ? "origins"
-      : document.getElementById("workspace")!.getBoundingClientRect().top < innerHeight * 0.5
-        ? "workspace"
-        : "intro")
+    )?.id ?? "intro"
   )
 }
 
@@ -126,9 +120,8 @@ export default function JourneyPage() {
 
   const [canMove, setCanMove] = useState(permitsCamera)
 
-  const [posterFailed, setPosterFailed] = useState(false)
 
-  const moving = !staticMode && canMove && !posterFailed
+  const moving = !staticMode && canMove
   const compactVideo = innerWidth <= 720 || navigator.hardwareConcurrency <= 4 ||
     connection?.effectiveType === "3g"
   const campusTier = !moving ? null : ultraVideo ? "4k"
@@ -248,19 +241,19 @@ export default function JourneyPage() {
   }, [])
 
   useLayoutEffect(() => {
-    if (pendingAnchor.current) {
-      document
-
-        .getElementById(pendingAnchor.current)
-
-        ?.scrollIntoView({ behavior: "instant" })
-
-      pendingAnchor.current = null
-    }
+    if (!pendingAnchor.current) return
+    // The stills bar and camera bar have different heights. Apply the new
+    // margin before restoring the landmark, ahead of ResizeObserver.
+    const h = header.current!.offsetHeight
+    const sticky = h < innerHeight * 0.35 && !matchMedia("(max-height:30em)").matches
+    header.current!.dataset.sticky = String(sticky)
+    story.current!.style.setProperty("--journey-nav", (sticky ? h : 0) + "px")
+    document.getElementById(pendingAnchor.current)?.scrollIntoView({behavior: "instant"})
+    pendingAnchor.current = null
   }, [moving])
 
   function preferStatic(checked: boolean) {
-    if (canMove && !posterFailed) {
+    if (canMove) {
       pendingAnchor.current = readingAnchor(header.current!.offsetHeight)
     }
 
@@ -404,16 +397,7 @@ export default function JourneyPage() {
           <div className="early-years">
             {moving && (
               <Screen initial overscan={Math.round(innerHeight * 7) + "px 0px 1200px"}>
-                <Passage
-                  timeline={timeline}
-                  detail={detail}
-                  fail={() => {
-                    pendingAnchor.current = readingAnchor(
-                      header.current!.offsetHeight,
-                    )
-                    setPosterFailed(true)
-                  }}
-                />
+                <Passage timeline={timeline} />
               </Screen>
             )}
             <div className="journey-spread">
@@ -424,23 +408,6 @@ export default function JourneyPage() {
                   allowVideo={moving}
                   onExplore={visitOpeningStop}
                 />
-                <section
-                  className="journey-chapter"
-                  id="workspace"
-                  tabIndex={-1}
-                  aria-labelledby="workspace-title"
-                >
-                  <div className="journey-copy opening-copy">
-                    <p className="journey-chapter-label"><span>01</span>Present day</p>
-                    <h2 id="workspace-title">At my <em>desk.</em></h2>
-                    <div className="journey-actions">
-                      <a className="journey-primary" href="#akshara">
-                        Continue to the school years <Arrow down />
-                      </a>
-                    </div>
-                  </div>
-                  {!moving && <Still />}
-                </section>
               </div>
             </div>
             {timeline && <EducationChapter moving={moving} />}

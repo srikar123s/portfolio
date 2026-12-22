@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef, useState } from "react"
 
 import { AcademicTrack } from "./EducationChapter"
 
-import { asset } from "./WorkspacePlate"
 
-import { registerShot, position } from "./director"
+
+import { registerShot } from "./director"
 
 import { opening, clamp } from "./camera"
-import { openingStops, openingTimeline, smoothCue } from "./openingTimeline"
-import { campusClips, campusScenes, type CampusClip, type CampusScene } from "./campusMedia"
+import { openingStops, smoothCue, type StoryFrame } from "./openingTimeline"
+import { campusClips, type CampusClip } from "./campusMedia"
 
 export type Detail = "low" | "medium" | "high"
 
@@ -101,93 +101,46 @@ export function project(w: number, h: number, a: Rect, p: number, offset = 0) {
   }
 }
 
-export function Passage({
-  detail,
-  fail,
-  timeline,
-}: {
-  detail: Detail
-  fail: () => void
-  timeline: boolean
-}) {
+export function Passage({ timeline }: { timeline: boolean }) {
   const root = useRef<HTMLDivElement>(null)
-  const [film, setFilm] = useState<{ scene: CampusScene | null; upcoming: CampusClip | null }>({
+  const [film, setFilm] = useState<{ scene: CampusClip | null; upcoming: CampusClip | null }>({
     scene: null, upcoming: null,
   })
 
   useLayoutEffect(() => {
-    const stage = root.current!
-    const years = stage.closest<HTMLElement>(".early-years")!
-    const desk = stage.querySelector<HTMLElement>(".near-room")!
-    let stops: HTMLElement[] = []
-    let marks: number[] = []
+    const years = root.current!.closest<HTMLElement>(".early-years")!
     let copies: (HTMLElement | null)[] = []
-    let finish = 1
-    let previousY = -1
-    let direction = 1
-    let scene: CampusScene | null = null
-    let upcoming: CampusClip | null = null
-
+    let previous = ""
     function measure() {
-      const y = scrollY
-      stops = openingStops.flatMap(id => {
-        const element = document.getElementById(id)
-        return element ? [element] : []
-      })
-      marks = stops.map(position)
-      copies = stops.map(stop => stop.querySelector<HTMLElement>(".opening-copy"))
-      const skills = document.getElementById("skills")
-      finish = skills ? position(skills) : y + years.getBoundingClientRect().bottom
+      copies = openingStops.map(id =>
+        document.getElementById(id)?.querySelector<HTMLElement>(".opening-copy") ?? null)
+      previous = ""
     }
-
-    function paint(y: number) {
-      if (marks.length < 2) return
-      if (y > finish + innerHeight) {
-        // The early stage stays available across near jumps into the studio
-        // and farm. Its media must still pause on a direct jump past the arc.
-        if (scene !== null || upcoming !== null) {
-          scene = upcoming = null
-          setFilm({ scene, upcoming })
+    function paint(_y: number, {owner, index, progress}: StoryFrame) {
+      const early = owner === openingStops[index]
+      const scene = early ? campusClips[index - 1] ?? null : null
+      const upcoming = early ? campusClips[index] ?? null : null
+      if (previous !== owner) {
+        previous = owner
+        years.dataset.openingShot = owner
+        setFilm(last => last.scene === scene && last.upcoming === upcoming ? last : {scene, upcoming})
+        for (let i = 0; i < copies.length; i++) {
+          const copy = copies[i]
+          if (!copy) continue
+          const visible = early && i === index
+          copy.inert = !visible
+          copy.toggleAttribute("data-reading-active", visible)
+          if (!visible) copy.style.opacity = "0"
         }
-        return
       }
-      if (previousY >= 0 && Math.abs(y - previousY) > 3) direction = Math.sign(y - previousY)
-      previousY = y
-
-      const cue = openingTimeline(y, marks, finish)
-      if (years.dataset.openingShot !== cue.stop) years.dataset.openingShot = cue.stop
-      const campus = campusScenes[cue.index - 2] ?? null
-      const preloading = cue.index === 1 && cue.progress > .16 ? campusClips[0]
-        : cue.index >= 2 && cue.progress > (direction > 0 ? .12 : 0)
-          ? campusClips[cue.index - 2 + direction] ?? null : null
-      if (scene !== campus || upcoming !== preloading) {
-        scene = campus
-        upcoming = preloading
-        setFilm({ scene, upcoming })
+      const active = copies[index]
+      if (early && active) {
+        const fade = 1 - smoothCue(.76, .99, progress)
+        active.style.opacity = String(fade)
+        active.inert = fade < 0.03
       }
-
-      for (let i = 0; i < copies.length; i++) {
-        const copy = copies[i]
-        if (!copy) continue
-        const visible = i === cue.index && cue.opacity > .01
-        if (copy.inert === visible) copy.inert = !visible
-        copy.toggleAttribute("data-reading-active", visible)
-        copy.style.opacity = visible ? String(cue.opacity) : "0"
-      }
-
-      const intro = stops[0]
-      // Start uncovering the desk with the first scroll input. Playback
-      // continues independently and never gates this transition.
-      const cut = cue.stop === "intro" ? 1 - (1 - cue.progress) ** 2 : 1
-      intro.style.setProperty("--portrait-cut", String(cut))
-      intro.style.setProperty("--portrait-edge", (-4 + 108 * cut) + "%")
-
-      const approach = cue.index === 0 ? 0 : cue.index === 1 ? smoothCue(.13, .98, cue.progress) : 1
-      desk.style.transform = `translate3d(${-1.2 * approach}%,0,0) scale(${1 + .035 * approach})`
-      const shot = campus ? "classroom" : "desk"
-      if (stage.dataset.shot !== shot) stage.dataset.shot = shot
     }
-
+    // Continue receiving jumps past the early track so playback is released.
     const stop = registerShot(years.closest("main")!, measure, paint)
     return () => {
       stop()
@@ -201,11 +154,7 @@ export function Passage({
     }
   }, [])
 
-  return <div className="film-stage passage" ref={root}>
-    <div className="near-room">
-      <img className="plate" alt="" fetchPriority="low"
-        src={asset(detail === "high" ? "desk-wide" : "desk-small")} onError={fail} />
-    </div>
+  return <div className="film-stage passage" ref={root} data-shot="classroom">
     {timeline && <AcademicTrack scene={film.scene} upcoming={film.upcoming} />}
   </div>
 }

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react"
 import { academicTimeline, publication } from "../data/profile"
 import { sitePath } from "../navigation"
-import { asset } from "./WorkspacePlate"
+
 import { CampusControls, CampusMotion } from "./CampusPlayback"
-import { campusFile, campusPhotos, campusScenes, type CampusScene, type CampusClip } from "./campusMedia"
+import { campusFile, campusPhotos, campusClips, type CampusClip } from "./campusMedia"
 import "./education-film.css"
 
 function CampusPhoto({ scene, decorative = false }: { scene: CampusClip; decorative?: boolean }) {
@@ -13,12 +13,12 @@ function CampusPhoto({ scene, decorative = false }: { scene: CampusClip; decorat
     src={campusFile(scene + ".webp")}
     srcSet={campusFile(scene + "-small.webp") + " 640w, " + campusFile(scene + ".webp") + " " + photo.width + "w"}
     sizes="100vw" width={photo.width} height={photo.height}
-    alt={decorative ? "" : photo.alt} loading={decorative ? "eager" : "lazy"} decoding="async"
+    alt={decorative ? "" : photo.alt} loading={decorative ? "eager" : "lazy"} decoding={decorative ? "sync" : "async"}
   />
 }
 
 export function AcademicTrack({ scene, upcoming }: {
-  scene: CampusScene | null
+  scene: CampusClip | null
   upcoming: CampusClip | null
 }) {
   // Keep decoded posters mounted after the first approach. A fast reverse
@@ -28,16 +28,13 @@ export function AcademicTrack({ scene, upcoming }: {
     if (scene || upcoming) setArmed(true)
   }, [scene, upcoming])
   const usePosters = armed || scene !== null || upcoming !== null
-  return <div className="campus-film" aria-hidden="true" data-shot={scene ?? "desk"}>
-    {campusScenes.map(id => (
+  return <div className="campus-film" aria-hidden="true" data-shot={scene ?? "inactive"}>
+    {campusClips.map(id => (
       <div className={"campus-layer campus-layer-" + id} key={id} data-layer={id === scene ? "current" : "hidden"}>
-        {id === "library" ? <img className="campus-library-photo"
-          src={asset("library-small")} srcSet={asset("library-small") + " 768w, " + asset("library") + " 1200w"}
-          sizes="100vw" alt="" decoding="async" loading="lazy" />
-          : <>
+
             {usePosters && <CampusPhoto scene={id} decorative />}
             <CampusMotion id={id} active={scene === id} prepared={upcoming === id} />
-          </>}
+
       </div>
     ))}
   </div>
@@ -46,7 +43,10 @@ export function AcademicTrack({ scene, upcoming }: {
 function SchoolRecord({ entry, moving }: { entry: (typeof academicTimeline)[0 | 1]; moving: boolean }) {
   return (
     <section id={entry.id} className="academic-record campus-beat" tabIndex={-1} aria-labelledby={entry.id + "-title"}>
-      {entry.id === "akshara" && <span id="origins" tabIndex={-1} className="campus-bookmark" />}
+      {entry.id === "akshara" && <>
+        <span id="origins" tabIndex={-1} className="campus-bookmark" />
+        <span id="workspace" tabIndex={-1} className="campus-bookmark" />
+      </>}
       <div className="academic-record-copy opening-copy">
         <p className="academic-period">{entry.period} · {entry.role}</p>
         <h2 id={entry.id + "-title"}>{entry.institution}</h2>
@@ -83,29 +83,15 @@ export default function EducationChapter({ moving }: { moving: boolean }) {
               </figure>}
               <CampusControls id="vit-block" />
               <div className="academic-jumps">
-                <a href="#library">Continue to the study desk ↓</a>
+                <a href="#skills">Continue to the engineering desk ↓</a>
               </div>
-            </div>
-          </section>
-          <section id="library" className="academic-exit campus-beat" tabIndex={-1} aria-labelledby="library-title">
-            <div className="opening-copy">
-              <h2 id="library-title">At the study desk</h2>
-              <p className="journey-degree">
-                My work at VIT took me from software development to terrain modelling for flood and landslide research.
-              </p>
-              <p className="journey-degree">
+              {!moving && <>
+                <p>My work at VIT took me from software development to terrain modelling for flood and landslide research.</p>
                 <a href={sitePath(publication.document)}>Published Indian patent application excerpt ↗</a>
-              </p>
-              {!moving && <figure className="academic-still">
-                <img src={asset("library-small")} width="768" height="512" loading="lazy"
-                  alt="Notebook and laptop on an illustrated study desk." />
-                <figcaption>Illustrative study desk</figcaption>
-              </figure>}
-              <div className="academic-jumps">
-                <a href="#skills">Continue to the engineering studio ↓</a>
+                <div className="academic-jumps">
                 <a href={sitePath("/work#education")}>Education in Work ↗</a>
-                <a href="#education">Back to education ↑</a>
-              </div>
+                </div>
+              </>}
             </div>
           </section>
         </div>

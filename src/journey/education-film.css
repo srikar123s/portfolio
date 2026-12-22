@@ -11,12 +11,12 @@
   position: absolute;
   inset: 0;
   visibility: hidden;
+  opacity: 0;
 }
 .early-years[data-opening-shot="akshara"] .campus-layer-akshara,
 .early-years[data-opening-shot="happy-valley"] .campus-layer-happy-valley,
-.early-years[data-opening-shot="vit-vellore"] .campus-layer-vit-block,
-.early-years[data-opening-shot="library"] .campus-layer-library { visibility: visible; }
-.campus-layer :is(.campus-photo, .campus-motion-image, .campus-library-photo) {
+.early-years[data-opening-shot="vit-vellore"] .campus-layer-vit-block { visibility: visible; opacity: 1; }
+.campus-layer :is(.campus-photo, .campus-motion-image) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -32,15 +32,12 @@
   background: linear-gradient(90deg, #111710ef 0%, #161911e0 24%, #1a1b12b5 38%, transparent 70%),
     linear-gradient(0deg, #1c1b1280, transparent 25%);
 }
-.early-years[data-opening-shot="library"] .passage::before {
-  content: "Illustrative study desk";
-  display: block;
-}
+
 
 .campus-beat { scroll-margin-block-start: var(--journey-nav); position: relative; }
 .campus-bookmark { position: absolute; inset: 0 auto auto 0; scroll-margin-block-start: var(--journey-nav); }
 .journey-book.immersive[data-mode="camera"] #campus-route .campus-beat {
-  min-height: max(280px, 54svh);
+  min-height: max(280px, 64svh);
   align-content: start;
   padding-block: 0;
 }
@@ -71,7 +68,7 @@
 .campus-document figcaption { color: var(--v2-forest); padding-top: .55rem; font: .75rem/1.5 var(--v2-caption); }
 
 @media (max-width: 57em), (max-aspect-ratio: 6/5) {
-  .campus-layer :is(.campus-photo, .campus-motion-image, .campus-library-photo) {
+  .campus-layer :is(.campus-photo, .campus-motion-image) {
     top: var(--journey-nav);
     height: 64svh;
   }

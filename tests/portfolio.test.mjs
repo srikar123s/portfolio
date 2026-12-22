@@ -126,29 +126,9 @@ test("terrain layers use a common crop and the research status stays distinct fr
   assert.equal(twin.evidenceLinks[0].path, "/journey#terrain-layers")
 })
 
-test("AgroNexus reuses the monitor geometry and publishes scoped evaluation evidence", async () => {
-  const { agroHandoffAt, fieldInset } = await vite.ssrLoadModule(
-    "/src/journey/agroCamera.ts",
-  )
-  const { creatorCameraAt, monitorPlane } = await vite.ssrLoadModule(
-    "/src/journey/creatorCamera.ts",
-  )
+test("AgroNexus publishes scoped evaluation evidence", async () => {
   const { projectsData } = await vite.ssrLoadModule(
     "/src/data/projectsData.tsx",
-  )
-  const entry = agroHandoffAt(0)
-  const monitor = creatorCameraAt(1)
-  assert.deepEqual([entry.scale, entry.x, entry.y], [
-    monitor.scale,
-    monitor.x,
-    monitor.y,
-  ])
-  const field = agroHandoffAt(1)
-  assert.equal(field.scale * monitorPlane.width, 1)
-  assert.equal(field.inset, fieldInset)
-  assert.ok(
-    Math.abs(field.scale * monitorPlane.height + (2 * field.inset) / 100 - 1) <
-      0.00001,
   )
   const project = projectsData.find(({ id }) => id === "agronexus-ai")
   assert.deepEqual(project.results, [])
@@ -157,46 +137,53 @@ test("AgroNexus reuses the monitor geometry and publishes scoped evaluation evid
   assert.equal(project.liveUrl, undefined)
 })
 
-test("creator skills point to published case studies and the monitor pose is reversible", async () => {
+test("creator skills point to published case studies", async () => {
   const { workspaceSkills } = await vite.ssrLoadModule(
     "/src/data/workspaceSkills.ts",
   )
   const { getProjectSummary } = await vite.ssrLoadModule(
     "/src/data/projectCatalog.ts",
   )
-  const { creatorCameraAt, monitorPlane } = await vite.ssrLoadModule(
-    "/src/journey/creatorCamera.ts",
-  )
   assert.equal(new Set(workspaceSkills.map((skill) => skill.id)).size, 3)
   for (const skill of workspaceSkills) {
     assert.equal(getProjectSummary(skill.projectId).id, skill.projectId)
     assert.ok(skill.summary && skill.detail)
   }
-  const { scale, x, y } = creatorCameraAt(1)
-  assert.ok(Math.abs(scale * monitorPlane.width - 0.92) < 0.0001)
-  assert.ok(
-    Math.abs(
-      0.5 +
-        x +
-        (monitorPlane.left + monitorPlane.width / 2 - 0.5) * scale -
-        0.5,
-    ) < 0.0001,
+})
+
+test("one desk approach fills the viewport with the same centred farm crop in both directions", async () => {
+  const { deskPanel, engineeringCameraAt, panelAspect, farmFocus } = await vite.ssrLoadModule(
+    "/src/journey/engineeringCamera.ts",
   )
-  assert.ok(
-    Math.abs(
-      0.5 +
-        y +
-        (monitorPlane.top + monitorPlane.height / 2 - 0.5) * scale -
-        0.5,
-    ) < 0.0001,
-  )
-  const positions = [0, 0.25, 0.66, 1]
-  assert.deepEqual(
-    positions.toReversed().map(creatorCameraAt).reverse(),
-    positions.map(creatorCameraAt),
-  )
-  assert.deepEqual(creatorCameraAt(-2), creatorCameraAt(0))
-  assert.deepEqual(creatorCameraAt(2), creatorCameraAt(1))
+  for (const [width, height, compact] of [[1440, 900, false], [390, 844, true]]) {
+    const camera = progress => engineeringCameraAt(progress, width, height, compact)
+    const steps = [0, .25, .5, .75, 1]
+    assert.deepEqual(steps.toReversed().map(camera).reverse(), steps.map(camera))
+    assert.ok(steps.slice(1).every((progress, index) => camera(progress).scale > camera(steps[index]).scale))
+    const { x, y, scale, plateWidth } = camera(1)
+    const withinSubpixel = (actual, expected) => assert.ok(Math.abs(actual - expected) < .001)
+    withinSubpixel(x + scale * plateWidth * (deskPanel.left + deskPanel.width * farmFocus(compact)), width / 2)
+    withinSubpixel(y + scale * plateWidth / 1.5 * (deskPanel.top + deskPanel.height / 2), height / 2)
+    const finalWidth = plateWidth * scale * deskPanel.width
+    withinSubpixel(finalWidth, Math.max(width, height * panelAspect) + 2)
+    assert.ok(finalWidth >= width && finalWidth / panelAspect >= height)
+    assert.ok(Math.min(farmFocus(compact), 1 - farmFocus(compact)) * finalWidth >= width / 2)
+  }
+})
+
+test("rice film cues follow the same source frames on forward and reverse scroll", async () => {
+  const { agroFrameAt, agroLastFrame, agroProgressAt, agroStageAt, agroStages } =
+    await vite.ssrLoadModule("/src/journey/agroFilm.ts")
+  assert.equal(agroFrameAt(-1), 0)
+  assert.equal(agroFrameAt(0.05), 0)
+  assert.equal(agroFrameAt(2), agroLastFrame)
+  for (const [index, stage] of agroStages.entries()) {
+    assert.equal(agroFrameAt(agroProgressAt(stage.frame)), stage.frame)
+    assert.equal(agroStageAt(stage.frame), index)
+    if (index) assert.equal(agroStageAt(stage.frame - 1), index - 1)
+  }
+  const points = [0.02, 0.34, 0.55, 0.82, 1]
+  assert.deepEqual(points.map(agroFrameAt), points.toReversed().map(agroFrameAt).reverse())
 })
 
 test("the education record is chronological and the jamb crossing is reversible", async () => {
@@ -600,4 +587,19 @@ test("the Journey district trace matches the saved resolver output", async () =>
   }
   assert.equal(run.state_key, "andhrapradesh")
   assert.equal(run.match_status, "boundary_review")
+})
+
+test("the menu and all cinematic tracks use one reversible owner at every cut", async () => {
+  const { storyAt, sceneStops } = await vite.ssrLoadModule("/src/journey/openingTimeline.ts")
+  const marks = Object.fromEntries(sceneStops.map((id,i)=>[id, i * 600 + .25]))
+  const keys = [0,599,600,1199,1200,1799,1800,2399,2400,2999,3000,3600,3900,4100,4200]
+  const owners = keys.map(y=>storyAt(y,marks,800).owner)
+  assert.deepEqual(owners,[
+    "intro","intro","akshara","akshara","happy-valley","happy-valley",
+    "vit-vellore","vit-vellore","skills","skills","agronexus","agronexus",
+    "agronexus","terrain","terrain",
+  ])
+  assert.deepEqual(keys.toReversed().map(y=>storyAt(y,marks,800).owner), owners.toReversed())
+  assert.equal(storyAt(1950,marks,800).field,0)
+  assert.equal(storyAt(3000,marks,800).desk,1)
 })

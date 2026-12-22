@@ -2,12 +2,13 @@ import { useRef, useState, useLayoutEffect } from "react"
 
 import { chapters, rememberChapter } from "../data/chapters"
 
-import { terrainBlendAt } from "./terrainCamera"
+import type { StoryFrame } from "./openingTimeline"
 
 import { startDirector, position } from "./director"
-import { openingStops, openingTimeline } from "./openingTimeline"
+
 
 export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
+  const later = chapters.findIndex(([id]) => id === "caption-craft")
   const control = useRef<HTMLDetailsElement>(null)
 
   const [current, setCurrent] = useState(0)
@@ -20,10 +21,6 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
   useLayoutEffect(() => {
     let anchors: number[] = []
-    let openingMarks: number[] = []
-
-    let ridge = Infinity
-
     let last = -1
 
     let length = 1
@@ -32,41 +29,24 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
     const meter = root.querySelector<HTMLElement>(".film-progress")
 
-    const update = (changed: boolean, y: number) => {
+    const update = (changed: boolean, y: number, story: StoryFrame) => {
       if (changed) {
         length = Math.max(1, root.offsetHeight - innerHeight)
-
-        const horizon = document.getElementById("agro-horizon")
-
-        ridge =
-          root.dataset.mode === "camera" && horizon
-            ? position(horizon)
-            : Infinity
 
         anchors = chapters.map(([id]) => {
           const el = document.getElementById(id)
 
           return el ? position(el) : Infinity
         })
-        openingMarks = openingStops.flatMap(id => {
-          const element = document.getElementById(id)
-          return element ? [position(element)] : []
-        })
       }
 
-      let index = 0
-
-      for (let i = 1; i < anchors.length; i++) {
-        const atValley =
-          chapters[i][0] === "terrain" &&
-          Number.isFinite(ridge) &&
-          terrainBlendAt(y, ridge, anchors[i], innerHeight * 0.72) >= 0.5
-
-        if (atValley || y + innerHeight * 0.12 >= anchors[i]) index = i
-      }
-      if (root.dataset.mode === "camera" && openingMarks.length === openingStops.length && y < anchors[3] - 1) {
-        const { index: shot } = openingTimeline(y, openingMarks, anchors[3])
-        index = shot < 2 ? 0 : shot < 4 ? 1 : 2
+      const key = story.owner === "akshara" || story.owner === "happy-valley"
+        ? "origins" : story.owner === "vit-vellore" ? "education" : story.owner
+      let index = root.dataset.mode === "camera"
+        ? chapters.findIndex(([id]) => id === key) : 0
+      // The later document sections retain their usual reading threshold.
+      for (let i = root.dataset.mode === "camera" ? later : 1; i < anchors.length; i++) {
+        if (y + innerHeight * 0.12 >= anchors[i]) index = i
       }
 
       meter?.style.setProperty(
@@ -98,7 +78,7 @@ export default function ChapterMenu({ onSlow }: { onSlow: () => void }) {
 
       window.removeEventListener("pagehide", save)
     }
-  }, [])
+  }, [later])
 
   const [, number, name] = chapters[current]
 

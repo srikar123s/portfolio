@@ -1,3 +1,5 @@
+import { sceneStops, storyAt, type SceneMarks, type StoryFrame } from "./openingTimeline"
+
 // One passive native scroll source. Measure dirty geometry before any scene
 
 // writes. An idle page never requests another frame.
@@ -7,7 +9,7 @@ type Shot = {
 
   measure: () => void
 
-  paint: (scroll: number) => void
+  paint: (scroll: number, story: StoryFrame) => void
 
   top: number
 
@@ -25,7 +27,7 @@ export function registerShot(
 
   measure: () => void,
 
-  paint: (scroll: number) => void,
+  paint: (scroll: number, story: StoryFrame) => void,
 ) {
   const shot = { section, measure, paint, top: 0, bottom: 0, dirty: true }
 
@@ -52,7 +54,7 @@ export function frameStress(samples: readonly number[]) {
 export function startDirector(
   root: HTMLElement,
 
-  update: (remeasure: boolean, scroll: number) => void,
+  update: (remeasure: boolean, scroll: number, story: StoryFrame) => void,
 
   downgrade: () => void,
 ) {
@@ -63,7 +65,9 @@ export function startDirector(
 
   let samples: number[] = []
 
+  const marks = {} as SceneMarks
   let mode = root.dataset.mode
+  let stageHeight = innerHeight
 
   function run(time: number) {
     frame = 0
@@ -130,9 +134,17 @@ export function startDirector(
       visible.push(shot)
     }
 
-    update(changed, y)
-
-    for (const shot of visible) shot.paint(y)
+    if (changed) {
+      for (const id of sceneStops) {
+        const el = document.getElementById(id)
+        marks[id] = el ? Math.max(0, position(el)) : Infinity
+      }
+      stageHeight = root.querySelector<HTMLElement>(".creator-visual")?.clientHeight || height
+    }
+    const story = storyAt(y, marks, stageHeight)
+    if (root.dataset.scene !== story.owner) root.dataset.scene = story.owner
+    update(changed, y, story)
+    for (const shot of visible) shot.paint(y, story)
   }
 
   function schedule() {

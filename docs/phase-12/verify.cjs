@@ -159,17 +159,15 @@ fs.mkdirSync(dir, { recursive: true })
     await p.keyboard.press("ArrowUp")
     await p.waitForTimeout(250)
     await open(p, "/journey#skills")
-    await p.locator(".creator-skills button").first().focus()
+    await p.getByRole("link", { name: "Into the field" }).focus()
     await p.keyboard.press("Enter")
-    await p.locator("dialog[open]").waitFor()
-    await p.keyboard.press("Escape")
+    await p.waitForFunction(() => location.hash === "#agronexus" && document.querySelector(".creator-visual")?.dataset.stage === "world")
     await wait(p)
     check(
-      "skill return",
-      await p.evaluate(
-        () => document.activeElement.id === "skill-terrain-details",
-      ),
+      "desk link enters the farm by keyboard",
+      (await active(p)) === "#agronexus",
     )
+    await open(p, "/journey#skills")
     const c = await ctx.newCDPSession(p)
     const tree = (await c.send("Accessibility.getFullAXTree")).nodes
     log.observations.accessibility = tree
@@ -214,7 +212,7 @@ fs.mkdirSync(dir, { recursive: true })
     check(
       "reduced motion removes moving geometry",
       (await p
-        .locator(".camera-aperture,.glass-leaf,.creator-pins")
+        .locator(".camera-aperture,.glass-leaf,.screen-track .engineering-plate")
         .count()) === 0,
     )
     await p.setViewportSize({ width: 320, height: 700 })

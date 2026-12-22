@@ -1,5 +1,3 @@
-import { useSizes } from "./Screen"
-
 import { useState, type RefObject } from "react"
 
 import { agronexus } from "../data/agronexus"
@@ -8,47 +6,11 @@ import { getProjectSummary } from "../data/projectCatalog"
 
 import { projectPath, sitePath } from "../navigation"
 
-import { asset } from "./WorkspacePlate"
+import { agroMedia, agroProgressAt, agroStages } from "./agroFilm"
 
 import "./agro.css"
 
 export const agroProject = getProjectSummary("agronexus-ai")
-
-export const fieldAlt =
-  "Low view along green crop rows toward a distant tree line."
-
-export const horizonAlt =
-  "A low farm plot opens toward rolling hills in the distance."
-
-export function FarmHorizon({
-  onError,
-
-  onLoad,
-}: {
-  onError?: () => void
-
-  onLoad?: () => void
-}) {
-  return (
-    <img
-      src={asset("farm-horizon-small")}
-      width="1440"
-      height="749"
-      srcSet={
-        asset("farm-horizon-small") +
-        " 768w, " +
-        asset("farm-horizon") +
-        " 1440w"
-      }
-      sizes={useSizes("(max-width: 60em) 90vw, 52vw")}
-      alt={horizonAlt}
-      loading="lazy"
-      decoding="async"
-      onError={onError}
-      onLoad={onLoad}
-    />
-  )
-}
 
 function FarmStill({ horizon = false }: { horizon?: boolean }) {
   const [failed, setFailed] = useState(false)
@@ -57,34 +19,49 @@ function FarmStill({ horizon = false }: { horizon?: boolean }) {
     <figure className="agro-still">
       {failed ? (
         <p role="status">Field illustration unavailable.</p>
-      ) : horizon ? (
-        <FarmHorizon onError={() => setFailed(true)} />
       ) : (
         <img
-          src={asset("field-preview")}
-          alt={fieldAlt}
-          width="1200"
-          height="624"
+          src={sitePath(horizon ? agroMedia.harvest : agroMedia.opening)}
+          alt={horizon ? agroMedia.harvestAlt : agroMedia.openingAlt}
+          width="1280"
+          height="720"
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
         />
       )}
       <figcaption>
-        Illustrative farmland · {horizon ? "Horizon" : "Opening view"}
+        AI-generated rice sequence · {horizon ? "Harvest" : "Planting"}
       </figcaption>
     </figure>
   )
 }
 
 // A recorded resolver run, not a live model or a plot recommendation.
+
 function DistrictTrace() {
   const [step, setStep] = useState(0)
+
   const stages = [
-    ["Input", "Kakinada", "The example starts with a district in Andhra Pradesh. District boundaries matter when comparing records across years."],
-    ["Match", agronexus.resolver.district_candidates.join(", "), "The resolver kept one district candidate. It used the normalized name directly, without an alias."],
-    ["Decision", agronexus.resolver.match_status, "Check the district split before using older records. This run ends at the location check, before any crop ranking."],
+    [
+      "Input",
+      "Kakinada",
+      "The example starts with a district in Andhra Pradesh. District boundaries matter when comparing records across years.",
+    ],
+
+    [
+      "Match",
+      agronexus.resolver.district_candidates.join(", "),
+      "The resolver kept one district candidate. It used the normalized name directly, without an alias.",
+    ],
+
+    [
+      "Decision",
+      agronexus.resolver.match_status,
+      "Check the district split before using older records. This run ends at the location check, before any crop ranking.",
+    ],
   ]
+
   return (
     <figure className="district-trace">
       <figcaption>Recorded district lookup · Andhra Pradesh</figcaption>
@@ -106,7 +83,12 @@ function DistrictTrace() {
         <strong>{stages[step][1]}</strong>
         {stages[step][2]}
       </p>
-      <a href={agroProject.githubUrl + "/blob/e0535f86175bd4669e6d7fb1bcaac1aa8d043491/src/preprocessing.py"}>
+      <a
+        href={
+          agroProject.githubUrl +
+          "/blob/e0535f86175bd4669e6d7fb1bcaac1aa8d043491/src/preprocessing.py"
+        }
+      >
         Inspect the resolver source ↗
       </a>
     </figure>
@@ -126,6 +108,59 @@ export default function AgroNexusChapter({
 
   horizon: RefObject<HTMLElement | null>
 }) {
+  if (moving) {
+    return (
+      <section
+        className="agro-chapter agro-lifecycle"
+        id="agronexus"
+        tabIndex={-1}
+        aria-labelledby="agro-title"
+        ref={entry}
+      >
+        <div className="agro-film-run">
+          <span
+            id="agro-method"
+            className="agro-film-bookmark"
+            style={{ top: `${agroProgressAt(agroStages[1].frame) * 100}%` }}
+            tabIndex={-1}
+          />
+          <span
+            id="agro-evidence"
+            className="agro-film-bookmark"
+            style={{ top: `${agroProgressAt(agroStages[3].frame) * 100}%` }}
+            tabIndex={-1}
+          />
+          <header className="agro-film-copy" inert>
+            <p className="journey-chapter-label">
+              <span>05A</span>AI-generated rice sequence
+            </p>
+            <h2 id="agro-title">
+              AgroNexus <em>AI</em>
+            </h2>
+            <ol className="agro-film-cues" aria-label="Project and crop stages">
+              {agroStages.map(({ label, text }, index) => (
+                <li data-cue={index} key={label}>
+                  <p>{label}</p>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+            <a className="agro-case-link" href={projectPath(agroProject.id)}>
+              Explore the case study <span aria-hidden="true">↗</span>
+            </a>
+          </header>
+        </div>
+        <section
+          id="agro-horizon"
+          className="agro-harvest-hold"
+          aria-label="Harvest and hills"
+          tabIndex={-1}
+          ref={horizon}
+        />
+      </section>
+    )
+  }
+
   return (
     <section
       className="agro-chapter"
@@ -152,7 +187,7 @@ export default function AgroNexusChapter({
           </a>
         </div>
       </header>
-      {!moving && <FarmStill />}
+      <FarmStill />
       <section
         className="agro-panel"
         id="agro-method"
@@ -227,7 +262,7 @@ export default function AgroNexusChapter({
           For flood and landslide research, I needed to follow water from one
           terrain cell to the next.
         </p>
-        {!moving && <FarmStill horizon />}
+        <FarmStill horizon />
         <div className="agro-links">
           <a href="#terrain">Continue into the valley ↓</a>
           <a href="#agronexus">

@@ -37,8 +37,8 @@ export function RiverValley({
         " 1440w"
       }
       sizes={useSizes("(max-width: 60em) 90vw, 52vw")}
-      loading="lazy"
-      decoding="async"
+      loading={onLoad ? "eager" : "lazy"}
+      decoding={onLoad ? "sync" : "async"}
       onLoad={onLoad}
       onError={onError}
       alt="A shallow river winding between green banks and rolling foothills."

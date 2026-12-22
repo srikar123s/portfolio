@@ -121,6 +121,16 @@ function CampusVideo({ id, tier, active, prepared }: {
     return () => { video?.pause() }
   }, [active, visible, source, requested])
 
+  // A campus fly-through ends on a different composition. Cue the native
+  // loop only after its layer has left the screen, never on a visible return.
+  // Explicitly paused frames and background-tab suspensions keep their place.
+  useEffect(() => {
+    const video = clip.current
+    if (!video || active || current.paused || video.readyState < 1) return
+    if (video.currentTime > 0) video.currentTime = 0
+    current.time = 0
+  }, [active, current, source])
+
   useEffect(() => {
     const video = clip.current
     if (!video || !active || !visible) return
@@ -136,11 +146,13 @@ function CampusVideo({ id, tier, active, prepared }: {
         setIndex(index + 1)
       }
     }, 4500)
+    // The shortest campus move covers the full facade in just 2.63 s.
+    video.playbackRate = id === "happy-valley" ? 0.8 : 1
     void video.play().catch((error: unknown) => {
       if (live && error instanceof DOMException && error.name === "NotAllowedError") setStatus("blocked")
     })
     return () => { live = false; clearTimeout(fallback) }
-  }, [requested, source, active, visible, ready, current, index])
+  }, [requested, source, active, visible, ready, current, index, id])
 
   useEffect(() => {
     if (requested && !source) setStatus("failed")

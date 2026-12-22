@@ -1,7 +1,4 @@
-/* The portrait is composited over the workspace until the latter takes over. */
 .portrait-opening {
-  --portrait-cut: 0;
-  --portrait-edge: -18%;
   color: #fff8e9;
   position: relative;
   scroll-margin-top: var(--journey-nav);
@@ -11,7 +8,8 @@
   margin-inline: calc(-1 * var(--margin));
 }
 .portrait-track { position: absolute; inset: 0; pointer-events: none; }
-.immersive .portrait-track { bottom: -100svh; }
+.immersive .portrait-track { position: fixed; height: 100svh; }
+.immersive[data-scene]:not([data-scene="intro"]) .portrait-track { opacity: 0; visibility: hidden; }
 .portrait-stage {
   position: relative;
   height: 100%;
@@ -20,12 +18,7 @@
   background: #30291f;
 }
 .immersive .portrait-stage {
-  position: sticky;
-  top: 0;
   height: 100svh;
-  --portrait-direction: 90deg;
-  mask-image: linear-gradient(var(--portrait-direction),
-    transparent calc(var(--portrait-edge) - 8%), #000 calc(var(--portrait-edge) + 8%));
 }
 .immersive .portrait-stage :is(img, video) {
   top: var(--journey-nav);
@@ -52,15 +45,7 @@
     linear-gradient(0deg, #211910bd, transparent 26%);
   pointer-events: none;
 }
-.immersive .portrait-stage::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(86deg, #25180be8, #241a1022 83%);
-  opacity: calc(var(--portrait-cut) * .75);
 
-}
 .portrait-content {
   position: relative;
   pointer-events: auto;
@@ -100,8 +85,6 @@
 }
 .portrait-credit button { min-height: 44px; cursor: pointer; border: 1px solid #f6e5bd8a; }
 .portrait-credit button:hover { background: #4a3825; }
-.immersive .portrait-content:not(:focus-within) { opacity: var(--portrait-copy, 1); }
-.immersive #workspace .journey-copy:not(:focus-within) { opacity: var(--workspace-copy, 1); }
 
 @media (max-width: 50em), (max-aspect-ratio: 6/5) {
   .portrait-stage :is(img, video) {
@@ -111,7 +94,7 @@
   }
   .immersive .portrait-stage {
     --portrait-top: var(--journey-nav);
-    --portrait-direction: 0deg;
+
   }
   .immersive .portrait-stage :is(img, video) { height: 61%; }
   .portrait-stage::after {

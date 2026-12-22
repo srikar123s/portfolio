@@ -1,0 +1,304 @@
+{
+  "browser": "160.0.8195.45",
+  "checks": [
+    {
+      "name": "desktop opens the one workstation",
+      "passed": true
+    },
+    {
+      "name": "desktop chapter title and continue control fit",
+      "passed": true
+    },
+    {
+      "name": "desktop uses both verified terrain layers and the captured transcript",
+      "passed": true
+    },
+    {
+      "name": "desktop waveform runs at the desk",
+      "passed": true
+    },
+    {
+      "name": "desktop desk passes automated axe rules",
+      "passed": true
+    },
+    {
+      "name": "desktop monitor begins Chapter 5 with matching crop",
+      "passed": true
+    },
+    {
+      "name": "desktop waveform stops offscreen",
+      "passed": true
+    },
+    {
+      "name": "desktop original farm exit and terrain remain active",
+      "passed": true
+    },
+    {
+      "name": "desktop reverse returns to identical projection",
+      "passed": true
+    },
+    {
+      "name": "desktop reverse returns to the library",
+      "passed": true
+    },
+    {
+      "name": "desktop direct control enters project",
+      "passed": true
+    },
+    {
+      "name": "tablet opens the one workstation",
+      "passed": true
+    },
+    {
+      "name": "tablet chapter title and continue control fit",
+      "passed": true
+    },
+    {
+      "name": "tablet uses both verified terrain layers and the captured transcript",
+      "passed": true
+    },
+    {
+      "name": "tablet waveform runs at the desk",
+      "passed": true
+    },
+    {
+      "name": "tablet monitor begins Chapter 5 with matching crop",
+      "passed": true
+    },
+    {
+      "name": "tablet waveform stops offscreen",
+      "passed": true
+    },
+    {
+      "name": "tablet reverse returns to identical projection",
+      "passed": true
+    },
+    {
+      "name": "tablet reverse returns to the library",
+      "passed": true
+    },
+    {
+      "name": "tablet direct control enters project",
+      "passed": true
+    },
+    {
+      "name": "mobile opens the one workstation",
+      "passed": true
+    },
+    {
+      "name": "mobile chapter title and continue control fit",
+      "passed": true
+    },
+    {
+      "name": "mobile uses both verified terrain layers and the captured transcript",
+      "passed": true
+    },
+    {
+      "name": "mobile waveform runs at the desk",
+      "passed": true
+    },
+    {
+      "name": "mobile desk passes automated axe rules",
+      "passed": true
+    },
+    {
+      "name": "mobile monitor begins Chapter 5 with matching crop",
+      "passed": true
+    },
+    {
+      "name": "mobile waveform stops offscreen",
+      "passed": true
+    },
+    {
+      "name": "mobile original farm exit and terrain remain active",
+      "passed": true
+    },
+    {
+      "name": "mobile reverse returns to identical projection",
+      "passed": true
+    },
+    {
+      "name": "mobile reverse returns to the library",
+      "passed": true
+    },
+    {
+      "name": "mobile direct control enters project",
+      "passed": true
+    },
+    {
+      "name": "small phone opens the one workstation",
+      "passed": true
+    },
+    {
+      "name": "small phone chapter title and continue control fit",
+      "passed": true
+    },
+    {
+      "name": "small phone uses both verified terrain layers and the captured transcript",
+      "passed": true
+    },
+    {
+      "name": "small phone waveform runs at the desk",
+      "passed": true
+    },
+    {
+      "name": "small phone monitor begins Chapter 5 with matching crop",
+      "passed": true
+    },
+    {
+      "name": "small phone waveform stops offscreen",
+      "passed": true
+    },
+    {
+      "name": "small phone reverse returns to identical projection",
+      "passed": true
+    },
+    {
+      "name": "small phone reverse returns to the library",
+      "passed": true
+    },
+    {
+      "name": "small phone direct control enters project",
+      "passed": true
+    },
+    {
+      "name": "Reduced motion shows a still, transcript and three case links at a legacy anchor",
+      "passed": true
+    },
+    {
+      "name": "320 × 568 keeps the existing static fallback without lateral overflow",
+      "passed": true
+    },
+    {
+      "name": "Media failures keep the heading and AgroNexus link usable",
+      "passed": true
+    },
+    {
+      "name": "Cold opening leaves the new desk plate unloaded",
+      "passed": true
+    },
+    {
+      "name": "Recruiter page starts without Journey asset requests",
+      "passed": true
+    },
+    {
+      "name": "Recruiter downloads the unchanged résumé bytes",
+      "passed": true
+    },
+    {
+      "name": "All 15 existing cases remain listed",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/agronexus-ai",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/multi-hazard-prediction-system",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/caption-craft",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/crop-connect-v1",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/smart-heal",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/crop-yield-predictor",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/anonymous-ephemeral-chat",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/lossless-image-compression",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/webstore-ar-vr",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/studymate",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/adaptive-layout-engine",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/hardware-shop-os",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/chronowidget",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/content-verse",
+      "passed": true
+    },
+    {
+      "name": "Case opens at /projects/crop-connect-html",
+      "passed": true
+    },
+    {
+      "name": "Original landing retains original route",
+      "passed": true
+    },
+    {
+      "name": "No uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "motion": [
+    {
+      "device": "desktop",
+      "matchErrorPixels": [
+        0.0162353515625,
+        0.16876220703125,
+        0.030517578125,
+        0.38702392578125
+      ],
+      "deskLength": 1044
+    },
+    {
+      "device": "tablet",
+      "matchErrorPixels": [
+        0.067138671875,
+        0.1288604736328125,
+        0.07470703125,
+        0.5059814453125
+      ],
+      "deskLength": 1369
+    },
+    {
+      "device": "mobile",
+      "matchErrorPixels": [
+        0.00067138671875,
+        0.0005035400390625,
+        0.1361083984375,
+        0.51751708984375
+      ],
+      "deskLength": 979
+    },
+    {
+      "device": "small phone",
+      "matchErrorPixels": [
+        0.06707763671875,
+        0.090728759765625,
+        0.08740234375,
+        0.28759765625
+      ],
+      "deskLength": 743
+    }
+  ],
+  "errors": []
+}

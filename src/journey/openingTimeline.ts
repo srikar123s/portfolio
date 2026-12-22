@@ -1,24 +1,36 @@
 import { clamp } from "./camera"
+import { terrainBlendAt } from "./terrainCamera"
 
-export const openingStops = [
-  "intro", "workspace", "akshara", "happy-valley", "vit-vellore", "library",
-] as const
+export const openingStops = ["intro", "akshara", "happy-valley", "vit-vellore"] as const
+export const sceneStops = [...openingStops, "skills", "agronexus", "agro-horizon", "terrain"] as const
+export type SceneMarks = Record<typeof sceneStops[number], number>
 
 export function smoothCue(start: number, end: number, progress: number) {
   const ratio = clamp((progress - start) / (end - start))
   return ratio * ratio * (3 - 2 * ratio)
 }
 
-export function openingTimeline(scroll: number, marks: readonly number[], end: number) {
+// Resolve once per director tick. Decode readiness and preload distance never
+// decide who owns a pixel. Fractional anchors can round down in the browser.
+export function storyAt(y: number, marks: SceneMarks, height: number) {
+  const scroll = y + 0.75
+  const span = (from: number, to: number) =>
+    clamp((scroll - from) / Math.max(1, to - from))
   let index = 0
-  for (let i = 1; i < marks.length; i++) {
-    if (scroll + 0.6 >= marks[i]) index = i
+  for (let i = 1; i < openingStops.length; i++) {
+    if (scroll >= marks[openingStops[i]]) index = i
   }
-  const start = index === 0 ? Math.max(0, marks[index]) : marks[index]
-  const length = Math.max(1, (marks[index + 1] ?? end) - start)
-  const progress = clamp((scroll - start) / length)
-  // The campus changes on its own anchor. The gap is a quiet shot before the cut.
-  const opacity = index === 0 ? 1 - smoothCue(0.24, 0.82, progress)
-    : 1 - smoothCue(index === 1 ? 0.64 : 0.69, 0.93, progress)
-  return { index, progress, stop: openingStops[index], opacity }
+  const opening = openingStops[index]
+  const progress = span(marks[opening], marks[sceneStops[index + 1]])
+  const desk = span(marks.skills, marks.agronexus)
+  const field = span(marks.agronexus, marks["agro-horizon"])
+  const ridge = scroll >= marks["agro-horizon"]
+    ? terrainBlendAt(scroll, marks["agro-horizon"], marks.terrain, height * 0.72)
+    : 0
+  const owner = ridge >= 0.5 ? "terrain"
+    : scroll >= marks.agronexus ? "agronexus"
+    : scroll >= marks.skills ? "skills" : opening
+  return { owner, index, progress, desk, field, ridge, harvest: scroll - marks["agro-horizon"] }
 }
+
+export type StoryFrame = ReturnType<typeof storyAt>

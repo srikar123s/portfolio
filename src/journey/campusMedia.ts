@@ -1,8 +1,6 @@
 import { sitePath } from "../navigation"
 
 export const campusClips = ["akshara", "happy-valley", "vit-block"] as const
-export const campusScenes = [...campusClips, "library"] as const
-export type CampusScene = (typeof campusScenes)[number]
 export type CampusClip = (typeof campusClips)[number]
 export type CampusTier = "mobile" | "standard" | "1080" | "4k"
 
