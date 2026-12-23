@@ -35,7 +35,7 @@ async function review(page, context, name, base) {
     }
     const frame = Number(await media.getAttribute("data-frame"))
     assert.ok(Math.abs(frame - Math.min(149, Math.floor(seconds * 24))) <= 1, name + " frame " + seconds + " " + frame)
-    assert.equal(await section.getAttribute("data-context") !== null, seconds >= 7.3)
+    assert.equal(await section.getAttribute("data-cue"), seconds >= 7.35 ? "context" : seconds >= 6.75 ? "notes" : seconds >= 5.85 ? "transcript" : seconds >= 2.75 ? "recognition" : "audio")
     assert.ok(await movie.evaluate(v => v.paused && v.muted && !v.loop && Math.abs(v.duration - 6.25) < .05))
     frames.push(frame)
     if (seconds === 1.8 || seconds === 5.9) {
@@ -45,6 +45,8 @@ async function review(page, context, name, base) {
     if ([1.8, 5.9, 6.95, 7.7].includes(seconds)) await page.screenshot({path: output + "/" + name + "-" + seconds + ".jpg", type: "jpeg", quality: 90})
   }
   await jump(7.8)
+  await page.getByRole("button", {name:"Explore the sample"}).click()
+  await page.getByRole("dialog", {name:"Caption Craft sample"}).waitFor()
   await page.getByRole("button", {name: "Find context", exact: true}).click()
   const search = page.getByRole("searchbox", {name: "Search the saved transcript"})
   await search.fill("Thursday")
@@ -56,6 +58,8 @@ async function review(page, context, name, base) {
   await page.getByRole("button", {name: "Meeting notes", exact: true}).focus()
   await page.keyboard.press("Enter")
   assert.equal(await demo.locator("dd:visible").filter({hasText: "Thursday"}).count(), 1)
+  await page.keyboard.press("Escape")
+  assert.equal(await page.getByRole("dialog").count(), 0)
   for (const [y, owner] of [[anchors.vit + 45, "vit-vellore"], [anchors.valley + 40, "terrain"]]) {
     await seek(y)
     assert.equal(await page.locator(".journey-book").getAttribute("data-scene"), owner)

@@ -6,9 +6,7 @@ import TerrainAtlas from "./TerrainChapter"
 
 import CaptionChapter from "./CaptionChapter"
 
-import ProjectDirectory from "../components/ProjectDirectory"
-
-import ClosingChapter from "./ClosingChapter"
+import EngineeringExhibition from "./EngineeringExhibition"
 
 import { scrollToFragment } from "../navigation"
 
@@ -63,12 +61,7 @@ export default function LaterChapters({ moving }: { moving: boolean }) {
       {stage >= 1 && <CreatorChapter moving={moving} />}
       {stage >= 2 && <TerrainAtlas />}
       {stage >= 3 && <CaptionChapter moving={moving} />}
-      {stage >= 4 && (
-        <div className="journey-bar-width">
-          <ProjectDirectory scenes />
-        </div>
-      )}
-      {stage === finalStage && <ClosingChapter moving={moving} />}
+      {stage >= 4 && <EngineeringExhibition moving={moving} />}
     </>
   )
 }

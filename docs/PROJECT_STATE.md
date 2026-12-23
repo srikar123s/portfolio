@@ -1,6 +1,10 @@
+# Engineering exhibition · awaiting final visual approval
+
+The Journey shows all 15 verified personal projects through a single exhibit room, followed by verified milestone records and the doorway through to the existing meadow. The approved portrait and contact links are in the closing. [Review recordings, provenance and results](exhibition-review/REVIEW.md).
+
 # Caption Craft · studio film · awaiting visual approval
 
-The supplied studio video ends at the translucent display. The scroll sequence continues with the saved Whisper transcript, labeled notes and local transcript search, then holds for the existing project gallery. [Local review](caption-film-review/REVIEW.md)
+The supplied studio video ends at the translucent display. Caption Craft now follows the full-frame, steady-title treatment of AgroNexus and Digital Twin. The scroll sequence continues with the saved Whisper transcript, labeled notes and local transcript search, then holds for the existing project gallery. [Local review](caption-film-review/REVIEW.md)
 
 # Chapter 6 · Digital Twin · awaiting visual approval
 

@@ -1,0 +1,27 @@
+{
+  "browser": "160.0.8195.45",
+  "desktop": {
+    "owners": [
+      "projects",
+      "milestones",
+      "door",
+      "closing"
+    ],
+    "count": 537,
+    "p95": 33.30000000000291,
+    "max": 100,
+    "over40": 4
+  },
+  "mobile": {
+    "owners": [
+      "projects",
+      "milestones",
+      "door",
+      "closing"
+    ],
+    "count": 585,
+    "p95": 16.89999999999418,
+    "max": 17.30000000000291,
+    "over40": 0
+  }
+}

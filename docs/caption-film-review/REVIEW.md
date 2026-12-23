@@ -10,10 +10,14 @@ Two silent H.264 copies and five stills live in `public/journey/caption-craft/`.
 - [Saved synthetic example](../../src/data/captionCraft.ts) supplies the transcript and notes. The transcript is the actual local Whisper output. The notes were prepared by hand for this example. Local search matches words in the saved transcript. It does not invoke the hosted app or the project's semantic Q&A.
 - The case study contains the original synthetic audio as an explicit playback option. The cinematic delivery copies do not carry the generated soundtrack. [Sample provenance](../phase-7c/PRODUCTION.md)
 
+## Editorial cut for the Journey
+
+Caption Craft now follows the full-frame treatment of AgroNexus and Digital Twin. The title and links stay in place while the short workflow cues progress. Desktop text sits in the left safe area and mobile text sits at the bottom. The transcript, notes and search are still available through Explore the sample.
+
 ## Recordings
 
-- [Desktop](final-evidence/desktop.webm) · [Still](final-evidence/desktop-7.7.jpg)
-- [Mobile emulation](final-evidence/mobile.webm) · [Still](final-evidence/mobile-7.7.jpg)
+- [Desktop](editorial-evidence/desktop.webm) · [Still](editorial-evidence/desktop-7.7.jpg)
+- [Mobile emulation](editorial-evidence/mobile.webm) · [Still](editorial-evidence/mobile-7.7.jpg)
 
 Both captures show the studio, the microphone and waveform movement, the sample walkthrough, the gallery entry and the reverse pass. The clip’s visual quality and resolution are bounded by the supplied footage.
 
@@ -23,8 +27,8 @@ Build with `npm run build -- --outDir .tmp-caption/build`. Run `npm run lint`, t
 
 The gallery starts in normal document flow after the studio composition. Existing motion and route files for Chapters 1–6 were retained. The stills preference preserves the original accessible example and links, and the motion scene uses static frames if decoding fails.
 
-The final browser checks passed on desktop and mobile emulation. They verify the same frame positions in both directions, the final frame hold, the notes and search controls, blocked-video fallback, reduced motion and jumps back into VIT and Digital Twin. [Browser results](final-evidence/checks.json)
+The final browser checks passed on desktop and mobile emulation. They verify the same frame positions in both directions, the final frame hold, the notes and search controls, blocked-video fallback, reduced motion and jumps back into VIT and Digital Twin. [Browser results](editorial-evidence/checks.json)
 
-The recording harness measured 16.8 ms at the 95th percentile for both viewports during the eight-second forward pass. Its worst intervals were 100 ms on desktop and 49.9 ms on mobile emulation. This measures browser animation timing during screen capture. It does not isolate video decoding or represent physical-device performance. [Timing data](final-evidence/timing.json)
+The revised recording measured 16.8 ms on desktop and 16.9 ms in mobile emulation at the 95th percentile. The longest intervals were 17.8 ms and 18.7 ms respectively in this run. These capture timings do not represent physical-device performance. [Recording timing data](editorial-evidence/timing.json)
 
-The production build and strict TypeScript lint passed. All 22 repository tests passed on rerun. The earlier concurrent run hit Vite’s module-loading timeout.
+The revised production build and TypeScript lint passed. All 22 repository tests previously passed for the initial studio integration. The revised cut was checked through the desktop and mobile browser script above.

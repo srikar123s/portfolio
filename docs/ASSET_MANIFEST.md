@@ -1,3 +1,7 @@
+# Engineering exhibition
+
+The generated room edit uses the original closing gallery as the composition and daylight reference. `public/journey/exhibition/room-1536.webp` (177,552 bytes) and `room-864.webp` (55,022 bytes) share the same plate. The room is illustrative. The visible content comes from the verified catalogue, maps and sample outputs. The Crop Connect screenshot is from the archived seed storefront. The outdoor photograph-style landscape and approved portrait reuse existing web assets. [Provenance and review](exhibition-review/REVIEW.md).
+
 # Caption Craft · studio film
 
 The supplied `gemini_generated_video (6).mp4` remains outside the site. Its first 150 frames are delivered as silent desktop and mobile clips with five fallback images. The crop keeps the animated microphone and waveform unobstructed. The generated analytics are outside the retained segment. [Provenance and browser review](caption-film-review/REVIEW.md)
