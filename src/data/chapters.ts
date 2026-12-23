@@ -4,7 +4,7 @@ export const chapters = [
   ["education", "03", "Education"],
   ["skills", "04", "Engineering desk"],
   ["agronexus", "05", "AgroNexus AI"],
-  ["terrain", "05", "Digital Twin"],
+  ["terrain", "06", "Digital Twin"],
   ["caption-craft", "05", "Caption Craft"],
   ["projects", "05", "All projects"],
   ["milestones", "06", "Milestones"],

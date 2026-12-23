@@ -3,7 +3,7 @@ import { access, readFile } from "node:fs/promises"
 import { after, test } from "node:test"
 import { createServer } from "vite"
 
-const vite = await createServer({ server: { middlewareMode: true, ws: false } })
+const vite = await createServer({ server: { middlewareMode: true, ws: false, watch: null } })
 after(() => vite.close())
 
 test("the closing camera carries one landscape through the doorway and settles", async () => {
@@ -602,4 +602,43 @@ test("the menu and all cinematic tracks use one reversible owner at every cut", 
   assert.deepEqual(keys.toReversed().map(y=>storyAt(y,marks,800).owner), owners.toReversed())
   assert.equal(storyAt(1950,marks,800).field,0)
   assert.equal(storyAt(3000,marks,800).desk,1)
+})
+
+test("Digital Twin has five two-second cues, one reversible track and no wrap", async () => {
+  const { valleyFrame, valleyStages, valleyStep } = await vite.ssrLoadModule("/src/journey/valleyTimeline.ts")
+  const frames = Array.from({ length: 240 }, (_, frame) => frame)
+  for (const frame of [...frames, ...frames.toReversed()]) {
+    assert.equal(valleyFrame((frame + .5) / 240), frame)
+    assert.equal(valleyStep(frame), Math.floor(frame / 48))
+  }
+  assert.equal(valleyFrame(-1), 0)
+  assert.equal(valleyFrame(1.1), 239)
+  assert.equal(valleyStages.length, 5)
+  for (let i = 0; i < 5; i++) {
+    assert.equal(valleyStep(valleyFrame(i / 5)), i)
+  }
+})
+
+test("Digital Twin coalesces pending seeks and ignores late or failed media", async () => {
+  const { connectValley } = await vite.ssrLoadModule("/src/journey/valleyTimeline.ts")
+  const video = Object.assign(new EventTarget(), { currentTime: 0, seeking: false, readyState: 2 })
+  const calls = []
+  const track = connectValley(video, (frame, decoded) => calls.push([frame, decoded]))
+  track.seek(16)
+  video.seeking = true
+  track.seek(80)
+  track.seek(200)
+  assert.equal(Math.floor(video.currentTime * 24), 16)
+  video.seeking = false
+  video.dispatchEvent(new Event("seeked"))
+  video.dispatchEvent(new Event("seeked"))
+  assert.deepEqual(calls.at(-1), [200, true])
+  track.seek(null)
+  const count = calls.length
+  video.dispatchEvent(new Event("seeked"))
+  assert.equal(calls.length, count)
+  video.dispatchEvent(new Event("error"))
+  track.seek(77)
+  assert.deepEqual(calls.at(-1), [77, false])
+  track.dispose()
 })

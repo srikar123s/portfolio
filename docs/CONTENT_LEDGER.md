@@ -1,3 +1,14 @@
+# Chapter 6 · Digital Twin
+
+| Cue | Verified scope and source |
+| --- | --- |
+| Terrain | [Layer notes](../src/components/TerrainMapLayers.tsx) and [extraction record](phase-7b/PRODUCTION.md) identify an SRTM-derived elevation grid. |
+| Rain and soil moisture | CHIRPS v2 rainfall for 1–30 August 2018 in the archive. The separate live path samples Open-Meteo soil moisture. See the adjacent project checkout `../digitaltwins/services/live_rainfall_service.py` lines 99 and 153. No assertion of a simultaneous observation. |
+| Flood and slope | The [project record](../src/data/multiHazard.ts) describes downhill links, rainfall memory, flood index and landslide stress. The [project README](https://github.com/srikar123s/Multi-Hazard-Prediction-System/blob/df15aba241dba0bb6d96297237885de8baba926b/README.md) and local checkout describe the model. Drainage accumulation counts contributing cells. |
+| Combined risk | The prototype combines normalized indicators. The case study provides a relative simulation layer without a verified event date or operational validation. No disaster in the generated footage is attributed to the study area. |
+
+SMAP and FABDEM remain unverified for this implementation. Neither the local project search nor the linked project search supplied provenance for these inputs. No claims were added for them. No changes to authorship, published application status or résumé.
+
 # Phase 15B · 17 December 2026
 
 Chapters 2–3 use the existing résumé chronology and the supplied campus photographs. The three generated clips are labeled. The VIT study desk remains an illustration. See [Phase 15B sources](phase-15b/REVIEW.md#assets-content-and-privacy).

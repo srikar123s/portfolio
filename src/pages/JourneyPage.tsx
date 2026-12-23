@@ -100,7 +100,7 @@ function readingAnchor(headerHeight: number) {
 
   return (
     landmarks.find(
-      (anchor) => anchor.getBoundingClientRect().top <= headerHeight + 4,
+      (anchor) => anchor.getClientRects().length > 0 && anchor.getBoundingClientRect().top <= headerHeight + 4,
     )?.id ?? "intro"
   )
 }
@@ -248,7 +248,10 @@ export default function JourneyPage() {
     const sticky = h < innerHeight * 0.35 && !matchMedia("(max-height:30em)").matches
     header.current!.dataset.sticky = String(sticky)
     story.current!.style.setProperty("--journey-nav", (sticky ? h : 0) + "px")
-    document.getElementById(pendingAnchor.current)?.scrollIntoView({behavior: "instant"})
+    const anchor = document.getElementById(pendingAnchor.current)
+    const restore = anchor?.closest(".terrain-atlas") && !anchor.getClientRects().length
+      ? document.getElementById("terrain") : anchor
+    restore?.scrollIntoView({behavior: "instant"})
     pendingAnchor.current = null
   }, [moving])
 

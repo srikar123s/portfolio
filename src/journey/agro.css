@@ -38,13 +38,6 @@
 .journey-book[data-mode="camera"] .agro-intro,
 .journey-book[data-mode="camera"] .agro-exit { min-height: 76svh; align-content: center; }
 .immersive .creator-visual .creator-world { position: absolute; inset: 0; background: transparent; }
-.terrain-valley-layer { position:absolute; inset:0; visibility:hidden; overflow:hidden; }
-.creator-aperture[data-shot="terrain"] .terrain-valley-layer { visibility:visible; }
-.terrain-valley-layer img {
-  backface-visibility:hidden;
-  transform-origin:50% 39%; transform:translateX(var(--ridge-track,0%)) scale(var(--ridge-scale,1));
-}
-
 .agro-lifecycle { border-top: 0; }
 .agro-film-run { position: relative; min-height: max(650px, 160svh); }
 .agro-harvest-hold { min-height: max(240px, 64svh); }
@@ -94,10 +87,6 @@
 .creator-aperture[data-shot="terrain"] .agro-video-plane { display: none; }
 .creator-aperture[data-shot="terrain"] .agro-video-plane :is(video,.agro-harvest-poster) { visibility: hidden; }
 .immersive .creator-visual[data-stage="world"]:has([data-shot="field"], [data-shot="horizon"])::before { visibility: hidden; }
-.immersive:not([data-scene="terrain"]) .creator-layout .terrain-intro { visibility: hidden; }
-.immersive .creator-layout #terrain { opacity: var(--terrain-arrival, 1); }
-.journey-book.immersive[data-mode="camera"] .creator-layout #terrain { min-height: max(360px, calc(100svh - var(--journey-nav))); }
-
 @media (max-aspect-ratio: 13/10), (max-width: 58em) {
   .immersive .screen-track .creator-visual:has(.creator-aperture:is([data-shot="field"], [data-shot="horizon"]))::after {
     background: linear-gradient(0deg, #1b1a1370 0%, #1b1a1335 20%, transparent 38%);

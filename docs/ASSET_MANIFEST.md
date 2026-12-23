@@ -1,3 +1,16 @@
+# Caption Craft · studio film
+
+The supplied `gemini_generated_video (6).mp4` remains outside the site. Its first 150 frames are delivered as silent desktop and mobile clips with five fallback images. The crop keeps the animated microphone and waveform unobstructed. The generated analytics are outside the retained segment. [Provenance and browser review](caption-film-review/REVIEW.md)
+
+# Chapter 6 · Digital Twin
+
+The owner supplied `gemini_generated_video (4).mp4` for this local implementation. The original stays outside the website. SHA-256 `B12F913FE3963F172C29068E5DB5392745CA32CE2DE1C059D251AA2586D5F576`, 8,128,852 bytes. Treat the landscape, overlay patterns, settlement and disaster events as generated illustrations. They carry no measurement, prediction or location claim. Public deployment remains unapproved.
+
+- `public/journey/digital-twin/valley.mp4` · 1280 × 720 · 5,972,083 bytes · SHA-256 `2381407A90247A24A6D3918498971656D467F6888016FEF4CA917DCC26BCF31E`.
+- `valley-mobile.mp4` · 960 × 540 · 3,492,981 bytes · SHA-256 `59F2BA87248DDAF4B857B916E635455F62038513FD8530CB4DD47FD550B65171`.
+- Both web copies contain the full 240 frames at 24 fps with no audio, upscaling or new visual effects. H.264, yuv420p, fast start, 8-frame keyframe spacing, no B-frames, CRF 22 and 23 respectively. The five WebP stills use frames 0, 48, 96, 144 and 192 of the desktop copy, 435,474 bytes combined. The first is also the reduced-motion illustration.
+- [Browser review and recordings](chapter-6-review/REVIEW.md). The authenticated map evidence remains separate in the case study.
+
 # Chapter 5 AgroNexus rice sequence
 
 The original user-supplied `gemini_generated_video (3).mp4` remains private and unmodified. `public/journey/agronexus` contains the silent 1280 × 720 and 960 × 540 delivery copies trimmed from source frame 20 at 0.833 seconds, plus the extracted opening and harvest frames. The opening still is shared by the desk monitor and Chapter 5. The imagery is labeled AI-generated in the site. [Source digest, byte sizes and review recordings](chapter-5-review/REVIEW.md).

@@ -1,18 +1,68 @@
 #terrain, #terrain-layers, #terrain-publication { scroll-margin-top: var(--journey-nav); }
-.terrain-intro { border-top: 1px solid var(--fine-line); padding-block: clamp(3rem, 8vh, 6rem); }
-.terrain-intro h2 { font-size: clamp(2.8rem, 5.9vw, 5.4rem); }
-.journey-book[data-mode="camera"] .terrain-intro {
-  min-height: calc(100svh - var(--journey-nav)); align-content: center;
-}
-.terrain-still { margin-top: 1.6rem; }
 
-.terrain-valley-layer img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.creator-frame .terrain-credit { display: none; }
-.creator-frame:has([data-shot="terrain"]) .agro-credit,
-.creator-frame:has([data-shot="terrain"]) .creator-credit,
-.creator-frame:has([data-shot="terrain"]) .creator-image-error { display: none; }
-.creator-frame:has([data-shot="terrain"]) .terrain-credit { display: block; }
-.creator-aperture[data-shot="terrain"] { background: var(--v2-paper); }
+.valley-chapter { padding-block: 3rem; }
+.valley-copy h2 { font-size: clamp(2.5rem, 4.6vw, 5rem); line-height: .99; }
+.valley-credit { font: .76rem/1.45 var(--v2-caption); margin-top: 1rem; }
+.valley-still { display: block; margin-block: 1.5rem; width: 100%; height: auto; }
+.valley-cues { padding: 0; list-style: none; margin: 1.6rem 0 .25rem; }
+.valley-cues li + li { margin-top: 1rem; }
+.valley-cues li h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; font-family: inherit; margin-bottom: .4rem; }
+.valley-cues h3 span { margin-right: .8rem; font: .8rem var(--v2-caption); }
+.valley-cues li p { line-height: 1.45; max-width: 38ch; }
+.valley-case { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
+.terrain-valley-layer { position: absolute; inset: var(--journey-nav) 0 0; overflow: hidden; display: none; background: #101914; }
+.immersive[data-scene="terrain"] .creator-aperture[data-shot="terrain"] .terrain-valley-layer { display: block; }
+.terrain-valley-layer :is(img, video) {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% center;
+}
+.terrain-valley-layer video { opacity: 0; }
+.terrain-valley-layer[data-medium="video"] video { opacity: 1; }
+.immersive .screen-track .creator-visual:has([data-shot="terrain"])::before { display: none; }
+.immersive .screen-track .creator-visual:has([data-shot="terrain"])::after {
+  background: linear-gradient(90deg, #0e1818eb, #101813bc 23%, transparent 59%);
+}
+.immersive .valley-chapter {
+  --run: 170svh;
+  position: relative; min-height: calc(100svh - var(--journey-nav) + var(--run));
+  padding: 0; visibility: hidden; opacity: var(--terrain-arrival, 0);
+}
+.immersive[data-scene="terrain"] .valley-chapter { visibility: visible; }
+.valley-end { position: absolute; top: var(--run); scroll-margin-top: var(--journey-nav); }
+.immersive .valley-copy {
+  position: sticky; top: calc(var(--journey-nav) + 18svh); height: calc(82svh - var(--journey-nav));
+  display: grid; align-content: center; justify-items: start; width: min(36vw, 30rem);
+  padding-bottom: 14svh; text-shadow: 0 2px 10px #0b100fca;
+}
+.immersive .valley-credit { color: #efe6d6; }
+.immersive .valley-cues { min-height: 6.7rem; }
+.immersive .valley-cues li { margin: 0; }
+.immersive .valley-cues h3, .immersive .valley-case span { color: var(--sun); }
+.immersive .terrain-atlas[data-bookmarked="false"]:not(:target):not(:has(:target)) { display: none; }
+@media (max-aspect-ratio: 13/10), (max-width: 58em) and (orientation: portrait) {
+  .immersive .screen-track .creator-visual:has([data-shot="terrain"])::after {
+    background: linear-gradient(0deg, #101914 1%, #101914fc 24%, #101914ae 38%, transparent 56%);
+  }
+  .terrain-valley-layer :is(img, video) { height: 77%; object-position: 55% center; }
+  .immersive .valley-copy { width: 100%; align-content: end; padding-bottom: max(.5rem, env(safe-area-inset-bottom)); }
+  .immersive .valley-copy .journey-chapter-label { margin-bottom: .55rem; }
+  .immersive .valley-copy h2 { font-size: clamp(1.6rem, 7.4vw, 3rem); }
+  .immersive .valley-copy br { display: none; }
+  .immersive .valley-credit { font-size: .68rem; margin-top: .6rem; }
+  .immersive .valley-cues { margin-top: .95rem; min-height: 6.2rem; font-size: .94rem; }
+  .immersive .valley-cues li p { max-width: 46ch; }
+}
+@media (max-height: 590px) {
+  .immersive .valley-copy { top: var(--journey-nav); height: calc(100svh - var(--journey-nav)); padding-bottom: 0; width: min(48vw, 28rem); font-size: .86rem; }
+  .immersive .valley-copy .journey-chapter-label { display: none; }
+  .immersive .valley-copy h2 { font-size: 1.8rem; }
+  .immersive .valley-credit { font-size: .66rem; margin-top: .5rem; }
+  .immersive .valley-cues { margin-top: .6rem; min-height: 6rem; }
+  .immersive .valley-cues li h3 { font-size: .95rem; margin-bottom: .25rem; }
+  .immersive .valley-copy br { display: none; }
+}
+@media (max-height: 590px) and (orientation: portrait) {
+  .immersive .valley-copy { width: 100%; }
+}
 
 .terrain-atlas {
   width: min(100%, var(--spread)); margin-inline: auto; padding-inline: var(--margin);

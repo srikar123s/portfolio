@@ -1,104 +1,64 @@
-import { useSizes } from "./Screen"
-
-import { useState, type RefObject } from "react"
-
+import { useEffect, useState, type RefObject } from "react"
 import { multiHazard } from "../data/multiHazard"
-
 import { publication } from "../data/profile"
-
 import TerrainMapLayers from "../components/TerrainMapLayers"
-
 import { projectPath, sitePath } from "../navigation"
-
-import { asset } from "./WorkspacePlate"
-
+import { valleyAsset } from "./TerrainFilm"
+import { valleyStages } from "./valleyTimeline"
 import "./terrain.css"
 
 const projectId = "multi-hazard-prediction-system"
 
-export function RiverValley({
-  onLoad,
-
-  onError,
-}: {
-  onLoad?: () => void
-
-  onError?: () => void
-}) {
-  return (
-    <img
-      width="1440"
-      height="749"
-      src={asset("river-valley-small")}
-      srcSet={
-        asset("river-valley-small") +
-        " 768w, " +
-        asset("river-valley") +
-        " 1440w"
-      }
-      sizes={useSizes("(max-width: 60em) 90vw, 52vw")}
-      loading={onLoad ? "eager" : "lazy"}
-      decoding={onLoad ? "sync" : "async"}
-      onLoad={onLoad}
-      onError={onError}
-      alt="A shallow river winding between green banks and rolling foothills."
-    />
-  )
-}
-
 export function TerrainIntro({
   moving,
-
   entry,
 }: {
   moving: boolean
-
   entry: RefObject<HTMLElement | null>
 }) {
-  const [failed, setFailed] = useState(false)
-
   return (
-    <section
-      id="terrain"
-      className="terrain-intro journey-copy"
-      tabIndex={-1}
-      ref={entry}
-      aria-labelledby="terrain-title"
-    >
-      <p className="journey-chapter-label">
-        <span>05B</span>Flagship project
-      </p>
-      <h2 id="terrain-title">
-        Multi-Hazard
-        <br />
-        <em>Digital Twin</em>
-      </h2>
-      <p className="journey-focus">How water moves across terrain</p>
-      <p className="journey-degree">{multiHazard.problem}</p>
-      <div className="agro-links">
-        <a className="journey-primary" href="#terrain-layers">
-          Explore the layers ↓
+    <section id="terrain" className="valley-chapter" tabIndex={-1} ref={entry}
+      aria-labelledby="terrain-title">
+      <div className="valley-copy">
+        <p className="journey-chapter-label">
+          <span>06</span>Research prototype
+        </p>
+        <h2 id="terrain-title">Multi-Hazard <br /><em>Digital Twin</em></h2>
+        <p className="valley-credit">AI-generated illustration · No model data shown</p>
+        {!moving && <img className="valley-still" src={valleyAsset("stage-1.webp")}
+          loading="lazy" width="1280" height="720"
+          alt="Illustrative view along a river between wooded slopes and a hillside town." />}
+        <ol key={moving ? "film" : "stills"} className="valley-cues" aria-label="Five stages of the model">
+          {valleyStages.map(({title, text}, i) => (
+            <li key={title} hidden={moving && i !== 0}>
+              <h3><span aria-hidden="true">0{i + 1}</span>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+        <a className="valley-case" href={projectPath(projectId) + "#terrain-evidence"}>
+          View the Western Ghats maps <span aria-hidden="true">↗</span>
         </a>
-        <a href={projectPath(projectId)}>Read case study ↗</a>
       </div>
-      {!moving && (
-        <figure className="agro-still terrain-still">
-          {failed ? (
-            <p role="status">Valley illustration unavailable.</p>
-          ) : (
-            <RiverValley onError={() => setFailed(true)} />
-          )}
-          <figcaption>Illustrative river valley</figcaption>
-        </figure>
-      )}
+      {moving && <span className="valley-end" id="terrain-end" aria-hidden="true" />}
     </section>
   )
 }
 
+const atlasBookmark = () => ["#terrain-layers", "#terrain-publication"].includes(location.hash)
+
 export default function TerrainAtlas() {
+  // The lazy chapter may mount after the browser resolved :target.
+  const [bookmarked, setBookmarked] = useState(atlasBookmark)
+  useEffect(() => {
+    const sync = () => setBookmarked(atlasBookmark())
+    window.addEventListener("hashchange", sync)
+    return () => window.removeEventListener("hashchange", sync)
+  }, [])
   return (
     <section
       className="terrain-atlas"
+      data-bookmarked={bookmarked}
       id="terrain-layers"
       tabIndex={-1}
       aria-labelledby="terrain-layers-title"

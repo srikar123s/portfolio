@@ -12,7 +12,8 @@ import { projectPath, sitePath } from "../navigation"
 import AgroNexusChapter from "./AgroNexusChapter"
 import EngineeringDesk from "./EngineeringDesk"
 import { Quality, Screen } from "./Screen"
-import { RiverValley, TerrainIntro } from "./TerrainChapter"
+import { TerrainIntro } from "./TerrainChapter"
+import TerrainFilm from "./TerrainFilm"
 
 
 import { agroFrameAt, agroMedia, agroStageAt, attachAgroFilm } from "./agroFilm"
@@ -61,7 +62,6 @@ function CreatorFrame({
   const fieldNear = useNear(farm, "260px")
   const filmNear = deskNear || fieldNear
   const terrainNear = useNear(terrain, "860px")
-  const [terrainReady, setTerrainReady] = useState(false)
   const [smallFilm] = useState(
     () => detail === "low" || matchMedia("(max-width: 55em)").matches,
   )
@@ -132,7 +132,7 @@ function CreatorFrame({
 
       // The final harvest frame stays in place while the distant hills lead
       // to the existing terrain handoff. There is no intermediate farm plate.
-      const inValley = owner === "terrain" && terrainReady
+      const inValley = owner === "terrain"
       terrainCopy.style.setProperty(
         "--terrain-arrival",
         String(smoothCue(0.52, 0.88, ridge)),
@@ -190,7 +190,7 @@ function CreatorFrame({
       agroCopy.removeAttribute("data-reading-active")
       terrainCopy.style.removeProperty("--terrain-arrival")
     }
-  }, [copy, terrain, filmNear, terrainReady])
+  }, [copy, terrain, filmNear])
 
 
   return (
@@ -198,7 +198,6 @@ function CreatorFrame({
       className="creator-visual"
       ref={stage}
       data-stage="waiting"
-      data-terrain-ready={terrainReady}
     >
       <EngineeringDesk moving />
       <figure className="creator-frame">
@@ -243,26 +242,9 @@ function CreatorFrame({
                 />
               )}
             </div>
-            {terrainNear && (
-              <div className="terrain-valley-layer">
-                <RiverValley onLoad={() => {
-                  const image = field.current?.querySelector<HTMLImageElement>(".terrain-valley-layer img")
-                  if (image?.decode) {
-                    void image.decode().then(() => setTerrainReady(true), () => setTerrainReady(image.naturalWidth > 0))
-                  } else setTerrainReady(true)
-                }} />
-              </div>
-            )}
+            {terrainNear && <TerrainFilm entry={terrain} compact={smallFilm} />}
           </div>
         </div>
-        <a
-          className="valley-link frame-pin"
-          href="#terrain-layers"
-          aria-label="Explore maps and inspect the terrain layers"
-        >
-          <span>+</span>
-          <b>Explore maps</b>
-        </a>
       </figure>
     </div>
   )

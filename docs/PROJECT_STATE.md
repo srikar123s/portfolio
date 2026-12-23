@@ -1,3 +1,11 @@
+# Caption Craft · studio film · awaiting visual approval
+
+The supplied studio video ends at the translucent display. The scroll sequence continues with the saved Whisper transcript, labeled notes and local transcript search, then holds for the existing project gallery. [Local review](caption-film-review/REVIEW.md)
+
+# Chapter 6 · Digital Twin · awaiting visual approval
+
+The supplied river-valley clip now follows the approved harvest cut. [Review the six recordings, scientific sources, tests and limits](chapter-6-review/REVIEW.md). The working tree is local. No push, deployment or Chapter 7 work.
+
 # Journey continuity correction · local visual approval pending
 
 The rejected recording is superseded. The camera now goes directly from portrait through Akshara, Happy Valley and VIT to one engineering desk, through the monitor to rice and up to the existing Digital Twin entry. [Recordings, QA, trace results and remaining limitations](continuity-review/OWNERSHIP.md). No push, deployment or further chapter development.
