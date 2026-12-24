@@ -8,12 +8,26 @@ import "./evidenceLibrary.css"
 
 type EvidenceRecord = typeof certifications[number] | "publication"
 
+function previewPath(record: EvidenceRecord) {
+  const id = record === "publication" ? record : record.id
+  return sitePath("/evidence/" + id + ".webp")
+}
+
 export default function EvidenceLibrary({
   credentialsOnly = false,
+  framed = false,
 }: {
   credentialsOnly?: boolean
+  framed?: boolean
 }) {
+  const displayNames: Record<string, string> = {
+    "azure-ai": "Azure AI Fundamentals",
+    "qualcomm-ai": "AI Technical Foundations",
+    "networking-basics": "Networking Basics",
+    "cybersecurity-intro": "Introduction to Cybersecurity",
+  }
   const [query, setQuery] = useState("")
+  const [dismissedPreview, setDismissedPreview] = useState<EvidenceRecord | null>(null)
 
   const [active, setActive] = useState<EvidenceRecord | null>(null)
 
@@ -56,8 +70,54 @@ export default function EvidenceLibrary({
     setActive(null)
   }
 
+  function preview(record: EvidenceRecord) {
+    const title = record === "publication" ? publication.title : record.name
+    return (
+      <span className="credential-preview" aria-hidden="true">
+        <img src={previewPath(record)} alt={title} decoding="async" />
+      </span>
+    )
+  }
+
+  function frameEvents(record: EvidenceRecord) {
+    return {
+      "data-dismissed": dismissedPreview === record,
+      onPointerEnter: () => setDismissedPreview(null),
+      onFocus: () => setDismissedPreview(null),
+      onKeyDown: (event: React.KeyboardEvent<HTMLButtonElement>) => {
+        if (event.key === "Escape") setDismissedPreview(record)
+      },
+      onClick: (event: React.MouseEvent<HTMLButtonElement>) => open(record, event.currentTarget),
+    }
+  }
+
   return (
     <div className="evidence-library">
+      {framed ? (
+        <div className="evidence-wall-frames" role="group" aria-label="Framed documents">
+          <button className="evidence-wall-frame evidence-wall-patent"
+            aria-label="View published patent application" aria-haspopup="dialog" type="button"
+            {...frameEvents("publication")}>
+            <span className="evidence-wall-paper">
+              <span>{publication.status}</span>
+              <span className="evidence-wall-frame-title">{publication.title}</span>
+              <span>{publication.publicationNumber}</span>
+            </span>
+            {preview("publication")}
+          </button>
+          {certifications.map((item) => (
+            <button className={"evidence-wall-frame evidence-wall-" + item.id} key={item.id}
+              aria-label={"View record for " + item.name} aria-haspopup="dialog" type="button"
+              {...frameEvents(item)}>
+              <span className="evidence-wall-paper">
+                <span>{item.issuer.split(" ")[0]}</span>
+                <span className="evidence-wall-frame-title">{displayNames[item.id] ?? item.name}</span>
+              </span>
+              {preview(item)}
+            </button>
+          ))}
+        </div>
+      ) : <>
       {!credentialsOnly && (
         <article
           className="evidence-publication"
@@ -123,6 +183,8 @@ export default function EvidenceLibrary({
           </button>
         </p>
       )}
+
+      </>}
 
       <dialog
         className="evidence-dialog"
@@ -219,15 +281,15 @@ export default function EvidenceLibrary({
                 ) : (
                   <figure className="publication-preview">
                     <img
-                      src={sitePath("/evidence/publication-excerpt.webp")}
-                      alt="Selected heading and title from the published application cover."
-                      width="1050"
-                      height="462"
+                      src={previewPath(active)}
+                      alt="First page of the published Indian patent application with other inventors’ names covered."
+                      width="566"
+                      height="800"
                       loading="lazy"
                       onError={() => setPreviewFailed(true)}
                     />
                     <figcaption>
-                      Cover excerpt from the supplied publication
+                      First page of the published application
                     </figcaption>
                   </figure>
                 )}
@@ -239,12 +301,18 @@ export default function EvidenceLibrary({
                 <p>
                   <strong>{active.issuer}</strong> · {active.date}
                 </p>
+                {previewFailed ? (
+                  <p role="status">Certificate image unavailable.</p>
+                ) : (
+                  <figure className="publication-preview">
+                    <img src={previewPath(active)} alt={active.name + " certificate for Srikar Yalamarthi"}
+                      onError={() => setPreviewFailed(true)} />
+                    <figcaption>Certificate preview with private details removed</figcaption>
+                  </figure>
+                )}
                 <p>{active.description}</p>
                 <p>
-                  {active.id === "qualcomm-ai"
-                    ? "The supplied certificate text confirms the recipient and date. The course title comes from the submitted résumé and issuer program page."
-                    : "The supplied certificate confirms the title, recipient and date."}{" "}
-                  The link below describes the program.
+                  The supplied certificate confirms the title, recipient and date. The link below describes the program.
                 </p>
                 <div className="evidence-actions">
                   <a href={active.url} target="_blank" rel="noreferrer">

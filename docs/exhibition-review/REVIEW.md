@@ -25,6 +25,8 @@ The speed passes show the portrait-to-closing Journey and return in reverse. The
 
 ## Verification
 
+The production build, TypeScript lint and all 22 repository tests passed.
+
 [Route and interaction checks](evidence/links-report.json) passed for all 15 exhibits and 15 direct case-study pages. The tests also checked the original portfolio, recruiter route, reduced-motion links, résumé bytes, clipboard copy, keyboard focus return, milestone dialog and publication excerpt. [All 15 source repositories](evidence/github.json) are public under the project owner's GitHub account. Both listed hosted demos returned HTTP 200 at their entry pages. LinkedIn returned 999 to automated access, so profile access remains unverified.
 
 [Automated accessibility checks](evidence/axe-report.json) found zero WCAG A/AA violations within the three exhibition views in Chrome at 1440 × 900 and 390 × 844. This covers the checked DOM and does not replace physical touch or screen-reader testing.

@@ -1,3 +1,11 @@
+# Open gallery ending · local review
+
+The wall now uses the olive gallery and the open door from the owner's reference. The five verified records share the display, with full details on selection. [Latest review](milestone-ending-review/GALLERY.md).
+
+# Simplified Milestones ending · awaiting local visual approval
+
+The final cut keeps the original achievement wall, moves project browsing to the existing project index, and ends by closing the door into the approved message and four links. The five wall frames open the published application and verified credential records. [Document scope, tests and recordings](milestone-ending-review/REVIEW.md).
+
 # Engineering exhibition · awaiting final visual approval
 
 The Journey shows all 15 verified personal projects through a single exhibit room, followed by verified milestone records and the doorway through to the existing meadow. The approved portrait and contact links are in the closing. [Review recordings, provenance and results](exhibition-review/REVIEW.md).

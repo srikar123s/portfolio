@@ -6,7 +6,7 @@ import TerrainAtlas from "./TerrainChapter"
 
 import CaptionChapter from "./CaptionChapter"
 
-import EngineeringExhibition from "./EngineeringExhibition"
+import MilestoneEnding from "./MilestoneEnding"
 
 import { scrollToFragment } from "../navigation"
 
@@ -61,7 +61,7 @@ export default function LaterChapters({ moving }: { moving: boolean }) {
       {stage >= 1 && <CreatorChapter moving={moving} />}
       {stage >= 2 && <TerrainAtlas />}
       {stage >= 3 && <CaptionChapter moving={moving} />}
-      {stage >= 4 && <EngineeringExhibition moving={moving} />}
+      {stage >= 4 && <MilestoneEnding moving={moving} />}
     </>
   )
 }

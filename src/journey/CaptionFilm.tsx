@@ -73,6 +73,7 @@ function StudioMedia() {
     const stills = Array.from(surface.querySelectorAll("img"))
     let start = 0
     let span = 1
+    let exitRun = 1
     for (const still of stills) void still.decode().catch(() => {})
     const track = connectScrollVideo(video.current!, (frame, decoded) => {
       if (surface.dataset.frame !== String(frame)) surface.dataset.frame = String(frame)
@@ -83,8 +84,11 @@ function StudioMedia() {
     const unregister = registerShot(section, () => {
       start = position(section)
       span = Math.max(1, position(end) - start)
+      exitRun = section.querySelector<HTMLElement>(".caption-film-viewport")!.offsetHeight
     }, (y) => {
       const time = Math.min(8, Math.max(0, 8 * (y + 0.75 - start) / span))
+      const departure = Math.max(0, Math.min(1, (y - (start + span)) / Math.max(1, exitRun)))
+      section.style.setProperty("--caption-exit-light", String(1 - departure * departure * (3 - 2 * departure)))
       const cue = time >= 7.35 ? "context" : time >= 6.75 ? "notes"
         : time >= 5.85 ? "transcript" : time >= 2.75 ? "recognition" : "audio"
       if (section.dataset.cue !== cue) section.dataset.cue = cue
@@ -143,7 +147,7 @@ export default function CaptionFilm() {
             <div data-step="context">
               <h3>Find context · {deadline}</h3>
               <blockquote>{captionSample.transcript.split(". ").at(-1)}</blockquote>
-              <p className="caption-film-note"><a className="caption-exhibition-link" href="#projects">Continue to the exhibition <span aria-hidden="true">↓</span></a></p>
+              <p className="caption-film-note">Open the sample to search the transcript.</p>
             </div>
           </div>
           <div className="caption-film-links">

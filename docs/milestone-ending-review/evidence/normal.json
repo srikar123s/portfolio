@@ -1,0 +1,35 @@
+{
+  "browser": "160.0.8195.45",
+  "desktop": {
+    "modes": [
+      "caption-craft",
+      "projects",
+      "wall",
+      "door",
+      "closing",
+      "door",
+      "wall",
+      "projects",
+      "caption-craft"
+    ],
+    "samples": 484,
+    "p95": 16.899999999999636,
+    "max": 33.30000000000018
+  },
+  "mobile": {
+    "modes": [
+      "caption-craft",
+      "projects",
+      "wall",
+      "door",
+      "closing",
+      "door",
+      "wall",
+      "projects",
+      "caption-craft"
+    ],
+    "samples": 481,
+    "p95": 16.80000000000109,
+    "max": 33.399999999999636
+  }
+}

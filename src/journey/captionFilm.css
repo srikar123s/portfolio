@@ -21,6 +21,16 @@
   isolation: isolate;
   overflow: hidden;
 }
+.caption-film-viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: var(--caption-olive);
+  opacity: calc(1 - var(--caption-exit-light, 1));
+  will-change: opacity;
+}
 .caption-film .screen-track { z-index: -2; }
 .immersive .caption-film .caption-film-media {
   position: absolute;
@@ -82,10 +92,6 @@
 .caption-film-cues :is(p, blockquote) { margin: 0; line-height: 1.4; }
 .caption-film-cues .caption-film-note { margin-top: .45rem; }
 .caption-film-label, .caption-film-note { font-size: .8rem; }
-.caption-film-cues .caption-exhibition-link {
-  display: inline-flex; align-items: center; gap: .35em; min-height: 44px;
-  color: inherit; pointer-events: auto; text-decoration: underline; text-underline-offset: .23em;
-}
 .caption-film-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; font-size: .9rem; }
 .caption-film-links :is(a, button) {
   display: inline-flex;

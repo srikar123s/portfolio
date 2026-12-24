@@ -1,0 +1,31 @@
+{
+  "browser": "160.0.8195.45",
+  "desktop": {
+    "marks": {
+      "vit-vellore": 1731,
+      "terrain": 5367,
+      "caption-craft": 7728,
+      "workspace-return": 9132,
+      "projects": 9963,
+      "milestones": 10386,
+      "gallery-door": 11007,
+      "next": 11925
+    },
+    "frames": 5,
+    "midClose": -31.32717492122119
+  },
+  "mobile": {
+    "marks": {
+      "vit-vellore": 1595,
+      "terrain": 5005,
+      "caption-craft": 7189,
+      "workspace-return": 8506,
+      "projects": 9256,
+      "milestones": 9653,
+      "gallery-door": 10235,
+      "next": 11096
+    },
+    "frames": 5,
+    "midClose": -31.32219319124352
+  }
+}
