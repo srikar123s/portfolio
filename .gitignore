@@ -1,27 +1,56 @@
+# Dependencies
 node_modules/
+
+# Build output (generated at deploy/build time)
 dist/
 build/
+
+# Local caches and tool outputs
 .cache/
-.env*
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
-*-debug.log*
+__pycache__/
+coverage/
+
+# Logs
 logs/
 *.log
-.claude-replay.*
+*-debug.log*
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local QA, temporary phase folders, backups, and archived unwanted files
+unwanted/
 .tmp-*
-/.figma/design-context/
+.claude-replay.*
+*-backup-*/
+*.bundle
 
-# Platform-managed agentplat state, not project source. In the
-# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
-# repo root IS the workspace root, so these land inside this repo rather than
-# beside it.
-/.plugins/
-/.opencode-skills/
-
-__pycache__/
-
-# Large local QA video recordings and Chromium performance traces
+# Large QA media recordings and browser performance traces
 docs/**/*.webm
 docs/**/*.trace.gz
+docs/**/*.trace.json.gz
+
+# Private/archive documents (keep approved public PDFs in public/)
+*.zip
+docs/**/*.pdf
+
+# Platform-managed / editor / OS metadata
+/.figma/design-context/
+/.plugins/
+/.opencode-skills/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/

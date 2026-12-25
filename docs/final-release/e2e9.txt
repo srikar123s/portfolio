@@ -1,3 +1,0 @@
-npm notice run figma-make-app@1.0.0 test:e2e
-npm notice run node docs/phase-12/verify.cjs
-23 { w: 15, y: 0, doc: 12906, after: 7854, chapter: '#caption-craft' }
