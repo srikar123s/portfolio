@@ -3,14 +3,18 @@ const fs = require("node:fs")
 const path = require("node:path")
 const os = require("node:os")
 const crypto = require("node:crypto")
-const tools = path.resolve(
-  process.env.QA_TOOLS || ".tmp-phase9/tools/node_modules",
-)
-process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.resolve(".tmp-phase9/browsers")
-const { chromium, firefox, webkit } = require(path.join(tools, "playwright"))
-const axePath = path.join(tools, "axe-core/axe.min.js")
+const {
+  loadPlaywright,
+  resolveAxePath,
+  configureBrowsersPath,
+  defaultBuildDir,
+  defaultOutputDir,
+} = require("../phase-12/qa-env.cjs")
+configureBrowsersPath()
+const { chromium, firefox, webkit } = loadPlaywright()
+const axePath = resolveAxePath()
 const stage = process.argv[2] || "visual"
-const out = path.resolve(process.env.QA_OUTPUT || "docs/phase-9")
+const out = path.resolve(defaultOutputDir)
 const shots = path.join(out, "frames")
 fs.mkdirSync(shots, { recursive: true })
 const save = (name, data) =>
@@ -444,7 +448,7 @@ async function visual(browser, base) {
 async function run() {
   const { preview } = await import("vite")
   const server = await preview({
-    build: { outDir: process.env.QA_BUILD || ".tmp-phase9/site" },
+    build: { outDir: defaultBuildDir },
     preview: { port: 0, host: "127.0.0.1" },
   })
   const base = "http://127.0.0.1:" + server.httpServer.address().port

@@ -3,10 +3,11 @@ const { spawnSync } = require("node:child_process")
 const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict")
+const { defaultBuildDir, defaultOutputDir } = require("./qa-env.cjs")
 const env = {
   ...process.env,
-  QA_BUILD: process.env.QA_BUILD || "dist",
-  QA_OUTPUT: process.env.QA_OUTPUT || ".tmp-phase12/e2e",
+  QA_BUILD: defaultBuildDir,
+  QA_OUTPUT: defaultOutputDir,
 }
 const read = (name) =>
   JSON.parse(fs.readFileSync(path.join(env.QA_OUTPUT, name + ".json")))

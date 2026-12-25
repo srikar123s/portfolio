@@ -100,8 +100,6 @@ export function navigate(to: string, { replace = false } = {}) {
   window.dispatchEvent(new Event(NAVIGATE_EVENT))
   if (next.hash) {
     requestAnimationFrame(() => scrollToFragment())
-  } else {
-    window.scrollTo({ top: 0, behavior: "auto" })
   }
 }
 

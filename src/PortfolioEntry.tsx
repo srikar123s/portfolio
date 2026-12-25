@@ -101,9 +101,15 @@ function PortfolioRouteView({ route }: { route: ReturnType<typeof readRoute> }) 
 
 export default function PortfolioEntry() {
   const [route, setRoute] = useState(() => readRoute())
+  const [locationKey, setLocationKey] = useState(
+    () => window.location.pathname + window.location.search,
+  )
 
   useEffect(() => {
-    const syncRoute = () => setRoute(readRoute())
+    const syncRoute = () => {
+      setRoute(readRoute())
+      setLocationKey(window.location.pathname + window.location.search)
+    }
     const handleClick = (event: MouseEvent) => {
       const target = event.target as Element | null
       const anchor = target?.closest<HTMLAnchorElement>("a[href]")
@@ -121,6 +127,14 @@ export default function PortfolioEntry() {
       document.removeEventListener("click", handleClick)
     }
   }, [])
+
+  // Scroll to top only after the new route has mounted and committed,
+  // so leaving /journey cannot overwrite the remembered chapter before unmount.
+  useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "auto" })
+    }
+  }, [locationKey])
 
   return (
     <PortfolioErrorBoundary>

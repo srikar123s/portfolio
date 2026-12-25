@@ -2,7 +2,8 @@ const fs = require("node:fs")
 
 const path = require("node:path")
 
-const out = path.resolve(process.env.QA_OUTPUT || "docs/phase-9")
+const { defaultOutputDir } = require("../phase-12/qa-env.cjs")
+const out = path.resolve(defaultOutputDir)
 
 const beats = [
   "intro",

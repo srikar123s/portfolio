@@ -2,22 +2,20 @@ const fs = require("node:fs")
 
 const path = require("node:path")
 
-const { chromium } = require(
-  path.resolve(
-    process.env.QA_TOOLS || ".tmp-phase9/tools/node_modules",
+const { loadPlaywright, configureBrowsersPath, defaultOutputDir } = require("./qa-env.cjs")
 
-    "playwright",
-  ),
-)
+configureBrowsersPath()
+
+const { chromium } = loadPlaywright()
 
 const frames = path.join(
-  process.env.QA_OUTPUT || ".tmp-phase12/e2e",
+  defaultOutputDir,
 
   "responsive",
 )
 
 const output = path.join(
-  process.env.QA_OUTPUT || ".tmp-phase12/e2e",
+  defaultOutputDir,
 
   "independent.json",
 )

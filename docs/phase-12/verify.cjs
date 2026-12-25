@@ -3,17 +3,15 @@ const path = require("node:path"),
   assert = require("node:assert/strict"),
   crypto = require("node:crypto")
 
-const { chromium } = require(
-  path.resolve(
-    process.env.QA_TOOLS || ".tmp-phase9/tools/node_modules",
+const { loadPlaywright, configureBrowsersPath, defaultBuildDir, defaultOutputDir } = require("./qa-env.cjs")
 
-    "playwright",
-  ),
-)
+configureBrowsersPath()
 
-const build = process.env.QA_BUILD || "dist"
+const { chromium } = loadPlaywright()
 
-const dir = process.env.QA_OUTPUT || ".tmp-phase12/e2e"
+const build = defaultBuildDir
+
+const dir = defaultOutputDir
 
 const hash = (b) => crypto.createHash("sha256").update(b).digest("hex")
 

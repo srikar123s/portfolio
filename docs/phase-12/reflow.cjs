@@ -1,15 +1,13 @@
-const { chromium } = require(
-  require("path").resolve(
-    process.env.QA_TOOLS || ".tmp-phase9/tools/node_modules",
+const { loadPlaywright, configureBrowsersPath, defaultBuildDir, defaultOutputDir } = require("./qa-env.cjs")
 
-    "playwright",
-  ),
-)
+configureBrowsersPath()
+
+const { chromium } = loadPlaywright()
 ;(async () => {
   const { preview } = await import("vite")
 
   const server = await preview({
-    build: { outDir: process.env.QA_BUILD || ".tmp-phase12/after" },
+    build: { outDir: defaultBuildDir },
 
     preview: { host: "127.0.0.1", port: 0 },
   })
@@ -84,9 +82,10 @@ const { chromium } = require(
 
     console.log(JSON.stringify(report))
 
+    require("fs").mkdirSync(defaultOutputDir, { recursive: true })
     require("fs").writeFileSync(
       require("path").join(
-        process.env.QA_OUTPUT || "docs/phase-12/after",
+        defaultOutputDir,
 
         "reflow.json",
       ),
