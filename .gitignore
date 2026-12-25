@@ -21,3 +21,7 @@ logs/
 /.opencode-skills/
 
 __pycache__/
+
+# Large local QA video recordings and Chromium performance traces
+docs/**/*.webm
+docs/**/*.trace.gz

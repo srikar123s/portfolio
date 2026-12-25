@@ -32,24 +32,27 @@ export function ModeNavigation({
         {profile.name}
       </a>
       {phase3Enabled && (
-        <div>
-          <a
-            href={sitePath("/work")}
-            aria-current={active === "work" ? "page" : undefined}
-          >
-            Work
-          </a>
+        <div className="mode-navigation-links">
+          <div className="editorial-mode-switcher" role="group" aria-label="Portfolio mode">
+            <a href={sitePath("/")}>Overview</a>
+            <a
+              href={sitePath("/work")}
+              aria-current={active === "work" ? "page" : undefined}
+            >
+              Recruiter
+            </a>
+            <a
+              href={sitePath(journeyDestination())}
+              aria-current={active === "journey" ? "page" : undefined}
+            >
+              Journey
+            </a>
+          </div>
           <a
             href={sitePath("/projects")}
             aria-current={active === "projects" ? "page" : undefined}
           >
             Projects
-          </a>
-          <a
-            href={sitePath(journeyDestination())}
-            aria-current={active === "journey" ? "page" : undefined}
-          >
-            Journey
           </a>
         </div>
       )}

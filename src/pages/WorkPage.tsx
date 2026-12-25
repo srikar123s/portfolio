@@ -67,8 +67,10 @@ export default function WorkPage() {
               <span className="editorial-label">{entry.period}</span>
               <h3>{entry.institution}</h3>
               <p>{entry.role}</p>
-              {"aggregate" in entry && (
+              {"aggregate" in entry ? (
                 <p>Self-reported aggregate · {entry.aggregate}</p>
+              ) : (
+                entry.id === "vit-vellore" && <p>CGPA · {profile.cgpa}</p>
               )}
             </li>
           ))}

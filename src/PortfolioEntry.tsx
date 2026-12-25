@@ -1,6 +1,12 @@
-import { lazy, Suspense, useEffect } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 
-import { readRoute, sitePath } from "./navigation"
+import {
+  navigate,
+  NAVIGATE_EVENT,
+  readRoute,
+  shouldInterceptLinkClick,
+  sitePath,
+} from "./navigation"
 
 import {
   PortfolioErrorBoundary,
@@ -31,9 +37,7 @@ function LegacyRedirect({ path }: { path: string }) {
   return <a href={sitePath(path)}>Continue to the original portfolio</a>
 }
 
-function PortfolioRouteView() {
-  const route = readRoute()
-
+function PortfolioRouteView({ route }: { route: ReturnType<typeof readRoute> }) {
   useEffect(() => {
     const origin = document.querySelector<HTMLMetaElement>(
       'meta[name="portfolio-origin"]',
@@ -69,7 +73,7 @@ function PortfolioRouteView() {
     document.head.append(canonical)
 
     return () => canonical.remove()
-  }, [route.page])
+  }, [route.page, route.page === "project" ? route.id : ""])
 
   switch (route.page) {
     case "legacy":
@@ -96,10 +100,32 @@ function PortfolioRouteView() {
 }
 
 export default function PortfolioEntry() {
+  const [route, setRoute] = useState(() => readRoute())
+
+  useEffect(() => {
+    const syncRoute = () => setRoute(readRoute())
+    const handleClick = (event: MouseEvent) => {
+      const target = event.target as Element | null
+      const anchor = target?.closest<HTMLAnchorElement>("a[href]")
+      if (!anchor || !shouldInterceptLinkClick(event, anchor)) return
+      event.preventDefault()
+      navigate(anchor.href)
+    }
+
+    window.addEventListener("popstate", syncRoute)
+    window.addEventListener(NAVIGATE_EVENT, syncRoute)
+    document.addEventListener("click", handleClick)
+    return () => {
+      window.removeEventListener("popstate", syncRoute)
+      window.removeEventListener(NAVIGATE_EVENT, syncRoute)
+      document.removeEventListener("click", handleClick)
+    }
+  }, [])
+
   return (
     <PortfolioErrorBoundary>
-      <Suspense fallback={<RouteLoading page={readRoute().page} />}>
-        <PortfolioRouteView />
+      <Suspense fallback={<RouteLoading page={route.page} />}>
+        <PortfolioRouteView route={route} />
       </Suspense>
     </PortfolioErrorBoundary>
   )

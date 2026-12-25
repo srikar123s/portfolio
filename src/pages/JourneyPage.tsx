@@ -44,12 +44,18 @@ type QualityChoice = Detail | "auto" | "4k"
 function initialQuality(): QualityChoice {
   try {
     const saved = sessionStorage.getItem(videoQualityKey)
-    if (saved === "auto" || saved === "low" || saved === "medium" || saved === "high")
+    if (
+      saved === "auto" ||
+      saved === "low" ||
+      saved === "medium" ||
+      saved === "high" ||
+      saved === "4k"
+    )
       return saved
   } catch {
     // Use the default when storage is unavailable.
   }
-  return "4k"
+  return "auto"
 }
 
 function readPreference() {
@@ -380,10 +386,11 @@ export default function JourneyPage() {
             setStaticMode(true)
           }} />
           <div className="journey-navlinks">
+            <a href={sitePath("/")}>Overview</a>
             <a href="#intro" aria-current="page">
               Journey
             </a>
-            <a href={sitePath("/work")}>Work</a>
+            <a href={sitePath("/work")}>Recruiter</a>
             <a href={sitePath(resumePath)} download={profile.resumeFile}>
               Résumé <Arrow />
             </a>

@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test",
     "preview": "vite preview",
-    "start": "vite preview --host 0.0.0.0 --port ${PORT:-8443}",
+    "start": "node server.mjs",
     "format": "oxfmt",
     "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noImplicitReturns --allowUnreachableCode false --allowUnusedLabels false",
     "format:check": "oxfmt --check",

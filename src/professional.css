@@ -55,7 +55,33 @@
   padding-block: .9rem;
   font-size: .875rem;
 }
-.mode-navigation > div { display: flex; flex-wrap: wrap; gap: 1rem; }
+.mode-navigation > div { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.editorial-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--v2-rule);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+}
+.mode-navigation .editorial-mode-switcher a {
+  min-height: 36px;
+  padding: 0 .85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--v2-ink);
+}
+.mode-navigation .editorial-mode-switcher a:hover {
+  background: rgba(60, 88, 75, 0.1);
+}
+.mode-navigation .editorial-mode-switcher a[aria-current="page"] {
+  background: var(--v2-forest);
+  color: #fff;
+  text-decoration: none;
+}
 .mode-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
 .mode-navigation [aria-current="page"] { font-weight: 800; text-decoration-thickness: .16em; }
 .editorial-intro { padding-block: clamp(2.5rem, 9vw, 7rem) clamp(2rem, 5vw, 4rem); }

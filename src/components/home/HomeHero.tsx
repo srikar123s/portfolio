@@ -1,0 +1,112 @@
+import {
+  certifications,
+  profile,
+  resumePath,
+} from "../../data/profile"
+import { flagshipProjects, projectCatalog } from "../../data/projectCatalog"
+import { sitePath } from "../../navigation"
+import { ArrowUpRight, DownloadIcon } from "./HomeIcons"
+
+export default function HomeHero() {
+  return (
+    <section className="hero" id="top">
+      <div className="hero-kicker-wrap">
+        <div className="status-pill">
+          <span className="status-dot" /> Targeting AI / ML Engineer &amp;
+          SDE Roles
+        </div>
+        <div className="hero-stats-badge">
+          <span>
+            {profile.university} (CGPA <strong>{profile.cgpa}</strong>)
+          </span>
+          <span>•</span>
+          <span>
+            <strong>{projectCatalog.length}</strong> Projects
+          </span>
+        </div>
+      </div>
+
+      <div className="hero-main-grid">
+        <div className="hero-content-col">
+          <h1>
+            Engineering applied AI
+            <br />
+            models &amp; scalable
+            <br />
+            <em>software systems.</em>
+          </h1>
+
+          <div className="hero-summary">
+            <p>
+              I’m <strong>{profile.name}</strong>, studying for an{" "}
+              {profile.degree} at {profile.university}. I work on crop decision
+              support, flood and landslide simulations, and tools for
+              transcribing and searching recordings.
+            </p>
+            <div className="hero-actions">
+              <a className="btn-primary" href="#work">
+                View featured work <ArrowUpRight size={16} />
+              </a>
+              <a
+                className="btn-secondary"
+                href={sitePath(resumePath)}
+                download={profile.resumeFile}
+              >
+                <DownloadIcon size={16} /> Resume (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-portrait-col">
+          <div className="hero-portrait-card">
+            <img
+              src={sitePath("/srikar-photo.jpg")}
+              alt={"Portrait of " + profile.name}
+              className="hero-portrait-img"
+            />
+            <div className="hero-portrait-overlay" />
+            <div className="hero-portrait-badge">
+              <div className="hero-portrait-badge-info">
+                <strong>{profile.name}</strong>
+                <small>
+                  VIT VELLORE · CSE (CGPA {profile.cgpa})
+                </small>
+              </div>
+              <a
+                className="hero-mini-scroll-btn"
+                href="#work"
+                aria-label="Scroll to projects"
+                title="Explore projects"
+              >
+                <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Metrics Bar for Recruiters */}
+      <div className="stats-banner">
+        <div className="stats-grid">
+          <div className="stat-item">
+            <span className="stat-number">{projectCatalog.length}</span>
+            <span className="stat-label">Portfolio projects</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">01</span>
+            <span className="stat-label">Published Patent App</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">{flagshipProjects.length}</span>
+            <span className="stat-label">Featured projects</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">{certifications.length}</span>
+            <span className="stat-label">Credentials</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

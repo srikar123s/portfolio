@@ -71,8 +71,76 @@ export function projectPath(id: string) {
   return sitePath("/projects/" + id)
 }
 
+export const NAVIGATE_EVENT = "portfolio:navigate"
+
 export function scrollToFragment() {
   const hash = window.location.hash.slice(1)
   if (hash && /^[a-z0-9-]+$/i.test(hash))
     document.getElementById(hash)?.scrollIntoView()
+}
+
+export function navigate(to: string, { replace = false } = {}) {
+  if (typeof window === "undefined") return
+  const next = new URL(to, window.location.href)
+  const sameDocument =
+    next.pathname === window.location.pathname &&
+    next.search === window.location.search
+
+  if (replace) {
+    window.history.replaceState(null, "", next.pathname + next.search + next.hash)
+  } else if (next.href !== window.location.href) {
+    window.history.pushState(null, "", next.pathname + next.search + next.hash)
+  }
+
+  if (sameDocument && next.hash) {
+    scrollToFragment()
+    return
+  }
+
+  window.dispatchEvent(new Event(NAVIGATE_EVENT))
+  if (next.hash) {
+    requestAnimationFrame(() => scrollToFragment())
+  } else {
+    window.scrollTo({ top: 0, behavior: "auto" })
+  }
+}
+
+export function shouldInterceptLinkClick(
+  event: MouseEvent,
+  anchor: HTMLAnchorElement,
+): boolean {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return false
+  }
+  if (anchor.hasAttribute("download")) return false
+  const target = anchor.getAttribute("target")
+  if (target && target !== "_self") return false
+
+  const rawHref = anchor.getAttribute("href")
+  if (!rawHref || rawHref.startsWith("#")) return false
+
+  let url: URL
+  try {
+    url = new URL(anchor.href, window.location.href)
+  } catch {
+    return false
+  }
+  if (url.origin !== window.location.origin) return false
+  if (url.protocol !== "http:" && url.protocol !== "https:") return false
+
+  // Do not intercept static documents/media such as .pdf, .jpg, .mp4, .wav.
+  if (/\.[a-z0-9]+$/i.test(url.pathname)) return false
+
+  const resolved = resolveRoute(url.pathname, {
+    base: basePath(),
+    enabled: phase3Enabled,
+  })
+  return resolved.page !== "not-found"
 }

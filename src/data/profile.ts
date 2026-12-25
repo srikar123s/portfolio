@@ -7,6 +7,8 @@ export const profile = {
 
   university: "VIT Vellore",
 
+  cgpa: "8.5 / 10",
+
   focus: "Applied AI and software systems",
 
   careerInterest:
@@ -215,7 +217,7 @@ export const educationList = [
   {
     ...academicTimeline[2],
 
-    detail: "",
+    detail: "CGPA: " + profile.cgpa,
   },
 
   {
