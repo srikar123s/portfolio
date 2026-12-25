@@ -1,0 +1,32 @@
+npm notice run figma-make-app@1.0.0 test
+npm notice run node --test
+✔ the closing camera carries one landscape through the doorway and settles (16485.1855ms)
+✔ Caption Craft aligns both screens and labels the provenance of the example (48991.5265ms)
+✔ terrain layers use a common crop and the research status stays distinct from approval (487.5699ms)
+✔ AgroNexus publishes scoped evaluation evidence (0.7867ms)
+✔ creator skills point to published case studies (23.7794ms)
+✔ one desk approach fills the viewport with the same centred farm crop in both directions (206.2568ms)
+✔ rice film cues follow the same source frames on forward and reverse scroll (8.4668ms)
+✔ the education record is chronological and the jamb crossing is reversible (6.832ms)
+✔ the opening camera selects the same registered frame in either direction and on jumps (2.2216ms)
+✔ the collection preserves original dossiers, verified additions and flagship order (2.9604ms)
+✔ project search handles accented text, multiple fields and shareable filter URLs (7.5636ms)
+✔ publication and public profile retain audited dates and local PDF targets (2.9064ms)
+✔ phase routing handles direct paths, a preview base, invalid URLs and rollback destinations (6.8103ms)
+✔ every reviewed revision has an evidence date and a specific scope (7.1571ms)
+✔ archive aperture, hinge and slow frame policy handle discontinuities (9.2929ms)
+✔ publication copies and new speech match reviewed bytes (6.799ms)
+✔ the paper insert closes the aperture at portrait and landscape aspect ratios (112.703ms)
+✔ adjacent corridor planes agree at corners and the vanishing point (5.8513ms)
+✔ the Journey district trace matches the saved resolver output (1.4438ms)
+✔ the menu and all cinematic tracks use one reversible owner at every cut (1.2216ms)
+✔ Digital Twin has five two-second cues, one reversible track and no wrap (8.3285ms)
+✔ Digital Twin coalesces pending seeks and ignores late or failed media (0.8977ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69096.7968

@@ -1,3 +1,4 @@
+import { chapterNumber } from "../data/chapters"
 import { useState, type RefObject } from "react"
 
 import { agronexus } from "../data/agronexus"
@@ -45,19 +46,25 @@ function DistrictTrace() {
   const stages = [
     [
       "Input",
+
       "Kakinada",
+
       "The example starts with a district in Andhra Pradesh. District boundaries matter when comparing records across years.",
     ],
 
     [
       "Match",
+
       agronexus.resolver.district_candidates.join(", "),
+
       "The resolver kept one district candidate. It used the normalized name directly, without an alias.",
     ],
 
     [
       "Decision",
+
       agronexus.resolver.match_status,
+
       "Check the district split before using older records. This run ends at the location check, before any crop ranking.",
     ],
   ]
@@ -132,7 +139,7 @@ export default function AgroNexusChapter({
           />
           <header className="agro-film-copy" inert>
             <p className="journey-chapter-label">
-              <span>05A</span>AI-generated rice sequence
+              <span>{chapterNumber("agronexus")}</span>AI-generated rice sequence
             </p>
             <h2 id="agro-title">
               AgroNexus <em>AI</em>
@@ -171,7 +178,7 @@ export default function AgroNexusChapter({
     >
       <header className="agro-intro journey-copy">
         <p className="journey-chapter-label">
-          <span>05A</span>Flagship project
+          <span>{chapterNumber("agronexus")}</span>Flagship project
         </p>
         <h2 id="agro-title">
           AgroNexus <em>AI</em>

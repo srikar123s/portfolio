@@ -1,0 +1,157 @@
+{
+  "first3sCountSumMaxMs": {
+    "TimerFire": [
+      2,
+      284.0,
+      280.8
+    ],
+    "FunctionCall": [
+      206,
+      891.9,
+      280.3
+    ],
+    "Layout": [
+      18,
+      607.4,
+      232.8
+    ],
+    "ProxyMain::BeginMainFrame": [
+      36,
+      666.0,
+      166.8
+    ],
+    "FireAnimationFrame": [
+      17,
+      304.9,
+      160.3
+    ],
+    "BackgroundJSStreamManager::RunScriptStreamingTask": [
+      8,
+      171.9,
+      125.1
+    ],
+    "v8.parseOnBackground": [
+      8,
+      171.6,
+      125.0
+    ],
+    "v8.evaluateModule": [
+      3,
+      123.1,
+      115.8
+    ],
+    "DocumentLoader::StartLoadingResponse": [
+      3,
+      54.4,
+      52.2
+    ],
+    "DocumentLoader::CreateParserPostCommit": [
+      3,
+      52.2,
+      52.0
+    ],
+    "LayerTreeHost::~LayerTreeHost": [
+      1,
+      43.3,
+      43.3
+    ],
+    "ProxyMain::Stop": [
+      1,
+      43.3,
+      43.3
+    ],
+    "ProxyImpl::FinishGLOnImplThread": [
+      1,
+      42.4,
+      42.4
+    ],
+    "NavigationBodyLoader::StartLoadingBody": [
+      1,
+      31.4,
+      31.4
+    ],
+    "NavigationBodyLoader::OnReadable": [
+      1,
+      30.8,
+      30.8
+    ],
+    "NavigationBodyLoader::ReadFromDataPipe": [
+      1,
+      30.8,
+      30.8
+    ],
+    "DocumentLoader::BodyDataReceivedImpl": [
+      1,
+      30.6,
+      30.6
+    ],
+    "DocumentLoader::HandleData": [
+      1,
+      29.4,
+      29.4
+    ],
+    "DocumentLoader::CommitData": [
+      1,
+      29.4,
+      29.4
+    ],
+    "DecodedDataDocumentParser::AppendBytes": [
+      2,
+      31.7,
+      29.4
+    ],
+    "UpdateLayoutTree": [
+      30,
+      152.3,
+      23.5
+    ],
+    "Paint": [
+      33,
+      59.3,
+      22.8
+    ],
+    "HTMLDocumentParser::MaybeFetchQueuedPreloads": [
+      1,
+      18.5,
+      18.5
+    ],
+    "ImageController::ProcessNextImageDecodeOnWorkerThread": [
+      4,
+      24.7,
+      16.8
+    ],
+    "GpuImageDecodeTaskImpl::RunOnWorkerThread": [
+      5,
+      29.2,
+      16.7
+    ],
+    "GpuImageDecodeCache::DecodeImage": [
+      5,
+      29.1,
+      16.7
+    ],
+    "v8.parseOnBackgroundWaiting": [
+      17,
+      153.0,
+      15.2
+    ],
+    "ParseHTML": [
+      5,
+      13.4,
+      12.5
+    ],
+    "ParseAuthorStyleSheet": [
+      5,
+      14.3,
+      8.9
+    ],
+    "EvaluateScript": [
+      2,
+      2.7,
+      1.6
+    ]
+  },
+  "frames": {
+    "VideoFrameCompositor::UpdateCurrentFrame": 326
+  }
+}

@@ -119,7 +119,7 @@
 .immersive .creator-layout[data-desk-motion="true"] .engineering-beat { min-height: max(620px, 116svh); overflow-anchor: none; }
 .immersive .creator-copy .engineering-copy {
   position: fixed;
-  top: max(calc(var(--journey-nav) + 1rem), 38svh);
+  top: max(calc(var(--journey-nav) + 2rem), 29svh);
   left: var(--gutter);
   width: min(23vw, 25rem);
   visibility: hidden;
@@ -128,6 +128,12 @@
 }
 .immersive .creator-copy .engineering-copy[data-reading-active] { visibility: visible; }
 .immersive .creator-copy .engineering-copy .journey-degree { margin-block: .95rem; }
+.immersive .engineering-copy .journey-chapter-label span { flex-shrink: 0; white-space: nowrap; }
+@media (min-aspect-ratio: 13/10) and (max-height: 45em) {
+  .immersive .creator-copy .engineering-copy h2 { font-size: clamp(2.1rem, 4.15vw, 3.5rem); }
+  .immersive .creator-copy .engineering-copy .journey-actions { margin-top: .5rem; }
+  .immersive .creator-copy .engineering-copy .journey-degree { font-size: .95rem; }
+}
 .immersive .creator-copy .engineering-readable-transcript {
   position: absolute;
   width: 1px;
@@ -152,11 +158,13 @@
   pointer-events: none;
   opacity: calc(1 - var(--world-grade, 0));
   background: linear-gradient(90deg, #19160fe6, #19160f9c 22%, transparent 38%);
-  mask-image: linear-gradient(transparent 13%, black 26% 68%, transparent 90%);
+  mask-image: linear-gradient(transparent 3%, black 20% 73%, transparent 98%);
 }
 .immersive .creator-visual[data-desk-hold="true"]::before {
   z-index: 3;
   content: "Illustrative study desk";
+  top: calc(var(--journey-nav) + .8rem);
+  bottom: auto;
 }
 
 .immersive .screen-track .creator-visual > .creator-frame,

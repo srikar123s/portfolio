@@ -53,11 +53,11 @@ export function CampusControls({ id }: { id: CampusClip }) {
   const motion = status === "playing" || status === "paused"
   const label = status === "playing" ? "Pause scene"
     : status === "paused" ? "Resume scene" : status === "blocked" ? "Play scene"
-    : status === "failed" ? "Scene unavailable" : "Loading scene"
+    : status === "failed" ? "Retry scene" : "Loading scene"
   return (
     <div className="campus-controls">
       <p>{motion ? "AI-generated campus motion" : "Original campus photograph"}</p>
-      <button type="button" aria-disabled={status === "loading" || status === "failed"}
+      <button type="button" aria-disabled={status === "loading"}
         onClick={() => actions[id]?.()}>
         {label}
       </button>
@@ -90,7 +90,7 @@ function CampusVideo({ id, tier, active, prepared }: {
 }) {
   const { visible, visit, actions, publish } = usePlayback()
   const current = visit(id)
-  const [requested, setRequested] = useState(active || prepared)
+  const requested = active || prepared
   const [status, setStatus] = useState<Status>("loading")
   const [index, setIndex] = useState(0)
   const [ready, setReady] = useState(false)
@@ -98,9 +98,13 @@ function CampusVideo({ id, tier, active, prepared }: {
   const sources = mediaSources(id, tier)
   const source = sources[index]
 
-  useEffect(() => {
-    if (active || prepared) setRequested(true)
-  }, [active, prepared])
+  useLayoutEffect(() => {
+    if (!requested) {
+      setReady(false)
+      setStatus("loading")
+      setIndex(0)
+    }
+  }, [requested])
 
   useEffect(() => {
     publish(id, active ? status : undefined)
@@ -118,22 +122,16 @@ function CampusVideo({ id, tier, active, prepared }: {
   // after the previous clip is paused, even on a multi-chapter jump.
   useLayoutEffect(() => {
     const video = clip.current
-    return () => { video?.pause() }
-  }, [active, visible, source, requested])
-
-  // A campus fly-through ends on a different composition. Cue the native
-  // loop only after its layer has left the screen, never on a visible return.
-  // Explicitly paused frames and background-tab suspensions keep their place.
-  useEffect(() => {
-    const video = clip.current
-    if (!video || active || current.paused || video.readyState < 1) return
-    if (video.currentTime > 0) video.currentTime = 0
-    current.time = 0
-  }, [active, current, source])
+    return () => {
+      if (!video) return
+      if (active && video.readyState >= 1) current.time = video.currentTime
+      video.pause()
+    }
+  }, [active, visible, source, requested, current])
 
   useEffect(() => {
     const video = clip.current
-    if (!video || !active || !visible) return
+    if (!video || !active || !visible || !requested) return
     if (current.paused) {
       if (ready) setStatus("paused")
       return
@@ -162,7 +160,12 @@ function CampusVideo({ id, tier, active, prepared }: {
     if (!active) return
     actions[id] = () => {
       const video = clip.current
-      if (!video || status === "loading" || status === "failed") return
+      if (status === "failed") {
+        setStatus("loading")
+        setIndex(0)
+        return
+      }
+      if (!video || status === "loading") return
       if (status === "playing") {
         current.paused = true
         video.pause()
@@ -187,7 +190,7 @@ function CampusVideo({ id, tier, active, prepared }: {
       }}
       onLoadedData={() => setReady(true)}
       onPlaying={() => { setReady(true); setStatus("playing") }}
-      onTimeUpdate={event => { current.time = event.currentTarget.currentTime }}
+      onTimeUpdate={event => { if (active && ready) current.time = event.currentTarget.currentTime }}
       onError={useFallback}
     />
   )

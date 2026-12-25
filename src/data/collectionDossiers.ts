@@ -375,13 +375,13 @@ export const collectionDossiers: Record<string, Dossier> = {
 
     evidenceLinks: [
       {
-        path: "https://github.com/srikar123s/webstore/tree/main/main/WebXR",
+        path: "https://github.com/srikar123s/webstore/tree/8e21fce7c8e520cc14947537f503b734a7e3be5c/main/WebXR",
 
         label: "WebXR viewer source",
       },
 
       {
-        path: "https://github.com/srikar123s/webstore/tree/main/main/src/components",
+        path: "https://github.com/srikar123s/webstore/tree/8e21fce7c8e520cc14947537f503b734a7e3be5c/main/src/components",
 
         label: "React storefront components",
       },

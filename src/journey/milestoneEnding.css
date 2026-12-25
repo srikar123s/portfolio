@@ -229,3 +229,40 @@
   .milestone-ending:not(.milestone-ending-motion) .ending-image-window { aspect-ratio: .84; }
   .milestone-ending:not(.milestone-ending-motion) .ending-plate { transform: translate(-23%, -50%); }
 }
+
+.immersive .milestone-ending-motion {
+  --wall-at: 36svh;
+  --door-at: 105svh;
+  --end-at: 207svh;
+  margin-top: calc(var(--journey-nav) - 100svh);
+}
+.immersive .milestone-ending-motion[inert] { visibility: hidden; }
+.ending-directory { text-align: center; }
+.ending-directory p { font: 400 clamp(1.8rem,4.2vw,3.8rem)/1.05 var(--v2-display); margin-bottom: 1.2rem; text-wrap: balance; }
+.milestone-ending-motion[data-ending="projects"] .ending-projects {
+  background: linear-gradient(90deg,#11170ff5 3%,#121811b8 47%,#16191024), url("/journey/caption-craft/frame-149.webp") center / cover;
+  justify-items: start; padding-inline: var(--gutter);
+}
+.milestone-ending-motion .ending-directory { max-width: 12em; text-align: left; font-size: clamp(1.8rem,4.2vw,3.8rem); }
+.ending-directory a { font-size: 1rem; }
+.milestone-ending-motion .ending-step[inert] { visibility: hidden; }
+.ending-frame-mount button:focus-visible { outline: 3px solid #ffdf99; outline-offset: 1px; }
+.ending-frame-mount .evidence-wall-frame:focus-visible .credential-preview { z-index: 2; }
+@media (hover:hover) and (pointer:fine) {
+  .evidence-wall-frames[data-input="keyboard"]:has(:focus-visible) button:not(:focus-visible) .credential-preview { display: none !important; }
+  .evidence-library:not(:has(dialog[open])) .evidence-wall-frames[data-input="keyboard"]:not([inert]) button:not([data-dismissed="true"]):focus-visible .credential-preview { display:grid; }
+}
+@media (max-aspect-ratio: 13/10), (max-width: 700px) {
+  .milestone-ending .ending-frame-mount { left: 21.55%; transform: translateX(-50%); width: min(39%,94cqw); height: auto; top: 48%; translate: 0 -50%; }
+  .milestone-ending .evidence-wall-frames { grid-template-rows: auto auto auto; padding: .45rem .75rem; gap: 0 .75rem; }
+  .ending-frame-mount button.evidence-wall-frame { padding-block: .46rem; min-height: 48px; }
+  .milestone-ending .evidence-wall-paper { font-size: .66rem; }
+  .milestone-ending .evidence-wall-frame-title { font-size: clamp(.79rem, 3.3cqw, 1rem); }
+  .milestone-ending .evidence-wall-patent .evidence-wall-frame-title { font-size: clamp(.87rem,3.5cqw,1.08rem); }
+  .milestone-ending .credential-preview img { max-height: min(24cqh,11rem); }
+}
+@media(max-width: 700px) {
+  .milestone-ending:not(.milestone-ending-motion) .ending-image-window { min-height: 28rem; }
+  .milestone-ending:not(.milestone-ending-motion) .ending-plate { width: max(233cqw,150cqh); transform: translate(-21.55%, -50%); }
+  .milestone-ending:not(.milestone-ending-motion) .ending-frame-mount { width: 92cqw; }
+}

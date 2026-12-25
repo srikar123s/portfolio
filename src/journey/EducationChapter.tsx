@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react"
 import { academicTimeline, publication } from "../data/profile"
 import { sitePath } from "../navigation"
 
@@ -21,18 +20,12 @@ export function AcademicTrack({ scene, upcoming }: {
   scene: CampusClip | null
   upcoming: CampusClip | null
 }) {
-  // Keep decoded posters mounted after the first approach. A fast reverse
-  // jump can then paint its fallback immediately, independent of React playback.
-  const [armed, setArmed] = useState(false)
-  useEffect(() => {
-    if (scene || upcoming) setArmed(true)
-  }, [scene, upcoming])
-  const usePosters = armed || scene !== null || upcoming !== null
+  // The active shot and its successor can be decoded. Reuse cached photos on reverse.
   return <div className="campus-film" aria-hidden="true" data-shot={scene ?? "inactive"}>
     {campusClips.map(id => (
       <div className={"campus-layer campus-layer-" + id} key={id} data-layer={id === scene ? "current" : "hidden"}>
 
-            {usePosters && <CampusPhoto scene={id} decorative />}
+            {(scene === id || upcoming === id) && <CampusPhoto scene={id} decorative />}
             <CampusMotion id={id} active={scene === id} prepared={upcoming === id} />
 
       </div>
@@ -50,7 +43,7 @@ function SchoolRecord({ entry, moving }: { entry: (typeof academicTimeline)[0 | 
       <div className="academic-record-copy opening-copy">
         <p className="academic-period">{entry.period} · {entry.role}</p>
         <h2 id={entry.id + "-title"}>{entry.institution}</h2>
-        <p className="academic-result">Résumé-listed aggregate · {entry.aggregate}</p>
+        <p className="academic-result">Self-reported aggregate · {entry.aggregate}</p>
         {!moving && <figure className="campus-document">
           <CampusPhoto scene={entry.id} /><figcaption>Original campus photograph</figcaption>
         </figure>}

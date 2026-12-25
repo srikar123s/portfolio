@@ -1,0 +1,225 @@
+{
+  "browser": "160.0.8195.45",
+  "sizes": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 1920,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 1440,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 1366,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 768,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 430,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 390,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 360,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "problems": [],
+      "errors": [],
+      "work": {
+        "scrollWidth": 320,
+        "visible": [
+          {
+            "label": "Download résumé (PDF)",
+            "onscreen": true
+          },
+          {
+            "label": "Contact",
+            "onscreen": true
+          },
+          {
+            "label": "Explore the Journey",
+            "onscreen": true
+          }
+        ]
+      }
+    }
+  ],
+  "recruiter": {
+    "elapsedMs": 1702,
+    "method": "scripted walkthrough; no human comprehension test",
+    "identity": "Portfolio / Work\n\nSrikar Yalamarthi\n\nApplied AI and software systems\n\nIntegrated M.Tech in Computer Science and Engineering · VIT Vellore\n\nDownload résumé (PDF)\nContact\nExplore the Journey",
+    "names": [
+      "AgroNexus AI",
+      "Multi-Hazard Prediction System",
+      "Caption Craft"
+    ],
+    "contribution": "Contribution and implementation",
+    "emailPresent": 1,
+    "official": 1,
+    "workAssets": [
+      "/work",
+      "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+      "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+      "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+      "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+      "/assets/index-Bgh4IDBQ.js",
+      "/assets/profile-BWLkWZ1K.js",
+      "/assets/chapters-CTjjwLJO.js",
+      "/assets/index-ZBnlfAih.css",
+      "/assets/WorkPage-CtQRuaSt.js",
+      "/assets/EvidenceLibrary-C3TsYA28.js",
+      "/assets/EvidenceLibrary-B2Qz8196.css",
+      "/assets/CopyControl-Lc8G9tQi.js",
+      "/assets/projectCatalog-C7ODmux4.js",
+      "/favicon.svg"
+    ]
+  },
+  "returnByNav": {
+    "hash": "#terrain",
+    "scrollY": 5367
+  },
+  "links": [],
+  "sampleFocusAfterEscape": true
+}

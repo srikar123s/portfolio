@@ -3,7 +3,7 @@ import { access, readFile } from "node:fs/promises"
 import { after, test } from "node:test"
 import { createServer } from "vite"
 
-const vite = await createServer({ server: { middlewareMode: true, ws: false, watch: null } })
+const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } })
 after(() => vite.close())
 
 test("the closing camera carries one landscape through the doorway and settles", async () => {
@@ -641,4 +641,16 @@ test("Digital Twin coalesces pending seeks and ignores late or failed media", as
   track.seek(77)
   assert.deepEqual(calls.at(-1), [77, false])
   track.dispose()
+})
+
+test("the selector has ten unique sequential chapters and stable campus aliases", async () => {
+  const { chapters, chapterNumber, chapterFor } = await vite.ssrLoadModule("/src/data/chapters.ts")
+  assert.deepEqual(chapters.map(([id]) => id), [
+    "intro", "origins", "education", "skills", "agronexus", "terrain",
+    "caption-craft", "projects", "milestones", "next",
+  ])
+  chapters.forEach(([id], i) => assert.equal(chapterNumber(id), String(i+1).padStart(2, "0")))
+  assert.equal(chapterFor("happy-valley"), "origins")
+  assert.equal(chapterFor("vit-vellore"), "education")
+  assert.equal(chapterFor("gallery-door"), "milestones")
 })

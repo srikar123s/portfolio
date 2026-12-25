@@ -1,0 +1,137 @@
+{
+  "first3sCountSumMaxMs": {
+    "TimerFire": [
+      2,
+      316.0,
+      314.7
+    ],
+    "FunctionCall": [
+      188,
+      1074.5,
+      314.3
+    ],
+    "Layout": [
+      17,
+      629.2,
+      273.6
+    ],
+    "ProxyMain::BeginMainFrame": [
+      33,
+      605.9,
+      256.9
+    ],
+    "FireAnimationFrame": [
+      17,
+      370.3,
+      251.5
+    ],
+    "BackgroundJSStreamManager::RunScriptStreamingTask": [
+      8,
+      186.4,
+      142.9
+    ],
+    "v8.parseOnBackground": [
+      8,
+      186.2,
+      142.8
+    ],
+    "v8.evaluateModule": [
+      3,
+      115.5,
+      108.7
+    ],
+    "UpdateLayoutTree": [
+      28,
+      168.8,
+      59.8
+    ],
+    "DocumentLoader::StartLoadingResponse": [
+      3,
+      44.6,
+      43.3
+    ],
+    "DocumentLoader::CreateParserPostCommit": [
+      3,
+      43.3,
+      43.3
+    ],
+    "LayerTreeHost::~LayerTreeHost": [
+      1,
+      35.6,
+      35.6
+    ],
+    "ProxyMain::Stop": [
+      1,
+      35.4,
+      35.4
+    ],
+    "ProxyImpl::FinishGLOnImplThread": [
+      1,
+      34.3,
+      34.3
+    ],
+    "Paint": [
+      32,
+      64.9,
+      31.0
+    ],
+    "v8.parseOnBackgroundWaiting": [
+      18,
+      168.9,
+      15.2
+    ],
+    "NavigationBodyLoader::StartLoadingBody": [
+      1,
+      14.1,
+      14.1
+    ],
+    "NavigationBodyLoader::OnReadable": [
+      1,
+      13.9,
+      13.9
+    ],
+    "NavigationBodyLoader::ReadFromDataPipe": [
+      1,
+      13.9,
+      13.9
+    ],
+    "DocumentLoader::BodyDataReceivedImpl": [
+      1,
+      13.9,
+      13.9
+    ],
+    "DocumentLoader::HandleData": [
+      1,
+      13.7,
+      13.7
+    ],
+    "DocumentLoader::CommitData": [
+      1,
+      13.7,
+      13.7
+    ],
+    "DecodedDataDocumentParser::AppendBytes": [
+      2,
+      15.7,
+      13.7
+    ],
+    "HTMLDocumentParser::MaybeFetchQueuedPreloads": [
+      1,
+      12.2,
+      12.2
+    ],
+    "ParseHTML": [
+      5,
+      6.3,
+      5.9
+    ],
+    "EvaluateScript": [
+      2,
+      6.9,
+      5.9
+    ]
+  },
+  "frames": {
+    "VideoFrameCompositor::UpdateCurrentFrame": 333
+  }
+}

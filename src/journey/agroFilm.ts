@@ -11,17 +11,17 @@ export const agroStages = [
     text: "Screen crop options using district, season and available soil evidence.",
   },
   {
-    frame: 53,
+    frame: 39,
     label: "Green growth",
     text: "Combine seasonal climate context and agronomic rules to rank eligible crops.",
   },
   {
-    frame: 143,
+    frame: 139,
     label: "Golden maturity",
     text: "Keep a record of cultivation tasks and field observations.",
   },
   {
-    frame: 184,
+    frame: 176,
     label: "Harvest",
     text: "Link harvest observations to planting decisions. My capstone work focused on ADIE-1 and harvest feedback.",
   },
@@ -68,10 +68,8 @@ export function attachAgroFilm(
 
   function update() {
     if (requested === null) return
-    if (failed) {
-      showFrame(requested, false)
-      return
-    }
+    if (!revealed || failed) showFrame(requested, false)
+    if (failed) return
     if (video.seeking) return
     if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
       const actual = Math.min(

@@ -1,3 +1,4 @@
+import { chapterNumber } from "../data/chapters"
 import { useState } from "react"
 import { useSizes } from "./Screen"
 import { captionCraft } from "../data/captionCraft"
@@ -91,7 +92,7 @@ export default function CaptionChapter({ moving }: { moving: boolean }) {
             tabIndex={-1}
           >
             <p className="journey-chapter-label">
-              <span>05C</span>Flagship project
+              <span>{chapterNumber("caption-craft")}</span>Flagship project
             </p>
             <h2 id="caption-title">
               Caption

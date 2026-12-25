@@ -14,6 +14,7 @@ export default function CaptionExample({
   const Heading = standalone ? "h2" : "h3"
   const StageHeading = standalone ? "h3" : "h4"
   const [stage, setStage] = useState(0)
+  const [audioReady, setAudioReady] = useState(false)
   const [audioFailed, setAudioFailed] = useState(false)
   const clip = sitePath("/journey/caption-sample.wav")
   return (
@@ -82,13 +83,18 @@ export default function CaptionExample({
                 available.
               </p>
             ) : (
+              <>
+              {!audioReady && <p role="status">Loading audio metadata…</p>}
               <audio
                 controls
-                preload="none"
+                preload="metadata"
+                onLoadStart={() => setAudioReady(false)}
+                onLoadedMetadata={() => setAudioReady(true)}
                 aria-label="Play the synthetic meeting sample"
                 src={clip}
                 onError={() => setAudioFailed(true)}
               />
+              </>
             )}
             <p>
               Caption Craft starts with an audio upload. The Streamlit path

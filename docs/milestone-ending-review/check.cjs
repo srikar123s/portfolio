@@ -70,7 +70,7 @@ async function check(page, device, origin) {
     const dialog=page.getByRole("dialog")
     await dialog.waitFor()
     await dialog.locator("img").evaluate(img=>img.decode())
-    if(await frame.getAttribute("aria-label")==="View published patent application"){
+    if(await frame.evaluate(el=>el.classList.contains("evidence-wall-patent"))){
       await dialog.getByRole("link",{name:"Open public-safe excerpt"}).waitFor()
       assert.match(await dialog.innerText(),/Published Indian patent application/)
       await take(page,device,"publication")
@@ -118,7 +118,7 @@ async function check(page, device, origin) {
   await page.locator(".milestone-ending-motion").waitFor({state:"detached"})
   assert.ok(await page.locator(".evidence-wall-frames").evaluate(el=>!el.inert))
   assert.ok(await page.locator(".ending-links").evaluate(el=>!el.inert))
-  await page.getByRole("button",{name:"View published patent application"}).click()
+  await page.getByRole("button",{name:/Published Indian patent application/i}).click()
   await page.getByRole("dialog").waitFor()
   await page.keyboard.press("Escape")
   return {marks,frames:bounds.length,midScale}
@@ -200,7 +200,7 @@ async function record(page, context, device, origin){
     if(!recordRun){
       const page=await browser.newPage({reducedMotion:"reduce",viewport:{width:390,height:844}})
       await page.goto(origin+"/journey#milestones")
-      await page.getByRole("button",{name:"View published patent application"}).waitFor()
+      await page.getByRole("button",{name:/Published Indian patent application/i}).waitFor()
       assert.equal(await page.locator(".milestone-ending-motion").count(),0)
       assert.equal(await page.locator(".evidence-wall-frames button").count(),5)
       assert.equal(await page.locator(".ending-projects a").getAttribute("href"),"/projects")

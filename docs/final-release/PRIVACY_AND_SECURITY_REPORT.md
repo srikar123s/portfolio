@@ -1,0 +1,15 @@
+# Privacy and security
+
+**Publication hold.** Only four public PDFs in each tested distribution. [Integrity](integrity.json) contains SHA-256, page count, metadata keys and link counts. [Assets](assets.json) records original hashes. No obsolete résumé PDF, private certificate originals, original application, release reports or production maps identified in the candidate. Pattern and metadata scans found no additional flagged bundle secrets or image EXIF. This is a scoped static review, not an assurance against all leaks. Avoid placing secrets in VITE_*.
+
+- `/Srikar-Yalamarthi.pdf` is the exact approved one-page document, 69,939 bytes. It includes a phone number, four Drive references and authoring metadata. Existing approval was for this file. The stricter no-unnecessary-contact-data gate needs an explicit decision on that distribution and the access settings of the linked originals. No retyping or merging.
+- `/multi-hazard.pdf`, `/multi%20hazard.pdf`, `/Multi-Hazard-Patent-Report.pdf` each serve the same one-page 63,208-byte safe record. Five wall previews use local WebP derivatives in public/evidence. Private certificate PDFs and the original application remain outside output. Keep private and ignored folders inaccessible even to development clients. Do not upload repository history or these reports.
+- [Acceptance](acceptance.json) checks bytes at base, ?v=20 and ?download=1 in both packages and probes legacy résumé, private source and report paths. HTML fallback does not constitute a valid document. Configure a real 404 or 410 in production.
+- [Before](audit.json) reported one critical Vite development-server advisory. Raised the dependency floor and synchronized lockfiles at 8.3.7. [After](audit-after.json) reported zero known vulnerabilities in the npm audit snapshot. See [GitHub advisory GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). Keep development servers private.
+
+## External checks, read-only
+
+[38 responses](hosts.json) cover the two named hosts, four site paths each and five PDF paths with three variants each. Render at https://portfolio-2ba9.onrender.com returned matching hashes on the twelve active document requests with no-cache. The obsolete /Srikar-Yalamarthi-Resume.pdf returned HTML. Root HTML referenced /@vite/client. Treat the live development shell as urgent, confirm the host version and switch to static hosting only after permission. No exploit tests or server changes. Version and exploitability of the live service are unknown.
+
+The supplied Vercel branch alias returned Vercel login HTML, including for document requests. A 200 login page proves nothing about the private artifact. No confirmed obsolete PDF body surfaced to trigger a new public replacement. Do not overwrite Vercel blindly. If an authenticated review identifies old bytes, isolate the four approved paths from public/, compare to integrity.json and request a separate document-only release. Never include site assets or change visibility as part of a document repair. The two site packages are not evidence of deployment.
+

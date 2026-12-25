@@ -206,6 +206,12 @@ export default function ProjectDeepDivePage({
             {project.title}
           </h1>
           <p className="deep-dive-subtitle">{project.subtitle}</p>
+          {project.id === "agronexus-ai" && (
+            <p className="deep-dive-prose">
+              {project.contribution.split(". ")[0]}. In a local check, the district lookup flagged
+              Kakinada for boundary review. Field performance remains unverified.
+            </p>
+          )}
           {project.heroNote ? (
             <p className="deep-dive-prose">{project.heroNote}</p>
           ) : (

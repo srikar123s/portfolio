@@ -1,3 +1,4 @@
+import { chapterNumber } from "../data/chapters"
 import { useEffect, useState, type RefObject } from "react"
 import { multiHazard } from "../data/multiHazard"
 import { publication } from "../data/profile"
@@ -21,7 +22,7 @@ export function TerrainIntro({
       aria-labelledby="terrain-title">
       <div className="valley-copy">
         <p className="journey-chapter-label">
-          <span>06</span>Research prototype
+          <span>{chapterNumber("terrain")}</span>Research prototype
         </p>
         <h2 id="terrain-title">Multi-Hazard <br /><em>Digital Twin</em></h2>
         <p className="valley-credit">AI-generated illustration · No model data shown</p>

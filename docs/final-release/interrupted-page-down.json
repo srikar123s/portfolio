@@ -1,0 +1,374 @@
+{
+  "version": "160.0.8195.45",
+  "hash": "bbd00d48955424df928597097792f72920c2058ca11a60889e1f6578c4353020",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Work excludes cinematic JS, posters and audio",
+      "ok": true,
+      "info": [
+        "/work",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-Bgh4IDBQ.js",
+        "/assets/profile-BWLkWZ1K.js",
+        "/assets/chapters-CTjjwLJO.js",
+        "/assets/index-ZBnlfAih.css",
+        "/assets/WorkPage-CtQRuaSt.js",
+        "/assets/EvidenceLibrary-C3TsYA28.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/CopyControl-Lc8G9tQi.js",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/favicon.svg",
+        "/journey",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-Bgh4IDBQ.js",
+        "/assets/profile-BWLkWZ1K.js",
+        "/assets/chapters-CTjjwLJO.js",
+        "/assets/index-ZBnlfAih.css",
+        "/assets/JourneyPage-DFWYacoA.js",
+        "/assets/JourneyPage-BpBOQadw.css",
+        "/favicon.svg",
+        "/journey/present/opening.webp",
+        "/assets/LaterChapters-DpGmfeC6.js",
+        "/assets/TerrainMapLayers-B6SCZuiK.js",
+        "/assets/TerrainMapLayers-CJKSJsmA.css",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/assets/EvidenceLibrary-C3TsYA28.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/LaterChapters-Chg018eY.css",
+        "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+        "/journey/closing-gallery-small.webp",
+        "/journey/terrain-elevation.webp",
+        "/journey/engineering-desk.webp",
+        "/journey/terrain-flow.webp",
+        "/journey/agronexus/rice-entry.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/journey/digital-twin/stage-1.webp",
+        "/journey/digital-twin/stage-2.webp",
+        "/journey/digital-twin/stage-3.webp",
+        "/journey/digital-twin/stage-4.webp",
+        "/journey/digital-twin/stage-5.webp",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/journey/digital-twin/valley.mp4",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/work",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-Bgh4IDBQ.js",
+        "/assets/profile-BWLkWZ1K.js",
+        "/assets/chapters-CTjjwLJO.js",
+        "/assets/index-ZBnlfAih.css",
+        "/assets/WorkPage-CtQRuaSt.js",
+        "/assets/EvidenceLibrary-C3TsYA28.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/CopyControl-Lc8G9tQi.js",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/favicon.svg",
+        "/journey",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-Bgh4IDBQ.js",
+        "/assets/profile-BWLkWZ1K.js",
+        "/assets/chapters-CTjjwLJO.js",
+        "/assets/index-ZBnlfAih.css",
+        "/assets/JourneyPage-DFWYacoA.js",
+        "/assets/JourneyPage-BpBOQadw.css",
+        "/favicon.svg",
+        "/journey/present/opening.webp",
+        "/assets/LaterChapters-DpGmfeC6.js",
+        "/assets/TerrainMapLayers-B6SCZuiK.js",
+        "/assets/TerrainMapLayers-CJKSJsmA.css",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/assets/EvidenceLibrary-C3TsYA28.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/LaterChapters-Chg018eY.css",
+        "/journey/terrain-elevation.webp",
+        "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+        "/journey/closing-gallery-small.webp",
+        "/journey/engineering-desk.webp",
+        "/journey/terrain-flow.webp",
+        "/journey/agronexus/rice-entry.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/journey/digital-twin/stage-1.webp",
+        "/journey/digital-twin/stage-2.webp",
+        "/journey/digital-twin/stage-3.webp",
+        "/journey/digital-twin/stage-4.webp",
+        "/journey/digital-twin/stage-5.webp",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/journey/digital-twin/valley.mp4",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/journey/education/akshara.webp",
+        "/journey/education/happy-valley.webp",
+        "/journey/education/vit-block.webp",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/favicon.svg",
+        "/journey/delivery/vit-block-1080.mp4",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/journey/delivery/happy-valley-1080.mp4",
+        "/journey/delivery/akshara-1080.mp4",
+        "/journey/present/portrait.webm",
+        "/journey/caption-craft/frame-0.webp",
+        "/journey/caption-craft/frame-48.webp",
+        "/journey/caption-craft/frame-96.webp",
+        "/journey/caption-craft/frame-144.webp",
+        "/journey/caption-craft/frame-149.webp",
+        "/journey/caption-craft/studio.mp4",
+        "/journey/closing-gallery.webp",
+        "/evidence/publication.webp",
+        "/evidence/azure-ai.webp",
+        "/evidence/qualcomm-ai.webp",
+        "/evidence/networking-basics.webp",
+        "/evidence/cybersecurity-intro.webp",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/journey/present/photo-wide.webp",
+        "/journey/agronexus/rice-lifecycle-mobile.mp4"
+      ]
+    },
+    {
+      "name": "Downloaded résumé digest",
+      "ok": true
+    },
+    {
+      "name": "direct terrain",
+      "ok": true,
+      "info": "#terrain"
+    },
+    {
+      "name": "Work return",
+      "ok": true,
+      "info": {
+        "url": "http://127.0.0.1:27088/journey#terrain",
+        "active": "#terrain"
+      }
+    },
+    {
+      "name": "keyboard chapter Escape",
+      "ok": true
+    },
+    {
+      "name": "chapter menu jump",
+      "ok": true,
+      "info": [
+        "#education",
+        "education"
+      ]
+    },
+    {
+      "name": "native chapter history",
+      "ok": true,
+      "info": "#terrain"
+    },
+    {
+      "name": "native forward",
+      "ok": true,
+      "info": "#education"
+    },
+    {
+      "name": "scroll thumb advances",
+      "ok": true,
+      "info": {
+        "w": 15,
+        "y": 0,
+        "doc": 12906,
+        "after": 7855,
+        "chapter": "#caption-craft"
+      }
+    },
+    {
+      "name": "End reaches last chapter",
+      "ok": true,
+      "info": "#next"
+    },
+    {
+      "name": "Home reaches identity",
+      "ok": true,
+      "info": "#intro"
+    },
+    {
+      "name": "PageDown advances",
+      "ok": false
+    },
+    {
+      "name": "desk link enters the farm by keyboard",
+      "ok": true
+    },
+    {
+      "name": "AT tree exposes named navigation and main",
+      "ok": true
+    },
+    {
+      "name": "sustained slow frames select stills in same chapter",
+      "ok": true,
+      "info": [
+        "stills",
+        "#skills"
+      ]
+    },
+    {
+      "name": "motion retry",
+      "ok": true
+    },
+    {
+      "name": "reduced motion removes moving geometry",
+      "ok": true
+    },
+    {
+      "name": "320 mark intact",
+      "ok": true
+    },
+    {
+      "name": "narrow chapter menu fits",
+      "ok": true
+    },
+    {
+      "name": "320px 200% root text reflows",
+      "ok": true,
+      "info": [
+        305,
+        199
+      ]
+    },
+    {
+      "name": "trusted emulated swipe with interrupted images",
+      "ok": true,
+      "info": {
+        "before": 1594,
+        "gesture": {
+          "trusted": true,
+          "y": 2029
+        }
+      }
+    },
+    {
+      "name": "touch menu reaches contact without images",
+      "ok": true,
+      "info": "#next"
+    },
+    {
+      "name": "no uncaught errors",
+      "ok": true
+    }
+  ],
+  "observations": {
+    "thumb": {
+      "w": 15,
+      "y": 0,
+      "doc": 12906,
+      "after": 7855,
+      "chapter": "#caption-craft"
+    },
+    "keyboard": [
+      [
+        4030.300000011921,
+        "keydown",
+        "End",
+        7855,
+        "",
+        "#caption-craft"
+      ],
+      [
+        4032.099999964237,
+        "keyup",
+        "End",
+        7855,
+        "",
+        "#caption-craft"
+      ],
+      [
+        4602.399999976158,
+        "scrollend",
+        null,
+        12006,
+        "",
+        "#next"
+      ],
+      [
+        4882.099999964237,
+        "keydown",
+        "Home",
+        12006,
+        "",
+        "#next"
+      ],
+      [
+        4883.5,
+        "keyup",
+        "Home",
+        12006,
+        "",
+        "#next"
+      ]
+    ],
+    "accessibility": [
+      [
+        "main",
+        ""
+      ],
+      [
+        "navigation",
+        "Portfolio"
+      ],
+      [
+        "heading",
+        "Srikar Yalamarthi · A Story in Progress"
+      ],
+      [
+        "DisclosureTriangle",
+        "04 / 10 Engineering desk, chapters"
+      ],
+      [
+        "heading",
+        "Caption Craft"
+      ],
+      [
+        "heading",
+        "Speech recognition"
+      ],
+      [
+        "heading",
+        "Milestones"
+      ],
+      [
+        "heading",
+        "At the desk."
+      ]
+    ],
+    "touchMenu": {
+      "open": true,
+      "summary": {
+        "x": 61.25,
+        "y": 3.1875,
+        "width": 86.40625,
+        "height": 44,
+        "top": 3.1875,
+        "right": 147.65625,
+        "bottom": 47.1875,
+        "left": 61.25
+      },
+      "target": {
+        "x": 28.65625,
+        "y": 452.984375,
+        "width": 228.40625,
+        "height": 44,
+        "top": 452.984375,
+        "right": 257.0625,
+        "bottom": 496.984375,
+        "left": 28.65625
+      },
+      "y": 2029
+    }
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "version": "160.0.8195.45",
+  "hash": "f9ae8e3f23b687c4de6f20baeeffa2e8e73877ffdb99269f6d9b4269290f0675",
+  "errors": [],
+  "checks": [
+    {
+      "name": "Work excludes cinematic JS, posters and audio",
+      "ok": true,
+      "info": [
+        "/work",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-BM4Zbz_c.js",
+        "/assets/chapters-CkOz41pl.js",
+        "/assets/index-BzKAdDuw.css",
+        "/assets/WorkPage-kiFpC2Y4.js",
+        "/assets/EvidenceLibrary-UPwbtntl.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/CopyControl-BVUX9g-u.js",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/favicon.svg",
+        "/journey",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-BM4Zbz_c.js",
+        "/assets/chapters-CkOz41pl.js",
+        "/assets/index-BzKAdDuw.css",
+        "/assets/JourneyPage-Bn4GkVL1.js",
+        "/assets/JourneyPage-DW0cxwwQ.css",
+        "/journey/digital-twin/stage-1.webp",
+        "/favicon.svg",
+        "/assets/LaterChapters-DGpH3h8p.js",
+        "/assets/TerrainMapLayers-4c6ykC6Y.js",
+        "/assets/TerrainMapLayers-CJKSJsmA.css",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/assets/EvidenceLibrary-UPwbtntl.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/LaterChapters-OosbfJ72.css",
+        "/journey/present/opening.webp",
+        "/journey/engineering-desk.webp",
+        "/journey/terrain-elevation.webp",
+        "/journey/terrain-flow.webp",
+        "/journey/agronexus/rice-entry.webp",
+        "/journey/caption-craft/frame-149.webp",
+        "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+        "/journey/agronexus/rice-growth.webp",
+        "/journey/agronexus/rice-golden.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/journey/digital-twin/stage-2.webp",
+        "/journey/digital-twin/stage-3.webp",
+        "/journey/digital-twin/stage-4.webp",
+        "/journey/digital-twin/stage-5.webp",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/journey/digital-twin/valley.mp4",
+        "/work",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-BM4Zbz_c.js",
+        "/assets/chapters-CkOz41pl.js",
+        "/assets/index-BzKAdDuw.css",
+        "/assets/WorkPage-kiFpC2Y4.js",
+        "/assets/EvidenceLibrary-UPwbtntl.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/CopyControl-BVUX9g-u.js",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/favicon.svg",
+        "/journey",
+        "/assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2",
+        "/assets/newsreader-400-optical-normal-Je2bVBmV.woff2",
+        "/assets/dm-mono-latin-400-normal-4GdczIuU.woff2",
+        "/assets/newsreader-400-optical-italic-ChpGiQbI.woff2",
+        "/assets/index-BM4Zbz_c.js",
+        "/assets/chapters-CkOz41pl.js",
+        "/assets/index-BzKAdDuw.css",
+        "/assets/JourneyPage-Bn4GkVL1.js",
+        "/assets/JourneyPage-DW0cxwwQ.css",
+        "/journey/digital-twin/stage-1.webp",
+        "/favicon.svg",
+        "/journey/present/opening.webp",
+        "/assets/LaterChapters-DGpH3h8p.js",
+        "/assets/TerrainMapLayers-4c6ykC6Y.js",
+        "/assets/TerrainMapLayers-CJKSJsmA.css",
+        "/assets/projectCatalog-C7ODmux4.js",
+        "/assets/EvidenceLibrary-UPwbtntl.js",
+        "/assets/EvidenceLibrary-B2Qz8196.css",
+        "/assets/LaterChapters-OosbfJ72.css",
+        "/journey/engineering-desk.webp",
+        "/journey/terrain-elevation.webp",
+        "/journey/terrain-flow.webp",
+        "/journey/agronexus/rice-entry.webp",
+        "/journey/caption-craft/frame-149.webp",
+        "/assets/dm-mono-latin-500-normal-DRMDZjhP.woff2",
+        "/journey/agronexus/rice-growth.webp",
+        "/journey/agronexus/rice-golden.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/journey/digital-twin/stage-2.webp",
+        "/journey/digital-twin/stage-3.webp",
+        "/journey/digital-twin/stage-4.webp",
+        "/journey/digital-twin/stage-5.webp",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/journey/digital-twin/valley.mp4",
+        "/favicon.svg",
+        "/journey/education/vit-block.webp",
+        "/journey/delivery/vit-block-1080.mp4",
+        "/favicon.svg",
+        "/journey/education/vit-block.webp",
+        "/favicon.svg",
+        "/journey/education/happy-valley.webp",
+        "/favicon.svg",
+        "/journey/delivery/happy-valley-1080.mp4",
+        "/journey/education/akshara.webp",
+        "/journey/delivery/akshara-1080.mp4",
+        "/favicon.svg",
+        "/journey/present/portrait.webm",
+        "/favicon.svg",
+        "/journey/engineering-desk.webp",
+        "/journey/terrain-flow.webp",
+        "/journey/agronexus/rice-entry.webp",
+        "/journey/delivery/happy-valley-1080.mp4",
+        "/favicon.svg",
+        "/journey/education/vit-block.webp",
+        "/favicon.svg",
+        "/journey/delivery/vit-block-1080.mp4",
+        "/journey/agronexus/rice-lifecycle.mp4",
+        "/favicon.svg",
+        "/journey/agronexus/rice-growth.webp",
+        "/journey/agronexus/rice-golden.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/journey/digital-twin/stage-1.webp",
+        "/journey/digital-twin/stage-2.webp",
+        "/journey/digital-twin/stage-3.webp",
+        "/journey/digital-twin/stage-4.webp",
+        "/journey/digital-twin/stage-5.webp",
+        "/journey/digital-twin/valley.mp4",
+        "/favicon.svg",
+        "/journey/caption-craft/frame-0.webp",
+        "/journey/caption-craft/frame-48.webp",
+        "/journey/caption-craft/frame-96.webp",
+        "/journey/caption-craft/frame-144.webp",
+        "/journey/caption-craft/studio.mp4",
+        "/journey/exhibition/room-1536.webp",
+        "/journey/closing-horizon.webp",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/journey/agronexus/rice-growth.webp",
+        "/journey/agronexus/rice-golden.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/favicon.svg",
+        "/journey/education/akshara.webp",
+        "/journey/education/happy-valley.webp",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/journey/agronexus/rice-growth.webp",
+        "/journey/agronexus/rice-golden.webp",
+        "/journey/agronexus/rice-harvest.webp",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/journey/present/photo-wide.webp",
+        "/journey/education/vit-block.webp",
+        "/journey/agronexus/rice-lifecycle-mobile.mp4",
+        "/favicon.svg",
+        "/favicon.svg",
+        "/favicon.svg"
+      ]
+    },
+    {
+      "name": "Downloaded résumé digest",
+      "ok": true
+    },
+    {
+      "name": "direct terrain",
+      "ok": true,
+      "info": "#terrain"
+    },
+    {
+      "name": "Work return",
+      "ok": true,
+      "info": {
+        "url": "http://127.0.0.1:57758/journey#terrain",
+        "active": "#terrain"
+      }
+    },
+    {
+      "name": "keyboard chapter Escape",
+      "ok": true
+    },
+    {
+      "name": "chapter menu jump",
+      "ok": true,
+      "info": [
+        "#education",
+        "education"
+      ]
+    },
+    {
+      "name": "native chapter history",
+      "ok": true,
+      "info": "#terrain"
+    },
+    {
+      "name": "native forward",
+      "ok": true,
+      "info": "#education"
+    },
+    {
+      "name": "scroll thumb advances",
+      "ok": true,
+      "info": {
+        "w": 15,
+        "y": 0,
+        "doc": 11271,
+        "after": 6862,
+        "chapter": "#terrain"
+      }
+    },
+    {
+      "name": "End reaches last chapter",
+      "ok": true,
+      "info": "#next"
+    },
+    {
+      "name": "Home reaches identity",
+      "ok": true,
+      "info": "#intro"
+    },
+    {
+      "name": "PageDown advances",
+      "ok": true
+    },
+    {
+      "name": "desk link enters the farm by keyboard",
+      "ok": true
+    },
+    {
+      "name": "AT tree exposes named navigation and main",
+      "ok": true
+    },
+    {
+      "name": "sustained slow frames select stills in same chapter",
+      "ok": true,
+      "info": [
+        "stills",
+        "#skills"
+      ]
+    },
+    {
+      "name": "motion retry",
+      "ok": true
+    },
+    {
+      "name": "reduced motion removes moving geometry",
+      "ok": true
+    },
+    {
+      "name": "320 mark intact",
+      "ok": true
+    },
+    {
+      "name": "narrow chapter menu fits",
+      "ok": true
+    },
+    {
+      "name": "320px 200% root text reflows",
+      "ok": true,
+      "info": [
+        305,
+        257
+      ]
+    },
+    {
+      "name": "trusted emulated swipe with interrupted images",
+      "ok": true,
+      "info": {
+        "before": 1594,
+        "gesture": {
+          "trusted": true,
+          "y": 2029
+        }
+      }
+    },
+    {
+      "name": "touch menu reaches contact without images",
+      "ok": true,
+      "info": "#next"
+    },
+    {
+      "name": "no uncaught errors",
+      "ok": true
+    }
+  ],
+  "observations": {
+    "thumb": {
+      "w": 15,
+      "y": 0,
+      "doc": 11271,
+      "after": 6862,
+      "chapter": "#terrain"
+    },
+    "keyboard": [
+      [
+        3065.899999976158,
+        "keydown",
+        "End",
+        6862,
+        "",
+        "#terrain"
+      ],
+      [
+        3067,
+        "keyup",
+        "End",
+        6862,
+        "",
+        "#terrain"
+      ],
+      [
+        3245.100000023842,
+        "scrollend",
+        null,
+        10371,
+        "",
+        "#next"
+      ],
+      [
+        3311,
+        "keydown",
+        "Home",
+        10371,
+        "",
+        "#next"
+      ],
+      [
+        3313.199999988079,
+        "keyup",
+        "Home",
+        10371,
+        "",
+        "#next"
+      ],
+      [
+        3528.199999988079,
+        "scrollend",
+        null,
+        0,
+        "",
+        "#intro"
+      ]
+    ],
+    "accessibility": [
+      [
+        "main",
+        ""
+      ],
+      [
+        "navigation",
+        "Portfolio"
+      ],
+      [
+        "heading",
+        "Srikar Yalamarthi · A Story in Progress"
+      ],
+      [
+        "DisclosureTriangle",
+        "04 / 10 Engineering desk, chapters"
+      ],
+      [
+        "heading",
+        "At the desk."
+      ]
+    ],
+    "touchMenu": {
+      "open": true,
+      "summary": {
+        "x": 53.890625,
+        "y": 3.1875,
+        "width": 229.484375,
+        "height": 44,
+        "top": 3.1875,
+        "right": 283.375,
+        "bottom": 47.1875,
+        "left": 53.890625
+      },
+      "target": {
+        "x": 44.5,
+        "y": 452.984375,
+        "width": 284.40625,
+        "height": 44,
+        "top": 452.984375,
+        "right": 328.90625,
+        "bottom": 496.984375,
+        "left": 44.5
+      },
+      "y": 2029
+    }
+  }
+}

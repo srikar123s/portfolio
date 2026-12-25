@@ -1,0 +1,167 @@
+{
+  "handoff": {
+    "documents": [
+      [
+        "multi hazard.pdf",
+        "",
+        200
+      ],
+      [
+        "multi hazard.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "multi hazard.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "?v=20",
+        200
+      ]
+    ],
+    "routes": [
+      [
+        "/",
+        "/",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ],
+      [
+        "/journey",
+        "/journey",
+        "A Story in Progress · Srikar Yalamarthi"
+      ],
+      [
+        "/work",
+        "/work",
+        "Work · Srikar Yalamarthi"
+      ],
+      [
+        "/projects",
+        "/projects",
+        "Projects · Srikar Yalamarthi"
+      ],
+      [
+        "/projects/agronexus-ai",
+        "/projects/agronexus-ai",
+        "AgroNexus AI · Srikar Yalamarthi"
+      ]
+    ],
+    "axe": {
+      "intro": [],
+      "akshara": [],
+      "happy-valley": [],
+      "vit-vellore": [],
+      "skills": [],
+      "agronexus": [],
+      "terrain": [],
+      "caption-craft": [],
+      "projects": [],
+      "milestones": [],
+      "next": [],
+      "stills": []
+    },
+    "search": true,
+    "memory": [
+      [
+        {
+          "usedSize": 8116968,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3181424,
+          "backingStorageSize": 2000778
+        },
+        {
+          "documents": 1,
+          "nodes": 1524,
+          "jsEventListeners": 297
+        },
+        2
+      ],
+      [
+        {
+          "usedSize": 8184340,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3094096,
+          "backingStorageSize": 2000778
+        },
+        {
+          "documents": 1,
+          "nodes": 1524,
+          "jsEventListeners": 297
+        },
+        2
+      ],
+      [
+        {
+          "usedSize": 8229384,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3114944,
+          "backingStorageSize": 2000778
+        },
+        {
+          "documents": 1,
+          "nodes": 1524,
+          "jsEventListeners": 297
+        },
+        2
+      ],
+      [
+        {
+          "usedSize": 8254260,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3122088,
+          "backingStorageSize": 2000778
+        },
+        {
+          "documents": 1,
+          "nodes": 1524,
+          "jsEventListeners": 297
+        },
+        2
+      ]
+    ],
+    "noJS": 2
+  }
+}

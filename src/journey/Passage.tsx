@@ -111,6 +111,7 @@ export function Passage({ timeline }: { timeline: boolean }) {
     const years = root.current!.closest<HTMLElement>(".early-years")!
     let copies: (HTMLElement | null)[] = []
     let previous = ""
+    let approached = false
     function measure() {
       copies = openingStops.map(id =>
         document.getElementById(id)?.querySelector<HTMLElement>(".opening-copy") ?? null)
@@ -119,8 +120,11 @@ export function Passage({ timeline }: { timeline: boolean }) {
     function paint(_y: number, {owner, index, progress}: StoryFrame) {
       const early = owner === openingStops[index]
       const scene = early ? campusClips[index - 1] ?? null : null
-      const upcoming = early ? campusClips[index] ?? null : null
-      if (previous !== owner) {
+      // Keep the first campus decoder off the startup path. Prime it on scroll intent.
+      const warm = approached || index > 0 || progress > .025
+      const upcoming = early && warm ? campusClips[index] ?? null : null
+      if (previous !== owner || approached !== warm) {
+        approached = warm
         previous = owner
         years.dataset.openingShot = owner
         setFilm(last => last.scene === scene && last.upcoming === upcoming ? last : {scene, upcoming})
@@ -135,9 +139,11 @@ export function Passage({ timeline }: { timeline: boolean }) {
       }
       const active = copies[index]
       if (early && active) {
-        const fade = 1 - smoothCue(.76, .99, progress)
-        active.style.opacity = String(fade)
-        active.inert = fade < 0.03
+        // Let the subject carry the cut. Even a pause one pixel before it keeps legible type.
+        active.style.opacity = "1"
+        active.inert = false
+        years.style.setProperty("--campus-approach", String(1 + .026 * smoothCue(.05, 1, progress)))
+        years.style.setProperty("--cut-exposure", String(.14 * (1 - smoothCue(0, .12, Math.min(progress, 1-progress)))))
       }
     }
     // Continue receiving jumps past the early track so playback is released.

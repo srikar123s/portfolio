@@ -1,0 +1,259 @@
+{
+  "rollback": {
+    "documents": [
+      [
+        "multi hazard.pdf",
+        "",
+        200
+      ],
+      [
+        "multi hazard.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "multi hazard.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "?v=20",
+        200
+      ]
+    ],
+    "routes": [
+      [
+        "/",
+        "/",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ],
+      [
+        "/journey",
+        "/",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ],
+      [
+        "/work",
+        "/#work",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ],
+      [
+        "/projects",
+        "/#work",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ],
+      [
+        "/projects/agronexus-ai",
+        "/#project/agronexus-ai",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ]
+    ],
+    "axe": {}
+  },
+  "candidate": {
+    "documents": [
+      [
+        "multi hazard.pdf",
+        "",
+        200
+      ],
+      [
+        "multi hazard.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "multi hazard.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "Multi-Hazard-Patent-Report.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "multi-hazard.pdf",
+        "?v=20",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "?download=1",
+        200
+      ],
+      [
+        "Srikar-Yalamarthi.pdf",
+        "?v=20",
+        200
+      ]
+    ],
+    "routes": [
+      [
+        "/",
+        "/",
+        "Srikar Yalamarthi · AI, ML & Software Systems Portfolio"
+      ],
+      [
+        "/journey",
+        "/journey",
+        "A Story in Progress · Srikar Yalamarthi"
+      ],
+      [
+        "/work",
+        "/work",
+        "Work · Srikar Yalamarthi"
+      ],
+      [
+        "/projects",
+        "/projects",
+        "Projects · Srikar Yalamarthi"
+      ],
+      [
+        "/projects/agronexus-ai",
+        "/projects/agronexus-ai",
+        "AgroNexus AI · Srikar Yalamarthi"
+      ]
+    ],
+    "axe": {
+      "intro": [],
+      "akshara": [],
+      "happy-valley": [],
+      "vit-vellore": [],
+      "skills": [],
+      "agronexus": [],
+      "terrain": [],
+      "caption-craft": [],
+      "projects": [],
+      "milestones": [],
+      "next": [],
+      "stills": []
+    },
+    "search": true,
+    "memory": [
+      [
+        {
+          "usedSize": 8093276,
+          "totalSize": 9846784,
+          "embedderHeapUsedSize": 3393576,
+          "backingStorageSize": 1989150
+        },
+        {
+          "documents": 1,
+          "nodes": 1542,
+          "jsEventListeners": 307
+        },
+        2
+      ],
+      [
+        {
+          "usedSize": 8132752,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3273304,
+          "backingStorageSize": 1989150
+        },
+        {
+          "documents": 1,
+          "nodes": 1542,
+          "jsEventListeners": 307
+        },
+        2
+      ],
+      [
+        {
+          "usedSize": 8170212,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3248184,
+          "backingStorageSize": 1989150
+        },
+        {
+          "documents": 1,
+          "nodes": 1542,
+          "jsEventListeners": 307
+        },
+        2
+      ],
+      [
+        {
+          "usedSize": 8207596,
+          "totalSize": 8798208,
+          "embedderHeapUsedSize": 3175328,
+          "backingStorageSize": 1989150
+        },
+        {
+          "documents": 1,
+          "nodes": 1542,
+          "jsEventListeners": 307
+        },
+        2
+      ]
+    ],
+    "noJS": 2
+  }
+}

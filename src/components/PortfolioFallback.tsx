@@ -1,6 +1,9 @@
-import { Component, type ReactNode } from "react"
+import { useEffect, Component, type ReactNode } from "react"
+
 import { mailto } from "../data/profile"
+
 import { phase3Enabled, sitePath } from "../navigation"
+
 import PortfolioShell, { ResumeLink } from "./PortfolioShell"
 
 export function PortfolioFallback({
@@ -9,7 +12,25 @@ export function PortfolioFallback({
   reason: "missing" | "failure"
 }) {
   const missing = reason === "missing"
+
+  useEffect(() => {
+    if (!missing) return
+
+    document.querySelector('link[rel="canonical"]')?.remove()
+
+    if (!document.querySelector('meta[name="robots"]')) {
+      const robots = document.createElement("meta")
+
+      robots.name = "robots"
+
+      robots.content = "noindex"
+
+      document.head.append(robots)
+    }
+  }, [missing])
+
   const title = missing ? "Page not found" : "This page could not load"
+
   return (
     <PortfolioShell title={title}>
       <div className="editorial-intro">

@@ -81,7 +81,10 @@
 .agro-video-plane { top: 0; left: 0; transform-origin: 0 0; overflow: hidden; }
 .immersive .creator-visual[data-stage="desk"] .agro-video-plane { will-change: transform; }
 .agro-video-plane :is(img,video) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center var(--harvest-look, 50%); }
-.agro-video-plane video, .agro-video-plane .agro-harvest-poster { visibility: hidden; }
+.creator-layout[data-agro-cue="1"] [data-agro-media="poster"] .agro-growth-poster,
+.creator-layout[data-agro-cue="2"] [data-agro-media="poster"] .agro-golden-poster,
+.creator-layout[data-agro-cue="3"] [data-agro-media="poster"] .agro-harvest-poster { visibility: visible; }
+.agro-video-plane video, .agro-video-plane :is(.agro-growth-poster,.agro-golden-poster,.agro-harvest-poster) { visibility: hidden; }
 .immersive[data-scene="agronexus"] [data-agro-media="video"]:not([data-entry]) .agro-video-plane video,
 .creator-aperture[data-shot="horizon"] .agro-harvest-poster { visibility: visible; }
 .creator-aperture[data-shot="terrain"] .agro-video-plane { display: none; }

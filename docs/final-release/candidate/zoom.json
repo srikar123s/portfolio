@@ -1,0 +1,167 @@
+[
+  {
+    "z": 1,
+    "path": "/journey",
+    "dpr": 1,
+    "w": 1262,
+    "h": 804,
+    "overflow": 0,
+    "intro": [
+      0,
+      "",
+      "camera"
+    ],
+    "milestones": [
+      9256,
+      "ending-doorway",
+      "camera"
+    ],
+    "next": [
+      10712,
+      "ending-door-leaf",
+      "camera"
+    ]
+  },
+  {
+    "z": 1,
+    "path": "/projects",
+    "dpr": 1,
+    "w": 1262,
+    "h": 804,
+    "overflow": 0
+  },
+  {
+    "z": 1,
+    "path": "/work",
+    "dpr": 1,
+    "w": 1262,
+    "h": 804,
+    "overflow": 0
+  },
+  {
+    "z": 1,
+    "path": "/projects/agronexus-ai",
+    "dpr": 1,
+    "w": 1262,
+    "h": 804,
+    "overflow": 0
+  },
+  {
+    "z": 1,
+    "path": "/",
+    "dpr": 1,
+    "w": 1262,
+    "h": 804,
+    "overflow": 0
+  },
+  {
+    "z": 2,
+    "path": "/journey",
+    "dpr": 2,
+    "w": 631,
+    "h": 402,
+    "overflow": 0,
+    "intro": [
+      95.5,
+      "portrait-content opening-copy",
+      "stills"
+    ],
+    "milestones": [
+      13077.5,
+      "ending-room-image",
+      "stills"
+    ],
+    "next": [
+      13875.5,
+      "ending-message",
+      "stills"
+    ]
+  },
+  {
+    "z": 2,
+    "path": "/projects",
+    "dpr": 2,
+    "w": 631,
+    "h": 402,
+    "overflow": 0
+  },
+  {
+    "z": 2,
+    "path": "/work",
+    "dpr": 2,
+    "w": 631,
+    "h": 402,
+    "overflow": 0
+  },
+  {
+    "z": 2,
+    "path": "/projects/agronexus-ai",
+    "dpr": 2,
+    "w": 631,
+    "h": 402,
+    "overflow": 0
+  },
+  {
+    "z": 2,
+    "path": "/",
+    "dpr": 2,
+    "w": 631,
+    "h": 402,
+    "overflow": 0
+  },
+  {
+    "z": 4,
+    "path": "/journey",
+    "dpr": 4,
+    "w": 315,
+    "h": 201,
+    "overflow": 0,
+    "intro": [
+      95.5,
+      "portrait-content opening-copy",
+      "stills"
+    ],
+    "milestones": [
+      14880,
+      "ending-room-image",
+      "stills"
+    ],
+    "next": [
+      15556.25,
+      "journey-footlinks",
+      "stills"
+    ]
+  },
+  {
+    "z": 4,
+    "path": "/projects",
+    "dpr": 4,
+    "w": 315,
+    "h": 201,
+    "overflow": 0
+  },
+  {
+    "z": 4,
+    "path": "/work",
+    "dpr": 4,
+    "w": 315,
+    "h": 201,
+    "overflow": 0
+  },
+  {
+    "z": 4,
+    "path": "/projects/agronexus-ai",
+    "dpr": 4,
+    "w": 315,
+    "h": 201,
+    "overflow": 0
+  },
+  {
+    "z": 4,
+    "path": "/",
+    "dpr": 4,
+    "w": 315,
+    "h": 201,
+    "overflow": 0
+  }
+]

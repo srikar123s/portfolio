@@ -16,7 +16,7 @@ import ProjectDeepDivePage from "./components/ProjectDeepDivePage"
 import { PortfolioFallback } from "./components/PortfolioFallback"
 import CopyControl from "./components/CopyControl"
 import EvidenceLibrary from "./components/EvidenceLibrary"
-import { phase3Enabled, scrollToFragment, sitePath } from "./navigation"
+import { phase3Enabled, projectPath, scrollToFragment, sitePath } from "./navigation"
 
 // Icons
 const ArrowUpRight = ({ size = 18 }: { size?: number }) => (
@@ -190,6 +190,26 @@ const skillIcons = [
   </svg>,
 ]
 
+const homeArtwork: Record<string, { file: string; caption: string }> = {
+  "agronexus-ai": { file: "agronexus/rice-entry.webp", caption: "District evidence to crop selection" },
+  "multi-hazard-prediction-system": { file: "digital-twin/stage-3.webp", caption: "Terrain and flood susceptibility" },
+  "caption-craft": { file: "caption-craft/frame-96.webp", caption: "Audio to searchable meeting notes" },
+}
+
+function ProjectScene({ scene }: { scene: (typeof homeArtwork)[string] }) {
+  const [failed, setFailed] = useState(false)
+  return (
+    <figure className="home-scene">
+      {!failed && <img src={sitePath("/journey/" + scene.file)} alt="" loading="lazy" decoding="async"
+        onError={() => setFailed(true)} />}
+      <figcaption>
+        {!failed && <small>AI-generated illustration</small>}
+        {scene.caption}
+      </figcaption>
+    </figure>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuToggle = useRef<HTMLButtonElement>(null)
@@ -262,7 +282,9 @@ export default function App() {
   }, [activeCategory, searchQuery, activeDeepDiveId])
 
   // Filter projects by category and text search query
-  const filteredProjects = filterProjects(
+  const filteredProjects = phase3Enabled
+    ? projectsData.filter(project => flagshipProjects.some(item => item.id === project.id))
+    : filterProjects(
     projectsData,
     activeCategory,
     searchQuery,
@@ -295,7 +317,9 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <header className="nav-wrap">
+      <header className="nav-wrap" onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) closeMenu()
+      }}>
         <a
           className="brand"
           href="#top"
@@ -304,6 +328,16 @@ export default function App() {
         >
           {profile.name} <span>.</span>
         </a>
+        <button
+          className="menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          ref={menuToggle}
+          aria-controls="legacy-navigation"
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation menu"
+        >
+          <MenuIcon open={menuOpen} />
+        </button>
         <nav
           className={menuOpen ? "nav-links open" : "nav-links"}
           id="legacy-navigation"
@@ -311,11 +345,11 @@ export default function App() {
         >
           {phase3Enabled && (
             <>
-              <a href={sitePath("/work")}>Recruiter view</a>
+              <a href={sitePath("/work")}>Work</a>
               <a href={sitePath(journeyDestination())}>Journey</a>
             </>
           )}
-          <a href="#work" onClick={closeMenu}>
+          <a href={phase3Enabled ? sitePath("/projects") : "#work"} onClick={closeMenu}>
             Projects ({projectsData.length})
           </a>
           <a href="#skills" onClick={closeMenu}>
@@ -349,16 +383,6 @@ export default function App() {
             Get in touch <ArrowUpRight size={14} />
           </a>
         </nav>
-        <button
-          className="menu-button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          ref={menuToggle}
-          aria-controls="legacy-navigation"
-          aria-expanded={menuOpen}
-          aria-label="Toggle navigation menu"
-        >
-          <MenuIcon open={menuOpen} />
-        </button>
       </header>
 
       <main id="main-content" tabIndex={-1}>
@@ -371,10 +395,6 @@ export default function App() {
             </div>
             <div className="hero-stats-badge">
               <span>{profile.university}</span>
-              <span>•</span>
-              <span>
-                <strong>1</strong> Published Patent Application
-              </span>
               <span>•</span>
               <span>
                 <strong>{projectsData.length}</strong> Projects
@@ -401,7 +421,7 @@ export default function App() {
                 </p>
                 <div className="hero-actions">
                   <a className="btn-primary" href="#work">
-                    View Projects &amp; Demos <ArrowUpRight size={16} />
+                    View featured work <ArrowUpRight size={16} />
                   </a>
                   <a
                     className="btn-secondary"
@@ -409,22 +429,6 @@ export default function App() {
                     download={profile.resumeFile}
                   >
                     <DownloadIcon size={16} /> Resume (PDF)
-                  </a>
-                  <a
-                    className="btn-secondary"
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <LinkedInIcon size={16} /> LinkedIn
-                  </a>
-                  <a
-                    className="btn-secondary"
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <GitHubIcon size={16} /> GitHub
                   </a>
                 </div>
               </div>
@@ -498,7 +502,11 @@ export default function App() {
             </p>
           </div>
 
-          {/* Controls: Category Filter Tabs + Live Search */}
+          {phase3Enabled ? (
+            <a className="catalog-link" href={sitePath("/projects")}>
+              Explore all {projectsData.length} projects <ArrowUpRight />
+            </a>
+          ) : (
           <div className="controls-bar reveal">
             <div
               className="filter-tabs"
@@ -583,6 +591,7 @@ export default function App() {
             </div>
           </div>
 
+          )}
           {/* Project List */}
           <div className="project-list">
             {filteredProjects.length === 0 ? (
@@ -610,7 +619,11 @@ export default function App() {
             ) : (
               filteredProjects.map((project) => (
                 <article className="project-card reveal" key={project.title}>
-                  <div className="project-visual">{project.visual}</div>
+                  <div className="project-visual">
+                    {phase3Enabled && homeArtwork[project.id] ? (
+                      <ProjectScene scene={homeArtwork[project.id]} />
+                    ) : project.visual}
+                  </div>
                   <div className="project-details">
                     <div>
                       <div className="project-meta-top">
@@ -650,12 +663,14 @@ export default function App() {
                       </ul>
 
                       <div className="project-actions">
-                        <button
+                        {phase3Enabled ? (
+                          <a className="btn-case-study" href={projectPath(project.id)}>Read case study →</a>
+                        ) : <button
                           className="btn-case-study"
                           onClick={() => openDeepDive(project.id)}
                         >
                           Deep Dive Case Study →
-                        </button>
+                        </button>}
                         {project.liveUrl && (
                           <a
                             className="btn-live-app"
@@ -691,8 +706,7 @@ export default function App() {
                 </span>
                 <h3>Published Indian Patent Application</h3>
                 <p>
-                  <strong>Title:</strong> Multi-Hazard Prediction System Using
-                  Adaptive Terrain Graph
+                  <strong>Title:</strong> {publication.title}
                   <br />
                   <strong>Application No:</strong>{" "}
                   {publication.applicationNumber} · <strong>Published:</strong>{" "}
@@ -766,23 +780,6 @@ export default function App() {
                   <span>Technology Field</span>
                   <strong>Geospatial AI &amp; Digital Twin</strong>
                 </div>
-                <a
-                  className="btn-live-app"
-                  href={sitePath(publication.document)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    justifyContent: "center",
-                    textDecoration: "none",
-                    fontWeight: 700,
-                    background: "var(--acid)",
-                    color: "#0a0a0a",
-                    border: "none",
-                    marginBottom: "8px",
-                  }}
-                >
-                  <FileTextIcon size={15} /> Open publication excerpt (PDF) ↗
-                </a>
                 <button
                   className="btn-repo"
                   onClick={() => openDeepDive("multi-hazard-prediction-system")}

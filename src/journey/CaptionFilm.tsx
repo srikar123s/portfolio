@@ -30,6 +30,7 @@ function SamplePanel() {
         <>
           <p className="caption-film-label">Actual local Whisper transcript</p>
           <blockquote>{captionSample.transcript}</blockquote>
+          <p className="caption-film-note">Whisper heard “end” instead of “send”. Check the audio before assigning the task.</p>
           <div className="caption-film-script">
             <p className="caption-film-label">Original synthetic script</p>
             {captionSample.script.map((line) => <p key={line}>{line}</p>)}
@@ -64,7 +65,7 @@ function StudioMedia() {
   const detail = useContext(Quality)
   const layer = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
-  const [compact] = useState(() => detail === "low" || matchMedia("(max-width: 55em)").matches)
+  const compact = detail === "low" || matchMedia("(max-width: 55em)").matches
 
   useLayoutEffect(() => {
     const surface = layer.current!
@@ -73,7 +74,7 @@ function StudioMedia() {
     const stills = Array.from(surface.querySelectorAll("img"))
     let start = 0
     let span = 1
-    let exitRun = 1
+
     for (const still of stills) void still.decode().catch(() => {})
     const track = connectScrollVideo(video.current!, (frame, decoded) => {
       if (surface.dataset.frame !== String(frame)) surface.dataset.frame = String(frame)
@@ -84,18 +85,16 @@ function StudioMedia() {
     const unregister = registerShot(section, () => {
       start = position(section)
       span = Math.max(1, position(end) - start)
-      exitRun = section.querySelector<HTMLElement>(".caption-film-viewport")!.offsetHeight
+
     }, (y) => {
       const time = Math.min(8, Math.max(0, 8 * (y + 0.75 - start) / span))
-      const departure = Math.max(0, Math.min(1, (y - (start + span)) / Math.max(1, exitRun)))
-      section.style.setProperty("--caption-exit-light", String(1 - departure * departure * (3 - 2 * departure)))
-      const cue = time >= 7.35 ? "context" : time >= 6.75 ? "notes"
-        : time >= 5.85 ? "transcript" : time >= 2.75 ? "recognition" : "audio"
+      const cue = time >= 7.1 ? "context" : time >= 6.2 ? "notes"
+        : time >= 4.65 ? "transcript" : time >= 2.15 ? "recognition" : "audio"
       if (section.dataset.cue !== cue) section.dataset.cue = cue
       track.seek(Math.min(149, Math.floor(time * 24)))
     })
     return () => { unregister(); track.dispose() }
-  }, [])
+  }, [compact])
 
   return (
     <div className="caption-film-media" ref={layer} aria-hidden="true">
@@ -117,7 +116,7 @@ export default function CaptionFilm() {
   return (
     <section id="caption-craft" className="caption-film" data-cue="audio" tabIndex={-1} aria-labelledby="caption-title">
       <div className="caption-film-viewport">
-        <Screen overscan="520px">
+        <Screen initial={location.hash.startsWith("#caption")} overscan="520px">
           <StudioMedia />
         </Screen>
         <div className="caption-film-interface">
@@ -129,7 +128,7 @@ export default function CaptionFilm() {
           <div className="caption-film-cues" aria-label="Caption Craft workflow">
             <div data-step="audio">
               <h3>From recording to text</h3>
-              <p>Caption Craft prepares uploaded audio for transcription.</p>
+              <p>Find decisions in a recording without replaying the whole meeting.</p>
             </div>
             <div data-step="recognition">
               <h3>Speech recognition</h3>
@@ -147,7 +146,7 @@ export default function CaptionFilm() {
             <div data-step="context">
               <h3>Find context · {deadline}</h3>
               <blockquote>{captionSample.transcript.split(". ").at(-1)}</blockquote>
-              <p className="caption-film-note">Open the sample to search the transcript.</p>
+              <p className="caption-film-note">Whisper heard “end” for “send”. Review the audio.</p>
             </div>
           </div>
           <div className="caption-film-links">
@@ -160,8 +159,8 @@ export default function CaptionFilm() {
         <form method="dialog"><button className="caption-film-close">Close <span aria-hidden="true">×</span></button></form>
         <SamplePanel />
       </dialog>
-      <span id="caption-process" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .79)" }} />
-      <span id="caption-implementation" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .87)" }} />
+      <span id="caption-process" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .63)" }} />
+      <span id="caption-implementation" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .82)" }} />
       <span id="workspace-return" className="caption-film-anchor" style={{ insetBlockStart: "var(--caption-run)" }} />
     </section>
   )

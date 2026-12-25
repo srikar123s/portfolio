@@ -1,6 +1,7 @@
 import { clamp } from "./camera"
 import { terrainBlendAt } from "./terrainCamera"
 
+export const fieldReveal = .92
 export const openingStops = ["intro", "akshara", "happy-valley", "vit-vellore"] as const
 export const sceneStops = [...openingStops, "skills", "agronexus", "agro-horizon", "terrain"] as const
 export type SceneMarks = Record<typeof sceneStops[number], number>

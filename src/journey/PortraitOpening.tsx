@@ -1,91 +1,160 @@
+import { chapterNumber } from "../data/chapters"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
+
 import { registerShot } from "./director"
+
 import { profile } from "../data/profile"
+
 import { sitePath } from "../navigation"
+
 import { standardVideoFormat, type VideoFormat } from "./videoFormat"
+
 import "./portrait.css"
 
 const [givenName, ...familyName] = profile.name.split(" ")
+
 const media = (file: string) => sitePath("/journey/present/" + file)
 
 type Playback = "waiting" | "playing" | "paused" | "blocked" | "failed"
 
 export default function PortraitOpening({
   allowVideo,
+
   ultraVideo,
+
   onExplore,
 }: {
   allowVideo: boolean
+
   ultraVideo: boolean
+
   onExplore: (event: MouseEvent<HTMLAnchorElement>) => void
 }) {
   const section = useRef<HTMLElement>(null)
+
   const video = useRef<HTMLVideoElement>(null)
+
+  const [visible, setVisible] = useState(!document.hidden)
+
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden)
+
+    document.addEventListener("visibilitychange", update)
+
+    return () => document.removeEventListener("visibilitychange", update)
+  }, [])
+
+  const resumeTime = useRef(0)
+
   const [requested, setRequested] = useState(false)
+
   const [inView, setInView] = useState(false)
+
   const [format, setFormat] = useState<VideoFormat>(() =>
     ultraVideo ? "4k" : standardVideoFormat(),
   )
+
   const [playback, setPlayback] = useState<Playback>("waiting")
+
   const [firstFrame, setFirstFrame] = useState(false)
+
   const [posterReady, setPosterReady] = useState(false)
+
   const videoAllowed = allowVideo && playback !== "failed"
+
   const showPhoto = !videoAllowed || playback === "blocked"
 
   useEffect(() => {
     if (!videoAllowed || !posterReady) return
+
     const opening = section.current!
+
     let last: boolean | undefined
-    const stop = registerShot(opening.closest("main")!, () => {}, (_, story) => {
-      const active = story.owner === "intro"
-      if (active === last) return
-      last = active
-      setInView(active)
-      if (active) setRequested(true)
-      else video.current?.pause()
-    })
+
+    const stop = registerShot(
+      opening.closest("main")!,
+      () => {},
+      (_, story) => {
+        const active = story.owner === "intro"
+
+        if (active === last) return
+
+        last = active
+
+        setInView(active)
+
+        setRequested(active)
+        if (!active) {
+          if (video.current?.readyState) resumeTime.current = video.current.currentTime
+          video.current?.pause()
+          setFirstFrame(false)
+          setPlayback(last => last === "paused" ? last : "waiting")
+        }
+      },
+    )
+
     return stop
   }, [videoAllowed, posterReady])
 
   useEffect(() => {
     const clip = video.current
+
     if (!clip) return
-    if (!videoAllowed || !inView) {
+
+    if (!videoAllowed || !inView || !visible) {
       clip.pause()
+
       return
     }
-    if (playback !== "waiting" && (playback !== "playing" || !clip.paused)) return
+
+    if (playback !== "waiting" && (playback !== "playing" || !clip.paused))
+      return
 
     let active = true
-    const timeout = playback === "waiting" ? window.setTimeout(() => {
-      if (!active) return
-      if (format === "4k") setFormat(standardVideoFormat())
-      else setPlayback("failed")
-    }, 7500) : undefined
+
+    const timeout =
+      playback === "waiting"
+        ? window.setTimeout(() => {
+            if (!active) return
+
+            if (format === "4k") setFormat(standardVideoFormat())
+            else setPlayback("failed")
+          }, 7500)
+        : undefined
 
     clip.muted = true
+
     void clip.play().catch((error: unknown) => {
       if (!active) return
+
       if (error instanceof DOMException && error.name === "NotAllowedError")
         setPlayback("blocked")
+
       // Media errors use the same fallback sequence regardless of how play()
+
       // reports the failure. The deadline also covers a stalled connection.
     })
 
     return () => {
       active = false
+
       clearTimeout(timeout)
     }
-  }, [videoAllowed, inView, requested, playback, format])
+  }, [videoAllowed, visible, inView, requested, playback, format])
 
   async function playFromControl() {
     const clip = video.current
+
     if (!clip) return
+
     if (playback === "playing") {
       clip.pause()
+
       setPlayback("paused")
+
       return
     }
+
     try {
       await clip.play()
     } catch {
@@ -93,19 +162,33 @@ export default function PortraitOpening({
     }
   }
 
-  const label = playback === "playing" ? "Pause portrait"
-    : playback === "paused" ? "Resume portrait"
-    : "Play portrait"
+  const label =
+    playback === "playing"
+      ? "Pause portrait"
+      : playback === "paused"
+        ? "Resume portrait"
+        : "Play portrait"
 
   return (
-    <section id="intro" ref={section} tabIndex={-1} className="portrait-opening" aria-labelledby="intro-title">
+    <section
+      id="intro"
+      ref={section}
+      tabIndex={-1}
+      className="portrait-opening"
+      aria-labelledby="intro-title"
+    >
       <div className="portrait-track">
         <div className="portrait-stage" data-playback={playback}>
           {showPhoto ? (
             <img
               className="portrait-photo"
               src={media("photo-small.webp")}
-              srcSet={media("photo-small.webp") + " 768w, " + media("photo-wide.webp") + " 1440w"}
+              srcSet={
+                media("photo-small.webp") +
+                " 768w, " +
+                media("photo-wide.webp") +
+                " 1440w"
+              }
               sizes="(max-width: 43em) 70vw, 100vw"
               alt={"Portrait of " + profile.name}
               width="1440"
@@ -124,27 +207,37 @@ export default function PortraitOpening({
               onError={() => setPlayback("failed")}
             />
           )}
-          {requested && playback !== "failed" && (
+          {requested && videoAllowed && (
             <video
               key={format}
               ref={video}
-              src={media(format === "4k" ? "portrait-4k.mp4" : "portrait." + format)}
+              src={media(
+                format === "4k" ? "portrait-4k.mp4" : "portrait." + format,
+              )}
               className="portrait-video"
               data-ready={videoAllowed && firstFrame && !showPhoto}
               muted
               playsInline
               loop
-              preload="none"
+              preload={playback === "paused" ? "auto" : "none"}
+              onLoadedMetadata={({ currentTarget }) => {
+                if (resumeTime.current && resumeTime.current < currentTarget.duration)
+                  currentTarget.currentTime = resumeTime.current
+              }}
+              onSeeked={() => setFirstFrame(true)}
               aria-hidden="true"
               disablePictureInPicture
               onPlaying={() => {
                 setFirstFrame(true)
+
                 setPlayback("playing")
               }}
               onError={() => {
                 if (format === "4k") {
                   setFirstFrame(false)
+
                   setPlayback("waiting")
+
                   setFormat(standardVideoFormat())
                 } else if (format === "webm" && !firstFrame) setFormat("mp4")
                 else setPlayback("failed")
@@ -155,25 +248,34 @@ export default function PortraitOpening({
       </div>
       <div className="portrait-content opening-copy">
         <div className="journey-copy">
-          <p className="journey-chapter-label"><span>01</span>Present day</p>
-          <h2 id="intro-title">{givenName}<br /><em>{familyName.join(" ")}</em></h2>
+          <p className="journey-chapter-label">
+            <span>{chapterNumber("intro")}</span>Present day
+          </p>
+          <h2 id="intro-title">
+            {givenName}
+            <br />
+            <em>{familyName.join(" ")}</em>
+          </h2>
           <p className="journey-focus">{profile.focus}</p>
-          <p className="journey-degree">{profile.degree}<br />{profile.university}</p>
+          <p className="journey-degree">
+            {profile.degree}
+            <br />
+            {profile.university}
+          </p>
           <div className="journey-actions">
             <a className="journey-primary" href="#akshara" onClick={onExplore}>
               Explore My Journey <span aria-hidden="true">↓</span>
             </a>
-            <a href={sitePath("/work")}>Explore My Work <span aria-hidden="true">↗</span></a>
+            <a href={sitePath("/work")}>
+              Explore My Work <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         {videoAllowed && (
           <div className="portrait-credit">
-            <span>AI-generated portrait motion</span>
+            <span>AI-generated portrait motion{playback === "waiting" ? " · Loading" : ""}</span>
             {requested && playback !== "waiting" && (
-              <button
-                type="button"
-                onClick={() => void playFromControl()}
-              >
+              <button type="button" onClick={() => void playFromControl()}>
                 {label}
               </button>
             )}
@@ -183,4 +285,3 @@ export default function PortraitOpening({
     </section>
   )
 }
-

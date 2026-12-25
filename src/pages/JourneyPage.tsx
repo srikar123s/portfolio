@@ -9,6 +9,7 @@ import {
 
 import { profile, resumePath } from "../data/profile"
 
+import { position } from "../journey/director"
 import { scrollToFragment, sitePath } from "../navigation"
 
 
@@ -17,7 +18,8 @@ import EducationChapter from "../journey/EducationChapter"
 
 import { CampusPlayback } from "../journey/CampusPlayback"
 
-import ChapterMenu from "../journey/ChapterMenu"
+import RouteLoading from "../components/RouteLoading"
+import ChapterMenu, { type ShotPosition } from "../journey/ChapterMenu"
 
 import "../journey/journey.css"
 
@@ -129,6 +131,15 @@ export default function JourneyPage() {
     : quality === "medium" ? "standard" : "1080"
 
   const pendingAnchor = useRef<string | null>(null)
+  const currentShot = useRef<ShotPosition | null>(null)
+  const returnShot = useRef<ShotPosition | null>(null)
+  function savePlace() {
+    const root = story.current!
+    const id = root.dataset.destination ?? readingAnchor(header.current!.offsetHeight)
+    pendingAnchor.current = id
+    if (root.dataset.mode !== "camera") return
+    returnShot.current = currentShot.current
+  }
 
   // Stage the below-fold timeline separately from the first text layout.
 
@@ -168,7 +179,7 @@ export default function JourneyPage() {
 
       allowed = next
 
-      pendingAnchor.current = readingAnchor(header.current!.offsetHeight)
+      savePlace()
 
       setCanMove(next)
     }
@@ -185,9 +196,26 @@ export default function JourneyPage() {
 
     connection?.addEventListener("change", update)
 
+    let lastWidth = innerWidth
     let headerFrame = 0
 
     const sizeHeader = () => {
+      const root = story.current!
+      // Width changes can move a sticky wall by several screen heights.
+      // A change to mobile browser chrome alone should never snap the scroll.
+      if (lastWidth !== innerWidth && allowed === permitsCamera() && root.dataset.mode === "camera") {
+        const id = root.dataset.destination
+        const shot = currentShot.current
+        if (id && id !== "intro") {
+          const anchor = document.getElementById(id)
+          const end = shot && document.getElementById(shot.end)
+          if (anchor && shot && end && id === shot.id) {
+            const start = position(anchor)
+            window.scrollTo({top:start + (position(end)-start)*shot.fraction, behavior:"instant"})
+          } else anchor?.scrollIntoView({behavior:"instant"})
+        }
+      }
+      lastWidth = innerWidth
       cancelAnimationFrame(headerFrame)
 
       headerFrame = requestAnimationFrame(() => {
@@ -251,13 +279,19 @@ export default function JourneyPage() {
     const anchor = document.getElementById(pendingAnchor.current)
     const restore = anchor?.closest(".terrain-atlas") && !anchor.getClientRects().length
       ? document.getElementById("terrain") : anchor
-    restore?.scrollIntoView({behavior: "instant"})
+    const shot = returnShot.current
+    const end = shot && document.getElementById(shot.end)
+    if (moving && restore && shot?.id === restore.id && end) {
+      const start = position(restore)
+      window.scrollTo({top: start + (position(end)-start)*shot.fraction, behavior: "instant"})
+    } else restore?.scrollIntoView({behavior: "instant"})
+    if (moving) returnShot.current = null
     pendingAnchor.current = null
   }, [moving])
 
   function preferStatic(checked: boolean) {
     if (canMove) {
-      pendingAnchor.current = readingAnchor(header.current!.offsetHeight)
+      savePlace()
     }
 
     setStaticMode(checked)
@@ -289,6 +323,18 @@ export default function JourneyPage() {
 
     target.focus({ preventScroll: true })
 
+    const root = story.current!
+    if (!("onscrollend" in document)) {
+      target.scrollIntoView({behavior: "instant"})
+      return
+    }
+    root.setAttribute("data-jumping", "")
+    const settle = () => {
+      root.removeAttribute("data-jumping")
+      const viewed = root.dataset.destination
+      if (viewed && viewed !== hash.slice(1)) history.replaceState(history.state, "", "#" + viewed)
+    }
+    document.addEventListener("scrollend", settle, {once: true})
     target.scrollIntoView({ behavior: "smooth" })
   }
 
@@ -302,6 +348,14 @@ export default function JourneyPage() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <button type="button" className="skip-link" onClick={() => {
+        const target = story.current?.dataset.destination ?? "intro"
+        const section = document.getElementById(target)
+        if (section) {
+          section.tabIndex = -1
+          section.focus({preventScroll:true})
+        }
+      }}>Skip to current scene</button>
       <header className="journey-header" ref={header}>
         <nav className="journey-bar" aria-label="Portfolio">
           <a
@@ -314,7 +368,12 @@ export default function JourneyPage() {
             </span>
             <span>A Story in Progress</span>
           </a>
-          <ChapterMenu onSlow={() => setAutomatic("low")} />
+          <ChapterMenu shot={currentShot} onSlow={() => {
+            if (!moving || quality !== "auto") return
+            savePlace()
+            setAutomatic("low")
+            setStaticMode(true)
+          }} />
           <div className="journey-navlinks">
             <a href="#intro" aria-current="page">
               Journey
@@ -350,13 +409,15 @@ export default function JourneyPage() {
               <option value="4k">4K video</option>
             </select>
           )}
-          <label className="journey-preference">
+          <label className="journey-preference" title={!canMove ? "Reduced motion, limited data or viewport size selected reading mode." : undefined}>
             <input
               type="checkbox"
-              checked={staticMode}
+              checked={staticMode || !canMove}
+              disabled={!canMove}
+              title={!canMove ? "Stills are automatic for reduced motion, small windows or limited data" : undefined}
               onChange={(event) => preferStatic(event.target.checked)}
             />{" "}
-            Prefer stills
+            {!canMove ? "Auto stills" : "Prefer stills"}
           </label>
         </nav>
         <div aria-hidden="true" className="film-progress" />
@@ -418,7 +479,7 @@ export default function JourneyPage() {
           </CampusPlayback>
           {timeline && (
             <Suspense
-              fallback={
+              fallback={location.hash ? <RouteLoading page="journey" /> :
                 <p className="journey-bar-width" role="status">
                   Loading the project chapters…{" "}
                   <a href={sitePath("/work")}>Go to Work</a>

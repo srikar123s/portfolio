@@ -158,3 +158,24 @@
   .caption-film-title h2 { font-size: 2rem; }
   .caption-film-interface { grid-template-rows: auto 6.4rem auto; gap: .35rem; padding-block: .4rem; }
 }
+
+/* Overlap the sticky tracks in layout only. The director makes one surface
+   visible at a time, so a paused cut never shows two half-height panels. */
+.immersive .terrain-atlas[data-bookmarked="false"]:not(:target):not(:has(:target)) + #caption-craft.caption-film {
+  margin-top: calc(var(--journey-nav) - 100svh);
+}
+.immersive .valley-chapter { padding-bottom: 14svh; box-sizing: content-box; }
+.immersive .caption-film-viewport { background: #1b2016; }
+.immersive:not([data-destination="caption-craft"]) .caption-film { visibility: hidden; }
+.immersive[data-destination="caption-craft"] .creator-layout,
+.immersive:is([data-destination="projects"],[data-destination="milestones"],[data-destination="next"]) .creator-layout { opacity: 0; pointer-events: none; }
+.immersive #caption-craft.caption-film { --caption-run: 185svh; padding-bottom: 12svh; box-sizing: content-box; }
+.immersive #caption-craft .caption-film-links { pointer-events: auto; }
+.immersive #caption-craft .caption-film-interface { row-gap: clamp(.35rem,1.3vh,.9rem); }
+.immersive #caption-craft .caption-film-cues { font-size: clamp(.88rem,1.3vw,1rem); }
+@media(max-height: 42em) and (orientation:landscape) {
+  .immersive #caption-craft .caption-film-interface { width: 42vw; padding-block: .7rem; grid-template-rows: auto 7.6rem auto; }
+  .immersive #caption-craft h2 { font-size: 2.6rem; }
+  .immersive #caption-craft .caption-film-credit { margin-top: .4rem; }
+  .immersive #caption-craft .caption-film-links { gap: 0 .8rem; font-size: .82rem; }
+}

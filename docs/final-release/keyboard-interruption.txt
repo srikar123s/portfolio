@@ -1,0 +1,24 @@
+npm notice run figma-make-app@1.0.0 test:e2e
+npm notice run node docs/phase-12/verify.cjs
+[
+  [
+    [ 3240.5, 'keydown', 'End', 7586, '', '#terrain' ],
+    [ 3241.599999964237, 'keyup', 'End', 7586, '', '#terrain' ],
+    [ 3571.199999988079, 'keydown', 'Home', 12006, '', '#next' ],
+    [ 3572.5, 'keyup', 'Home', 12006, '', '#next' ],
+    [ 3706.099999964237, 'scrollend', undefined, 12006, '', '#next' ]
+  ],
+  12006,
+  'camera'
+]
+10 { w: 15, y: 0, doc: 12906, after: 7586, chapter: '#terrain' }
+locator.waitFor: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator('.chapter-menu a[aria-current="location"][href="#intro"]')
+
+    at C:\Users\srikar\Downloads\all projects\portfolio\docs\phase-12\verify.cjs:259:80 {
+  log: [
+    `  - waiting for locator('.chapter-menu a[aria-current="location"][href="#intro"]')`
+  ],
+  name: 'TimeoutError'
+}

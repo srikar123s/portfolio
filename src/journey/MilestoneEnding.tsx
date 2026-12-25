@@ -59,7 +59,7 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
       const pose = scroll < wall ? "projects" : scroll < door ? "wall" : scroll < end ? "door" : "closing"
       if (scene.dataset.ending !== pose) scene.dataset.ending = pose
       controls.inert = pose !== "wall" && !(pose === "door" && close < .12)
-      outside.inert = (pose !== "wall" && pose !== "door") || close > .78
+      outside.inert = (pose !== "wall" && pose !== "door") || close >= .52
       external.inert = pose !== "closing"
       projects.inert = pose !== "projects"
       scene.toggleAttribute("data-ending-message", message > 0)
@@ -67,15 +67,15 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
       const camera = closingCameraAt(meadow.current?.naturalWidth ? close : 0)
       const crop = Math.max(0, 1 - width / (height * 1.5)) / 2
       const offset = Math.min(.284, crop) * (1 - ease(close / .55))
-      scene.style.setProperty("--ending-room", String(arrival))
+      scene.style.setProperty("--ending-room", String(pose === "projects" ? 0 : 1))
       scene.style.setProperty("--ending-final", String(message))
       scene.style.setProperty("--ending-camera", "translateX(" + offset * 100 + "%)")
       scene.style.setProperty("--ending-approach", "translate(" + camera.roomX * 100 + "%, " + camera.roomY * 100 + "%) scale(" + camera.roomScale + ")")
       scene.style.setProperty("--ending-window", "inset(" + [camera.edge.top, camera.edge.right, camera.edge.bottom, camera.edge.left].map(edge => edge * 100 + "%").join(" ") + ")")
       scene.style.setProperty("--ending-sky", "translate(" + camera.skyX * 100 + "%, " + camera.skyY * 100 + "%) scale(" + camera.skyScale + ")")
-      scene.style.setProperty("--ending-step", String(1 - ease((close - .55) / .23)))
+      scene.style.setProperty("--ending-step", String(1 - ease((close - .38) / .14)))
       scene.toggleAttribute("data-through", camera.shot !== "gallery")
-      scene.style.setProperty("--ending-cta", String(1 - ease((arrival - .25) / .65)))
+      scene.style.setProperty("--ending-cta", String(1 - .15 * arrival))
     }
 
     const unregister = registerShot(scene, measure, paint)
@@ -97,7 +97,10 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
       {moving && stops.map((id) => <span className="ending-bookmark" id={id} tabIndex={-1} key={id} />)}
       <div className="ending-viewport">
         <div className="ending-projects" id={moving ? undefined : "projects"}>
-          <a href={sitePath("/projects")}>Explore All Projects <span aria-hidden="true">↗</span></a>
+          <div className="ending-directory">
+            <p>Beyond the three featured projects</p>
+            <a href={sitePath("/projects")}>Explore All Projects <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <div className="ending-wall" id={moving ? undefined : "milestones"}>
           <h2 className="ending-wall-title">Milestones</h2>

@@ -13,7 +13,13 @@ const readProjectLocation = () => readProjectFilters(window.location.search)
 
 export default function ProjectIndexPage() {
   const [{ category, query }, setFilters] = useState(readProjectLocation)
-  const projects = filterProjects(projectCatalog, category, query)
+  const projects = [...filterProjects(projectCatalog, category, query)]
+  // Keep both implementations individually addressable, side by side when both match.
+  const storefront = projects.findIndex(item => item.id === "crop-connect-html")
+  const fullStack = projects.findIndex(item => item.id === "crop-connect-v1")
+  if (storefront > fullStack && fullStack >= 0) {
+    projects.splice(fullStack, 0, ...projects.splice(storefront, 1))
+  }
   const suffix = projectFilterSuffix({ category, query })
 
   useEffect(() => {
@@ -141,6 +147,8 @@ export default function ProjectIndexPage() {
                   </a>
                 </h2>
                 <div>
+                  {project.id === "crop-connect-html" && <strong>Crop Connect · Static prototype</strong>}
+                  {project.id === "crop-connect-v1" && <strong>Crop Connect · Full-stack application</strong>}
                   <p>{project.summary}</p>
                   <ul className="editorial-tags">
                     {project.tags.map((tag) => (

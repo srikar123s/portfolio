@@ -1,0 +1,92 @@
+{
+  "links": [
+    [
+      "origins",
+      "#origins",
+      "origins"
+    ],
+    [
+      "happy-valley",
+      "#happy-valley",
+      "happy-valley"
+    ],
+    [
+      "education",
+      "#education",
+      "education"
+    ],
+    [
+      "skills",
+      "#skills",
+      "skills"
+    ],
+    [
+      "agronexus",
+      "#agronexus",
+      "agronexus"
+    ],
+    [
+      "agronexus",
+      "/projects/agronexus-ai",
+      "#agronexus",
+      "agronexus"
+    ],
+    [
+      "terrain",
+      "/projects/multi-hazard-prediction-system#terrain-evidence",
+      "#terrain",
+      "terrain"
+    ],
+    [
+      "caption-craft",
+      "/projects/caption-craft#caption-evidence",
+      "#caption-craft",
+      "caption-craft"
+    ],
+    [
+      "projects",
+      "/projects",
+      "#projects",
+      "projects"
+    ]
+  ],
+  "errors": [],
+  "sample": [
+    "Close ×\nInspect the synthetic sample\nTranscript\nMeeting notes\nFind context\n\nActual local Whisper transcript\n\nLet's review the draft on Friday. I will end the revised draft on Thursday.\n\nWhisper heard “end” instead of “send”. Check the audio before assigning the task.\n\nOriginal synthetic script\n\nLet’s review the draft on Friday.\n\nI will send the revised draft on Thursday.",
+    "Close ×\nInspect the synthetic sample\nTranscript\nMeeting notes\nFind context\n\nHand-prepared notes from the sample\n\nProposed review\nReview the draft on Friday\nAction\nVerify the verb against the audio before assigning this task\nOwner\nSpeaker unnamed in the transcript\nDeadline\nThursday",
+    "Close ×\nInspect the synthetic sample\nTranscript\nMeeting notes\nFind context\nSearch the saved transcript\nI will end the revised draft on Thursday.\n\nThis sample matches words locally. The GitHub app retrieves passages for transcript Q&A."
+  ],
+  "escape": [
+    "INPUT",
+    "",
+    true,
+    ""
+  ],
+  "crop": [
+    "Crop Connect · HTML Storefront",
+    "Crop Connect (v1)"
+  ],
+  "reset": 15,
+  "backToFilter": "?q=Crop+Connect",
+  "closing": [
+    [
+      "Résumé",
+      "/Srikar-Yalamarthi.pdf"
+    ],
+    [
+      "GitHub",
+      "https://github.com/srikar123s"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/"
+    ],
+    [
+      "Contact",
+      "mailto"
+    ]
+  ],
+  "heading": "10 / 10\nWhat comes next",
+  "contact": "#contact",
+  "axeHome": []
+}
