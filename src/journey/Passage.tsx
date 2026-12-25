@@ -111,23 +111,25 @@ export function Passage({ timeline }: { timeline: boolean }) {
     const years = root.current!.closest<HTMLElement>(".early-years")!
     let copies: (HTMLElement | null)[] = []
     let previous = ""
-    let approached = false
+    let prepared = -1
+    let layers: NodeListOf<HTMLElement>
     function measure() {
+      layers = years.querySelectorAll<HTMLElement>(".campus-layer")
       copies = openingStops.map(id =>
         document.getElementById(id)?.querySelector<HTMLElement>(".opening-copy") ?? null)
       previous = ""
     }
-    function paint(_y: number, {owner, index, progress}: StoryFrame) {
+    function paint(_y: number, {owner, index, progress, standby}: StoryFrame) {
       const early = owner === openingStops[index]
       const scene = early ? campusClips[index - 1] ?? null : null
-      // Keep the first campus decoder off the startup path. Prime it on scroll intent.
-      const warm = approached || index > 0 || progress > .025
-      const upcoming = early && warm ? campusClips[index] ?? null : null
-      if (previous !== owner || approached !== warm) {
-        approached = warm
+      const upcoming = campusClips[standby - 1] ?? null
+      if (previous !== owner || prepared !== standby) {
+        prepared = standby
+        setFilm(last => last.scene === scene && last.upcoming === upcoming ? last : {scene, upcoming})
+      }
+      if (previous !== owner) {
         previous = owner
         years.dataset.openingShot = owner
-        setFilm(last => last.scene === scene && last.upcoming === upcoming ? last : {scene, upcoming})
         for (let i = 0; i < copies.length; i++) {
           const copy = copies[i]
           if (!copy) continue
@@ -140,10 +142,13 @@ export function Passage({ timeline }: { timeline: boolean }) {
       const active = copies[index]
       if (early && active) {
         // Let the subject carry the cut. Even a pause one pixel before it keeps legible type.
-        active.style.opacity = "1"
-        active.inert = false
-        years.style.setProperty("--campus-approach", String(1 + .026 * smoothCue(.05, 1, progress)))
-        years.style.setProperty("--cut-exposure", String(.14 * (1 - smoothCue(0, .12, Math.min(progress, 1-progress)))))
+        if (active.style.opacity !== "1") active.style.opacity = "1"
+        if (scene && layers[index - 1]) {
+          layers[index - 1].style.transform = "scale(" + (1 + .026 * smoothCue(.05, 1, progress)) + ")"
+        }
+        const exposure = String(.14 * (1 - smoothCue(0, .12, Math.min(progress, 1-progress))))
+        if (years.style.getPropertyValue("--cut-exposure") !== exposure)
+          years.style.setProperty("--cut-exposure", exposure)
       }
     }
     // Continue receiving jumps past the early track so playback is released.

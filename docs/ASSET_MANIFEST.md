@@ -1,3 +1,19 @@
+# Patent publication preview
+
+The [Milestones preview](../public/evidence/publication.webp) is a 1190 × 1684 lossless WebP rendered from page 1 of the supplied application. It replaces the masked 566 × 800 preview. The five inventor names are visible by request. Only the first page is included. The three one-page PDF summary URLs, résumé and four certificate previews are unchanged.
+
+# Current project film exports
+
+Visible Gemini corner marks were removed offline from the owner-supplied project footage. The original files and their source digests below are unchanged. These exports supersede earlier web file sizes. The website retains its AI disclosures, approved camera framing and timing. No browser filter is required.
+
+| Directory under `public/journey` | Source frames at 24 fps, inclusive | Desktop / mobile MP4 bytes | WebP frame indices in trimmed film |
+| --- | --- | --- | --- |
+| agronexus | 20–239 | 4,569,091 / 2,497,875 | 0, 89, 156, 219 |
+| digital-twin | 0–239 | 5,963,780 / 3,489,315 | 0, 48, 96, 144, 192 |
+| caption-craft | 0–149 | 1,646,709 / 989,293 | 0, 48, 96, 144, 149 |
+
+The six silent exports retain 1280 × 720 desktop and 960 × 540 mobile delivery. All 14 posters were extracted again for matching previews, stills and loading states. Chrome verified forward and reverse scene changes at 1440 × 900 and an emulated 390 × 844. All 20 locally served files matched the build byte for byte.
+
 # Engineering exhibition
 
 The generated room edit uses the original closing gallery as the composition and daylight reference. `public/journey/exhibition/room-1536.webp` (177,552 bytes) and `room-864.webp` (55,022 bytes) share the same plate. The room is illustrative. The visible content comes from the verified catalogue, maps and sample outputs. The Crop Connect screenshot is from the archived seed storefront. The outdoor photograph-style landscape and approved portrait reuse existing web assets. [Provenance and review](exhibition-review/REVIEW.md).

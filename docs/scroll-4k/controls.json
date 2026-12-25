@@ -1,0 +1,42 @@
+{
+  "errors": [],
+  "shots": [
+    [
+      "",
+      "intro",
+      "portrait-4k.mp4"
+    ],
+    [
+      "#origins",
+      "akshara",
+      "akshara-4k.mp4"
+    ],
+    [
+      "#origins",
+      "akshara",
+      "akshara-4k.mp4"
+    ],
+    [
+      "#happy-valley",
+      "happy-valley",
+      "happy-valley-4k.mp4"
+    ],
+    [
+      "#education",
+      "vit-vellore",
+      "vit-block-4k.mp4"
+    ],
+    [
+      "#happy-valley",
+      "happy-valley",
+      "happy-valley-4k.mp4"
+    ],
+    [
+      "#intro",
+      "intro",
+      "portrait-4k.mp4"
+    ]
+  ],
+  "before": 0.2988,
+  "after": 0.2988
+}

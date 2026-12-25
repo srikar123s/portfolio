@@ -38,6 +38,9 @@ export const publication = {
 
   applicant: "Vellore Institute of Technology",
 
+  // Order on the publication cover and in Journal 23/2026, PDF page 882.
+  inventors: ["Deepa", "Vulavala Sagar Reddy", "M Ashutosh Reddy", "Yalamarthi Srikar", "P Sravan"],
+
   statusDetail:
     "Publication is verified. The current examination and grant status have not been verified.",
 

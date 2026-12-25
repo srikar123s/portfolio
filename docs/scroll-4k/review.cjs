@@ -2,20 +2,21 @@ process.env.PLAYWRIGHT_BROWSERS_PATH ||= require('node:path').resolve('.tmp-phas
 const {chromium}=require('../../.tmp-phase9/tools/node_modules/playwright')
 const fs=require('node:fs'),zlib=require('node:zlib')
 const [build='handoff',size='desktop',mode='run',seconds='16']=process.argv.slice(2)
-const name=build+'-'+size+'-'+mode
+const name=(process.argv[6] || build)+'-'+size+'-'+mode
 const out=__dirname+'/'+name
 const [width,height]=({desktop:[1440,900],compact:[1024,576],mobile:[390,844],uhd:[3840,2160]})[size]
 ;(async()=>{
  const {preview}=await import('vite')
- const server=await preview({build:{outDir:'.tmp-phase20/'+build},preview:{host:'127.0.0.1',port:0}})
- const b=await chromium.launch({channel:'chrome'})
+ const live=build==='edge'
+ const server=live ? null : await preview({build:{outDir:'.tmp-phase20/'+build},preview:{host:'127.0.0.1',port:0}})
+ const b=await chromium.launch({channel:live?'msedge':'chrome'})
  const errors=[]
  try{
  const p=await b.newPage({viewport:{width,height},hasTouch:size==='mobile',isMobile:size==='mobile',...(mode==='film'?{recordVideo:{dir:'.tmp-phase20/raw',size:{width,height}}}:{})})
  p.on('pageerror',e=>errors.push(e.message))
  const cdp=await p.context().newCDPSession(p)
  await p.addInitScript(()=>sessionStorage.setItem('portfolio-video-quality','4k'))
- await p.goto('http://127.0.0.1:'+server.httpServer.address().port+'/journey')
+ await p.goto('http://127.0.0.1:'+(live?4230:server.httpServer.address().port)+'/journey')
  await p.locator('#next').waitFor({state:'attached'})
  await p.waitForFunction(()=>document.querySelector('.film-quality')?.value==='4k' && document.querySelector('.portrait-video')?.videoWidth>0)
  await p.evaluate(()=>document.fonts.ready)
@@ -42,6 +43,7 @@ const [width,height]=({desktop:[1440,900],compact:[1024,576],mobile:[390,844],uh
  mounts.push([event,src(v),...at()])
  },true)
  for(const reverse of [false,true]){
+ prevY=scrollY
  let prev
  await new Promise(resolve=>{
  let start
@@ -83,5 +85,5 @@ const [width,height]=({desktop:[1440,900],compact:[1024,576],mobile:[390,844],uh
  fs.writeFileSync(out+'.trace.gz',zlib.gzipSync(JSON.stringify({traceEvents:trace})))
  }
  if(mode==='film'){const v=p.video();await p.close();await v.saveAs(out+'.webm');await v.delete()}
- }finally{await b.close();server.httpServer.close()}
+ }finally{await b.close();server?.httpServer.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

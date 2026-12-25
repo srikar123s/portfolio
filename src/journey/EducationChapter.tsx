@@ -1,3 +1,4 @@
+import { useLayoutEffect, useState } from "react"
 import { academicTimeline, publication } from "../data/profile"
 import { sitePath } from "../navigation"
 
@@ -20,12 +21,17 @@ export function AcademicTrack({ scene, upcoming }: {
   scene: CampusClip | null
   upcoming: CampusClip | null
 }) {
-  // The active shot and its successor can be decoded. Reuse cached photos on reverse.
+  // Keep these three small photos attached after the first approach. The CSS
+  // ownership cut can precede React's next commit on a rapid reverse scroll.
+  const [armed, setArmed] = useState(false)
+  useLayoutEffect(() => {
+    if (scene || upcoming) setArmed(true)
+  }, [scene, upcoming])
   return <div className="campus-film" aria-hidden="true" data-shot={scene ?? "inactive"}>
     {campusClips.map(id => (
       <div className={"campus-layer campus-layer-" + id} key={id} data-layer={id === scene ? "current" : "hidden"}>
 
-            {(scene === id || upcoming === id) && <CampusPhoto scene={id} decorative />}
+            {(armed || scene || upcoming) && <CampusPhoto scene={id} decorative />}
             <CampusMotion id={id} active={scene === id} prepared={upcoming === id} />
 
       </div>

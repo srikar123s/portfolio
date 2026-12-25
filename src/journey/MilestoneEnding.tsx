@@ -44,24 +44,37 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
     let width = 1
     let height = 1
 
+    let displayY: number | undefined
+    let lastPose = ""
+    let lastClose = -1
+    let lastArrival = -1
     function measure() {
+      lastPose = ""
       marks = anchors.map(position)
       width = aperture.current!.clientWidth
       height = aperture.current!.clientHeight
     }
 
+    function setInert(node: HTMLElement, inert: boolean) {
+      if (node.inert !== inert) node.inert = inert
+    }
     function paint(y: number) {
+      displayY = y
       const [entry, wall, door, end] = marks
       const scroll = y + 1
       const arrival = ease((scroll - entry) / Math.max(1, wall - entry))
       const close = clamp((scroll - door) / Math.max(1, end - door))
       const message = ease((close - .78) / .22)
       const pose = scroll < wall ? "projects" : scroll < door ? "wall" : scroll < end ? "door" : "closing"
+      if (pose === lastPose && close === lastClose && arrival === lastArrival) return
+      lastPose = pose
+      lastClose = close
+      lastArrival = arrival
       if (scene.dataset.ending !== pose) scene.dataset.ending = pose
-      controls.inert = pose !== "wall" && !(pose === "door" && close < .12)
-      outside.inert = (pose !== "wall" && pose !== "door") || close >= .52
-      external.inert = pose !== "closing"
-      projects.inert = pose !== "projects"
+      setInert(controls, pose !== "wall" && !(pose === "door" && close < .12))
+      setInert(outside, (pose !== "wall" && pose !== "door") || close >= .52)
+      setInert(external, pose !== "closing")
+      setInert(projects, pose !== "projects")
       scene.toggleAttribute("data-ending-message", message > 0)
 
       const camera = closingCameraAt(meadow.current?.naturalWidth ? close : 0)
@@ -78,8 +91,15 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
       scene.style.setProperty("--ending-cta", String(1 - .15 * arrival))
     }
 
+    const sky = meadow.current
+    function ready() {
+      lastPose = ""
+      if (displayY !== undefined) paint(displayY)
+    }
+    sky?.addEventListener("load", ready)
     const unregister = registerShot(scene, measure, paint)
     return () => {
+      sky?.removeEventListener("load", ready)
       unregister()
       controls.inert = external.inert = projects.inert = outside.inert = false
       scene.removeAttribute("data-through")

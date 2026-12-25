@@ -1,3 +1,4 @@
+import { useVideoRelease } from "./useVideoRelease"
 import { chapterNumber } from "../data/chapters"
 import { useEffect, useRef, useState, type MouseEvent } from "react"
 
@@ -33,6 +34,7 @@ export default function PortraitOpening({
   const section = useRef<HTMLElement>(null)
 
   const video = useRef<HTMLVideoElement>(null)
+  useVideoRelease(video)
 
   const [visible, setVisible] = useState(!document.hidden)
 
@@ -70,6 +72,7 @@ export default function PortraitOpening({
     const opening = section.current!
 
     let last: boolean | undefined
+    let retained = false
 
     const stop = registerShot(
       opening.closest("main")!,
@@ -77,17 +80,16 @@ export default function PortraitOpening({
       (_, story) => {
         const active = story.owner === "intro"
 
-        if (active === last) return
-
+        const keep = active || story.standby === 0
+        if (active === last && keep === retained) return
         last = active
-
+        retained = keep
         setInView(active)
-
-        setRequested(active)
+        setRequested(keep)
         if (!active) {
           if (video.current?.readyState) resumeTime.current = video.current.currentTime
           video.current?.pause()
-          setFirstFrame(false)
+          if (!keep) setFirstFrame(false)
           setPlayback(last => last === "paused" ? last : "waiting")
         }
       },
@@ -219,7 +221,7 @@ export default function PortraitOpening({
               muted
               playsInline
               loop
-              preload={playback === "paused" ? "auto" : "none"}
+              preload={!inView || playback === "paused" ? "auto" : "none"}
               onLoadedMetadata={({ currentTarget }) => {
                 if (resumeTime.current && resumeTime.current < currentTarget.duration)
                   currentTarget.currentTime = resumeTime.current

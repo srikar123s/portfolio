@@ -1,3 +1,4 @@
+import { useVideoRelease } from "./useVideoRelease"
 import { useContext, useLayoutEffect, useRef, useState } from "react"
 import { captionSample } from "../data/captionCraft"
 import { projectPath, sitePath } from "../navigation"
@@ -65,6 +66,7 @@ function StudioMedia() {
   const detail = useContext(Quality)
   const layer = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  useVideoRelease(video)
   const compact = detail === "low" || matchMedia("(max-width: 55em)").matches
 
   useLayoutEffect(() => {
@@ -76,11 +78,16 @@ function StudioMedia() {
     let span = 1
 
     for (const still of stills) void still.decode().catch(() => {})
+    let poster = -1
     const track = connectScrollVideo(video.current!, (frame, decoded) => {
       if (surface.dataset.frame !== String(frame)) surface.dataset.frame = String(frame)
       const still = frame >= 149 ? 4 : Math.floor(frame / 48)
-      stills.forEach((image, index) => { image.hidden = index !== still })
-      surface.dataset.medium = decoded ? "video" : "still"
+      if (poster !== still) {
+        poster = still
+        stills.forEach((image, index) => { image.hidden = index !== still })
+      }
+      const medium = decoded ? "video" : "still"
+      if (surface.dataset.medium !== medium) surface.dataset.medium = medium
     })
     const unregister = registerShot(section, () => {
       start = position(section)

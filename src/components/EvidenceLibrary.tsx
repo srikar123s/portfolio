@@ -301,6 +301,10 @@ export default function EvidenceLibrary({
                     <dd>{publication.applicant}</dd>
                   </div>
                   <div>
+                    <dt>Inventors</dt>
+                    <dd>{publication.inventors.join(" · ")}</dd>
+                  </div>
+                  <div>
                     <dt>Contribution</dt>
                     <dd>
                       Named as one of five inventors. The research case study
@@ -334,9 +338,9 @@ export default function EvidenceLibrary({
                   <figure className="publication-preview">
                     <img
                       src={previewPath(active)}
-                      alt="First page of the published Indian patent application with other inventors’ names covered."
-                      width="566"
-                      height="800"
+                      alt="First page of the published Indian patent application listing all five inventors."
+                      width="1190"
+                      height="1684"
                       loading="lazy"
                       onError={() => setPreviewFailed(true)}
                     />

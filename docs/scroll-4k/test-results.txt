@@ -1,0 +1,73 @@
+✔ the closing camera carries one landscape through the doorway and settles (26109.0676ms)
+4:30:47 pm [vite] (ssr) Error when evaluating SSR module /src/journey/captionCamera.ts: transport invoke timed out after 60000ms (data: {"type":"custom","event":"vite:invoke","data":{"name":"fetchModule","id":"send:6_tPEcBKZ4Cyhhqd-lEmc","data":["/src/journey/creatorCamera.ts","C:/Users/srikar/Downloads/all projects/portfolio/src/journey/captionCamera.ts",{"cached":false,"startOffset":3}]}})
+      at reviveInvokeError (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:546:14)
+      at Object.invoke (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:620:11)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:568:9)
+      at async SSRCompatModuleRunner.getModuleInformation (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1202:7)
+      at async request (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1219:83)
+      at async eval (C:/Users/srikar/Downloads/all%20projects/portfolio/src/journey/captionCamera.ts:7:31)
+      at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:807:3)
+      at async SSRCompatModuleRunner.directRequest (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1262:59)
+      at async SSRCompatModuleRunner.directRequest (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/chunks/node.js:15941:20)
+✖ Caption Craft aligns both screens and labels the provenance of the example (85828.4416ms)
+4:30:47 pm [vite] (client) page reload .tmp-phase20/handoff/index.html
+✔ terrain layers use a common crop and the research status stays distinct from approval (56718.3975ms)
+✔ AgroNexus publishes scoped evaluation evidence (1.1533ms)
+✔ creator skills point to published case studies (178.4994ms)
+✔ one desk approach fills the viewport with the same centred farm crop in both directions (532.8377ms)
+✔ rice film cues follow the same source frames on forward and reverse scroll (114.3857ms)
+✔ the education record is chronological and the jamb crossing is reversible (123.4247ms)
+✔ the opening camera selects the same registered frame in either direction and on jumps (3.8968ms)
+✔ the collection preserves original dossiers, verified additions and flagship order (4.0539ms)
+✔ project search handles accented text, multiple fields and shareable filter URLs (140.934ms)
+✔ publication and public profile retain audited dates and local PDF targets (105.8207ms)
+✔ phase routing handles direct paths, a preview base, invalid URLs and rollback destinations (208.7061ms)
+✔ every reviewed revision has an evidence date and a specific scope (161.2345ms)
+✔ archive aperture, hinge and slow frame policy handle discontinuities (161.1494ms)
+✔ publication copies and new speech match reviewed bytes (258.048ms)
+✔ the paper insert closes the aperture at portrait and landscape aspect ratios (1005.9368ms)
+✔ adjacent corridor planes agree at corners and the vanishing point (262.8064ms)
+✔ the Journey district trace matches the saved resolver output (75.7792ms)
+✔ the menu and all cinematic tracks use one reversible owner at every cut (2.3062ms)
+✔ Digital Twin has five two-second cues, one reversible track and no wrap (235.0899ms)
+✔ Digital Twin coalesces pending seeks and ignores late or failed media (3.3999ms)
+✔ the selector has ten unique sequential chapters and stable campus aliases (270.1513ms)
+✔ coarse wheel camera steps settle exactly without overshoot or momentum (1.6877ms)
+✔ a single adjacent campus stays ready on forward and reverse cuts (0.776ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 24
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175550.1034
+
+✖ failing tests:
+
+test at tests\portfolio.test.mjs:41:1
+✖ Caption Craft aligns both screens and labels the provenance of the example (85828.4416ms)
+  Error: transport invoke timed out after 60000ms (data: {"type":"custom","event":"vite:invoke","data":{"name":"fetchModule","id":"send:6_tPEcBKZ4Cyhhqd-lEmc","data":["/src/journey/creatorCamera.ts","C:/Users/srikar/Downloads/all projects/portfolio/src/journey/captionCamera.ts",{"cached":false,"startOffset":3}]}})
+      at reviveInvokeError (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:546:14)
+      at Object.invoke (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:620:11)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:568:9)
+      at async SSRCompatModuleRunner.getModuleInformation (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1202:7)
+      at async request (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1219:83)
+      at async eval (C:/Users/srikar/Downloads/all%20projects/portfolio/src/journey/captionCamera.ts:7:31)
+      at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:807:3)
+      at async SSRCompatModuleRunner.directRequest (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1262:59)
+      at async SSRCompatModuleRunner.directRequest (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/chunks/node.js:15941:20) {
+    runnerError: Error: RunnerError
+        at reviveInvokeError (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:547:64)
+        at Object.invoke (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:620:11)
+        at runNextTicks (node:internal/process/task_queues:65:5)
+        at process.processTimers (node:internal/timers:568:9)
+        at async SSRCompatModuleRunner.getModuleInformation (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1202:7)
+        at async request (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1219:83)
+        at async eval (C:/Users/srikar/Downloads/all%20projects/portfolio/src/journey/captionCamera.ts:7:31)
+        at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:807:3)
+        at async SSRCompatModuleRunner.directRequest (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/module-runner.js:1262:59)
+        at async SSRCompatModuleRunner.directRequest (file:///C:/Users/srikar/Downloads/all%20projects/portfolio/node_modules/vite/dist/node/chunks/node.js:15941:20)
+  }

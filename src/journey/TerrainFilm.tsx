@@ -1,3 +1,4 @@
+import { useVideoRelease } from "./useVideoRelease"
 import { useLayoutEffect, useRef, type RefObject } from "react"
 import { sitePath } from "../navigation"
 import { position, registerShot } from "./director"
@@ -15,6 +16,7 @@ export default function TerrainFilm({
 }) {
   const layer = useRef<HTMLDivElement>(null)
   const film = useRef<HTMLVideoElement>(null)
+  useVideoRelease(film)
 
   useLayoutEffect(() => {
     const surface = layer.current!

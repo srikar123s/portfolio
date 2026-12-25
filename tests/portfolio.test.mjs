@@ -3,7 +3,9 @@ import { access, readFile } from "node:fs/promises"
 import { after, test } from "node:test"
 import { createServer } from "vite"
 
-const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } })
+// These unit tests import source modules. Leave the full preview plugins and
+// file watchers to the build and browser suite, even with large QA archives.
+const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, ws: false, watch: null } })
 after(() => vite.close())
 
 test("the closing camera carries one landscape through the doorway and settles", async () => {
@@ -653,4 +655,34 @@ test("the selector has ten unique sequential chapters and stable campus aliases"
   assert.equal(chapterFor("happy-valley"), "origins")
   assert.equal(chapterFor("vit-vellore"), "education")
   assert.equal(chapterFor("gallery-door"), "milestones")
+})
+
+test("coarse wheel camera steps settle exactly without overshoot or momentum", async () => {
+  const { wheelPosition } = await vite.ssrLoadModule("/src/journey/director.ts")
+  for (const [start, target] of [[0, 96], [96, 0]]) {
+    let current = start
+    for (let i = 0; i < 15 && current !== target; i++) {
+      const next = wheelPosition(current, target, 16)
+      assert.ok(Math.abs(target - next) < Math.abs(target - current))
+      assert.ok((target - next) * (target - current) >= 0)
+      assert.ok(Math.abs(next - current) < 18)
+      current = next
+    }
+    assert.equal(current, target)
+  }
+  assert.equal(wheelPosition(10, 460, 16), 460)
+  assert.equal(wheelPosition(460, 10, 16), 10)
+})
+
+test("a single adjacent campus stays ready on forward and reverse cuts", async () => {
+  const { standbyAt, sceneStops, storyAt } = await vite.ssrLoadModule("/src/journey/openingTimeline.ts")
+  const marks = Object.fromEntries(sceneStops.map((id, index) => [id, 600 * index]))
+  const standby = (y, prior, direction) => standbyAt(storyAt(y, marks, 800), prior, direction)
+  assert.equal(standby(0, -1, 1), -1)
+  assert.equal(standby(100, -1, 1), 1)
+  assert.equal(standby(630, 1, 1), 0)
+  assert.equal(standby(1050, 0, 1), 2)
+  assert.equal(standby(2040, -1, -1), 2)
+  assert.equal(standby(2500, -1, -1), 3)
+  assert.equal(standby(4000, 3, -1), -1)
 })

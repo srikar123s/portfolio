@@ -34,4 +34,21 @@ export function storyAt(y: number, marks: SceneMarks, height: number) {
   return { owner, index, progress, desk, field, ridge, harvest: scroll - marks["agro-horizon"] }
 }
 
-export type StoryFrame = ReturnType<typeof storyAt>
+// Use a single standby slot. Retain the previous decoder for small reversals
+// around a cut. Change neighbors only after entering the next shot.
+export function standbyAt(pose: ReturnType<typeof storyAt>, prior: number, direction: number) {
+  const { owner, index, progress, desk } = pose
+  const last = openingStops.length - 1
+  if (owner === "skills") return desk < .5 && (prior === last || direction < 0 || desk < .14) ? last : -1
+  if (owner !== openingStops[index]) return -1
+  if (index === 0) return progress > .025 || prior === 1 ? 1 : -1
+  // Keep the previous shot at a just-crossed edge, then warm the next
+  // shot in the actual direction of travel. Ignore tiny reversals.
+  const before = progress < .20 || (progress < .80 && (
+    (direction < 0 && progress < .67) ||
+    (prior === index - 1 && progress < .33)
+  ))
+  return before ? index - 1 : index < last ? index + 1 : -1
+}
+
+export type StoryFrame = ReturnType<typeof storyAt> & { standby: number }

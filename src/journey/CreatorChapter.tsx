@@ -1,3 +1,4 @@
+import { useVideoRelease } from "./useVideoRelease"
 import { chapterNumber } from "../data/chapters"
 import {
   useContext,
@@ -57,16 +58,12 @@ function useNear(target: RefObject<HTMLElement | null>, margin: string) {
 }
 
 function CreatorFrame({
-  desk,
-
   copy,
 
   farm,
 
   terrain,
 }: {
-  desk: RefObject<HTMLElement | null>
-
   copy: RefObject<HTMLElement | null>
 
   farm: RefObject<HTMLElement | null>
@@ -80,14 +77,15 @@ function CreatorFrame({
   const field = useRef<HTMLDivElement>(null)
 
   const film = useRef<HTMLVideoElement>(null)
+  useVideoRelease(film)
+  const playback = useRef<ReturnType<typeof attachAgroFilm> | null>(null)
+  const frame = useRef(0)
+  const present = useRef<(frame: number, decoded: boolean) => void>(() => {})
 
-  const deskNear = useNear(desk, "180px")
-
-  const fieldNear = useNear(farm, "480px 0px 260px")
-
-  const filmNear = deskNear || fieldNear
-
-  const terrainNear = useNear(terrain, "280px 0px 90%")
+  // The desk already has the exact entry poster. Wait for the field itself
+  // to approach before allocating a decoder, keeping VIT's cut independent.
+  const fieldNear = useNear(farm, "280px 0px 120px")
+  const terrainNear = useNear(terrain, "220px 0px 250px")
 
   const smallFilm = detail === "low" || matchMedia("(max-width: 55em)").matches
 
@@ -120,8 +118,6 @@ function CreatorFrame({
 
     const terrainCopy = terrain.current!
 
-    const video = film.current
-
     let width = 1,
       height = 1,
       nav = 0,
@@ -141,7 +137,7 @@ function CreatorFrame({
         aperture.dataset.agroMedia = status
     }
 
-    const playback = video ? attachAgroFilm(video, showFrame) : null
+    present.current = showFrame
 
     function measure() {
       width = visual.clientWidth
@@ -150,13 +146,18 @@ function CreatorFrame({
 
       compact = width / height <= 1.3
 
+      lastProgress = -1
       nav =
         parseFloat(
           getComputedStyle(visual).getPropertyValue("--journey-nav"),
         ) || 0
     }
 
-    let initialized = false
+    let lastPhase = ""
+    let lastProgress = -1
+    let lastField = -1
+    frame.current = -1
+    let lastHarvest = -1
 
     function paint(_y: number, story: StoryFrame) {
       const {
@@ -170,14 +171,16 @@ function CreatorFrame({
 
       const phase = world ? "world" : owner === "skills" ? "desk" : "waiting"
 
-      if (
-        initialized &&
-        visual.dataset.stage === "waiting" &&
-        phase === "waiting"
-      )
-        return
-
-      initialized = true
+      // The hidden or completed plate must not invalidate the foreground
+      // while the terrain decoder and the studio own the screen.
+      const look = Math.max(0, Math.min(height * .3, harvest))
+      if (lastPhase === phase && lastProgress === progress &&
+          lastField === fieldProgress && lastHarvest === look &&
+          aperture.dataset.shot === (owner === "terrain" ? "terrain" : harvest >= 0 ? "horizon" : "field")) return
+      lastPhase = phase
+      lastProgress = progress
+      lastField = fieldProgress
+      lastHarvest = look
 
       if (visual.dataset.stage !== phase) visual.dataset.stage = phase
 
@@ -198,7 +201,7 @@ function CreatorFrame({
 
       caption.toggleAttribute("data-reading-active", opacity > 0.01)
 
-      caption.inert = opacity <= 0.01
+      if (caption.inert !== (opacity <= .01)) caption.inert = opacity <= .01
 
       // The final harvest frame stays in place while the distant hills lead
 
@@ -219,7 +222,7 @@ function CreatorFrame({
 
       agroCopy.toggleAttribute("data-reading-active", filmOpacity > 0.01)
 
-      agroCopy.inert = filmOpacity <= 0.01
+      if (agroCopy.inert !== (filmOpacity <= .01)) agroCopy.inert = filmOpacity <= .01
 
       const shot = inValley ? "terrain" : harvest >= 0 ? "horizon" : "field"
 
@@ -254,10 +257,10 @@ function CreatorFrame({
 
       aperture.toggleAttribute("data-entry", target === 0)
 
-      if (playback) {
-        playback.seek(target)
-      } else {
-        showFrame(target, false)
+      if (target !== frame.current) {
+        frame.current = target
+        if (playback.current) playback.current.seek(target)
+        else showFrame(target, false)
       }
 
       if (world) visual.style.setProperty("--screen-shine", "0")
@@ -279,8 +282,6 @@ function CreatorFrame({
     return () => {
       stop()
 
-      playback?.dispose()
-
       caption.inert = false
 
       caption.removeAttribute("data-reading-active")
@@ -293,7 +294,24 @@ function CreatorFrame({
 
       terrainCopy.style.removeProperty("--terrain-arrival")
     }
-  }, [copy, terrain, filmNear, smallFilm])
+  }, [copy, terrain])
+
+  // Register the camera once. Warming a decoder midway through the desk
+  // approach must not tear down its transforms, text or visibility.
+  useLayoutEffect(() => {
+    const video = film.current
+    if (!video) {
+      if (frame.current >= 0) present.current(frame.current, false)
+      return
+    }
+    const decoder = attachAgroFilm(video, present.current)
+    playback.current = decoder
+    if (frame.current >= 0) decoder.seek(frame.current)
+    return () => {
+      decoder.dispose()
+      playback.current = null
+    }
+  }, [fieldNear, smallFilm])
 
   return (
     <div className="creator-visual" ref={stage} data-stage="waiting">
@@ -330,7 +348,7 @@ function CreatorFrame({
                   decoding="sync"
                 />
               )}
-              {filmNear && (
+              {fieldNear && (
                 <video
                   ref={film}
                   src={sitePath(
@@ -354,7 +372,6 @@ function CreatorFrame({
 }
 
 export default function CreatorChapter({ moving }: { moving: boolean }) {
-  const desk = useRef<HTMLElement>(null)
 
   const copy = useRef<HTMLElement>(null)
 
@@ -371,7 +388,6 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
           <section
             id="skills"
             className="engineering-beat"
-            ref={desk}
             tabIndex={-1}
             aria-labelledby="creator-heading"
           >
@@ -431,7 +447,6 @@ export default function CreatorChapter({ moving }: { moving: boolean }) {
         {moving && (
           <Screen initial={/^#(skills|monitor|agro|terrain|library)/.test(location.hash)} overscan="900px 0px 120px">
             <CreatorFrame
-              desk={desk}
               copy={copy}
               farm={farm}
               terrain={terrain}

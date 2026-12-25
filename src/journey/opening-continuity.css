@@ -53,7 +53,14 @@
 
 /* Small matched forward moves into the centre of each campus. Only the
    current building can paint. The labels stay at full reading contrast. */
-.early-years .campus-layer { transform: scale(var(--campus-approach, 1)); transform-origin: 54% 47%; }
+.early-years .campus-layer { transform-origin: 54% 47%; }
+.early-years .campus-layer[data-layer="current"] { will-change: transform; }
+/* Keep the static gradient out of the moving video surface. Only promote
+   the overlay for the active shot, especially on UHD displays. */
+.immersive[data-scene="intro"] .portrait-stage::after,
+.immersive:is([data-scene="akshara"], [data-scene="happy-valley"], [data-scene="vit-vellore"]) .passage::after {
+  transform: translateZ(0);
+}
 .immersive .campus-film::after, .immersive .portrait-stage::before {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: #13170e; opacity: var(--cut-exposure, 0);
@@ -76,13 +83,14 @@
   .journey-book .journey-bar .chapter-menu { grid-column: 2; grid-row: 1; }
   .journey-book .journey-bar .journey-preference { grid-column: 3; grid-row: 1; font-size: .71rem; min-height: 44px; }
   .journey-book .journey-bar .journey-navlinks { grid-column: 1/3; grid-row: 2; font-size: clamp(.71rem,3.35vw,.87rem); gap: 0 .55rem; }
-  .journey-book .journey-bar .film-quality { grid-column: 3; grid-row: 2; justify-self: end; max-width: 5.8rem; }
+  .journey-book .journey-bar .film-quality { grid-column: 3; grid-row: 2; justify-self: end; max-width: 5.8rem; min-width: 44px; field-sizing: content; }
   .journey-book[data-mode="stills"] .journey-navlinks { grid-column: 1/-1; }
   .journey-book .chapter-menu ol { width: min(80vw,20rem); min-width: 0; max-width: 80vw; left: -1.45rem; max-height: 65dvh; }
 }
 @media(max-width: 25em) {
   .journey-book .journey-header .journey-bar { grid-template-columns:auto minmax(0,1fr) minmax(0,5.35rem); column-gap:.34rem; }
-  .journey-book .journey-bar .journey-navlinks { gap: 0 .38rem; }
+  .journey-book .journey-bar .journey-navlinks { gap: 0 .38rem; font-size: clamp(.7rem,3.12vw,.78rem); }
+  .journey-book .journey-bar .film-quality { max-width: 5.25rem; font-size: .69rem; }
   .journey-book .journey-bar .journey-preference { gap:.25rem; font-size:.64rem; }
   .journey-book .journey-bar .chapter-menu summary { gap: .28rem; font-size: .71rem; }
   .journey-book .journey-brand { min-width: 1.7rem; }

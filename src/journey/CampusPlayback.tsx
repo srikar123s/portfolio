@@ -1,3 +1,4 @@
+import { useVideoRelease } from "./useVideoRelease"
 
 import {
   createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState,
@@ -95,6 +96,7 @@ function CampusVideo({ id, tier, active, prepared }: {
   const [index, setIndex] = useState(0)
   const [ready, setReady] = useState(false)
   const clip = useRef<HTMLVideoElement>(null)
+  useVideoRelease(clip)
   const sources = mediaSources(id, tier)
   const source = sources[index]
 

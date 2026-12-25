@@ -1,3 +1,7 @@
+# Published application credits
+
+The cover of IN202641065384 A1 and the archived official Indian Patent Office Journal 23/2026, PDF page 882, agree on the inventor order. The [publication record](../src/data/profile.ts) and [document viewer](../src/components/EvidenceLibrary.tsx) credit Deepa, Vulavala Sagar Reddy, M Ashutosh Reddy, Yalamarthi Srikar and P Sravan. Only publication is verified. The private full specification remains outside the website.
+
 # Chapter 6 · Digital Twin
 
 | Cue | Verified scope and source |

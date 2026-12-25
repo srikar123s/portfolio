@@ -28,7 +28,7 @@ import { Passage, type Detail } from "../journey/Passage"
 import "../journey/film.css"
 import "../journey/opening-continuity.css"
 
-import { Quality, Screen } from "../journey/Screen"
+import { Quality } from "../journey/Screen"
 
 import PortraitOpening from "../journey/PortraitOpening"
 
@@ -43,10 +43,13 @@ type QualityChoice = Detail | "auto" | "4k"
 
 function initialQuality(): QualityChoice {
   try {
-    return sessionStorage.getItem(videoQualityKey) === "4k" ? "4k" : "auto"
+    const saved = sessionStorage.getItem(videoQualityKey)
+    if (saved === "auto" || saved === "low" || saved === "medium" || saved === "high")
+      return saved
   } catch {
-    return "auto"
+    // Use the default when storage is unavailable.
   }
+  return "4k"
 }
 
 function readPreference() {
@@ -369,7 +372,9 @@ export default function JourneyPage() {
             <span>A Story in Progress</span>
           </a>
           <ChapterMenu shot={currentShot} onSlow={() => {
-            if (!moving || quality !== "auto") return
+            // Starting in UHD must not bypass the sustained-stall safety
+            // check. Retrying motion still uses the selected video tier.
+            if (!moving || (quality !== "auto" && quality !== "4k")) return
             savePlace()
             setAutomatic("low")
             setStaticMode(true)
@@ -395,8 +400,7 @@ export default function JourneyPage() {
                 const next = event.target.value as QualityChoice
                 setQuality(next)
                 try {
-                  if (next === "4k") sessionStorage.setItem(videoQualityKey, next)
-                  else sessionStorage.removeItem(videoQualityKey)
+                  sessionStorage.setItem(videoQualityKey, next)
                 } catch {
                   // The current selection still applies without storage.
                 }
@@ -460,9 +464,9 @@ export default function JourneyPage() {
           <CampusPlayback tier={campusTier}>
           <div className="early-years">
             {moving && (
-              <Screen initial overscan={Math.round(innerHeight * 7) + "px 0px 1200px"}>
+              <div className="screen-track">
                 <Passage timeline={timeline} />
-              </Screen>
+              </div>
             )}
             <div className="journey-spread">
               <div className="journey-narrative">
