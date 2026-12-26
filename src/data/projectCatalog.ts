@@ -133,8 +133,30 @@ export const projectCatalog = [
     ],
   },
   {
-    id: "anonymous-ephemeral-chat",
+    id: "crop-yield-predictor",
     number: "06",
+    title: "Crop-Yield-Predictor",
+    category: "ai",
+    tags: [
+      "Deep Learning",
+      "TabNet",
+      "Sequential Attention",
+      "Feature Engineering",
+      "PyTorch",
+      "Python",
+      "Streamlit",
+    ],
+    githubUrl: "https://github.com/srikar123s/Crop-Yield-Predictor",
+    summary: "An agricultural yield-estimation project using tabular data.",
+    highlights: [
+      "Saved feature and target scalers",
+      "Agricultural inputs",
+      "Streamlit regression dashboard",
+    ],
+  },
+  {
+    id: "anonymous-ephemeral-chat",
+    number: "07",
     title: "Anonymous Ephemeral Chat",
     category: "sde",
     tags: [
@@ -159,7 +181,7 @@ export const projectCatalog = [
   },
   {
     id: "lossless-image-compression",
-    number: "07",
+    number: "08",
     title: "Lossless Image Compression (CAP-RC+++)",
     category: "research",
     tags: [
@@ -181,7 +203,7 @@ export const projectCatalog = [
   },
   {
     id: "webstore-ar-vr",
-    number: "08",
+    number: "09",
     title: "Webstore AR/VR",
     category: "sde",
     tags: [
@@ -205,8 +227,33 @@ export const projectCatalog = [
     ],
   },
   {
+    id: "studymate",
+    number: "10",
+    title: "Studymate",
+    category: "sde",
+    tags: [
+      "React 18 & Vite",
+      "FastAPI & Python",
+      "EasyOCR & Tesseract",
+      "Scikit-learn (ML)",
+      "React Big Calendar",
+      "React DnD",
+      "Chart.js",
+      "JWT Authentication",
+      "Hugging Face AI",
+    ],
+    githubUrl: "https://github.com/srikar123s/Studymate",
+    summary:
+      "A study-planning application exploring scheduling and document input.",
+    highlights: [
+      "OCR syllabus import",
+      "Exam-focused scheduling",
+      "Progress analytics and study assistant",
+    ],
+  },
+  {
     id: "adaptive-layout-engine",
-    number: "09",
+    number: "11",
     title: "Adaptive Layout Engine for Multi-Surface Ads",
     category: "sde",
     tags: ["TypeScript", "React", "Vite", "Vitest", "Constraint solving"],
@@ -219,36 +266,6 @@ export const projectCatalog = [
       "Safe areas and collision checks",
       "Priority-based degradation",
       "Candidate scoring and decision log",
-    ],
-  },
-  {
-    id: "hardware-shop-os",
-    number: "10",
-    title: "Hardware Shop Operating System",
-    category: "sde",
-    tags: ["Flutter", "Dart", "SQLite", "Firebase", "Android"],
-    githubUrl: "https://github.com/srikar123s/shop",
-    summary:
-      "An offline-first hardware shop app covering billing, procurement and contractor ledgers.",
-    highlights: [
-      "Order preview and partial delivery",
-      "Customer rate history",
-      "Local storage and wholesale sync outbox",
-    ],
-  },
-  {
-    id: "chronowidget",
-    number: "11",
-    title: "ChronoWidget",
-    category: "sde",
-    tags: ["Kotlin", "Android", "Jetpack Compose", "WorkManager", "Open-Meteo"],
-    githubUrl: "https://github.com/srikar123s/widget",
-    summary:
-      "A configurable Android clock and weather widget with a live preview and cached forecasts.",
-    highlights: [
-      "Home-screen widget layouts",
-      "Weather worker and cache",
-      "Date, location and preferences tests",
     ],
   },
   {

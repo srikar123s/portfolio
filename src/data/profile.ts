@@ -63,10 +63,10 @@ export const skillExamples: Record<string, string> = {
   LangChain: "caption-craft",
   ChromaDB: "caption-craft",
 
-  "Data Cleaning & Preprocessing": "smart-heal",
+  "Data Cleaning & Preprocessing": "crop-yield-predictor",
 
   Python: "multi-hazard-prediction-system",
-  SQL: "hardware-shop-os",
+  SQL: "agronexus-ai",
   "Web Development": "crop-connect-v1",
 
   FastAPI: "agronexus-ai",
@@ -75,7 +75,7 @@ export const skillExamples: Record<string, string> = {
 
   "Data Structures & Algorithms (DSA)": "multi-hazard-prediction-system",
 
-  DBMS: "hardware-shop-os",
+  DBMS: "agronexus-ai",
   MongoDB: "crop-connect-v1",
   "Computer Networks": "anonymous-ephemeral-chat",
 }

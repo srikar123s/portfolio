@@ -45,6 +45,14 @@ export const revisions: Record<string, {
     stage: "Academic prototype",
   },
 
+  "crop-yield-predictor": {
+    sha: "e7e68453675cbd99c98274fc01afddc1728d7027",
+
+    committed: "2026-11-04",
+
+    stage: "Inference prototype",
+  },
+
   "anonymous-ephemeral-chat": {
     sha: "9b54b0ce7d3c7748efeccbc01745d36e0860bee4",
 
@@ -69,28 +77,20 @@ export const revisions: Record<string, {
     stage: "WebXR prototype",
   },
 
+  studymate: {
+    sha: "39b77fa828cee13a2aa20aeb6b168d2a1c18ff72",
+
+    committed: "2026-11-04",
+
+    stage: "Planning prototype",
+  },
+
   "adaptive-layout-engine": {
     sha: "7e00934751d3b1977f96d2eb7d184f701ccfdcbd",
 
     committed: "2026-11-26",
 
     stage: "Layout engine with interactive preview",
-  },
-
-  "hardware-shop-os": {
-    sha: "c94d5ceccf671944b1cef860029fa85c5dc28d97",
-
-    committed: "2026-12-04",
-
-    stage: "Flutter application with tests",
-  },
-
-  chronowidget: {
-    sha: "a311ebe60364d3f2f26508a0986ec46471627665",
-
-    committed: "2026-12-08",
-
-    stage: "Android widget with tests",
   },
 
   "content-verse": {

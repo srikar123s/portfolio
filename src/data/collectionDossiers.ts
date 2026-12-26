@@ -142,6 +142,66 @@ export const collectionDossiers: Record<string, Dossier> = {
     ],
   },
 
+  "crop-yield-predictor": {
+    subtitle: "TabNet inference for tabular yield estimates",
+
+    badge: "Machine learning prototype",
+
+    problem:
+      "A saved regression model is hard to inspect unless users can enter the same kinds of features used at inference time.",
+
+    solution:
+      "Streamlit lets users select crop, season and state, enter agricultural inputs and see the result of a saved TabNet regression model.",
+
+    architecture: {
+      summary:
+        "Form inputs → encoders and derived features → saved TabNet model → inverse target scaling",
+
+      steps: [
+        {
+          name: "Collect inputs",
+
+          detail:
+            "The form accepts inputs such as area, production, rainfall, fertilizer and pesticide use.",
+        },
+
+        {
+          name: "Reproduce preprocessing",
+
+          detail:
+            "Label encoders, derived per-area features and a saved scaler prepare a row for inference.",
+        },
+
+        {
+          name: "Display the estimate",
+
+          detail:
+            "The app reverses the saved target scale and presents the model output in its result panel.",
+        },
+      ],
+    },
+
+    contribution:
+      "My repository history records changes to the inference app and its technical documentation.",
+
+    implementation:
+      "The checked-in app uses pandas, PyTorch TabNet and saved artifacts for model inference and preprocessing.",
+
+    evaluation:
+      "The app and model artifacts were verified in source. No verified training manifest, held-out results or publication record supports the original dossier’s metrics. The former Streamlit link redirects to sign-in.",
+
+    challenges:
+      "The form requires production as an input. Its use as a pre-harvest forecast and performance on unseen regions or seasons remain unverified.",
+
+    evidenceLinks: [
+      {
+        path: "https://github.com/srikar123s/Crop-Yield-Predictor/blob/main/app.py",
+
+        label: "Inference and feature preparation",
+      },
+    ],
+  },
+
   "anonymous-ephemeral-chat": {
     subtitle: "Direct peer messaging with temporary session state",
 
@@ -328,6 +388,72 @@ export const collectionDossiers: Record<string, Dossier> = {
     ],
   },
 
+  studymate: {
+    subtitle: "Study planning from syllabus input through progress tracking",
+
+    badge: "Full-stack planning prototype",
+
+    problem:
+      "Turning a syllabus into daily study sessions requires translating course material, deadlines and workload into a practical plan.",
+
+    solution:
+      "StudyMate combines a React planner with FastAPI services for syllabus OCR, topic difficulty, scheduling and progress.",
+
+    architecture: {
+      summary:
+        "Subjects and OCR → editable topics → difficulty and schedule → calendar and progress",
+
+      steps: [
+        {
+          name: "Import topics",
+
+          detail:
+            "Users can add subjects and topics or review text extracted from a syllabus image.",
+        },
+
+        {
+          name: "Generate the plan",
+
+          detail:
+            "Difficulty inputs and exam dates feed the scheduling path. The calendar lets users review sessions.",
+        },
+
+        {
+          name: "Review progress",
+
+          detail:
+            "The interface includes analytics and a separate study assistant integration.",
+        },
+      ],
+    },
+
+    contribution:
+      "My repository history records React application setup and work on routing and authentication.",
+
+    implementation:
+      "The source includes React planner components, FastAPI authentication and schedule routes, OCR utilities and a saved difficulty model.",
+
+    evaluation:
+      "OCR, scheduling, analytics and assistant paths were reviewed in source. No external demo or learning outcome study was verified.",
+
+    challenges:
+      "Extraction depends on image quality and comes back as material for review. The schedule is shaped by supplied dates and capacity.",
+
+    evidenceLinks: [
+      {
+        path: "https://github.com/srikar123s/Studymate/tree/main/backend/routes",
+
+        label: "FastAPI planning routes",
+      },
+
+      {
+        path: "https://github.com/srikar123s/Studymate/tree/main/frontend/src",
+
+        label: "Planner frontend",
+      },
+    ],
+  },
+
   "adaptive-layout-engine": {
     subtitle: "Constraint-driven composition across display surfaces",
 
@@ -390,138 +516,6 @@ export const collectionDossiers: Record<string, Dossier> = {
         path: "https://github.com/srikar123s/Adaptive-Layout-Engine-for-Multi-Surface-Ads/tree/main/tests",
 
         label: "Geometry and resolver tests",
-      },
-    ],
-  },
-
-  "hardware-shop-os": {
-    subtitle: "Offline-first ordering and shop operations",
-
-    badge: "Flutter systems project",
-
-    problem:
-      "A hardware counter needs to keep billing and order history available when connectivity drops and to track unfinished deliveries and procurement.",
-
-    solution:
-      "The Flutter app combines local billing, product and customer records, procurement and contractor ledgers. Its wholesale configuration adds a sync outbox.",
-
-    architecture: {
-      summary:
-        "Flutter order workflow → local SQLite records → optional Firebase sync",
-
-      steps: [
-        {
-          name: "Prepare a bill",
-
-          detail:
-            "The order-preview screen calculates totals and tracks customer-specific completed prices.",
-        },
-
-        {
-          name: "Track fulfillment",
-
-          detail:
-            "Orders, delivery and procurement have separate views and models. Contractors have a dedicated ledger workflow.",
-        },
-
-        {
-          name: "Queue synchronization",
-
-          detail:
-            "The wholesale path uses a repository and retryable outbox around cloud sync. The retail configuration uses local storage.",
-        },
-      ],
-    },
-
-    contribution:
-      "My source history records the data models, repositories and screen work, including the order preview and customer rate history tests.",
-
-    implementation:
-      "Flutter screens, SQLite access, cloud functions and Android build configuration live in the source repository.",
-
-    evaluation:
-      "Source and checked-in rate history tests were reviewed. A public app-store release and live store deployment remain unverified.",
-
-    challenges:
-      "Cloud synchronization requires project configuration and authorized partner devices. Source evidence uses no customer or ledger data in this portfolio.",
-
-    evidenceLinks: [
-      {
-        path: "https://github.com/srikar123s/shop/blob/main/lib/screens/order_preview_screen.dart",
-
-        label: "Order preview implementation",
-      },
-
-      {
-        path: "https://github.com/srikar123s/shop/blob/main/test/customer_rate_history_test.dart",
-
-        label: "Rate history tests",
-      },
-    ],
-  },
-
-  chronowidget: {
-    subtitle: "Clock, weather and customization for Android home screens",
-
-    badge: "Android systems project",
-
-    problem:
-      "A home-screen widget needs predictable updates and a way to preview preferences before changing the installed widget.",
-
-    solution:
-      "ChronoWidget combines Kotlin widget providers and Compose screens with configurable clock and weather content.",
-
-    architecture: {
-      summary:
-        "Preferences and preview → widget provider → scheduled weather updates and cache",
-
-      steps: [
-        {
-          name: "Choose the presentation",
-
-          detail:
-            "The app includes layout, colour and interaction preferences with an in-app preview.",
-        },
-
-        {
-          name: "Load weather",
-
-          detail:
-            "Provider adapters and a repository feed a cache. A background worker refreshes weather.",
-        },
-
-        {
-          name: "Update the home screen",
-
-          detail:
-            "The Android widget provider reads settings and weather state to render the current view.",
-        },
-      ],
-    },
-
-    contribution:
-      "My commits record the widget and configuration screens, weather and location modules, and related tests.",
-
-    implementation:
-      "The Android codebase contains Kotlin app modules, widget layouts and tests for preferences, weather, date formatting and click actions.",
-
-    evaluation:
-      "The source and test files were verified. A store listing and physical-device compatibility were outside the audit.",
-
-    challenges:
-      "Launcher support, Android background scheduling and location permission influence behaviour.",
-
-    evidenceLinks: [
-      {
-        path: "https://github.com/srikar123s/widget/tree/main/app/src/main/java/com/srikar/chronowidget",
-
-        label: "Android implementation",
-      },
-
-      {
-        path: "https://github.com/srikar123s/widget/tree/main/app/src/test",
-
-        label: "Widget tests",
       },
     ],
   },

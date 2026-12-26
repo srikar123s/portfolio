@@ -271,12 +271,12 @@ test("the collection preserves original dossiers, verified additions and flagshi
     "caption-craft",
     "crop-connect-v1",
     "smart-heal",
+    "crop-yield-predictor",
     "anonymous-ephemeral-chat",
     "lossless-image-compression",
     "webstore-ar-vr",
+    "studymate",
     "adaptive-layout-engine",
-    "hardware-shop-os",
-    "chronowidget",
     "content-verse",
   ]
   assert.deepEqual(
@@ -323,7 +323,7 @@ test("the collection preserves original dossiers, verified additions and flagshi
     ["ai", "research", "sde"].map(
       (category) => filterProjects(projectCatalog, category, "").length,
     ),
-    [3, 2, 7],
+    [4, 2, 6],
   )
   assert.equal(
     filterProjects(projectCatalog, "all", " CAPTION ")[0].id,
@@ -346,10 +346,10 @@ test("project search handles accented text, multiple fields and shareable filter
     ["multi-hazard-prediction-system"],
   )
   assert.deepEqual(
-    filterProjects(projectCatalog, "sde", "rate history flutter").map(
+    filterProjects(projectCatalog, "sde", "syllabus ocr fastapi").map(
       ({ id }) => id,
     ),
-    ["hardware-shop-os"],
+    ["studymate"],
   )
   assert.deepEqual(
     filterProjects(projectCatalog, "all", "not-a-real-project"),
