@@ -21,13 +21,13 @@ export function ResumeLink({ className }: { className?: string }) {
 export function ModeNavigation({
   active,
 }: {
-  active?: "work" | "projects" | "journey"
+  active?: "projects" | "journey"
 }) {
   return (
     <nav className="mode-navigation" aria-label="Portfolio views">
       <a
         href={sitePath("/")}
-        aria-label={profile.name + " · Original portfolio home"}
+        aria-label={profile.name + " · Portfolio overview"}
       >
         {profile.name}
       </a>
@@ -35,12 +35,6 @@ export function ModeNavigation({
         <div className="mode-navigation-links">
           <div className="editorial-mode-switcher" role="group" aria-label="Portfolio mode">
             <a href={sitePath("/")}>Overview</a>
-            <a
-              href={sitePath("/work")}
-              aria-current={active === "work" ? "page" : undefined}
-            >
-              Recruiter
-            </a>
             <a
               href={sitePath(journeyDestination())}
               aria-current={active === "journey" ? "page" : undefined}
@@ -69,7 +63,7 @@ export default function PortfolioShell({
 }: {
   children: ReactNode
 
-  active?: "work" | "projects" | "journey"
+  active?: "projects" | "journey"
 
   title: string
 }) {
@@ -93,7 +87,7 @@ export default function PortfolioShell({
       <footer className="editorial-wrap editorial-footer">
         <span>{profile.name}</span>
         <ResumeLink />
-        <a href={sitePath(phase3Enabled ? "/work#contact" : "/#contact")}>
+        <a href={sitePath("/#contact")}>
           Contact
         </a>
       </footer>

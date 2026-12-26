@@ -1,10 +1,11 @@
+import { journeyDestination } from "../../data/chapters"
 import {
   certifications,
   profile,
   resumePath,
 } from "../../data/profile"
 import { flagshipProjects, projectCatalog } from "../../data/projectCatalog"
-import { sitePath } from "../../navigation"
+import { phase3Enabled, sitePath } from "../../navigation"
 import { ArrowUpRight, DownloadIcon } from "./HomeIcons"
 
 export default function HomeHero() {
@@ -39,9 +40,10 @@ export default function HomeHero() {
           <div className="hero-summary">
             <p>
               I’m <strong>{profile.name}</strong>, studying for an{" "}
-              {profile.degree} at {profile.university}. I work on crop decision
-              support, flood and landslide simulations, and tools for
-              transcribing and searching recordings.
+              {profile.degree} at {profile.university} (expected July 2027 ·{" "}
+              <strong>CGPA {profile.cgpa}</strong>). I build applied AI
+              systems across crop decision support, flood and landslide
+              simulations, and audio transcription and retrieval.
             </p>
             <div className="hero-actions">
               <a className="btn-primary" href="#work">
@@ -54,6 +56,14 @@ export default function HomeHero() {
               >
                 <DownloadIcon size={16} /> Resume (PDF)
               </a>
+              {phase3Enabled && (
+                <a
+                  className="btn-secondary"
+                  href={sitePath(journeyDestination())}
+                >
+                  Explore Journey <ArrowUpRight size={16} />
+                </a>
+              )}
             </div>
           </div>
         </div>

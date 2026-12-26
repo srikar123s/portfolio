@@ -18,7 +18,7 @@ export default function RouteLoading({page}: {page:string}) {
     <div className="professional route-loading" data-route={page}>
       {page === "journey" && <img src={sitePath("/journey/" + poster + ".webp")} alt="" />}
       <p role="status">{page === "journey" ? "Loading the journey…" : "Loading portfolio…"}</p>
-      <a href={sitePath("/work")}>Work</a>
+      <a href={sitePath("/")}>Overview</a>
       <ResumeLink />
     </div>
   )

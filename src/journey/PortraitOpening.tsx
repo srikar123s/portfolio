@@ -268,8 +268,8 @@ export default function PortraitOpening({
             <a className="journey-primary" href="#akshara" onClick={onExplore}>
               Explore My Journey <span aria-hidden="true">↓</span>
             </a>
-            <a href={sitePath("/work")}>
-              Explore My Work <span aria-hidden="true">↗</span>
+            <a href={sitePath("/")}>
+              Overview <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

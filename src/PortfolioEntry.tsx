@@ -17,8 +17,6 @@ import RouteLoading from "./components/RouteLoading"
 
 const LegacyPortfolio = lazy(() => import("./App"))
 
-const WorkPage = lazy(() => import("./pages/WorkPage"))
-
 const ProjectIndexPage = lazy(() => import("./pages/ProjectIndexPage"))
 
 const ProjectPage = lazy(() => import("./pages/ProjectPage"))
@@ -80,7 +78,7 @@ function PortfolioRouteView({ route }: { route: ReturnType<typeof readRoute> }) 
       return <LegacyPortfolio />
 
     case "work":
-      return <WorkPage />
+      return <LegacyRedirect path="/" />
 
     case "projects":
       return <ProjectIndexPage />

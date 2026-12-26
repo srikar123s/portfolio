@@ -88,7 +88,7 @@ export default function EducationChapter({ moving }: { moving: boolean }) {
                 <p>My work at VIT took me from software development to terrain modelling for flood and landslide research.</p>
                 <a href={sitePath(publication.document)}>Published Indian patent application excerpt ↗</a>
                 <div className="academic-jumps">
-                <a href={sitePath("/work#education")}>Education in Work ↗</a>
+                <a href={sitePath("/#education")}>Education in Overview ↗</a>
                 </div>
               </>}
             </div>

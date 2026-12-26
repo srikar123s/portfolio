@@ -390,11 +390,10 @@ export default function JourneyPage() {
             <a href="#intro" aria-current="page">
               Journey
             </a>
-            <a href={sitePath("/work")}>Recruiter</a>
             <a href={sitePath(resumePath)} download={profile.resumeFile}>
               Résumé <Arrow />
             </a>
-            <a className="journey-contact" href={sitePath("/work#contact")}>
+            <a className="journey-contact" href={sitePath("/#contact")}>
               Contact
             </a>
           </div>
@@ -493,7 +492,7 @@ export default function JourneyPage() {
               fallback={location.hash ? <RouteLoading page="journey" /> :
                 <p className="journey-bar-width" role="status">
                   Loading the project chapters…{" "}
-                  <a href={sitePath("/work")}>Go to Work</a>
+                  <a href={sitePath("/")}>Go to Overview</a>
                 </p>
               }
             >
@@ -510,9 +509,9 @@ export default function JourneyPage() {
           <a href="#projects">Project collection ↑</a>
           <a href="#milestones">Milestones ↑</a>
           <a href={sitePath("/")}>
-            Original portfolio <Arrow />
+            Overview <Arrow />
           </a>
-          <a href={sitePath("/work#contact")}>Contact</a>
+          <a href={sitePath("/#contact")}>Contact</a>
         </div>
       </footer>
     </div>

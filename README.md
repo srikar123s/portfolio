@@ -7,9 +7,8 @@
   </p>
 
   <p>
-    <a href="https://portfolio-2ba9.onrender.com">Live Portfolio</a> ·
+    <a href="https://portfolio-2ba9.onrender.com">Overview (Live Portfolio)</a> ·
     <a href="https://portfolio-2ba9.onrender.com/journey">Cinematic Journey</a> ·
-    <a href="https://portfolio-2ba9.onrender.com/work">Recruiter View</a> ·
     <a href="https://portfolio-2ba9.onrender.com/projects">All 15 Projects</a> ·
     <a href="https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/">LinkedIn</a> ·
     <a href="mailto:srikaryalamarthi210704@gmail.com">Email</a> ·
@@ -22,14 +21,15 @@
 
 ## Overview
 
-Personal engineering portfolio featuring three interconnected experiences powered by React 19, TypeScript, Vite 8, and Tailwind CSS v4:
+Personal engineering portfolio featuring two streamlined modes (**Overview** and **Journey**) plus dedicated project dossiers, powered by React 19, TypeScript, Vite 8, and Tailwind CSS v4:
 
 | Route | Experience | Purpose |
 | :--- | :--- | :--- |
-| **`/`** | **Overview** | Classic editorial portfolio with Hero, Featured Projects, Patent Spotlight, 3-domain Skills, Education, Verified Credentials, and Contact. |
-| **`/work`** | **Recruiter View** | Scannable layout highlighting featured work, education, skill-to-project evidence links, and credentials. |
+| **`/`** | **Overview** | Complete recruiter-ready portfolio with Hero, CGPA & résumé, Featured Projects, full Indian Patent publication details + excerpt preview, Skills with project evidence links, Education, Verified Credentials, and Contact. |
 | **`/projects`** &amp; **`/projects/:id`** | **Project Index &amp; Case Studies** | Searchable, filterable index of all **15 projects** with shareable URL filters and structured technical dossiers. |
 | **`/journey`** | **Cinematic Story** | Scroll-driven visual narrative covering Portrait, Education, Engineering Desk, AgroNexus AI, Digital Twin, Caption Craft, and Milestone Ending, with `Auto` default video quality, opt-in `4K`, and reduced-motion/stills fallback. |
+
+*(Legacy `/work` URLs redirect cleanly to `/`.)*
 
 ---
 
@@ -85,7 +85,7 @@ Personal engineering portfolio featuring three interconnected experiences powere
 │   │   └── *.tsx          # Shared shell, project deep-dive, evidence library, terrain & caption widgets
 │   ├── data/              # Profile, patent metadata, 15-project catalog, dossiers, terrain layers
 │   ├── journey/           # Scroll-driven cinematic chapters, camera math, media controllers
-│   ├── pages/             # Route-level pages (/work, /projects, /projects/:id, /journey)
+│   ├── pages/             # Route-level pages (/projects, /projects/:id, /journey)
 │   ├── assets/fonts/      # Locally bundled WOFF2 fonts
 │   ├── App.tsx            # Classic `/` portfolio orchestrator
 │   ├── PortfolioEntry.tsx # Top-level route switcher with client-side navigation

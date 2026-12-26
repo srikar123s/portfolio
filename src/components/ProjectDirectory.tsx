@@ -21,7 +21,7 @@ export default function ProjectDirectory({
         <a className="editorial-button" href={sitePath("/projects")}>
           Search all {projectCatalog.length} projects
         </a>
-        <a href={sitePath("/work")}>Recruiter overview</a>
+        <a href={sitePath("/")}>Overview</a>
         {scenes && <a href="#milestones">Continue to milestones ↓</a>}
       </div>
       <div className="project-directory-spread">

@@ -290,17 +290,20 @@ export default function HomeProjectsSection({
         <div className="patent-spotlight-inner">
           <div>
             <span className="patent-badge-top">
-              GOVERNMENT OF INDIA PATENT OFFICE
+              GOVERNMENT OF INDIA PATENT OFFICE · ISSUE {publication.journalIssue}
             </span>
-            <h3>Published Indian Patent Application</h3>
+            <h3>{publication.status}</h3>
             <p>
               <strong>Title:</strong> {publication.title}
               <br />
               <strong>Application No:</strong> {publication.applicationNumber}{" "}
-              · <strong>Published:</strong> {publication.published}
+              · <strong>Publication No:</strong> {publication.publicationNumber}
               <br />
-              Vellore Institute of Technology is the applicant. Srikar is listed
-              among the inventors. {publication.statusDetail}
+              <strong>Filed:</strong> {publication.filed} ·{" "}
+              <strong>Published:</strong> {publication.published}
+              <br />
+              <strong>Applicant:</strong> {publication.applicant}.{" "}
+              {publication.statusDetail}
             </p>
             <div
               style={{
@@ -356,9 +359,52 @@ export default function HomeProjectsSection({
                 <DownloadIcon size={14} />
                 <span>Download PDF</span>
               </a>
+              <a
+                href={publication.journalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="patent-doc-pill"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  padding: "9px 16px",
+                  borderRadius: "99px",
+                  background: "rgba(255, 255, 255, 0.08)",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  color: "#ffffff",
+                  fontSize: "13px",
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <span>Official Journal</span>
+                <ExternalLinkIcon size={13} />
+              </a>
             </div>
           </div>
           <div className="patent-meta-box">
+            <a
+              href={sitePath(publication.document)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="patent-preview-link"
+              aria-label="Open publication cover excerpt PDF"
+            >
+              <img
+                src={sitePath("/evidence/publication-excerpt.webp")}
+                alt="Excerpt of Indian Patent Journal publication IN202641065384 A1"
+                loading="lazy"
+                style={{
+                  width: "100%",
+                  borderRadius: "10px",
+                  border: "1px solid rgba(255, 255, 255, 0.14)",
+                  marginBottom: "12px",
+                  display: "block",
+                }}
+              />
+            </a>
             <div className="patent-meta-row">
               <span>Application Status</span>
               <strong>{publication.status}</strong>
@@ -367,18 +413,32 @@ export default function HomeProjectsSection({
               <span>Technology Field</span>
               <strong>Geospatial AI &amp; Digital Twin</strong>
             </div>
-            <button
-              className="btn-repo"
-              onClick={() => openDeepDive("multi-hazard-prediction-system")}
-              style={{
-                justifyContent: "center",
-                cursor: "pointer",
-                width: "100%",
-                marginBottom: "8px",
-              }}
-            >
-              View Patent Dossier →
-            </button>
+            {phase3Enabled ? (
+              <a
+                className="btn-repo"
+                href={projectPath("multi-hazard-prediction-system")}
+                style={{
+                  justifyContent: "center",
+                  width: "100%",
+                  marginBottom: "8px",
+                }}
+              >
+                View Patent Dossier →
+              </a>
+            ) : (
+              <button
+                className="btn-repo"
+                onClick={() => openDeepDive("multi-hazard-prediction-system")}
+                style={{
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  width: "100%",
+                  marginBottom: "8px",
+                }}
+              >
+                View Patent Dossier →
+              </button>
+            )}
             <a
               className="btn-repo"
               href="https://github.com/srikar123s/Multi-Hazard-Prediction-System"

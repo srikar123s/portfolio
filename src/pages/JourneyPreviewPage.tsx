@@ -38,8 +38,8 @@ export default function JourneyPage() {
           {profile.degree} · {profile.university}
         </p>
         <div className="editorial-actions">
-          <a href={sitePath("/work")} className="editorial-button">
-            Explore my work
+          <a href={sitePath("/")} className="editorial-button">
+            Explore overview
           </a>
           <ResumeLink />
         </div>

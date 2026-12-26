@@ -97,19 +97,19 @@ fs.mkdirSync(dir, { recursive: true })
 
     p.on("request", (r) => requests.push(new URL(r.url()).pathname))
 
-    await open(p, "/work")
+    await open(p, "/")
 
     check(
-      "Work excludes cinematic JS, posters and audio",
+      "Overview excludes cinematic JS, video and audio",
 
-      !requests.some((x) => /journey|LaterChapters|\.wav/i.test(x)),
+      !requests.some((x) => /LaterChapters|JourneyPage|\.mp4|\.webm|\.wav/i.test(x)),
 
       requests,
     )
 
     const download = p.waitForEvent("download")
 
-    await p.locator(".editorial-intro a[download]").click()
+    await p.locator(".hero-actions a[download]").click()
 
     check(
       "Downloaded résumé digest",
@@ -122,9 +122,9 @@ fs.mkdirSync(dir, { recursive: true })
 
     check("direct terrain", (await active(p)) === "#terrain", await active(p))
 
-    await p.locator('.journey-navlinks a[href$="/work"]').click()
+    await p.locator('.journey-navlinks a[href="/"]').click()
 
-    await p.getByRole("link", { name: "Journey", exact: true }).click()
+    await p.locator('.mode-switcher-pill a', { hasText: "Journey" }).click()
 
     await p.locator("#next").waitFor({ state: "attached" })
 

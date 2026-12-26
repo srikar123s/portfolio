@@ -57,9 +57,6 @@ export default function HomeHeader() {
             <a href={sitePath("/")} aria-current="page" onClick={closeMenu}>
               Overview
             </a>
-            <a href={sitePath("/work")} onClick={closeMenu}>
-              Recruiter
-            </a>
             <a href={sitePath(journeyDestination())} onClick={closeMenu}>
               Journey
             </a>

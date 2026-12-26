@@ -1,4 +1,6 @@
 import { skillDomains, skillExamples } from "../../data/profile"
+import { getProjectSummary } from "../../data/projectCatalog"
+import { phase3Enabled, projectPath } from "../../navigation"
 
 const skillIcons = [
   "🧠",
@@ -24,7 +26,7 @@ export default function HomeSkillsSection() {
   return (
     <section className="skills-section" id="skills">
       <div className="skills-header-wrap reveal">
-        <p className="section-kicker">TECHNICAL ARSENAL</p>
+        <p className="section-kicker">TECHNICAL ARSENAL &amp; EVIDENCE</p>
         <div className="section-heading" style={{ marginTop: "10px" }}>
           <h2>
             Skills tailored for
@@ -33,8 +35,8 @@ export default function HomeSkillsSection() {
           </h2>
         </div>
         <p className="skills-header-subtitle">
-          Balanced technical competencies directly matching production
-          requirements and academic grounding.
+          Select any linked skill (↗) to open the project where it was used.
+          The remaining skills are self-reported study areas.
         </p>
       </div>
 
@@ -60,17 +62,34 @@ export default function HomeSkillsSection() {
             </div>
 
             <div className="skill-domain-pills">
-              {domain.skills.map((skillName) => (
-                <span className="skill-arsenal-pill" key={skillName}>
-                  {skillExamples[skillName] ? (
-                    <a href={"#project/" + skillExamples[skillName]}>
-                      {skillName}
-                    </a>
-                  ) : (
-                    skillName
-                  )}
-                </span>
-              ))}
+              {domain.skills.map((skillName) => {
+                const projectId = skillExamples[skillName]
+                const href = projectId
+                  ? phase3Enabled
+                    ? projectPath(projectId)
+                    : "#project/" + projectId
+                  : null
+                return (
+                  <span
+                    className={`skill-arsenal-pill${projectId ? " is-linked" : ""}`}
+                    key={skillName}
+                  >
+                    {href && projectId ? (
+                      <a
+                        href={href}
+                        aria-label={
+                          skillName + " in " + getProjectSummary(projectId).title
+                        }
+                        title={"View evidence in " + getProjectSummary(projectId).title}
+                      >
+                        {skillName} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      skillName
+                    )}
+                  </span>
+                )
+              })}
             </div>
           </div>
         ))}

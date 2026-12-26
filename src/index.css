@@ -866,6 +866,20 @@
 .skill-arsenal-pill:hover {
   background: #e3f596; border-color: #c4e44f; transform: translateY(-1px);
 }
+.skill-arsenal-pill.is-linked a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.skill-arsenal-pill.is-linked:hover {
+  border-color: #181816;
+  background: #dfff45;
+}
+.patent-preview-link:hover img {
+  border-color: var(--acid) !important;
+}
 
 /* ----------------- Education & Certifications ----------------- */
 .experience-section {
