@@ -101,6 +101,82 @@
 .projects-index-heading { margin-top: 1rem; }
 .projects-index-heading h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin: .15rem 0 .25rem; }
 .professional:has(.reels-band) { overflow-x: clip; }
+
+/* Dark Cinema Theme for /projects */
+:root:has(.professional--dark) { background: #121210; }
+.professional--dark {
+  background: #121210;
+  color: var(--v2-paper);
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.professional--dark > header,
+.professional--dark > main {
+  width: 100%;
+  max-width: 1440px;
+  padding-inline: clamp(1rem, 4vw, 3.25rem);
+}
+.professional--dark > main {
+  flex: 1 0 auto;
+}
+.professional--dark :focus-visible {
+  outline: 2px solid var(--v2-acid);
+  outline-offset: 4px;
+}
+.professional--dark .mode-navigation {
+  border-bottom: 1px solid #262622;
+  padding-block: .65rem;
+}
+.professional--dark .mode-navigation a {
+  color: #cfcdc3;
+  text-decoration: none;
+  min-height: 38px;
+}
+.professional--dark .mode-navigation a:hover {
+  color: var(--v2-acid);
+}
+.professional--dark .mode-navigation a[aria-current="page"] {
+  color: var(--v2-acid);
+  text-decoration: none;
+}
+.professional--dark .editorial-mode-switcher {
+  border-color: #32322c;
+  background: rgba(255, 255, 255, 0.04);
+}
+.professional--dark .editorial-mode-switcher a {
+  color: #cfcdc3;
+  min-height: 32px;
+}
+.professional--dark .editorial-mode-switcher a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+.professional--dark .editorial-mode-switcher a[aria-current="page"] {
+  background: var(--v2-acid);
+  color: #141412;
+}
+.professional--dark > footer.editorial-footer {
+  max-width: none;
+  width: 100%;
+  margin-top: 0;
+  padding: 18px clamp(1rem, 4vw, 3.25rem);
+  background: #0e0e0c;
+  border-top: 1px solid #262622;
+  color: #8f8d84;
+  font-family: var(--v2-caption);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.professional--dark > footer.editorial-footer a {
+  color: #b7b5ac;
+  text-decoration: none;
+}
+.professional--dark > footer.editorial-footer a:hover {
+  color: var(--v2-acid);
+}
 .editorial-intro h1 { font-size: clamp(2.75rem, 8vw, 6.25rem); letter-spacing: -.045em; max-width: 19ch; margin: .25em 0 .17em; }
 .editorial-intro p { max-width: 62ch; }
 .editorial-label { color: var(--v2-slate); font: .79rem/1.5 var(--v2-caption); }

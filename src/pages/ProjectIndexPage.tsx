@@ -1,24 +1,33 @@
-import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react"
+import { useEffect, useState } from "react"
 import PortfolioShell from "../components/PortfolioShell"
 import ProjectsReelShowcase from "../components/projects/ProjectsReelShowcase"
+import { SearchIcon } from "../components/home/HomeIcons"
 import {
   filterProjects,
   projectCatalog,
-  projectCategories,
   type ProjectCategory,
 } from "../data/projectCatalog"
 import { projectsData } from "../data/projectsData"
 import { projectFilterSuffix, readProjectFilters } from "../data/projectFilters"
-import { projectPath } from "../navigation"
 
 const readProjectLocation = () => readProjectFilters(window.location.search)
 
+const filterTabs: { value: ProjectCategory; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "ai", label: "AI & ML" },
+  { value: "research", label: "Research" },
+  { value: "sde", label: "Full Stack" },
+]
+
 export default function ProjectIndexPage() {
   const [{ category, query }, setFilters] = useState(readProjectLocation)
-  const projects = [...filterProjects(projectCatalog, category, query)]
-  const matchingIds = new Set(projects.map((p) => p.id))
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const matchingSummaries = filterProjects(projectCatalog, category, query)
+  const matchingIds = new Set(matchingSummaries.map((p) => p.id))
   const reelProjects = projectsData.filter((p) => matchingIds.has(p.id))
   const suffix = projectFilterSuffix({ category, query })
+  const isFiltered = category !== "all" || query.trim().length > 0
 
   useEffect(() => {
     const restoreFilters = () => setFilters(readProjectLocation())
@@ -26,30 +35,39 @@ export default function ProjectIndexPage() {
     return () => window.removeEventListener("popstate", restoreFilters)
   }, [])
 
-  useLayoutEffect(() => {
-    function restoreScroll() {
-      const position = window.history.state?.projectListScroll
-      if (typeof position === "number" && !window.location.hash) {
-        window.scrollTo({ top: position, behavior: "instant" })
+  // Honour deep links like /projects#project-result-<id> when returning from a case study
+  useEffect(() => {
+    const hash = window.location.hash
+    if (hash.startsWith("#project-result-")) {
+      const targetId = hash.slice("#project-result-".length)
+      const idx = reelProjects.findIndex((p) => p.id === targetId)
+      if (idx >= 0) {
+        setActiveIndex(idx)
+        return
       }
     }
-    restoreScroll()
-    window.addEventListener("pageshow", restoreScroll)
-    return () => window.removeEventListener("pageshow", restoreScroll)
-  }, [])
+    const savedId = window.history.state?.selectedProjectId
+    if (typeof savedId === "string") {
+      const idx = reelProjects.findIndex((p) => p.id === savedId)
+      if (idx >= 0) {
+        setActiveIndex(idx)
+        return
+      }
+    }
+    setActiveIndex(0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, query])
 
-  function rememberScroll(event?: MouseEvent<HTMLAnchorElement>) {
-    if (
-      event &&
-      (event.button ||
-        event.ctrlKey ||
-        event.metaKey ||
-        event.altKey ||
-        event.shiftKey)
-    )
-      return
+  const safeIndex =
+    reelProjects.length === 0
+      ? 0
+      : Math.min(activeIndex, reelProjects.length - 1)
+
+  function rememberSelection() {
+    const current = reelProjects[safeIndex]
+    if (!current) return
     window.history.replaceState(
-      { ...window.history.state, projectListScroll: window.scrollY },
+      { ...window.history.state, selectedProjectId: current.id },
       "",
     )
   }
@@ -61,6 +79,7 @@ export default function ProjectIndexPage() {
   ) {
     const next = { category: nextCategory, query: nextQuery }
     setFilters(next)
+    setActiveIndex(0)
     const nextSuffix = projectFilterSuffix(next)
     if (nextSuffix === window.location.search && !window.location.hash) return
     const url = window.location.pathname + nextSuffix
@@ -68,118 +87,136 @@ export default function ProjectIndexPage() {
     else window.history.replaceState(null, "", url)
   }
 
+  const categoryCount = (value: ProjectCategory) =>
+    value === "all"
+      ? projectCatalog.length
+      : projectCatalog.filter((p) => p.category === value).length
+
+  const stepReel = (delta: number) => {
+    if (reelProjects.length === 0) return
+    setActiveIndex((prev) =>
+      Math.max(0, Math.min(reelProjects.length - 1, prev + delta)),
+    )
+  }
+
   return (
-    <PortfolioShell active="projects" title="Projects">
-      <section
-        className="editorial-intro projects-page-intro"
-        aria-labelledby="projects-title"
-      >
-        <div className="projects-page-header">
-          <div>
+    <PortfolioShell active="projects" title="Projects" theme="dark">
+      <section className="projects-cinema" aria-labelledby="projects-title">
+        <div className="projects-cinema-bar">
+          <div className="projects-cinema-title">
             <h1 id="projects-title">Projects</h1>
-            <p className="editorial-lede">
-              Research, applied AI and software systems.
-            </p>
+            <span className="projects-cinema-hint">
+              Hover, drag, or use ← / →
+            </span>
           </div>
-          <p
-            id="project-results"
-            className="project-results-status"
-            role="status"
-          >
-            {projects.length} of {projectCatalog.length} projects
-          </p>
+
+          <div className="projects-cinema-controls">
+            <div
+              className="projects-cat-pills"
+              role="group"
+              aria-label="Filter projects by category"
+            >
+              {filterTabs.map((tab) => {
+                const active = category === tab.value
+                return (
+                  <button
+                    key={tab.value}
+                    type="button"
+                    className={`projects-cat-pill${active ? " is-active" : ""}`}
+                    aria-pressed={active}
+                    onClick={() => updateFilters(tab.value, query, true)}
+                  >
+                    {tab.label} <span>{categoryCount(tab.value)}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="projects-search-wrap" role="search">
+              <span className="projects-search-icon" aria-hidden="true">
+                <SearchIcon size={14} />
+              </span>
+              <input
+                id="project-search"
+                type="search"
+                aria-label="Search projects"
+                placeholder="Search stack or name…"
+                value={query}
+                onChange={(event) => updateFilters(category, event.target.value)}
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="projects-search-clear"
+                  aria-label="Clear search"
+                  onClick={() => updateFilters(category, "", true)}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+
+            {isFiltered && (
+              <button
+                type="button"
+                className="projects-reset-btn"
+                onClick={() => updateFilters("all", "", true)}
+              >
+                Reset
+              </button>
+            )}
+
+            {reelProjects.length > 0 && (
+              <div className="reels-stepper">
+                <button
+                  type="button"
+                  className="reels-nav-btn"
+                  onClick={() => stepReel(-1)}
+                  disabled={safeIndex <= 0}
+                  aria-label="Previous project"
+                >
+                  ←
+                </button>
+                <span className="reels-counter" aria-live="polite" id="project-results">
+                  <strong>{String(safeIndex + 1).padStart(2, "0")}</strong> /{" "}
+                  {String(reelProjects.length).padStart(2, "0")}
+                </span>
+                <button
+                  type="button"
+                  className="reels-nav-btn"
+                  onClick={() => stepReel(1)}
+                  disabled={safeIndex >= reelProjects.length - 1}
+                  aria-label="Next project"
+                >
+                  →
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        <form
-          className="project-filters"
-          role="search"
-          aria-label="Find projects"
-          onSubmit={(event) => event.preventDefault()}
-        >
-          <label htmlFor="project-search">
-            Search projects
-            <input
-              id="project-search"
-              type="search"
-              value={query}
-              onChange={(event) => updateFilters(category, event.target.value)}
-            />
-          </label>
-          <label htmlFor="project-category">
-            Category
-            <select
-              id="project-category"
-              value={category}
-              onChange={(event) =>
-                updateFilters(
-                  event.target.value as ProjectCategory,
-                  query,
-                  true,
-                )
-              }
-            >
-              {projectCategories.map(({ value, label }) => (
-                <option value={value} key={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            className="editorial-button secondary"
-            type="button"
-            onClick={() => updateFilters("all", "", true)}
-          >
-            Reset filters
-          </button>
-        </form>
-
-        {projects.length === 0 ? (
-          <div className="project-empty">
-            <h2>No projects match these filters</h2>
+        {reelProjects.length === 0 ? (
+          <div className="projects-cinema-empty">
+            <h2>No matching projects</h2>
             <p>
-              Try a project name or technology, or reset the filters to see the
-              full collection.
+              Try searching a different technology or clear your active filter.
             </p>
+            <button
+              type="button"
+              className="reel-btn-primary"
+              onClick={() => updateFilters("all", "", true)}
+            >
+              Show all {projectCatalog.length} projects
+            </button>
           </div>
         ) : (
-          <>
-            <ProjectsReelShowcase
-              projects={reelProjects}
-              filterSuffix={suffix}
-              onOpenProject={() => rememberScroll()}
-            />
-
-            <div className="projects-index-heading">
-              <span className="editorial-label">ALL MATCHING PROJECTS</span>
-              <h2>Full index</h2>
-            </div>
-            <ul className="editorial-projects" aria-label="Project results">
-              {projects.map((project) => (
-                <li key={project.id} id={"project-result-" + project.id}>
-                  <h2>
-                    <a
-                      href={projectPath(project.id) + suffix}
-                      onClick={rememberScroll}
-                    >
-                      {project.title}
-                    </a>
-                  </h2>
-                  <div>
-                    {project.id === "crop-connect-v1" && (
-                      <strong>Crop Connect · Full-stack application</strong>
-                    )}
-                    <p>{project.summary}</p>
-                    <ul className="editorial-tags">
-                      {project.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </>
+          <ProjectsReelShowcase
+            projects={reelProjects}
+            filterSuffix={suffix}
+            activeIndex={safeIndex}
+            onActiveIndexChange={setActiveIndex}
+            onOpenProject={rememberSelection}
+          />
         )}
       </section>
     </PortfolioShell>

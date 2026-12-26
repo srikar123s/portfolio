@@ -60,12 +60,16 @@ export default function PortfolioShell({
   active,
 
   title,
+
+  theme = "light",
 }: {
   children: ReactNode
 
   active?: "projects" | "journey"
 
   title: string
+
+  theme?: "light" | "dark"
 }) {
   useEffect(() => {
     document.title = title + " · " + profile.name
@@ -74,7 +78,7 @@ export default function PortfolioShell({
   }, [title])
 
   return (
-    <div className="professional">
+    <div className={theme === "dark" ? "professional professional--dark" : "professional"}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
