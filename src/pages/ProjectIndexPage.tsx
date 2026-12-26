@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react"
 import PortfolioShell from "../components/PortfolioShell"
+import ProjectsReelShowcase from "../components/projects/ProjectsReelShowcase"
 import {
   filterProjects,
   projectCatalog,
   projectCategories,
   type ProjectCategory,
 } from "../data/projectCatalog"
+import { projectsData } from "../data/projectsData"
 import { projectFilterSuffix, readProjectFilters } from "../data/projectFilters"
 import { projectPath } from "../navigation"
 
@@ -14,6 +16,8 @@ const readProjectLocation = () => readProjectFilters(window.location.search)
 export default function ProjectIndexPage() {
   const [{ category, query }, setFilters] = useState(readProjectLocation)
   const projects = [...filterProjects(projectCatalog, category, query)]
+  const matchingIds = new Set(projects.map((p) => p.id))
+  const reelProjects = projectsData.filter((p) => matchingIds.has(p.id))
   const suffix = projectFilterSuffix({ category, query })
 
   useEffect(() => {
@@ -34,13 +38,14 @@ export default function ProjectIndexPage() {
     return () => window.removeEventListener("pageshow", restoreScroll)
   }, [])
 
-  function rememberScroll(event: MouseEvent<HTMLAnchorElement>) {
+  function rememberScroll(event?: MouseEvent<HTMLAnchorElement>) {
     if (
-      event.button ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.altKey ||
-      event.shiftKey
+      event &&
+      (event.button ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.shiftKey)
     )
       return
     window.history.replaceState(
@@ -65,11 +70,26 @@ export default function ProjectIndexPage() {
 
   return (
     <PortfolioShell active="projects" title="Projects">
-      <section className="editorial-intro" aria-labelledby="projects-title">
-        <h1 id="projects-title">Projects</h1>
-        <p className="editorial-lede">
-          Research, applied AI and software systems.
-        </p>
+      <section
+        className="editorial-intro projects-page-intro"
+        aria-labelledby="projects-title"
+      >
+        <div className="projects-page-header">
+          <div>
+            <h1 id="projects-title">Projects</h1>
+            <p className="editorial-lede">
+              Research, applied AI and software systems.
+            </p>
+          </div>
+          <p
+            id="project-results"
+            className="project-results-status"
+            role="status"
+          >
+            {projects.length} of {projectCatalog.length} projects
+          </p>
+        </div>
+
         <form
           className="project-filters"
           role="search"
@@ -113,13 +133,7 @@ export default function ProjectIndexPage() {
             Reset filters
           </button>
         </form>
-        <p
-          id="project-results"
-          className="project-results-status"
-          role="status"
-        >
-          {projects.length} of {projectCatalog.length} projects
-        </p>
+
         {projects.length === 0 ? (
           <div className="project-empty">
             <h2>No projects match these filters</h2>
@@ -129,29 +143,43 @@ export default function ProjectIndexPage() {
             </p>
           </div>
         ) : (
-          <ul className="editorial-projects" aria-label="Project results">
-            {projects.map((project) => (
-              <li key={project.id} id={"project-result-" + project.id}>
-                <h2>
-                  <a
-                    href={projectPath(project.id) + suffix}
-                    onClick={rememberScroll}
-                  >
-                    {project.title}
-                  </a>
-                </h2>
-                <div>
-                  {project.id === "crop-connect-v1" && <strong>Crop Connect · Full-stack application</strong>}
-                  <p>{project.summary}</p>
-                  <ul className="editorial-tags">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <>
+            <ProjectsReelShowcase
+              projects={reelProjects}
+              filterSuffix={suffix}
+              onOpenProject={() => rememberScroll()}
+            />
+
+            <div className="projects-index-heading">
+              <span className="editorial-label">ALL MATCHING PROJECTS</span>
+              <h2>Full index</h2>
+            </div>
+            <ul className="editorial-projects" aria-label="Project results">
+              {projects.map((project) => (
+                <li key={project.id} id={"project-result-" + project.id}>
+                  <h2>
+                    <a
+                      href={projectPath(project.id) + suffix}
+                      onClick={rememberScroll}
+                    >
+                      {project.title}
+                    </a>
+                  </h2>
+                  <div>
+                    {project.id === "crop-connect-v1" && (
+                      <strong>Crop Connect · Full-stack application</strong>
+                    )}
+                    <p>{project.summary}</p>
+                    <ul className="editorial-tags">
+                      {project.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </section>
     </PortfolioShell>

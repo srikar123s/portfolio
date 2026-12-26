@@ -87,6 +87,20 @@
 .mode-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
 .mode-navigation [aria-current="page"] { font-weight: 800; text-decoration-thickness: .16em; }
 .editorial-intro { padding-block: clamp(2.5rem, 9vw, 7rem) clamp(2rem, 5vw, 4rem); }
+.projects-page-intro { padding-block: clamp(1.5rem, 3.2vw, 2.5rem) clamp(2rem, 4vw, 3.5rem); }
+.projects-page-intro h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); margin: 0 0 .1em; }
+.projects-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+  flex-wrap: wrap;
+}
+.projects-page-intro .editorial-lede { font-size: clamp(1.1rem, 2vw, 1.45rem); margin-block: .2rem 0; }
+.projects-page-intro .project-filters { margin-block: 1.15rem .5rem; }
+.projects-index-heading { margin-top: 1rem; }
+.projects-index-heading h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); margin: .15rem 0 .25rem; }
+.professional:has(.reels-band) { overflow-x: clip; }
 .editorial-intro h1 { font-size: clamp(2.75rem, 8vw, 6.25rem); letter-spacing: -.045em; max-width: 19ch; margin: .25em 0 .17em; }
 .editorial-intro p { max-width: 62ch; }
 .editorial-label { color: var(--v2-slate); font: .79rem/1.5 var(--v2-caption); }
