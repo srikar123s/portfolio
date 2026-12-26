@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { projectsData } from "./data/projectsData"
-import { filterProjects, flagshipProjects } from "./data/projectCatalog"
+import { filterProjects } from "./data/projectCatalog"
 import ProjectDeepDivePage from "./components/ProjectDeepDivePage"
 import { PortfolioFallback } from "./components/PortfolioFallback"
 import HomeHeader from "./components/home/HomeHeader"
@@ -9,13 +9,13 @@ import HomeProjectsSection from "./components/home/HomeProjectsSection"
 import HomeSkillsSection from "./components/home/HomeSkillsSection"
 import HomeEducationSection from "./components/home/HomeEducationSection"
 import HomeContactSection from "./components/home/HomeContactSection"
-import { phase3Enabled, scrollToFragment } from "./navigation"
+import { scrollToFragment } from "./navigation"
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<
     "all" | "ai" | "sde" | "research"
   >("all")
-  const [searchQuery, setSearchQuery] = useState("")
+  const [searchQuery] = useState("")
 
   // Dedicated Deep Dive Page State (with URL hash deep linking)
   const [activeDeepDiveId, setActiveDeepDiveId] = useState<string | null>(
@@ -68,11 +68,11 @@ export default function App() {
     return () => reveal.disconnect()
   }, [activeCategory, searchQuery, activeDeepDiveId])
 
-  const filteredProjects = phase3Enabled
-    ? projectsData.filter((project) =>
-        flagshipProjects.some((item) => item.id === project.id),
-      )
-    : filterProjects(projectsData, activeCategory, searchQuery)
+  const filteredProjects = filterProjects(
+    projectsData,
+    activeCategory,
+    searchQuery,
+  )
 
   if (activeDeepDiveId) {
     const currentProject = projectsData.find((p) => p.id === activeDeepDiveId)
@@ -96,10 +96,9 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <HomeHero />
         <HomeProjectsSection
+          allProjects={projectsData}
           activeCategory={activeCategory}
           setActiveCategory={setActiveCategory}
-          searchQuery={searchQuery}
-          setSearchQuery={setSearchQuery}
           filteredProjects={filteredProjects}
           openDeepDive={openDeepDive}
         />
