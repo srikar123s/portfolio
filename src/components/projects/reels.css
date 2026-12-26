@@ -158,6 +158,28 @@
   color: #141412;
 }
 
+.projects-search-kbd {
+  position: absolute;
+  right: 10px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid #35352f;
+  background: #141412;
+  color: #848279;
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.projects-search-wrap input:focus ~ .projects-search-kbd {
+  opacity: 0;
+}
+
 .projects-reset-btn {
   height: 36px;
   padding: 0 14px;

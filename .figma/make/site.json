@@ -1,8 +1,11 @@
 {
   "title": "Srikar Yalamarthi · AI, ML & Software Systems Portfolio",
-  "description": "Portfolio of Srikar Yalamarthi (Integrated M.Tech at VIT Vellore), with software projects and a published Indian patent application for multi-hazard terrain research.",
+  "description": "Portfolio of Srikar Yalamarthi (Integrated M.Tech at VIT Vellore), with 12 software and AI projects, 9 live demos, and a published Indian patent application for multi-hazard terrain research.",
   "robots": {
     "index": false
+  },
+  "openGraph": {
+    "image": "/og-image.png"
   },
   "accessibility": {
     "addBypassLinks": false,

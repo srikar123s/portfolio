@@ -21,7 +21,7 @@ export default function ProjectPage({ id }: { id: string }) {
     : "project-results"
 
   return (
-    <PortfolioShell active="projects" title={project.title}>
+    <PortfolioShell active="projects" title={project.title} theme="dark">
       <ProjectDeepDivePage
         project={project}
         allProjects={projectsData}

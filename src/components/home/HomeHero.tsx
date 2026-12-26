@@ -71,7 +71,7 @@ export default function HomeHero() {
         <div className="hero-portrait-col">
           <div className="hero-portrait-card">
             <img
-              src={sitePath("/srikar-photo.jpg")}
+              src={sitePath("/srikar-photo.webp")}
               alt={"Portrait of " + profile.name}
               className="hero-portrait-img"
             />

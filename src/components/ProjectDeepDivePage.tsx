@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react"
+import { projectArtwork } from "../data/projectArtwork"
 import { revisions } from "../data/revisions"
 import type { Project } from "../types/project"
 import { projectPath, sitePath } from "../navigation"
@@ -93,6 +94,7 @@ export default function ProjectDeepDivePage({
   const revision = revisions[project.id]
   const terrainProject = project.id === "multi-hazard-prediction-system"
   const captionProject = project.id === "caption-craft"
+  const heroArt = projectArtwork[project.id]
 
   return (
     <div className="deep-dive-page-shell">
@@ -185,19 +187,22 @@ export default function ProjectDeepDivePage({
 
         {/* Hero Header */}
         <header className="deep-dive-hero">
+          {heroArt && (
+            <div className="deep-dive-hero-art" aria-hidden="true">
+              <img src={sitePath(heroArt)} alt="" decoding="async" />
+              <div className="deep-dive-hero-art-scrim" />
+            </div>
+          )}
           <div className="deep-dive-meta-badges">
             <span className="dossier-pill">
               ENGINEERING DOSSIER /{project.number}
             </span>
-            <span className="badge-category">{project.badge}</span>
+            {!project.academicMeta?.patentNo && (
+              <span className="badge-category">{project.badge}</span>
+            )}
             {project.academicMeta?.patentNo && (
               <span className="badge-patent">
                 Published Indian Patent Application
-              </span>
-            )}
-            {project.liveUrl && (
-              <span className="badge-live">
-                <i /> Project demo link
               </span>
             )}
           </div>
@@ -298,24 +303,6 @@ export default function ProjectDeepDivePage({
               <GitHubIcon size={16} /> Explore GitHub Source Code{" "}
               <ArrowUpRight size={14} />
             </a>
-            {project.academicMeta?.patentNo && (
-              <a
-                className="deep-dive-btn-primary"
-                href={sitePath(
-                  project.academicMeta.patentDocUrl || "/multi-hazard.pdf",
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  background: "#ffffff",
-                  color: "#0a0a0a",
-                  borderColor: "#ffffff",
-                }}
-              >
-                <span>Open publication excerpt (PDF)</span>{" "}
-                <ArrowUpRight size={14} />
-              </a>
-            )}
             {project.liveUrl && (
               <a
                 className="deep-dive-btn-secondary"
@@ -323,7 +310,18 @@ export default function ProjectDeepDivePage({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open project demo <ArrowUpRight size={14} />
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: "7px",
+                    height: "7px",
+                    borderRadius: "50%",
+                    background: "#34d399",
+                    boxShadow: "0 0 8px #34d399",
+                    display: "inline-block",
+                  }}
+                />
+                Open Live Demo <ArrowUpRight size={14} />
               </a>
             )}
             {(terrainProject || captionProject) && (

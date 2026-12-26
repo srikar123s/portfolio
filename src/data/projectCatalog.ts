@@ -47,6 +47,7 @@ export const projectCatalog = [
       "Python",
     ],
     githubUrl: "https://github.com/srikar123s/Multi-Hazard-Prediction-System",
+    liveUrl: "https://multi-hazard-prediction-system.vercel.app/",
     summary:
       "Adaptive terrain graph research for flood and landslide scenarios, with a published Indian patent application.",
     highlights: [
@@ -73,6 +74,7 @@ export const projectCatalog = [
       "Streamlit",
     ],
     githubUrl: "https://github.com/srikar123s/Caption-Craft",
+    liveUrl: "https://caption-craft-alpha.vercel.app/",
     summary:
       "A Python prototype for transcribing uploaded English audio and turning the transcript into meeting notes and searchable context.",
     highlights: [
@@ -124,6 +126,7 @@ export const projectCatalog = [
       "Healthcare AI",
     ],
     githubUrl: "https://github.com/srikar123s/Smart-Heal",
+    liveUrl: "https://smart-heal.streamlit.app/",
     summary:
       "An academic exploration of symptom classification and advisory interfaces.",
     highlights: [
@@ -147,6 +150,7 @@ export const projectCatalog = [
       "Streamlit",
     ],
     githubUrl: "https://github.com/srikar123s/Crop-Yield-Predictor",
+    liveUrl: "https://crop-yield-prediction2026.streamlit.app/",
     summary: "An agricultural yield-estimation project using tabular data.",
     highlights: [
       "Saved feature and target scalers",
@@ -194,6 +198,7 @@ export const projectCatalog = [
       "Streamlit",
     ],
     githubUrl: "https://github.com/srikar123s/Lossless-Image-Compression",
+    liveUrl: "https://lossless-image-compression-cirp.vercel.app/",
     summary: "An exploration of reversible image coding and compression.",
     highlights: [
       "Gradient-aware pixel prediction",
@@ -218,6 +223,7 @@ export const projectCatalog = [
       "JavaScript",
     ],
     githubUrl: "https://github.com/srikar123s/webstore",
+    liveUrl: "https://webstore-brown-mu.vercel.app/",
     summary:
       "An e-commerce prototype exploring 3D and WebXR product interaction.",
     highlights: [
@@ -275,6 +281,7 @@ export const projectCatalog = [
     category: "sde",
     tags: ["React", "TypeScript", "Solidity", "ethers.js", "IPFS"],
     githubUrl: "https://github.com/srikar123s/content-verse-",
+    liveUrl: "https://content-verse-orcin.vercel.app/",
     summary:
       "A wallet-connected prototype for registering digital content and checking its ownership record.",
     highlights: [

@@ -78,7 +78,7 @@ test("Caption Craft aligns both screens and labels the provenance of the example
   assert.ok(captionSample.transcript.includes(captionSample.fields[3].value))
   const caption = projectsData.find(({ id }) => id === "caption-craft")
   assert.deepEqual(caption.results, [])
-  assert.equal(caption.liveUrl, undefined)
+  assert.equal(caption.liveUrl, "https://caption-craft-alpha.vercel.app/")
   assert.match(caption.evaluation, /synthetic.*hand-prepared/i)
   assert.equal(caption.evidenceLinks[0].path, "/journey#caption-process")
   for (const file of [

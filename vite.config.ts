@@ -368,11 +368,40 @@ function figmaSiteConfiguration(
         }
 
         if (socialImage) {
+          const resolvedSocialImage =
+            origin && socialImage.startsWith("/")
+              ? origin + socialImage
+              : socialImage
+
           tags.push(
             {
               tag: "meta",
 
-              attrs: { property: "og:image", content: socialImage },
+              attrs: { property: "og:type", content: "website" },
+
+              injectTo: "head",
+            },
+
+            {
+              tag: "meta",
+
+              attrs: { property: "og:image", content: resolvedSocialImage },
+
+              injectTo: "head",
+            },
+
+            {
+              tag: "meta",
+
+              attrs: { property: "og:image:width", content: "1200" },
+
+              injectTo: "head",
+            },
+
+            {
+              tag: "meta",
+
+              attrs: { property: "og:image:height", content: "630" },
 
               injectTo: "head",
             },
@@ -388,7 +417,23 @@ function figmaSiteConfiguration(
             {
               tag: "meta",
 
-              attrs: { name: "twitter:image", content: socialImage },
+              attrs: { name: "twitter:title", content: title },
+
+              injectTo: "head",
+            },
+
+            {
+              tag: "meta",
+
+              attrs: { name: "twitter:description", content: description },
+
+              injectTo: "head",
+            },
+
+            {
+              tag: "meta",
+
+              attrs: { name: "twitter:image", content: resolvedSocialImage },
 
               injectTo: "head",
             },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import PortfolioShell from "../components/PortfolioShell"
 import ProjectsReelShowcase from "../components/projects/ProjectsReelShowcase"
 import { SearchIcon } from "../components/home/HomeIcons"
@@ -9,6 +9,7 @@ import {
 } from "../data/projectCatalog"
 import { projectsData } from "../data/projectsData"
 import { projectFilterSuffix, readProjectFilters } from "../data/projectFilters"
+import { navigate, projectPath } from "../navigation"
 
 const readProjectLocation = () => readProjectFilters(window.location.search)
 
@@ -22,6 +23,7 @@ const filterTabs: { value: ProjectCategory; label: string }[] = [
 export default function ProjectIndexPage() {
   const [{ category, query }, setFilters] = useState(readProjectLocation)
   const [activeIndex, setActiveIndex] = useState(0)
+  const searchInputRef = useRef<HTMLInputElement>(null)
 
   const matchingSummaries = filterProjects(projectCatalog, category, query)
   const matchingIds = new Set(matchingSummaries.map((p) => p.id))
@@ -99,6 +101,54 @@ export default function ProjectIndexPage() {
     )
   }
 
+  // Power-user keyboard shortcuts on /projects
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const tag = target?.tagName ?? ""
+      const isTyping =
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        target?.isContentEditable
+
+      if (event.key === "/" && !isTyping && !event.metaKey && !event.ctrlKey) {
+        event.preventDefault()
+        searchInputRef.current?.focus()
+        return
+      }
+
+      if (event.key === "Escape" && isTyping && target === searchInputRef.current) {
+        if (query) {
+          event.preventDefault()
+          updateFilters(category, "", true)
+        } else {
+          searchInputRef.current?.blur()
+        }
+        return
+      }
+
+      if (isTyping || event.metaKey || event.ctrlKey || event.altKey) return
+
+      if (event.key === "ArrowRight") {
+        event.preventDefault()
+        stepReel(1)
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault()
+        stepReel(-1)
+      } else if (event.key === "Enter" && tag === "BODY") {
+        const current = reelProjects[safeIndex]
+        if (current) {
+          rememberSelection()
+          navigate(projectPath(current.id) + suffix)
+        }
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, query, safeIndex, reelProjects.length, suffix])
+
   return (
     <PortfolioShell active="projects" title="Projects" theme="dark">
       <section className="projects-cinema" aria-labelledby="projects-title">
@@ -137,6 +187,7 @@ export default function ProjectIndexPage() {
                 <SearchIcon size={14} />
               </span>
               <input
+                ref={searchInputRef}
                 id="project-search"
                 type="search"
                 aria-label="Search projects"
@@ -144,7 +195,7 @@ export default function ProjectIndexPage() {
                 value={query}
                 onChange={(event) => updateFilters(category, event.target.value)}
               />
-              {query && (
+              {query ? (
                 <button
                   type="button"
                   className="projects-search-clear"
@@ -153,6 +204,10 @@ export default function ProjectIndexPage() {
                 >
                   ×
                 </button>
+              ) : (
+                <kbd className="projects-search-kbd" aria-hidden="true">
+                  /
+                </kbd>
               )}
             </div>
 

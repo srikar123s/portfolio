@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react"
 import { flagshipProjects } from "../../data/projectCatalog"
+import { projectArtwork } from "../../data/projectArtwork"
 import { projectPath, sitePath } from "../../navigation"
 import type { Project } from "../../types/project"
 import {
@@ -16,21 +17,6 @@ import {
   GitHubIcon,
 } from "../home/HomeIcons"
 import "./reels.css"
-
-const reelArtwork: Record<string, string> = {
-  "agronexus-ai": "/journey/agronexus/rice-entry.webp",
-  "multi-hazard-prediction-system": "/journey/digital-twin/stage-3.webp",
-  "caption-craft": "/journey/caption-craft/frame-96.webp",
-  "crop-connect-v1": "/projects/crop-connect-v1.webp",
-  "smart-heal": "/projects/smart-heal.webp",
-  "crop-yield-predictor": "/projects/crop-yield-predictor.webp",
-  "anonymous-ephemeral-chat": "/projects/anonymous-ephemeral-chat.webp",
-  "lossless-image-compression": "/projects/lossless-image-compression.webp",
-  "webstore-ar-vr": "/projects/webstore-ar-vr.webp",
-  studymate: "/projects/studymate.webp",
-  "adaptive-layout-engine": "/projects/adaptive-layout-engine.webp",
-  "content-verse": "/projects/content-verse.webp",
-}
 
 const shortDomainPill: Record<string, string> = {
   "agronexus-ai": "Agri AI",
@@ -116,7 +102,7 @@ function getDeduplicatedProjectView(project: Project) {
 
 function ReelPoster({ project }: { project: Project }) {
   const [imgFailed, setImgFailed] = useState(false)
-  const art = reelArtwork[project.id]
+  const art = projectArtwork[project.id]
 
   return (
     <div className="reel-card-media" aria-hidden="true">
