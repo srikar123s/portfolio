@@ -63,7 +63,7 @@ export const skillExamples: Record<string, string> = {
   LangChain: "caption-craft",
   ChromaDB: "caption-craft",
 
-  "Data Cleaning & Preprocessing": "crop-yield-predictor",
+  "Data Cleaning & Preprocessing": "smart-heal",
 
   Python: "multi-hazard-prediction-system",
   SQL: "hardware-shop-os",

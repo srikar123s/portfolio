@@ -9,7 +9,7 @@
   <p>
     <a href="https://portfolio-2ba9.onrender.com">Overview (Live Portfolio)</a> ·
     <a href="https://portfolio-2ba9.onrender.com/journey">Cinematic Journey</a> ·
-    <a href="https://portfolio-2ba9.onrender.com/projects">All 15 Projects</a> ·
+    <a href="https://portfolio-2ba9.onrender.com/projects">All 12 Projects</a> ·
     <a href="https://www.linkedin.com/in/srikar-yalamarthi-1560ab275/">LinkedIn</a> ·
     <a href="mailto:srikaryalamarthi210704@gmail.com">Email</a> ·
     <a href="https://raw.githubusercontent.com/srikar123s/portfolio/main/public/Srikar-Yalamarthi.pdf">Résumé (PDF)</a>
@@ -26,7 +26,7 @@ Personal engineering portfolio featuring two streamlined modes (**Overview** and
 | Route | Experience | Purpose |
 | :--- | :--- | :--- |
 | **`/`** | **Overview** | Complete recruiter-ready portfolio with Hero, CGPA & résumé, Featured Projects, full Indian Patent publication details + excerpt preview, Skills with project evidence links, Education, Verified Credentials, and Contact. |
-| **`/projects`** &amp; **`/projects/:id`** | **Project Index &amp; Case Studies** | Searchable, filterable index of all **15 projects** with shareable URL filters and structured technical dossiers. |
+| **`/projects`** &amp; **`/projects/:id`** | **Project Index &amp; Case Studies** | Searchable, filterable index of **12 curated unique projects** with shareable URL filters and structured technical dossiers. |
 | **`/journey`** | **Cinematic Story** | Scroll-driven visual narrative covering Portrait, Education, Engineering Desk, AgroNexus AI, Digital Twin, Caption Craft, and Milestone Ending, with `Auto` default video quality, opt-in `4K`, and reduced-motion/stills fallback. |
 
 *(Legacy `/work` URLs redirect cleanly to `/`.)*
@@ -44,7 +44,7 @@ Personal engineering portfolio featuring two streamlined modes (**Overview** and
 
 ---
 
-## Projects (15)
+## Projects (12)
 
 | # | Project | Summary | Core Stack | Links |
 | :--- | :--- | :--- | :--- | :---: |
@@ -53,16 +53,13 @@ Personal engineering portfolio featuring two streamlined modes (**Overview** and
 | `03` | **[Caption Craft](https://github.com/srikar123s/Caption-Craft)** | English audio transcription (Whisper / BiLSTM), structured meeting notes, and ChromaDB RAG Q&amp;A. | `Python`, `PyTorch`, `Whisper`, `LangChain`, `ChromaDB` | [Code](https://github.com/srikar123s/Caption-Craft) |
 | `04` | **[Crop Connect (v1)](https://github.com/srikar123s/crop-connect-v1)** | Farm commerce platform with weather forecast, leaf-image interface, and WhatsApp notifications. | `React 18`, `Node.js`, `Express`, `MongoDB`, `FastAPI` | [Code](https://github.com/srikar123s/crop-connect-v1) · [Live](https://crop-connect-v1-git-main-crop-connects-projects.vercel.app/) |
 | `05` | **[Smart-Heal](https://github.com/srikar123s/Smart-Heal)** | Academic symptom classification and advisory interface using Transformer models and NLP preprocessing. | `Python`, `PyTorch`, `Transformers`, `NLP`, `Streamlit` | [Code](https://github.com/srikar123s/Smart-Heal) |
-| `06` | **[Crop-Yield-Predictor](https://github.com/srikar123s/Crop-Yield-Predictor)** | Tabular agricultural yield-estimation prototype using TabNet sequential attention. | `Python`, `PyTorch`, `TabNet`, `Streamlit` | [Code](https://github.com/srikar123s/Crop-Yield-Predictor) |
-| `07` | **[Anonymous Ephemeral Chat](https://github.com/srikar123s/anonymous_ephemeral_chat)** | Peer-to-peer messaging prototype with ECDH (SECP256R1), HKDF-SHA256, and AES-256-GCM over TCP sockets. | `Python`, `TCP Sockets`, `Cryptography`, `Tkinter` | [Code](https://github.com/srikar123s/anonymous_ephemeral_chat) |
-| `08` | **[Lossless Image Compression (CAP-RC+++)](https://github.com/srikar123s/Lossless-Image-Compression)** | Reversible image coding with YCoCg transform, gradient-aware prediction, and range coding. | `Python`, `Range Coding`, `Information Theory`, `Streamlit` | [Code](https://github.com/srikar123s/Lossless-Image-Compression) |
-| `09` | **[Webstore AR/VR](https://github.com/srikar123s/webstore)** | E-commerce prototype supporting 3D hotspots plus single- and multi-object WebXR placement. | `React`, `Three.js`, `WebXR`, `Express 5`, `GLTF/USDZ` | [Code](https://github.com/srikar123s/webstore) |
-| `10` | **[Studymate](https://github.com/srikar123s/Studymate)** | Study-planning app with OCR syllabus import, exam-focused scheduling, and analytics. | `React`, `Vite`, `FastAPI`, `EasyOCR`, `Scikit-learn` | [Code](https://github.com/srikar123s/Studymate) |
-| `11` | **[Adaptive Layout Engine](https://github.com/srikar123s/Adaptive-Layout-Engine-for-Multi-Surface-Ads)** | Constraint-solving layout engine adapting one ad spec across surfaces and safe areas. | `TypeScript`, `React`, `Vite`, `Vitest` | [Code](https://github.com/srikar123s/Adaptive-Layout-Engine-for-Multi-Surface-Ads) · [Live](https://adaptive-layout-engine-lovat.vercel.app/) |
-| `12` | **[Hardware Shop Operating System](https://github.com/srikar123s/shop)** | Offline-first shop app for billing, procurement, contractor ledgers, and sync outbox. | `Flutter`, `Dart`, `SQLite`, `Firebase` | [Code](https://github.com/srikar123s/shop) |
-| `13` | **[ChronoWidget](https://github.com/srikar123s/widget)** | Configurable Android clock and weather widget with live preview and cached forecasts. | `Kotlin`, `Jetpack Compose`, `WorkManager`, `Open-Meteo` | [Code](https://github.com/srikar123s/widget) |
-| `14` | **[ContentVerse](https://github.com/srikar123s/content-verse-)** | Wallet-connected prototype for digital content registration and ownership lookup. | `React`, `TypeScript`, `Solidity`, `ethers.js`, `IPFS` | [Code](https://github.com/srikar123s/content-verse-) |
-| `15` | **[Crop Connect · HTML Storefront](https://github.com/srikar123s/crop-connect)** | Static storefront prototype for browsing seeds, fertilizers, and tools. | `HTML`, `CSS`, `JavaScript`, `JSON` | [Code](https://github.com/srikar123s/crop-connect) |
+| `06` | **[Anonymous Ephemeral Chat](https://github.com/srikar123s/anonymous_ephemeral_chat)** | Peer-to-peer messaging prototype with ECDH (SECP256R1), HKDF-SHA256, and AES-256-GCM over TCP sockets. | `Python`, `TCP Sockets`, `Cryptography`, `Tkinter` | [Code](https://github.com/srikar123s/anonymous_ephemeral_chat) |
+| `07` | **[Lossless Image Compression (CAP-RC+++)](https://github.com/srikar123s/Lossless-Image-Compression)** | Reversible image coding with YCoCg transform, gradient-aware prediction, and range coding. | `Python`, `Range Coding`, `Information Theory`, `Streamlit` | [Code](https://github.com/srikar123s/Lossless-Image-Compression) |
+| `08` | **[Webstore AR/VR](https://github.com/srikar123s/webstore)** | E-commerce prototype supporting 3D hotspots plus single- and multi-object WebXR placement. | `React`, `Three.js`, `WebXR`, `Express 5`, `GLTF/USDZ` | [Code](https://github.com/srikar123s/webstore) |
+| `09` | **[Adaptive Layout Engine](https://github.com/srikar123s/Adaptive-Layout-Engine-for-Multi-Surface-Ads)** | Constraint-solving layout engine adapting one ad spec across surfaces and safe areas. | `TypeScript`, `React`, `Vite`, `Vitest` | [Code](https://github.com/srikar123s/Adaptive-Layout-Engine-for-Multi-Surface-Ads) · [Live](https://adaptive-layout-engine-lovat.vercel.app/) |
+| `10` | **[Hardware Shop Operating System](https://github.com/srikar123s/shop)** | Offline-first shop app for billing, procurement, contractor ledgers, and sync outbox. | `Flutter`, `Dart`, `SQLite`, `Firebase` | [Code](https://github.com/srikar123s/shop) |
+| `11` | **[ChronoWidget](https://github.com/srikar123s/widget)** | Configurable Android clock and weather widget with live preview and cached forecasts. | `Kotlin`, `Jetpack Compose`, `WorkManager`, `Open-Meteo` | [Code](https://github.com/srikar123s/widget) |
+| `12` | **[ContentVerse](https://github.com/srikar123s/content-verse-)** | Wallet-connected prototype for digital content registration and ownership lookup. | `React`, `TypeScript`, `Solidity`, `ethers.js`, `IPFS` | [Code](https://github.com/srikar123s/content-verse-) |
 
 ---
 
@@ -83,7 +80,7 @@ Personal engineering portfolio featuring two streamlined modes (**Overview** and
 │   ├── components/
 │   │   ├── home/          # Modular sections for the classic `/` overview
 │   │   └── *.tsx          # Shared shell, project deep-dive, evidence library, terrain & caption widgets
-│   ├── data/              # Profile, patent metadata, 15-project catalog, dossiers, terrain layers
+│   ├── data/              # Profile, patent metadata, 12-project catalog, dossiers, terrain layers
 │   ├── journey/           # Scroll-driven cinematic chapters, camera math, media controllers
 │   ├── pages/             # Route-level pages (/projects, /projects/:id, /journey)
 │   ├── assets/fonts/      # Locally bundled WOFF2 fonts

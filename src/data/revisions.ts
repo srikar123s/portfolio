@@ -45,14 +45,6 @@ export const revisions: Record<string, {
     stage: "Academic prototype",
   },
 
-  "crop-yield-predictor": {
-    sha: "e7e68453675cbd99c98274fc01afddc1728d7027",
-
-    committed: "2026-11-04",
-
-    stage: "Inference prototype",
-  },
-
   "anonymous-ephemeral-chat": {
     sha: "9b54b0ce7d3c7748efeccbc01745d36e0860bee4",
 
@@ -75,14 +67,6 @@ export const revisions: Record<string, {
     committed: "2026-11-04",
 
     stage: "WebXR prototype",
-  },
-
-  studymate: {
-    sha: "39b77fa828cee13a2aa20aeb6b168d2a1c18ff72",
-
-    committed: "2026-11-04",
-
-    stage: "Planning prototype",
   },
 
   "adaptive-layout-engine": {
@@ -115,13 +99,5 @@ export const revisions: Record<string, {
     committed: "2026-12-12",
 
     stage: "Wallet-based prototype",
-  },
-
-  "crop-connect-html": {
-    sha: "125d7602e2dc1f941ca69e596cb6d21546a2274d",
-
-    committed: "2024-10-31",
-
-    stage: "Static storefront prototype",
   },
 }

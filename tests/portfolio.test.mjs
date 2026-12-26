@@ -271,16 +271,13 @@ test("the collection preserves original dossiers, verified additions and flagshi
     "caption-craft",
     "crop-connect-v1",
     "smart-heal",
-    "crop-yield-predictor",
     "anonymous-ephemeral-chat",
     "lossless-image-compression",
     "webstore-ar-vr",
-    "studymate",
     "adaptive-layout-engine",
     "hardware-shop-os",
     "chronowidget",
     "content-verse",
-    "crop-connect-html",
   ]
   assert.deepEqual(
     projectCatalog.map(({ id }) => id),
@@ -326,7 +323,7 @@ test("the collection preserves original dossiers, verified additions and flagshi
     ["ai", "research", "sde"].map(
       (category) => filterProjects(projectCatalog, category, "").length,
     ),
-    [4, 2, 9],
+    [3, 2, 7],
   )
   assert.equal(
     filterProjects(projectCatalog, "all", " CAPTION ")[0].id,

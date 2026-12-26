@@ -133,30 +133,8 @@ export const projectCatalog = [
     ],
   },
   {
-    id: "crop-yield-predictor",
-    number: "06",
-    title: "Crop-Yield-Predictor",
-    category: "ai",
-    tags: [
-      "Deep Learning",
-      "TabNet",
-      "Sequential Attention",
-      "Feature Engineering",
-      "PyTorch",
-      "Python",
-      "Streamlit",
-    ],
-    githubUrl: "https://github.com/srikar123s/Crop-Yield-Predictor",
-    summary: "An agricultural yield-estimation project using tabular data.",
-    highlights: [
-      "Saved feature and target scalers",
-      "Agricultural inputs",
-      "Streamlit regression dashboard",
-    ],
-  },
-  {
     id: "anonymous-ephemeral-chat",
-    number: "07",
+    number: "06",
     title: "Anonymous Ephemeral Chat",
     category: "sde",
     tags: [
@@ -181,7 +159,7 @@ export const projectCatalog = [
   },
   {
     id: "lossless-image-compression",
-    number: "08",
+    number: "07",
     title: "Lossless Image Compression (CAP-RC+++)",
     category: "research",
     tags: [
@@ -203,7 +181,7 @@ export const projectCatalog = [
   },
   {
     id: "webstore-ar-vr",
-    number: "09",
+    number: "08",
     title: "Webstore AR/VR",
     category: "sde",
     tags: [
@@ -227,33 +205,8 @@ export const projectCatalog = [
     ],
   },
   {
-    id: "studymate",
-    number: "10",
-    title: "Studymate",
-    category: "sde",
-    tags: [
-      "React 18 & Vite",
-      "FastAPI & Python",
-      "EasyOCR & Tesseract",
-      "Scikit-learn (ML)",
-      "React Big Calendar",
-      "React DnD",
-      "Chart.js",
-      "JWT Authentication",
-      "Hugging Face AI",
-    ],
-    githubUrl: "https://github.com/srikar123s/Studymate",
-    summary:
-      "A study-planning application exploring scheduling and document input.",
-    highlights: [
-      "OCR syllabus import",
-      "Exam-focused scheduling",
-      "Progress analytics and study assistant",
-    ],
-  },
-  {
     id: "adaptive-layout-engine",
-    number: "11",
+    number: "09",
     title: "Adaptive Layout Engine for Multi-Surface Ads",
     category: "sde",
     tags: ["TypeScript", "React", "Vite", "Vitest", "Constraint solving"],
@@ -270,7 +223,7 @@ export const projectCatalog = [
   },
   {
     id: "hardware-shop-os",
-    number: "12",
+    number: "10",
     title: "Hardware Shop Operating System",
     category: "sde",
     tags: ["Flutter", "Dart", "SQLite", "Firebase", "Android"],
@@ -285,7 +238,7 @@ export const projectCatalog = [
   },
   {
     id: "chronowidget",
-    number: "13",
+    number: "11",
     title: "ChronoWidget",
     category: "sde",
     tags: ["Kotlin", "Android", "Jetpack Compose", "WorkManager", "Open-Meteo"],
@@ -300,7 +253,7 @@ export const projectCatalog = [
   },
   {
     id: "content-verse",
-    number: "14",
+    number: "12",
     title: "ContentVerse",
     category: "sde",
     tags: ["React", "TypeScript", "Solidity", "ethers.js", "IPFS"],
@@ -311,21 +264,6 @@ export const projectCatalog = [
       "Content registration",
       "Marketplace and owned-content views",
       "Ownership lookup",
-    ],
-  },
-  {
-    id: "crop-connect-html",
-    number: "15",
-    title: "Crop Connect · HTML Storefront",
-    category: "sde",
-    tags: ["HTML", "CSS", "JavaScript", "JSON"],
-    githubUrl: "https://github.com/srikar123s/crop-connect",
-    summary:
-      "A separate static Crop Connect prototype for browsing agricultural products and exploring the cart and checkout interface.",
-    highlights: [
-      "Seeds, fertilizers and tools pages",
-      "Browser-side catalog",
-      "Static storefront prototype",
     ],
   },
 ] satisfies ProjectSummary[]
