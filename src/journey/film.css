@@ -46,10 +46,14 @@
 .immersive .journey-narrative .journey-actions{gap:.4rem 1rem}
 }
 @media(max-width:43em){
-.immersive .journey-bar {grid-template-columns:auto 1fr auto auto}
-.film-quality {max-width:5.25rem}
-.immersive .journey-preference {grid-column:4;grid-row:1}
-.immersive .journey-navlinks{grid-column:1/-1}
+.immersive .journey-bar {grid-template-columns:auto 1fr auto; gap: 0 .5rem; padding-inline: 3.5vw; min-height: 2.8rem;}
+.journey-bar a, .journey-preference { min-height: 36px; }
+.journey-preference {white-space: nowrap; font-size: .68rem;}
+.film-quality {max-width: 4.5rem; font-size: .68rem; min-height: 34px; margin-left: auto;}
+.immersive .journey-preference {grid-column:3;grid-row:1}
+.immersive .journey-navlinks{grid-column:1/-1; gap: 0 .62rem; font-size: .74rem; padding-bottom: .25rem; flex-wrap: nowrap; justify-content: space-between; width: 100%;}
+.immersive .journey-navlinks a { white-space: nowrap; }
+.immersive .journey-contact { display: none; }
 .immersive .journey-narrative .journey-copy{max-width:100%}
 .immersive .journey-narrative .journey-chapter-label{margin-bottom:1rem;font-size:.69rem}
 .immersive .journey-focus{margin-top:.85rem}

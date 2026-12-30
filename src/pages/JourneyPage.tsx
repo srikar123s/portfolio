@@ -55,7 +55,7 @@ function initialQuality(): QualityChoice {
   } catch {
     // Use the default when storage is unavailable.
   }
-  return "auto"
+  return "4k"
 }
 
 function readPreference() {
@@ -390,6 +390,7 @@ export default function JourneyPage() {
             <a href="#intro" aria-current="page">
               Journey
             </a>
+            <a href={sitePath("/projects")}>Projects</a>
             <a href={sitePath(resumePath)} download={profile.resumeFile}>
               Résumé <Arrow />
             </a>

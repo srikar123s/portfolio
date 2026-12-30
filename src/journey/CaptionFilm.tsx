@@ -1,6 +1,8 @@
 import { useVideoRelease } from "./useVideoRelease"
 import { useContext, useLayoutEffect, useRef, useState } from "react"
 import { captionSample } from "../data/captionCraft"
+import { chapterNumber } from "../data/chapters"
+import { getProjectSummary } from "../data/projectCatalog"
 import { projectPath, sitePath } from "../navigation"
 import { position, registerShot } from "./director"
 import { Quality, Screen } from "./Screen"
@@ -8,6 +10,7 @@ import { connectValley as connectScrollVideo } from "./valleyTimeline"
 import "./captionFilm.css"
 
 const source = (file: string) => sitePath("/journey/caption-craft/" + file)
+const captionProject = getProjectSummary("caption-craft")
 const evidence = projectPath("caption-craft") + "#caption-evidence"
 const stillFrames = [0, 48, 96, 144, 149]
 const panelNames = ["Transcript", "Meeting notes", "Find context"] as const
@@ -128,7 +131,9 @@ export default function CaptionFilm() {
         </Screen>
         <div className="caption-film-interface">
           <div className="caption-film-title">
-            <p className="caption-film-kicker">Speech &amp; language</p>
+            <p className="caption-film-kicker journey-chapter-label">
+              <span>{chapterNumber("caption-craft")}</span>Speech &amp; language
+            </p>
             <h2 id="caption-title">Caption <em>Craft</em></h2>
             <p className="caption-film-credit">AI-generated studio · Synthetic meeting sample</p>
           </div>
@@ -159,6 +164,15 @@ export default function CaptionFilm() {
           <div className="caption-film-links">
             <button type="button" onClick={() => sample.current?.showModal()}>Explore the sample</button>
             <a href={evidence}>Case study and audio <span aria-hidden="true">↗</span></a>
+            {captionProject.liveUrl && (
+              <a
+                href={captionProject.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         </div>
       </div>

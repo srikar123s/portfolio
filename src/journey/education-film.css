@@ -35,7 +35,21 @@
 
 
 .campus-beat { scroll-margin-block-start: var(--journey-nav); position: relative; }
-.campus-bookmark { position: absolute; inset: 0 auto auto 0; scroll-margin-block-start: var(--journey-nav); }
+.campus-bookmark { position: absolute; inset: 0 auto auto 0; scroll-margin-block-start: var(--journey-nav); outline: none !important; }
+.campus-bookmark:focus, .campus-bookmark:focus-visible { outline: none !important; }
+.academic-cgpa {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .45rem;
+  padding: .24rem .68rem;
+  border: 1px solid #ffdda466;
+  border-radius: 999px;
+  font: 500 .74rem/1.3 var(--v2-caption);
+  color: #ffdda4;
+  background: rgba(255, 221, 164, 0.08);
+}
 .journey-book.immersive[data-mode="camera"] #campus-route .campus-beat {
   min-height: max(280px, 64svh);
   align-content: start;

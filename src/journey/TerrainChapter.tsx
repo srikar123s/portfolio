@@ -2,6 +2,7 @@ import { chapterNumber } from "../data/chapters"
 import { useEffect, useState, type RefObject } from "react"
 import { multiHazard } from "../data/multiHazard"
 import { publication } from "../data/profile"
+import { getProjectSummary } from "../data/projectCatalog"
 import TerrainMapLayers from "../components/TerrainMapLayers"
 import { projectPath, sitePath } from "../navigation"
 import { valleyAsset } from "./TerrainFilm"
@@ -9,6 +10,7 @@ import { valleyStages } from "./valleyTimeline"
 import "./terrain.css"
 
 const projectId = "multi-hazard-prediction-system"
+const terrainProject = getProjectSummary(projectId)
 
 export function TerrainIntro({
   moving,
@@ -37,9 +39,21 @@ export function TerrainIntro({
             </li>
           ))}
         </ol>
-        <a className="valley-case" href={projectPath(projectId) + "#terrain-evidence"}>
-          View the Western Ghats maps <span aria-hidden="true">↗</span>
-        </a>
+        <div className="valley-actions">
+          <a className="valley-case" href={projectPath(projectId) + "#terrain-evidence"}>
+            View the Western Ghats maps <span aria-hidden="true">↗</span>
+          </a>
+          {terrainProject.liveUrl && (
+            <a
+              className="valley-case valley-live"
+              href={terrainProject.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </div>
       {moving && <span className="valley-end" id="terrain-end" aria-hidden="true" />}
     </section>

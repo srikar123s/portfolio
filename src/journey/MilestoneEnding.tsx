@@ -1,13 +1,17 @@
 import { useLayoutEffect, useRef } from "react"
 import EvidenceLibrary from "../components/EvidenceLibrary"
+import { chapterNumber } from "../data/chapters"
 import { mailto, profile, resumePath } from "../data/profile"
-import { sitePath } from "../navigation"
+import { projectArtwork } from "../data/projectArtwork"
+import { flagshipProjects, projectCatalog } from "../data/projectCatalog"
+import { projectPath, sitePath } from "../navigation"
 import { closingCameraAt } from "./closingCamera"
 import { position, registerShot } from "./director"
 import { useSizes } from "./Screen"
 import "./milestoneEnding.css"
 
 const stops = ["projects", "milestones", "gallery-door", "next"] as const
+const liveDemoCount = projectCatalog.filter((p) => Boolean(p.liveUrl)).length
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 function ease(value: number) {
   const t = clamp(value)
@@ -17,6 +21,7 @@ function ease(value: number) {
 function EndingLinks() {
   return (
     <nav className="ending-links" aria-label="Résumé and contact">
+      <a href={sitePath("/projects")}>Projects</a>
       <a href={sitePath(resumePath)} download={profile.resumeFile}>Résumé</a>
       <a href={profile.github}>GitHub</a>
       <a href={profile.linkedin}>LinkedIn</a>
@@ -118,8 +123,35 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
       <div className="ending-viewport">
         <div className="ending-projects" id={moving ? undefined : "projects"}>
           <div className="ending-directory">
-            <p>Beyond the three featured projects</p>
-            <a href={sitePath("/projects")}>Explore All Projects <span aria-hidden="true">↗</span></a>
+            <p className="journey-chapter-label ending-kicker">
+              <span>{chapterNumber("projects")}</span>Project archive
+            </p>
+            <p className="ending-directory-title">Beyond the three featured projects</p>
+            <p className="ending-directory-meta">
+              {projectCatalog.length} curated builds · {liveDemoCount} live demos in an interactive 3D Reels showcase.
+            </p>
+            <div className="ending-preview-strip" aria-label="Featured projects preview">
+              {flagshipProjects.map((item) => (
+                <a
+                  key={item.id}
+                  className="ending-preview-card"
+                  href={projectPath(item.id)}
+                >
+                  <img
+                    src={sitePath(projectArtwork[item.id])}
+                    alt=""
+                    width="320"
+                    height="200"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{item.title}</span>
+                </a>
+              ))}
+            </div>
+            <a className="ending-directory-cta" href={sitePath("/projects")}>
+              Explore All {projectCatalog.length} Projects <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         <div className="ending-wall" id={moving ? undefined : "milestones"}>
@@ -133,6 +165,9 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
                 <div className="ending-frame-mount">
                   <EvidenceLibrary framed />
                 </div>
+                <span className="ending-wall-hint" aria-hidden="true">
+                  Select any frame to inspect
+                </span>
               </div>
               {moving && <div className="ending-outside" aria-hidden="true">
                 <img ref={meadow} src={sitePath("/journey/closing-horizon-small.webp")}

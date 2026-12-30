@@ -123,6 +123,26 @@ export default function ChapterMenu({ onSlow, shot }: {
       target.focus({preventScroll:true})
     }
     document.addEventListener("keydown", enterScene)
+
+    function stepWithKeys(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      const tag = target?.tagName ?? ""
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable) return
+      if (event.key !== "j" && event.key !== "k") return
+      const idx = Math.max(0, chapters.findIndex(([id]) => id === chapterFor(lastScene || "intro")))
+      const nextIdx = event.key === "j"
+        ? Math.min(chapters.length - 1, idx + 1)
+        : Math.max(0, idx - 1)
+      if (nextIdx === idx) return
+      const nextId = chapters[nextIdx][0]
+      const node = document.getElementById(nextId)
+      if (!node) return
+      event.preventDefault()
+      if (location.hash !== "#" + nextId) history.pushState(history.state, "", "#" + nextId)
+      node.scrollIntoView({ behavior: "smooth" })
+    }
+    document.addEventListener("keydown", stepWithKeys)
     const stop = startDirector(root, update, () => slow.current())
 
     // Explicit switches are still correct on a restored back/forward-cache page.
@@ -135,6 +155,7 @@ export default function ChapterMenu({ onSlow, shot }: {
 
     return () => {
       document.removeEventListener("keydown", enterScene)
+      document.removeEventListener("keydown", stepWithKeys)
       stop()
 
       window.removeEventListener("pagehide", save)
@@ -147,51 +168,75 @@ export default function ChapterMenu({ onSlow, shot }: {
     control.current!.open = false
   }
 
+  const prevChapter = current > 0 ? chapters[current - 1] : null
+  const nextChapter = current < chapters.length - 1 ? chapters[current + 1] : null
+
+  const jumpTo = (id: string) => {
+    close()
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id)
+      if (target) {
+        target.tabIndex = -1
+        target.focus({ preventScroll: true })
+      }
+    })
+  }
+
   return (
-    <details
-      className="chapter-menu"
-      ref={control}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) close()
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          close()
+    <div className="chapter-nav-group">
+      <details
+        className="chapter-menu"
+        ref={control}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) close()
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            close()
 
-          control.current?.querySelector("summary")?.focus()
-        }
-      }}
-    >
-      <summary aria-label={number + " / " + chapters.length + " " + name + ", chapters"}>
-        <span>{number} / {chapters.length}</span> <span>{name}</span>{" "}
-        <span className="menu-chevron" aria-hidden="true" />
-      </summary>
-      <ol aria-label="Chapter links">
-        {chapters.map(([id, n, title], i) => (
-          <li key={id}>
-            <a
-              href={"#" + id}
-              aria-current={i === current ? "location" : undefined}
-              onClick={() => {
-                close()
-
-                requestAnimationFrame(() => {
-                  const target = document.getElementById(id)
-
-                  if (target) {
-                    target.tabIndex = -1
-
-                    target.focus({ preventScroll: true })
-                  }
-                })
-              }}
-            >
-              <span>{n}</span>
-              {title}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </details>
+            control.current?.querySelector("summary")?.focus()
+          }
+        }}
+      >
+        <summary aria-label={number + " / " + chapters.length + " " + name + ", chapters"}>
+          <span>{number} / {chapters.length}</span> <span>{name}</span>{" "}
+          <span className="menu-chevron" aria-hidden="true" />
+        </summary>
+        <ol aria-label="Chapter links">
+          {chapters.map(([id, n, title], i) => (
+            <li key={id}>
+              <a
+                href={"#" + id}
+                aria-current={i === current ? "location" : undefined}
+                onClick={() => jumpTo(id)}
+              >
+                <span>{n}</span>
+                {title}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <div className="chapter-step-btns" aria-label="Step chapters">
+        <a
+          href={prevChapter ? "#" + prevChapter[0] : "#intro"}
+          aria-disabled={!prevChapter}
+          aria-label={prevChapter ? `Previous chapter: ${prevChapter[2]}` : "At first chapter"}
+          tabIndex={prevChapter ? 0 : -1}
+          title="Previous chapter (K)"
+        >
+          ↑
+        </a>
+        <a
+          href={nextChapter ? "#" + nextChapter[0] : "#next"}
+          aria-disabled={!nextChapter}
+          aria-label={nextChapter ? `Next chapter: ${nextChapter[2]}` : "At last chapter"}
+          tabIndex={nextChapter ? 0 : -1}
+          title="Next chapter (J)"
+        >
+          ↓
+        </a>
+      </div>
+    </div>
   )
 }

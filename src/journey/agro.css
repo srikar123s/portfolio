@@ -1,10 +1,16 @@
 #agronexus, .agro-panel { scroll-margin-top: var(--journey-nav); }
-.journey-book :is(.creator-exit, .agro-chapter, .agro-panel):focus-visible { outline: none; }
+.journey-book :is(.creator-exit, .agro-chapter, .agro-panel):focus-visible,
+.journey-book :is(.creator-exit, .agro-chapter, .agro-panel):focus:not(:focus-visible) { outline: none; }
 .journey-book :is(.creator-exit, .agro-panel):focus-visible > h3,
 .journey-book .agro-chapter:focus-visible #agro-title {
-  outline: 2px solid var(--v2-forest);
-  outline-offset: 4px;
+  outline: none;
+  text-decoration: underline;
+  text-decoration-color: var(--sun, #ffdda4);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .14em;
 }
+.journey-book .agro-film-bookmark:focus,
+.journey-book .agro-film-bookmark:focus-visible { outline: none !important; }
 .agro-chapter { border-top: 1px solid var(--fine-line); }
 .agro-intro { padding-block: clamp(3rem, 8vh, 6rem) 3rem; }
 .agro-intro h2 { font-size: clamp(3rem, 6vw, 5.9rem); }

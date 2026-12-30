@@ -220,6 +220,27 @@
 
 .journey-monogram { white-space:nowrap; flex:none; }
 .journey-bar {flex-wrap:wrap;row-gap:0;column-gap:clamp(1rem,2.25vw,2.8rem);}
+.chapter-nav-group { display: inline-flex; align-items: center; gap: .6rem; }
+.chapter-step-btns { display: inline-flex; align-items: center; gap: .25rem; }
+.chapter-step-btns a {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 30%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .78rem;
+  line-height: 1;
+  text-decoration: none !important;
+  opacity: .78;
+  transition: opacity .18s ease, background .18s ease;
+}
+.chapter-step-btns a:hover:not([aria-disabled="true"]) { opacity: 1; background: rgba(255,255,255,.12); }
+.chapter-step-btns a[aria-disabled="true"] { opacity: .28; pointer-events: none; }
+@media (max-width: 43em) { .chapter-step-btns { display: none; } }
 .chapter-menu { position:relative; color:var(--v2-forest); }
 .chapter-menu summary { display:flex; align-items:center;gap:.65rem;cursor:pointer;min-height:44px;list-style:none; font-size:.86rem; }
 .chapter-menu summary::-webkit-details-marker {display:none;}

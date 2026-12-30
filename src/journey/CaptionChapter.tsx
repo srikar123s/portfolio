@@ -135,6 +135,11 @@ export default function CaptionChapter({ moving }: { moving: boolean }) {
             <p>{captionCraft.limits}</p>
             <div className="journey-actions">
               <a href={project.githubUrl}>View GitHub source ↗</a>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  Live Demo ↗
+                </a>
+              )}
               <a href={projectPath(project.id)}>Full case study ↗</a>
             </div>
           </section>

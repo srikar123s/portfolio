@@ -9,6 +9,7 @@
 .valley-cues li h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; font-family: inherit; margin-bottom: .4rem; }
 .valley-cues h3 span { margin-right: .8rem; font: .8rem var(--v2-caption); }
 .valley-cues li p { line-height: 1.45; max-width: 38ch; }
+.valley-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.35rem; }
 .valley-case { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; }
 .terrain-valley-layer { position: absolute; inset: var(--journey-nav) 0 0; overflow: hidden; display: none; background: #101914; }
 .immersive[data-scene="terrain"] .creator-aperture[data-shot="terrain"] .terrain-valley-layer { display: block; }

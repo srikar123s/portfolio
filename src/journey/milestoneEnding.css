@@ -10,7 +10,8 @@
   color: var(--ending-paper);
 }
 .milestone-ending-motion { min-height: calc(var(--end-at) + 100svh - var(--journey-nav)); }
-.ending-bookmark { position: absolute; inset-inline-start: 0; }
+.ending-bookmark { position: absolute; inset-inline-start: 0; outline: none !important; }
+.ending-bookmark:focus, .ending-bookmark:focus-visible { outline: none !important; }
 .milestone-ending :is(.ending-bookmark, #projects, #milestones, #next, #gallery-door) { scroll-margin-top: var(--journey-nav); }
 .ending-bookmark#projects { top: 0; }
 .ending-bookmark#milestones { top: var(--wall-at); }
@@ -238,13 +239,78 @@
 }
 .immersive .milestone-ending-motion[inert] { visibility: hidden; }
 .ending-directory { text-align: center; }
-.ending-directory p { font: 400 clamp(1.8rem,4.2vw,3.8rem)/1.05 var(--v2-display); margin-bottom: 1.2rem; text-wrap: balance; }
+.ending-directory .ending-kicker { color: var(--ending-gold); margin-bottom: .9rem; }
+.ending-directory .ending-directory-title { font: 400 clamp(1.8rem,4.2vw,3.8rem)/1.05 var(--v2-display); margin-bottom: .75rem; text-wrap: balance; }
+.ending-directory .ending-directory-meta {
+  font: .86rem/1.5 var(--v2-caption);
+  color: #e6dac2;
+  margin-bottom: 1.25rem;
+}
+.ending-preview-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .85rem;
+  max-width: 38rem;
+  margin-bottom: 1.4rem;
+}
+.ending-preview-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #eacb8e55 !important;
+  background: #171812 !important;
+  color: var(--ending-paper) !important;
+  text-decoration: none !important;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.ending-preview-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ending-gold) !important;
+}
+.ending-preview-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+.ending-preview-card span {
+  padding: .45rem .6rem;
+  font: 500 .74rem/1.25 var(--v2-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ending-wall-hint {
+  position: absolute;
+  left: 4.2%;
+  top: 63.5%;
+  font: 500 .72rem/1.3 var(--v2-caption);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f6eddacc;
+  text-shadow: 0 1px 8px #000000cc;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .ending-preview-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ending-preview-card:last-child {
+    display: none;
+  }
+  .ending-wall-hint {
+    display: none;
+  }
+}
 .milestone-ending-motion[data-ending="projects"] .ending-projects {
   background: linear-gradient(90deg,#11170ff5 3%,#121811b8 47%,#16191024), url("/journey/caption-craft/frame-149.webp") center / cover;
   justify-items: start; padding-inline: var(--gutter);
 }
-.milestone-ending-motion .ending-directory { max-width: 12em; text-align: left; font-size: clamp(1.8rem,4.2vw,3.8rem); }
-.ending-directory a { font-size: 1rem; }
+.milestone-ending-motion .ending-directory { max-width: 42rem; text-align: left; }
+.ending-directory .ending-directory-cta { font-size: 1rem; }
 .milestone-ending-motion .ending-step[inert] { visibility: hidden; }
 .ending-frame-mount button:focus-visible { outline: 3px solid #ffdf99; outline-offset: 1px; }
 .ending-frame-mount .evidence-wall-frame:focus-visible .credential-preview { z-index: 2; }

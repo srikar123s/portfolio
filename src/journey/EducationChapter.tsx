@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react"
-import { academicTimeline, publication } from "../data/profile"
+import { academicTimeline, profile, publication } from "../data/profile"
 import { sitePath } from "../navigation"
 
 import { CampusControls, CampusMotion } from "./CampusPlayback"
@@ -77,6 +77,7 @@ export default function EducationChapter({ moving }: { moving: boolean }) {
               <p className="academic-period">{university.period}</p>
               <h2 id="vit-title">{university.institution}</h2>
               <p>{university.role}</p>
+              <p className="academic-cgpa">CGPA · {profile.cgpa}</p>
               {!moving && <figure className="campus-document">
                 <CampusPhoto scene="vit-block" /><figcaption>Dr. M.G.R. Block · Original campus photograph</figcaption>
               </figure>}
