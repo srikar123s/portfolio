@@ -70,7 +70,7 @@ function CaptionStill({ workspace = false }: { workspace?: boolean }) {
         <CaptionPlate workspace={workspace} onError={() => setFailed(true)} />
       )}
       <figcaption>
-        {workspace ? "Illustrative workspace" : "Illustrative recording room"}
+        {workspace ? "Workspace" : "Recording room"}
       </figcaption>
     </figure>
   )

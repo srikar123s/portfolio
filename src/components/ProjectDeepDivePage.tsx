@@ -217,17 +217,8 @@ export default function ProjectDeepDivePage({
               Kakinada for boundary review. Field performance remains unverified.
             </p>
           )}
-          {project.heroNote ? (
+          {project.heroNote && (
             <p className="deep-dive-prose">{project.heroNote}</p>
-          ) : (
-            embedded &&
-            !project.evaluation && (
-              <p className="deep-dive-prose">
-                The original dossier describes the project’s design and reports
-                its results. Deployment, individual contributions and benchmark
-                claims may still require supporting evidence.
-              </p>
-            )
           )}
 
           {/* Academic & Patent Attribution Banner */}

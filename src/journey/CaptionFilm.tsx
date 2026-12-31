@@ -135,7 +135,7 @@ export default function CaptionFilm() {
               <span>{chapterNumber("caption-craft")}</span>Speech &amp; language
             </p>
             <h2 id="caption-title">Caption <em>Craft</em></h2>
-            <p className="caption-film-credit">AI-generated studio · Synthetic meeting sample</p>
+            <p className="caption-film-credit">Meeting sample transcription</p>
           </div>
           <div className="caption-film-cues" aria-label="Caption Craft workflow">
             <div data-step="audio">

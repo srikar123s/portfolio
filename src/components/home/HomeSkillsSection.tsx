@@ -36,7 +36,6 @@ export default function HomeSkillsSection() {
         </div>
         <p className="skills-header-subtitle">
           Select any linked skill (↗) to open the project where it was used.
-          The remaining skills are self-reported study areas.
         </p>
       </div>
 

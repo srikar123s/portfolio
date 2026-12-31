@@ -49,7 +49,7 @@ function SchoolRecord({ entry, moving }: { entry: (typeof academicTimeline)[0 | 
       <div className="academic-record-copy opening-copy">
         <p className="academic-period">{entry.period} · {entry.role}</p>
         <h2 id={entry.id + "-title"}>{entry.institution}</h2>
-        <p className="academic-result">Self-reported aggregate · {entry.aggregate}</p>
+        <p className="academic-result">Percentage · {entry.aggregate}</p>
         {!moving && <figure className="campus-document">
           <CampusPhoto scene={entry.id} /><figcaption>Original campus photograph</figcaption>
         </figure>}

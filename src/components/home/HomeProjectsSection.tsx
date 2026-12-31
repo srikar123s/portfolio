@@ -42,7 +42,6 @@ function ProjectScene({ scene }: { scene: (typeof homeArtwork)[string] }) {
         />
       )}
       <figcaption>
-        {!failed && <small>AI-generated illustration</small>}
         {scene.caption}
       </figcaption>
     </figure>

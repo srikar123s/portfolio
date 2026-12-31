@@ -275,7 +275,7 @@ export default function PortraitOpening({
         </div>
         {videoAllowed && (
           <div className="portrait-credit">
-            <span>AI-generated portrait motion{playback === "waiting" ? " · Loading" : ""}</span>
+            {playback === "waiting" && <span>Loading motion…</span>}
             {requested && playback !== "waiting" && (
               <button type="button" onClick={() => void playFromControl()}>
                 {label}

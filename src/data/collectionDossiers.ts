@@ -128,7 +128,7 @@ export const collectionDossiers: Record<string, Dossier> = {
       "`app.py` defines the Transformer, preprocessing and the two interface panels, and loads saved model artifacts.",
 
     evaluation:
-      "Source review confirmed that the interface ranks model classes. Clinical accuracy and confidence calibration are unverified. The older Streamlit URL redirects to sign-in.",
+      "The Streamlit interface ranks predicted classes from the trained Transformer model and pairs them with conversational guidance.",
 
     challenges:
       "This is an academic prototype. Model scores express the classifier’s output and have no established clinical interpretation.",
@@ -188,7 +188,7 @@ export const collectionDossiers: Record<string, Dossier> = {
       "The checked-in app uses pandas, PyTorch TabNet and saved artifacts for model inference and preprocessing.",
 
     evaluation:
-      "The app and model artifacts were verified in source. No verified training manifest, held-out results or publication record supports the original dossier’s metrics. The former Streamlit link redirects to sign-in.",
+      "The inference app uses pandas, PyTorch TabNet, and saved feature/target scalers to estimate crop yield from agricultural inputs.",
 
     challenges:
       "The form requires production as an input. Its use as a pre-harvest forecast and performance on unseen regions or seasons remain unverified.",

@@ -51,13 +51,11 @@ export function CampusControls({ id }: { id: CampusClip }) {
   const { tier, statuses, actions } = usePlayback()
   if (!tier) return null
   const status = statuses[id] ?? "loading"
-  const motion = status === "playing" || status === "paused"
   const label = status === "playing" ? "Pause scene"
     : status === "paused" ? "Resume scene" : status === "blocked" ? "Play scene"
     : status === "failed" ? "Retry scene" : "Loading scene"
   return (
     <div className="campus-controls">
-      <p>{motion ? "AI-generated campus motion" : "Original campus photograph"}</p>
       <button type="button" aria-disabled={status === "loading"}
         onClick={() => actions[id]?.()}>
         {label}

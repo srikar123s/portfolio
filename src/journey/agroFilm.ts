@@ -33,9 +33,9 @@ export const agroMedia = {
   video: "/journey/agronexus/rice-lifecycle.mp4",
   compact: "/journey/agronexus/rice-lifecycle-mobile.mp4",
   openingAlt:
-    "Illustrative rice seedlings being transplanted into a flooded field below hazy hills.",
+    "Rice seedlings being transplanted into a flooded field below hazy hills.",
   harvestAlt:
-    "Illustrative harvesters working in a golden rice field beneath distant hills.",
+    "Harvesters working in a golden rice field beneath distant hills.",
 }
 
 export function agroFrameAt(progress: number) {

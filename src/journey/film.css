@@ -22,7 +22,7 @@
 .page-mount {top:0;left:0}
 .paper-leaf{transform-origin:left;backface-visibility:hidden;box-shadow:0 0 9px #29160859}
 .film-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,15,.86),rgba(22,20,13,.72) 28%,transparent 62%),linear-gradient(0deg,#16150ec7,transparent 22%);opacity:var(--read,1)}
-.film-stage:before{content:"Illustrative setting";font:.7rem var(--v2-caption);letter-spacing:.07em;position:absolute;bottom:1.6rem;right:4vw;color:white;z-index:3;text-shadow:0 1px 4px #000;background:#211b12a6;padding:.24rem .48rem}
+.film-stage:before{content:none;display:none}
 .frame-pin{transform:translate(-50%,-50%);pointer-events:auto;color:var(--cream);z-index:3}
 .frame-pin span {border-radius:100%;display:grid;place-items:center;width:44px;height:44px;border:1px solid #fff8df;background:#1b241acc;box-shadow:0 0 0 6px #fff6ce4d;font:1.5rem var(--v2-body)}
 .frame-pin b {position:absolute;top:calc(100% + 1.1rem);white-space:nowrap;left:50%;transform:translateX(-50%);font:.73rem var(--v2-caption);background:#231f19dd;padding:.45rem .75rem;border-radius:2px}
@@ -83,8 +83,7 @@
 .immersive .screen-track :is(.caption-aperture,.closing-aperture){position:absolute;width:max(100vw,150svh);max-width:none;aspect-ratio:1.5}
 .immersive .screen-track figcaption {display:none}
 .immersive .screen-track :is(.creator-visual,.caption-moving,.closing-frame)::before{
- content:"Illustrative setting";position:absolute;right:4vw;bottom:1.4rem;background:#171813bb;
- padding:.28rem .55rem;z-index:3;font:.7rem var(--v2-caption);color:white;
+ content:none;display:none;
 }
 .immersive .screen-track :is(.creator-visual,.caption-moving,.closing-frame)::after{
  content:"";position:absolute;inset:0;

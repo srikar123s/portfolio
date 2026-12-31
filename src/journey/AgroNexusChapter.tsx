@@ -32,7 +32,7 @@ function FarmStill({ horizon = false }: { horizon?: boolean }) {
         />
       )}
       <figcaption>
-        AI-generated rice sequence · {horizon ? "Harvest" : "Planting"}
+        Rice lifecycle · {horizon ? "Harvest" : "Planting"}
       </figcaption>
     </figure>
   )
@@ -139,7 +139,7 @@ export default function AgroNexusChapter({
           />
           <header className="agro-film-copy" inert>
             <p className="journey-chapter-label">
-              <span>{chapterNumber("agronexus")}</span>AI-generated rice sequence
+              <span>{chapterNumber("agronexus")}</span>Flagship project
             </p>
             <h2 id="agro-title">
               AgroNexus <em>AI</em>

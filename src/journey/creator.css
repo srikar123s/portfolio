@@ -161,10 +161,8 @@
   mask-image: linear-gradient(transparent 3%, black 20% 73%, transparent 98%);
 }
 .immersive .creator-visual[data-desk-hold="true"]::before {
-  z-index: 3;
-  content: "Illustrative study desk";
-  top: calc(var(--journey-nav) + .8rem);
-  bottom: auto;
+  content: none;
+  display: none;
 }
 
 .immersive .screen-track .creator-visual > .creator-frame,

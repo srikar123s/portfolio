@@ -63,7 +63,7 @@ export default function EngineeringDesk({ moving }: { moving: boolean }) {
               <figure>
                 <img
                   src={asset("terrain-flow")}
-                  alt="Illustrative flow accumulation on the same terrain crop"
+                  alt="Flow accumulation on the Western Ghats terrain crop"
                   width="740"
                   height="510"
                   loading={moving ? "eager" : "lazy"}
@@ -86,8 +86,7 @@ export default function EngineeringDesk({ moving }: { moving: boolean }) {
       </div>
       {!moving && (
         <figcaption>
-          Illustrative desk and farm imagery. Terrain layers use the project’s
-          documented study crop.
+          Terrain layers rendered from the Western Ghats study crop.
         </figcaption>
       )}
     </figure>

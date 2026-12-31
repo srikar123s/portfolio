@@ -119,9 +119,7 @@ export function Still({ origins = false }: { origins?: boolean }) {
         </div>
       )}
       <figcaption>
-        {origins
-          ? "Illustrative object · School years · Illustrated index"
-          : "Illustrative setting · The workspace"}
+        {origins ? "School years" : "The workspace"}
       </figcaption>
     </figure>
   )
@@ -240,7 +238,7 @@ export function WorkspacePlate({
 
       const reveal = c.shot === "reveal"
 
-      const kind = reveal ? "Illustrative object" : "Illustrative setting"
+      const kind = reveal ? "Archive" : "Scene"
 
       const caption = reveal
         ? paperFailed
@@ -295,7 +293,7 @@ export function WorkspacePlate({
           className="camera-aperture"
           ref={viewport}
           role="img"
-          aria-label="Illustrative setting. The workspace"
+          aria-label="The workspace"
         >
           <img
             alt=""
@@ -337,7 +335,7 @@ export function WorkspacePlate({
         </div>
       </div>
       <figcaption>
-        <span ref={captionKind}>Illustrative setting</span>
+        <span ref={captionKind}>Scene</span>
         <span ref={captionName}>The workspace</span>
       </figcaption>
       <span className="camera-meter" aria-hidden="true">

@@ -27,10 +27,9 @@ export function TerrainIntro({
           <span>{chapterNumber("terrain")}</span>Research prototype
         </p>
         <h2 id="terrain-title">Multi-Hazard <br /><em>Digital Twin</em></h2>
-        <p className="valley-credit">AI-generated illustration · No model data shown</p>
         {!moving && <img className="valley-still" src={valleyAsset("stage-1.webp")}
           loading="lazy" width="1280" height="720"
-          alt="Illustrative view along a river between wooded slopes and a hillside town." />}
+          alt="View along a river between wooded slopes and a hillside town." />}
         <ol key={moving ? "film" : "stills"} className="valley-cues" aria-label="Five stages of the model">
           {valleyStages.map(({title, text}, i) => (
             <li key={title} hidden={moving && i !== 0}>

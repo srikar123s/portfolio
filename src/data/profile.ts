@@ -233,13 +233,13 @@ export const educationList = [
   {
     ...academicTimeline[1],
 
-    detail: "Self-reported aggregate · " + academicTimeline[1].aggregate,
+    detail: "Percentage: " + academicTimeline[1].aggregate,
   },
 
   {
     ...academicTimeline[0],
 
-    detail: "Self-reported aggregate · " + academicTimeline[0].aggregate,
+    detail: "Percentage: " + academicTimeline[0].aggregate,
   },
 ]
 

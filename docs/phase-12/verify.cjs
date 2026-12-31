@@ -191,7 +191,8 @@ fs.mkdirSync(dir, { recursive: true })
 
     await p.keyboard.press("Home")
 
-    await p.waitForTimeout(350)
+    await p.waitForFunction(() => scrollY === 0, null, { timeout: 5000 }).catch(() => {})
+    await p.waitForTimeout(250)
 
     const thumb = await p.evaluate(() => ({
       w: innerWidth - document.documentElement.clientWidth,
