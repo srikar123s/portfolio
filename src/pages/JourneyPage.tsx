@@ -27,6 +27,7 @@ import { Passage, type Detail } from "../journey/Passage"
 
 import "../journey/film.css"
 import "../journey/opening-continuity.css"
+import "../journey/transitions.css"
 
 import { Quality } from "../journey/Screen"
 

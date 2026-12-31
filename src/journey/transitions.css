@@ -1,0 +1,403 @@
+/* Cinematic cross-dissolves, gentle scale breath, and staggered copy
+   impressions across all 10 /journey chapters. Pure compositor properties
+   (opacity + transform) — preserves exact scroll geometry and docHeight.
+   Prefixed with .journey-book so cascade wins cleanly over lazy LaterChapters CSS. */
+
+@keyframes journeyRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes journeySoftZoom {
+  from {
+    transform: scale(1.032);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Keep sticky header crisp above cross-dissolving scenes */
+.journey-book.immersive .journey-header {
+  z-index: 20;
+  transition: background-color 0.45s ease, border-color 0.45s ease;
+}
+
+.journey-book.immersive .film-progress {
+  transition: transform 0.14s linear;
+}
+
+/* Smooth chapter menu dropdown reveal */
+.journey-book .chapter-menu[open] ol {
+  animation: journeyRevealUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ----------------- 01 Portrait ↔ 02/03 Campus Dissolve ----------------- */
+.journey-book.immersive .portrait-track {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive[data-scene]:not([data-scene="intro"]) .portrait-track {
+  opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.68s;
+}
+
+.journey-book.immersive[data-scene]:not([data-scene="intro"]) .portrait-content {
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+
+.journey-book.immersive .early-years .passage {
+  opacity: 1;
+  transition:
+    opacity 0.76s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive:is([data-scene="intro"], [data-scene="skills"], [data-scene="agronexus"], [data-scene="terrain"]) .passage {
+  opacity: 0;
+  transition:
+    opacity 0.64s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.64s;
+}
+
+/* ----------------- 02 Akshara ↔ Happy Valley ↔ 03 VIT ----------------- */
+.journey-book.immersive .early-years .campus-layer {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.8s;
+}
+
+.journey-book.immersive .early-years[data-opening-shot="akshara"] .campus-layer-akshara,
+.journey-book.immersive .early-years[data-opening-shot="happy-valley"] .campus-layer-happy-valley,
+.journey-book.immersive .early-years[data-opening-shot="vit-vellore"] .campus-layer-vit-block {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+/* Soft dissolve on the exposure veil */
+.journey-book.immersive .campus-film::after,
+.journey-book.immersive .portrait-stage::before {
+  transition: opacity 0.38s ease;
+}
+
+/* Copy impressions for 01 Portrait, 02 Schools, and 03 VIT:
+   outgoing text clears quickly (0.14s) so two titles never ghost over each other,
+   while background imagery cross-dissolves smoothly (0.8s). */
+.journey-book.immersive .early-years .opening-copy {
+  transform: translateY(-10px);
+  transition:
+    opacity 0.14s ease-out,
+    transform 0.18s ease-out,
+    visibility 0s linear 0.14s;
+}
+
+.journey-book.immersive .early-years .opening-copy[data-reading-active] {
+  transform: translateY(0);
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive .early-years .opening-copy[data-reading-active] > * {
+  animation: journeyRevealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.journey-book.immersive .early-years .opening-copy[data-reading-active] > :nth-child(1) { animation-delay: 0.14s; }
+.journey-book.immersive .early-years .opening-copy[data-reading-active] > :nth-child(2) { animation-delay: 0.19s; }
+.journey-book.immersive .early-years .opening-copy[data-reading-active] > :nth-child(3) { animation-delay: 0.24s; }
+.journey-book.immersive .early-years .opening-copy[data-reading-active] > :nth-child(4) { animation-delay: 0.29s; }
+.journey-book.immersive .early-years .opening-copy[data-reading-active] > :nth-child(5) { animation-delay: 0.34s; }
+
+/* ----------------- 03 VIT ↔ 04 Engineering Desk ↔ 06 Terrain ----------------- */
+.journey-book.immersive .creator-layout {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.76s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive:not(:is([data-scene="skills"], [data-scene="agronexus"], [data-scene="terrain"])) .creator-layout {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.62s;
+}
+
+.journey-book.immersive .creator-visual {
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-book.immersive .creator-visual .engineering-desk {
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive .creator-visual[data-stage="world"] .engineering-desk {
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.65s;
+}
+
+.journey-book.immersive .creator-copy .engineering-copy {
+  transform: translateY(-10px);
+  transition:
+    opacity 0.14s ease-out,
+    transform 0.18s ease-out,
+    visibility 0s linear 0.14s;
+}
+
+.journey-book.immersive .creator-copy .engineering-copy[data-reading-active] {
+  transform: translateY(0);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.16s,
+    transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+    visibility 0s linear 0s;
+}
+
+/* ----------------- 05 AgroNexus AI Copy & Cue Impressions ----------------- */
+.journey-book.immersive .agro-film-copy {
+  transform: translateY(18px);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.58s;
+}
+
+.journey-book.immersive .agro-film-copy[data-reading-active] {
+  transform: translateY(0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+    transform 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive .agro-film-cues li {
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition:
+    opacity 0.12s ease-out,
+    transform 0.16s ease-out,
+    visibility 0s linear 0.12s;
+}
+
+.journey-book.immersive .agro-film-copy[data-reading-active] [data-cue="0"],
+.journey-book.immersive [data-agro-cue="1"] .agro-film-copy[data-reading-active] [data-cue="1"],
+.journey-book.immersive [data-agro-cue="2"] .agro-film-copy[data-reading-active] [data-cue="2"],
+.journey-book.immersive [data-agro-cue="3"] .agro-film-copy[data-reading-active] [data-cue="3"] {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  transition:
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive .creator-layout:is([data-agro-cue="1"], [data-agro-cue="2"], [data-agro-cue="3"]) .agro-film-copy [data-cue="0"] {
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+  transition:
+    opacity 0.36s ease,
+    transform 0.42s ease,
+    visibility 0s linear 0.36s;
+}
+
+/* ----------------- 06 Multi-Hazard Digital Twin ----------------- */
+.journey-book.immersive .valley-chapter {
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.68s;
+}
+
+.journey-book.immersive[data-scene="terrain"] .valley-chapter {
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive[data-scene="terrain"] .valley-copy > * {
+  animation: journeyRevealUp 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.journey-book.immersive[data-scene="terrain"] .valley-copy > :nth-child(1) { animation-delay: 0.05s; }
+.journey-book.immersive[data-scene="terrain"] .valley-copy > :nth-child(2) { animation-delay: 0.12s; }
+.journey-book.immersive[data-scene="terrain"] .valley-copy > :nth-child(3) { animation-delay: 0.18s; }
+.journey-book.immersive[data-scene="terrain"] .valley-copy > :nth-child(4) { animation-delay: 0.24s; }
+
+.journey-book.immersive .valley-cues li:not([hidden]) {
+  animation: journeyRevealUp 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ----------------- 07 Caption Craft Cross-Dissolve ----------------- */
+.journey-book.immersive #caption-craft.caption-film {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive:not([data-destination="caption-craft"]) #caption-craft.caption-film {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.62s;
+}
+
+.journey-book.immersive .caption-film-interface {
+  transition: opacity 0.12s ease-out;
+}
+
+.journey-book.immersive:not([data-destination="caption-craft"]) .caption-film-interface {
+  opacity: 0;
+}
+
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-interface {
+  opacity: 1;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-media {
+  animation: journeySoftZoom 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-title > *,
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-links {
+  animation: journeyRevealUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-title > :nth-child(1) { animation-delay: 0.12s; }
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-title > :nth-child(2) { animation-delay: 0.18s; }
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-title > :nth-child(3) { animation-delay: 0.24s; }
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-links { animation-delay: 0.3s; }
+
+/* ----------------- 08 Projects → 09 Milestones → 10 Closing ----------------- */
+.journey-book.immersive .milestone-ending-motion {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.74s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book.immersive .milestone-ending-motion[inert] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.56s;
+}
+
+.journey-book .milestone-ending-motion .ending-projects {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book .milestone-ending-motion:not([data-ending="projects"]) .ending-projects {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.54s;
+}
+
+.journey-book .milestone-ending-motion .ending-directory {
+  opacity: 0;
+  transition: opacity 0.14s ease-out;
+}
+
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory {
+  opacity: 1;
+  transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+}
+
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory > * {
+  animation: journeyRevealUp 0.64s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory > :nth-child(1) { animation-delay: 0.12s; }
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory > :nth-child(2) { animation-delay: 0.18s; }
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory > :nth-child(3) { animation-delay: 0.24s; }
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory > :nth-child(4) { animation-delay: 0.3s; }
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-directory > :nth-child(5) { animation-delay: 0.36s; }
+
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-preview-card {
+  animation: journeyRevealUp 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-preview-card:nth-child(1) { animation-delay: 0.24s; }
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-preview-card:nth-child(2) { animation-delay: 0.31s; }
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-preview-card:nth-child(3) { animation-delay: 0.38s; }
+
+.journey-book .milestone-ending-motion .ending-image-window::after {
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey-book .milestone-ending-motion .ending-step {
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journey-book .milestone-ending-motion .ending-message {
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.journey-book .milestone-ending-motion:not([data-ending-message]) .ending-message {
+  visibility: hidden;
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.5s;
+}
+
+.journey-book .milestone-ending-motion[data-ending="closing"] .ending-message > * {
+  animation: journeyRevealUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.journey-book .milestone-ending-motion[data-ending="closing"] .ending-message > :nth-child(1) { animation-delay: 0.06s; }
+.journey-book .milestone-ending-motion[data-ending="closing"] .ending-message > :nth-child(2) { animation-delay: 0.16s; }
+.journey-book .milestone-ending-motion[data-ending="closing"] .ending-message > :nth-child(3) { animation-delay: 0.24s; }
+
+/* Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  .journey-book.immersive *,
+  .journey-book .milestone-ending-motion *,
+  .journey-book .chapter-menu[open] ol {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
