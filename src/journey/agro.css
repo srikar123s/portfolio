@@ -73,6 +73,7 @@
 [data-agro-cue="2"] .agro-film-copy[data-reading-active] [data-cue="2"],
 [data-agro-cue="3"] .agro-film-copy[data-reading-active] [data-cue="3"] { visibility: visible; }
 .creator-layout:is([data-agro-cue="1"], [data-agro-cue="2"], [data-agro-cue="3"]) .agro-film-copy [data-cue="0"] { visibility: hidden; }
+.agro-film-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; pointer-events: auto; }
 .immersive .agro-film-copy .agro-case-link {
   display: inline-flex;
   align-items: center;

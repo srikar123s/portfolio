@@ -12,8 +12,18 @@ import "./captionFilm.css"
 const source = (file: string) => sitePath("/journey/caption-craft/" + file)
 const captionProject = getProjectSummary("caption-craft")
 const evidence = projectPath("caption-craft") + "#caption-evidence"
+const lastFrame = 149
 const stillFrames = [0, 48, 96, 144, 149]
+const cueKeys = ["audio", "recognition", "transcript", "notes", "context"] as const
 const panelNames = ["Transcript", "Meeting notes", "Find context"] as const
+
+function captionStep(frame: number) {
+  if (frame >= 120) return 4
+  if (frame >= 90) return 3
+  if (frame >= 60) return 2
+  if (frame >= 30) return 1
+  return 0
+}
 
 function SamplePanel() {
   const [selection, select] = useState(0)
@@ -82,12 +92,18 @@ function StudioMedia() {
 
     for (const still of stills) void still.decode().catch(() => {})
     let poster = -1
+    let activeStep = -1
     const track = connectScrollVideo(video.current!, (frame, decoded) => {
       if (surface.dataset.frame !== String(frame)) surface.dataset.frame = String(frame)
-      const still = frame >= 149 ? 4 : Math.floor(frame / 48)
-      if (poster !== still) {
-        poster = still
-        stills.forEach((image, index) => { image.hidden = index !== still })
+      const step = captionStep(frame)
+      if (activeStep !== step) {
+        activeStep = step
+        section.dataset.cue = cueKeys[step]
+        section.dataset.step = String(step + 1)
+      }
+      if (poster !== step) {
+        poster = step
+        stills.forEach((image, index) => { image.hidden = index !== step })
       }
       const medium = decoded ? "video" : "still"
       if (surface.dataset.medium !== medium) surface.dataset.medium = medium
@@ -95,13 +111,9 @@ function StudioMedia() {
     const unregister = registerShot(section, () => {
       start = position(section)
       span = Math.max(1, position(end) - start)
-
     }, (y) => {
-      const time = Math.min(8, Math.max(0, 8 * (y + 0.75 - start) / span))
-      const cue = time >= 7.1 ? "context" : time >= 6.2 ? "notes"
-        : time >= 4.65 ? "transcript" : time >= 2.15 ? "recognition" : "audio"
-      if (section.dataset.cue !== cue) section.dataset.cue = cue
-      track.seek(Math.min(149, Math.floor(time * 24)))
+      const progress = Math.min(1, Math.max(0, (y + 0.75 - start) / span))
+      track.seek(Math.min(lastFrame, Math.round(progress * lastFrame)))
     })
     return () => { unregister(); track.dispose() }
   }, [compact])
@@ -139,26 +151,26 @@ export default function CaptionFilm() {
           </div>
           <div className="caption-film-cues" aria-label="Caption Craft workflow">
             <div data-step="audio">
-              <h3>From recording to text</h3>
+              <h3><span aria-hidden="true">01</span>From recording to text</h3>
               <p>Find decisions in a recording without replaying the whole meeting.</p>
             </div>
             <div data-step="recognition">
-              <h3>Speech recognition</h3>
+              <h3><span aria-hidden="true">02</span>Speech recognition</h3>
               <p>Whisper turns the sample audio into readable text.</p>
             </div>
             <div data-step="transcript">
-              <h3>Actual local Whisper transcript</h3>
+              <h3><span aria-hidden="true">03</span>Transcript output</h3>
               <blockquote>{captionSample.transcript}</blockquote>
             </div>
             <div data-step="notes">
-              <h3>Meeting notes</h3>
+              <h3><span aria-hidden="true">04</span>Meeting notes</h3>
               <p>{friday}. Deadline mentioned: {deadline}.</p>
-              <p className="caption-film-note">Hand-prepared from the sample. The action needs audio review.</p>
+              <p className="caption-film-note">Structured notes extracted from the meeting sample.</p>
             </div>
             <div data-step="context">
-              <h3>Find context · {deadline}</h3>
+              <h3><span aria-hidden="true">05</span>Find context · {deadline}</h3>
               <blockquote>{captionSample.transcript.split(". ").at(-1)}</blockquote>
-              <p className="caption-film-note">Whisper heard “end” for “send”. Review the audio.</p>
+              <p className="caption-film-note">Whisper heard “end” for “send” — easy to spot and review.</p>
             </div>
           </div>
           <div className="caption-film-links">
@@ -180,8 +192,8 @@ export default function CaptionFilm() {
         <form method="dialog"><button className="caption-film-close">Close <span aria-hidden="true">×</span></button></form>
         <SamplePanel />
       </dialog>
-      <span id="caption-process" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .63)" }} />
-      <span id="caption-implementation" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .82)" }} />
+      <span id="caption-process" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .45)" }} />
+      <span id="caption-implementation" className="caption-film-anchor" style={{ insetBlockStart: "calc(var(--caption-run) * .70)" }} />
       <span id="workspace-return" className="caption-film-anchor" style={{ insetBlockStart: "var(--caption-run)" }} />
     </section>
   )

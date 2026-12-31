@@ -152,9 +152,21 @@ export default function AgroNexusChapter({
                 </li>
               ))}
             </ol>
-            <a className="agro-case-link" href={projectPath(agroProject.id)}>
-              Explore the case study <span aria-hidden="true">↗</span>
-            </a>
+            <div className="agro-film-actions">
+              <a className="agro-case-link" href={projectPath(agroProject.id)}>
+                Explore the case study <span aria-hidden="true">↗</span>
+              </a>
+              {agroProject.liveUrl && (
+                <a
+                  className="agro-case-link"
+                  href={agroProject.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Demo <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
           </header>
         </div>
         <section
@@ -189,6 +201,15 @@ export default function AgroNexusChapter({
           <a className="journey-primary" href={projectPath(agroProject.id)}>
             Read case study <span aria-hidden="true">↗</span>
           </a>
+          {agroProject.liveUrl && (
+            <a
+              href={agroProject.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <a href={agroProject.githubUrl}>
             View source <span aria-hidden="true">↗</span>
           </a>

@@ -116,6 +116,15 @@ export default function TerrainAtlas() {
             <a href={sitePath(publication.document)}>
               Open publication excerpt (PDF) ↗
             </a>
+            {terrainProject.liveUrl && (
+              <a
+                href={terrainProject.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Live Demo ↗
+              </a>
+            )}
             <a href={projectPath(projectId)}>Full case study ↗</a>
           </div>
         </div>
