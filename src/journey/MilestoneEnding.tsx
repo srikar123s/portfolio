@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react"
 import EvidenceLibrary from "../components/EvidenceLibrary"
 import { chapterNumber } from "../data/chapters"
-import { mailto, profile, resumePath } from "../data/profile"
+import { certifications, mailto, profile, resumePath } from "../data/profile"
 import { projectArtwork } from "../data/projectArtwork"
 import { flagshipProjects, projectCatalog } from "../data/projectCatalog"
 import { projectPath, sitePath } from "../navigation"
@@ -21,11 +21,16 @@ function ease(value: number) {
 function EndingLinks() {
   return (
     <nav className="ending-links" aria-label="Résumé and contact">
-      <a href={sitePath("/projects")}>Projects</a>
-      <a href={sitePath(resumePath)} download={profile.resumeFile}>Résumé</a>
-      <a href={profile.github}>GitHub</a>
-      <a href={profile.linkedin}>LinkedIn</a>
+      <a className="ending-link-primary" href={sitePath("/projects")}>
+        Explore 3D Reels <span aria-hidden="true">↗</span>
+      </a>
+      <a href={sitePath(resumePath)} download={profile.resumeFile}>
+        Résumé <span aria-hidden="true">↓</span>
+      </a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href={mailto}>Contact</a>
+      <a href="#intro">Replay Journey <span aria-hidden="true">↑</span></a>
     </nav>
   )
 }
@@ -127,9 +132,12 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
               <span>{chapterNumber("projects")}</span>Project archive
             </p>
             <p className="ending-directory-title">Beyond the three featured projects</p>
-            <p className="ending-directory-meta">
-              {projectCatalog.length} curated builds · {liveDemoCount} live demos in an interactive 3D Reels showcase.
-            </p>
+            <ul className="ending-stats-strip" aria-label="Portfolio highlights">
+              <li><strong>{projectCatalog.length}</strong> Projects</li>
+              <li><strong>{liveDemoCount}</strong> Live Demos</li>
+              <li><strong>1</strong> Patent App</li>
+              <li><strong>{certifications.length}</strong> Certifications</li>
+            </ul>
             <div className="ending-preview-strip" aria-label="Featured projects preview">
               {flagshipProjects.map((item) => (
                 <a
@@ -137,20 +145,28 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
                   className="ending-preview-card"
                   href={projectPath(item.id)}
                 >
-                  <img
-                    src={sitePath(projectArtwork[item.id])}
-                    alt=""
-                    width="320"
-                    height="200"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span>{item.title}</span>
+                  <div className="ending-preview-media">
+                    <img
+                      src={sitePath(projectArtwork[item.id])}
+                      alt=""
+                      width="320"
+                      height="200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="ending-preview-num">/{item.number}</span>
+                    {item.liveUrl && (
+                      <span className="ending-preview-live" title="Live demo available">
+                        <i aria-hidden="true" /> Live
+                      </span>
+                    )}
+                  </div>
+                  <span className="ending-preview-title">{item.title}</span>
                 </a>
               ))}
             </div>
             <a className="ending-directory-cta" href={sitePath("/projects")}>
-              Explore All {projectCatalog.length} Projects <span aria-hidden="true">↗</span>
+              Enter 3D Reels Showcase ({projectCatalog.length}) <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -162,6 +178,11 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
                 <img className="ending-room-image" src={sitePath("/journey/exhibition/room-864.webp")}
                   srcSet={sitePath("/journey/exhibition/room-864.webp") + " 864w, " + sitePath("/journey/exhibition/room-1536.webp") + " 1536w"}
                   sizes={sizes} width="1536" height="1024" loading="lazy" decoding="async" alt="" />
+                <div className="ending-lamp-glow" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </div>
                 <div className="ending-frame-mount">
                   <EvidenceLibrary framed />
                 </div>
@@ -179,8 +200,11 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
         </div>
         <a className="ending-step" id={moving ? undefined : "gallery-door"} href="#next">Step outside <span aria-hidden="true">→</span></a>
         <div className="ending-message" id={moving ? undefined : "next"}>
+          <p className="ending-complete-pill">
+            <span>{chapterNumber("next")}</span>Story complete
+          </p>
           <h2 id="next-title">A story still <em>in progress.</em></h2>
-          <p>{profile.name}</p>
+          <p>{profile.name} · {profile.university} · CGPA {profile.cgpa}</p>
           <EndingLinks />
         </div>
       </div>

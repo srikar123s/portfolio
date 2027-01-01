@@ -31,6 +31,25 @@
 
 .journey-book.immersive .film-progress {
   transition: transform 0.14s linear;
+  box-shadow: 0 0 10px rgba(255, 221, 164, 0.55);
+}
+
+@keyframes journeyRuleSweep {
+  from { transform: scaleX(0); opacity: 0.3; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+.journey-book.immersive .journey-chapter-label span::after {
+  transform-origin: left;
+}
+
+.journey-book.immersive .opening-copy[data-reading-active] .journey-chapter-label span::after,
+.journey-book.immersive .engineering-copy[data-reading-active] .journey-chapter-label span::after,
+.journey-book.immersive .agro-film-copy[data-reading-active] .journey-chapter-label span::after,
+.journey-book.immersive[data-scene="terrain"] .valley-copy .journey-chapter-label span::after,
+.journey-book.immersive[data-destination="caption-craft"] .caption-film-kicker span::after,
+.journey-book .milestone-ending-motion[data-ending="projects"] .ending-kicker span::after {
+  animation: journeyRuleSweep 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 /* Smooth chapter menu dropdown reveal */

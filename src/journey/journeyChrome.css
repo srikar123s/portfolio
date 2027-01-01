@@ -1,0 +1,413 @@
+/* ----------------- 1000x Journey Cinema Chrome ----------------- */
+
+/* Subtle 35mm Film Grain Texture (fast tiled pattern, compositor-friendly) */
+.journey-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  contain: strict;
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Ambient Fine-Pointer Warm Gold Spotlight */
+.journey-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 13;
+  background: radial-gradient(
+    circle,
+    rgba(255, 221, 164, 0.075) 0%,
+    rgba(223, 255, 69, 0.028) 32%,
+    transparent 68%
+  );
+  transform: translate3d(-999px, -999px, 0);
+  will-change: transform;
+}
+
+/* Floating Right-Edge Chapter Rail */
+.journey-chapter-rail {
+  position: fixed;
+  right: max(14px, 1.8vw);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.journey-chapter-rail .rail-node {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  padding: 3px 2px;
+  cursor: pointer;
+  color: rgba(255, 248, 233, 0.72);
+  transition: color 0.2s ease;
+}
+
+.journey-chapter-rail .rail-tick {
+  width: 14px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 248, 233, 0.42);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+  transition:
+    width 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.journey-chapter-rail .rail-node.is-passed .rail-tick {
+  background: rgba(255, 221, 164, 0.56);
+  width: 18px;
+}
+
+.journey-chapter-rail .rail-node.is-active .rail-tick {
+  width: 30px;
+  height: 2.5px;
+  background: #ffdda4;
+  box-shadow: 0 0 12px rgba(255, 221, 164, 0.85);
+}
+
+.journey-chapter-rail .rail-label {
+  font-family: var(--v2-caption);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(18, 21, 16, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 221, 164, 0.24);
+  color: #fff8e9;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  white-space: nowrap;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journey-chapter-rail .rail-label em {
+  color: #ffdda4;
+  font-style: normal;
+  margin-right: 4px;
+}
+
+.journey-chapter-rail .rail-node:hover .rail-label,
+.journey-chapter-rail .rail-node:focus-visible .rail-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.journey-chapter-rail .rail-node:hover .rail-tick {
+  background: #ffffff;
+  width: 24px;
+}
+
+.journey-chapter-rail .rail-node:focus-visible {
+  outline: none;
+}
+
+.journey-chapter-rail .rail-node:focus-visible .rail-tick {
+  box-shadow: 0 0 0 2px #141712, 0 0 0 4px #ffdda4;
+}
+
+/* Bottom-Center Live Chapter Readout HUD (clear of left controls) */
+.journey-hud-left {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(16px, 2.2vh);
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 19, 14, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 248, 233, 0.16);
+  color: #f4efe3;
+  font-family: var(--v2-caption);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.journey-hud-left .hud-index {
+  color: #ffdda4;
+  font-weight: 600;
+}
+
+.journey-hud-left .hud-sep,
+.journey-hud-left .hud-total {
+  color: rgba(255, 248, 233, 0.45);
+}
+
+.journey-hud-left .hud-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 221, 164, 0.65);
+}
+
+.journey-hud-left .hud-title {
+  color: #fff8e9;
+}
+
+.journey-hud-left .hud-bar {
+  width: 44px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 248, 233, 0.18);
+  overflow: hidden;
+  margin-left: 2px;
+}
+
+.journey-hud-left .hud-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffdda4, #dfff45);
+  transform-origin: left;
+  transition: transform 0.16s linear;
+}
+
+/* Opening Scroll Cue (Chapter 01 only) */
+.journey-scroll-cue {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, 2.5vh);
+  transform: translateX(-50%);
+  z-index: 18;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 248, 233, 0.85);
+  font-family: var(--v2-caption);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  animation: scrollCueFade 0.6s ease both;
+}
+
+.journey-scroll-cue i {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, #ffdda4 0%, transparent 100%);
+  animation: scrollCuePulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollCueFade {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes scrollCuePulse {
+  0%, 100% { transform: scaleY(0.7); opacity: 0.45; transform-origin: top; }
+  50% { transform: scaleY(1.1); opacity: 1; transform-origin: top; }
+}
+
+/* Bottom-Right Auto-Tour & Shortcut Hint */
+.journey-hud-right {
+  position: fixed;
+  right: max(16px, 2vw);
+  bottom: max(16px, 2.2vh);
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-tour-btn,
+.hud-help-btn {
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 233, 0.18);
+  background: rgba(16, 19, 14, 0.78);
+  backdrop-filter: blur(12px);
+  color: #fff8e9;
+  font-family: var(--v2-caption);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hud-tour-btn {
+  padding: 0 13px;
+}
+
+.hud-help-btn {
+  width: 32px;
+  font-size: 12px;
+}
+
+.hud-tour-btn:hover,
+.hud-help-btn:hover {
+  border-color: #ffdda4;
+  color: #ffdda4;
+  transform: translateY(-1px);
+}
+
+.hud-tour-btn.is-playing {
+  background: #ffdda4;
+  border-color: #ffdda4;
+  color: #141712;
+  font-weight: 700;
+}
+
+/* Keyboard Controls Dialog */
+.journey-shortcuts-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 12, 9, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.journey-shortcuts-card {
+  width: min(380px, 100%);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 221, 164, 0.28);
+  background: rgba(21, 24, 19, 0.96);
+  color: #fff8e9;
+  padding: 22px 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+  animation: shortcutsPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shortcutsPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.shortcuts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.shortcuts-head h3 {
+  font-family: var(--v2-display);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  color: #ffdda4;
+}
+
+.shortcuts-head button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #fff8e9;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.journey-shortcuts-card dl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+
+.journey-shortcuts-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+
+.journey-shortcuts-card dl > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.journey-shortcuts-card dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffdda4;
+}
+
+.journey-shortcuts-card kbd {
+  font-family: var(--v2-caption);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 221, 164, 0.35);
+  background: rgba(255, 221, 164, 0.08);
+  color: #fff8e9;
+}
+
+.journey-shortcuts-card dd {
+  margin: 0;
+  color: #d6d1c4;
+}
+
+/* Hide desktop chrome cleanly on smaller screens */
+@media (max-width: 960px) {
+  .journey-chapter-rail,
+  .journey-cursor-glow,
+  .journey-hud-left,
+  .journey-scroll-cue {
+    display: none;
+  }
+  .journey-hud-right .hud-help-btn {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-grain,
+  .journey-cursor-glow,
+  .journey-scroll-cue i {
+    display: none !important;
+    animation: none !important;
+  }
+  .journey-hud-left .hud-bar i {
+    transition: none;
+  }
+}

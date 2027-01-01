@@ -20,6 +20,7 @@ import { CampusPlayback } from "../journey/CampusPlayback"
 
 import RouteLoading from "../components/RouteLoading"
 import ChapterMenu, { type ShotPosition } from "../journey/ChapterMenu"
+import JourneyChrome from "../journey/JourneyChrome"
 
 import "../journey/journey.css"
 
@@ -516,6 +517,7 @@ export default function JourneyPage() {
           <a href={sitePath("/#contact")}>Contact</a>
         </div>
       </footer>
+      <JourneyChrome moving={moving} />
     </div>
   )
 }
