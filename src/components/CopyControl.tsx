@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { emitToast } from "./toast"
 
 export default function CopyControl({
   label,
@@ -15,6 +16,7 @@ export default function CopyControl({
     try {
       await navigator.clipboard.writeText(value)
       setState("copied")
+      emitToast(`Copied: ${value.length > 36 ? "link to clipboard" : value}`)
     } catch {
       setState("manual")
     }

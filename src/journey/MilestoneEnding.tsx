@@ -144,6 +144,20 @@ export default function MilestoneEnding({ moving }: { moving: boolean }) {
                   key={item.id}
                   className="ending-preview-card"
                   href={projectPath(item.id)}
+                  onPointerMove={(e) => {
+                    if (e.pointerType !== "mouse") return
+                    const r = e.currentTarget.getBoundingClientRect()
+                    const px = (e.clientX - r.left) / r.width - 0.5
+                    const py = (e.clientY - r.top) / r.height - 0.5
+                    e.currentTarget.style.setProperty("--tilt-x", `${(-py * 9).toFixed(2)}deg`)
+                    e.currentTarget.style.setProperty("--tilt-y", `${(px * 9).toFixed(2)}deg`)
+                    e.currentTarget.style.setProperty("--glare-x", `${(px + 0.5) * 100}%`)
+                    e.currentTarget.style.setProperty("--glare-y", `${(py + 0.5) * 100}%`)
+                  }}
+                  onPointerLeave={(e) => {
+                    e.currentTarget.style.removeProperty("--tilt-x")
+                    e.currentTarget.style.removeProperty("--tilt-y")
+                  }}
                 >
                   <div className="ending-preview-media">
                     <img

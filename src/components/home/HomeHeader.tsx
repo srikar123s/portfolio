@@ -3,11 +3,16 @@ import { journeyDestination } from "../../data/chapters"
 import { profile } from "../../data/profile"
 import { projectCatalog } from "../../data/projectCatalog"
 import { phase3Enabled, sitePath } from "../../navigation"
+import { openCommandPalette } from "../toast"
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MenuIcon } from "./HomeIcons"
+
+const spySections = ["work", "skills", "patent", "education", "contact"] as const
 
 export default function HomeHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState<string>("")
   const menuToggle = useRef<HTMLButtonElement>(null)
+  const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!menuOpen) return
@@ -19,6 +24,42 @@ export default function HomeHeader() {
     window.addEventListener("keydown", closeOnEscape)
     return () => window.removeEventListener("keydown", closeOnEscape)
   }, [menuOpen])
+
+  useEffect(() => {
+    let raf = 0
+    const syncProgress = () => {
+      raf = 0
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      )
+      const pct = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${pct})`
+      }
+      if (window.scrollY < 160) {
+        setActiveSection("")
+        return
+      }
+      let current = ""
+      for (const id of spySections) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= 220) current = id
+      }
+      setActiveSection(current)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(syncProgress)
+    }
+    syncProgress()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -64,19 +105,44 @@ export default function HomeHeader() {
         )}
         <a
           href={phase3Enabled ? sitePath("/projects") : "#work"}
+          className={activeSection === "work" ? "is-spy-active" : undefined}
           onClick={closeMenu}
         >
           Projects ({projectCatalog.length})
         </a>
-        <a href="#skills" onClick={closeMenu}>
+        <a
+          href="#skills"
+          className={activeSection === "skills" ? "is-spy-active" : undefined}
+          onClick={closeMenu}
+        >
           Skills
         </a>
-        <a href="#patent" onClick={closeMenu}>
+        <a
+          href="#patent"
+          className={activeSection === "patent" ? "is-spy-active" : undefined}
+          onClick={closeMenu}
+        >
           Patent
         </a>
-        <a href="#education" onClick={closeMenu}>
+        <a
+          href="#education"
+          className={activeSection === "education" ? "is-spy-active" : undefined}
+          onClick={closeMenu}
+        >
           Education
         </a>
+        <button
+          type="button"
+          className="cmd-trigger-btn"
+          aria-label="Open command palette (Ctrl+K)"
+          title="Quick jump (⌘K / Ctrl+K)"
+          onClick={() => {
+            closeMenu()
+            openCommandPalette()
+          }}
+        >
+          ⌘K
+        </button>
         <a
           className="nav-social-btn"
           href={profile.linkedin}
@@ -99,6 +165,7 @@ export default function HomeHeader() {
           Get in touch <ArrowUpRight size={14} />
         </a>
       </nav>
+      <div className="nav-progress-bar" ref={progressRef} aria-hidden="true" />
     </header>
   )
 }

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { journeyDestination } from "../../data/chapters"
 import {
   certifications,
@@ -7,6 +8,28 @@ import {
 import { flagshipProjects, projectCatalog } from "../../data/projectCatalog"
 import { phase3Enabled, sitePath } from "../../navigation"
 import { ArrowUpRight, DownloadIcon } from "./HomeIcons"
+
+function CountUpStat({ target, pad = 2 }: { target: number; pad?: number }) {
+  const [value, setValue] = useState(target)
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return
+    const start = performance.now()
+    const duration = 680
+    let raf = 0
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - t, 3)
+      setValue(Math.round(eased * target))
+      if (t < 1) raf = requestAnimationFrame(tick)
+    }
+    setValue(0)
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target])
+
+  return <>{String(value).padStart(pad, "0")}</>
+}
 
 export default function HomeHero() {
   return (
@@ -100,19 +123,27 @@ export default function HomeHero() {
       <div className="stats-banner">
         <div className="stats-grid">
           <div className="stat-item">
-            <span className="stat-number">{projectCatalog.length}</span>
+            <span className="stat-number">
+              <CountUpStat target={projectCatalog.length} />
+            </span>
             <span className="stat-label">Portfolio projects</span>
           </div>
           <div className="stat-item">
-            <span className="stat-number">01</span>
+            <span className="stat-number">
+              <CountUpStat target={1} />
+            </span>
             <span className="stat-label">Published Patent App</span>
           </div>
           <div className="stat-item">
-            <span className="stat-number">{flagshipProjects.length}</span>
+            <span className="stat-number">
+              <CountUpStat target={flagshipProjects.length} />
+            </span>
             <span className="stat-label">Featured projects</span>
           </div>
           <div className="stat-item">
-            <span className="stat-number">{certifications.length}</span>
+            <span className="stat-number">
+              <CountUpStat target={certifications.length} />
+            </span>
             <span className="stat-label">Credentials</span>
           </div>
         </div>

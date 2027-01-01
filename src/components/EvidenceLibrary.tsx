@@ -322,6 +322,12 @@ export default function EvidenceLibrary({
                     Open public-safe excerpt (PDF) ↗
                   </a>
                   <a
+                    href={sitePath(publication.document)}
+                    download="Multi-Hazard-Patent-Application-202641065384.pdf"
+                  >
+                    Download PDF ↓
+                  </a>
+                  <a
                     href={publication.journalUrl}
                     target="_blank"
                     rel="noreferrer"

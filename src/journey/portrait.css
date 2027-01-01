@@ -42,7 +42,8 @@
   inset: 0;
   background:
     linear-gradient(90deg, #181b14ed 0%, #1c1b13d4 25%, #272114a8 39%, transparent 68%),
-    linear-gradient(0deg, #211910bd, transparent 26%);
+    linear-gradient(0deg, #211910bd, transparent 26%),
+    radial-gradient(ellipse 18% 22% at 91% 86%, rgba(18, 20, 15, 0.72) 0%, rgba(18, 20, 15, 0.28) 58%, transparent 100%);
   pointer-events: none;
 }
 

@@ -14,6 +14,7 @@ import {
 } from "./components/PortfolioFallback"
 
 import RouteLoading from "./components/RouteLoading"
+import CommandPalette from "./components/CommandPalette"
 
 const LegacyPortfolio = lazy(() => import("./App"))
 
@@ -139,6 +140,7 @@ export default function PortfolioEntry() {
       <Suspense fallback={<RouteLoading page={route.page} />}>
         <PortfolioRouteView route={route} />
       </Suspense>
+      <CommandPalette />
     </PortfolioErrorBoundary>
   )
 }

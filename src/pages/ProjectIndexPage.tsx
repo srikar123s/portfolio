@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react"
 import PortfolioShell from "../components/PortfolioShell"
 import ProjectsReelShowcase from "../components/projects/ProjectsReelShowcase"
+import ProjectCompareModal from "../components/projects/ProjectCompareModal"
+import "../components/projects/compare.css"
 import { SearchIcon } from "../components/home/HomeIcons"
 import {
   filterProjects,
@@ -12,6 +14,7 @@ import { projectFilterSuffix, readProjectFilters } from "../data/projectFilters"
 import { navigate, projectPath } from "../navigation"
 
 const readProjectLocation = () => readProjectFilters(window.location.search)
+const totalLiveCount = projectsData.filter((p) => Boolean(p.liveUrl)).length
 
 const filterTabs: { value: ProjectCategory; label: string }[] = [
   { value: "all", label: "All" },
@@ -22,14 +25,20 @@ const filterTabs: { value: ProjectCategory; label: string }[] = [
 
 export default function ProjectIndexPage() {
   const [{ category, query }, setFilters] = useState(readProjectLocation)
+  const [liveOnly, setLiveOnly] = useState(
+    () => new URLSearchParams(window.location.search).get("live") === "1",
+  )
+  const [compareOpen, setCompareOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(0)
   const searchInputRef = useRef<HTMLInputElement>(null)
 
   const matchingSummaries = filterProjects(projectCatalog, category, query)
   const matchingIds = new Set(matchingSummaries.map((p) => p.id))
-  const reelProjects = projectsData.filter((p) => matchingIds.has(p.id))
+  const reelProjects = projectsData.filter(
+    (p) => matchingIds.has(p.id) && (!liveOnly || Boolean(p.liveUrl)),
+  )
   const suffix = projectFilterSuffix({ category, query })
-  const isFiltered = category !== "all" || query.trim().length > 0
+  const isFiltered = category !== "all" || query.trim().length > 0 || liveOnly
 
   useEffect(() => {
     const restoreFilters = () => setFilters(readProjectLocation())
@@ -180,7 +189,34 @@ export default function ProjectIndexPage() {
                   </button>
                 )
               })}
+              <button
+                type="button"
+                className={`projects-cat-pill is-live-filter${liveOnly ? " is-active" : ""}`}
+                aria-pressed={liveOnly}
+                onClick={() => {
+                  const next = !liveOnly
+                  setLiveOnly(next)
+                  setActiveIndex(0)
+                  const params = new URLSearchParams(window.location.search)
+                  if (next) params.set("live", "1")
+                  else params.delete("live")
+                  const qs = params.size ? "?" + params : ""
+                  window.history.replaceState(null, "", window.location.pathname + qs)
+                }}
+              >
+                <i className="live-filter-dot" aria-hidden="true" />
+                Live <span>{totalLiveCount}</span>
+              </button>
             </div>
+
+            <button
+              type="button"
+              className="projects-compare-btn"
+              onClick={() => setCompareOpen(true)}
+              title="Compare any two projects side by side"
+            >
+              ⇄ Compare
+            </button>
 
             <div className="projects-search-wrap" role="search">
               <span className="projects-search-icon" aria-hidden="true">
@@ -215,7 +251,10 @@ export default function ProjectIndexPage() {
               <button
                 type="button"
                 className="projects-reset-btn"
-                onClick={() => updateFilters("all", "", true)}
+                onClick={() => {
+                  setLiveOnly(false)
+                  updateFilters("all", "", true)
+                }}
               >
                 Reset
               </button>
@@ -259,7 +298,10 @@ export default function ProjectIndexPage() {
             <button
               type="button"
               className="reel-btn-primary"
-              onClick={() => updateFilters("all", "", true)}
+              onClick={() => {
+                setLiveOnly(false)
+                updateFilters("all", "", true)
+              }}
             >
               Show all {projectCatalog.length} projects
             </button>
@@ -274,6 +316,13 @@ export default function ProjectIndexPage() {
           />
         )}
       </section>
+      {compareOpen && (
+        <ProjectCompareModal
+          projects={projectsData}
+          initialLeftId={reelProjects[safeIndex]?.id ?? projectsData[0].id}
+          onClose={() => setCompareOpen(false)}
+        />
+      )}
     </PortfolioShell>
   )
 }

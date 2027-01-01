@@ -5,6 +5,7 @@ import { useEffect, type ReactNode } from "react"
 import { profile, resumePath } from "../data/profile"
 
 import { phase3Enabled, scrollToFragment, sitePath } from "../navigation"
+import { openCommandPalette } from "./toast"
 
 export function ResumeLink({ className }: { className?: string }) {
   return (
@@ -48,6 +49,15 @@ export function ModeNavigation({
           >
             Projects
           </a>
+          <button
+            type="button"
+            className="cmd-trigger-btn"
+            aria-label="Open command palette (Ctrl+K)"
+            title="Quick jump (⌘K / Ctrl+K)"
+            onClick={openCommandPalette}
+          >
+            ⌘K
+          </button>
         </div>
       )}
     </nav>

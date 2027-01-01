@@ -1,11 +1,13 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { projectArtwork } from "../data/projectArtwork"
 import { revisions } from "../data/revisions"
 import type { Project } from "../types/project"
 import { projectPath, sitePath } from "../navigation"
+import ArchitectureDiagram from "./ArchitectureDiagram"
 import CopyControl from "./CopyControl"
 import CaptionExample from "./CaptionExample"
 import TerrainMapLayers from "./TerrainMapLayers"
+import "./deepDiveEnhancements.css"
 
 interface ProjectDeepDivePageProps {
   project: Project
@@ -75,12 +77,40 @@ export default function ProjectDeepDivePage({
   embedded = false,
 }: ProjectDeepDivePageProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
+  const [activeSection, setActiveSection] = useState("sec-overview")
+
   useEffect(() => {
     if (!embedded) {
       titleRef.current?.focus({ preventScroll: true })
       window.scrollTo({ top: 0, behavior: "instant" })
     }
   }, [embedded, project.id])
+
+  const sectionLinks = [
+    { id: "sec-overview", label: "Overview", show: true },
+    { id: "sec-problem", label: "Problem", show: true },
+    { id: "sec-architecture", label: "Architecture", show: true },
+    { id: "sec-math", label: "Formulas", show: Boolean(project.formulas?.length) },
+    { id: "sec-modules", label: "Modules", show: Boolean(project.modules?.length) },
+    { id: "sec-stack", label: "Stack", show: true },
+    { id: "sec-evaluation", label: "Evidence", show: Boolean(project.evaluation) },
+    { id: "sec-challenges", label: "Challenges", show: true },
+  ].filter((item) => item.show)
+
+  useEffect(() => {
+    const sync = () => {
+      let current = "sec-overview"
+      for (const item of sectionLinks) {
+        const el = document.getElementById(item.id)
+        if (el && el.getBoundingClientRect().top <= 180) current = item.id
+      }
+      setActiveSection(current)
+    }
+    window.addEventListener("scroll", sync, { passive: true })
+    sync()
+    return () => window.removeEventListener("scroll", sync)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project.id])
 
   const Content = embedded ? "div" : "main"
   const shareUrl = embedded
@@ -344,8 +374,26 @@ export default function ProjectDeepDivePage({
           </div>
         </header>
 
+        {/* Section Reading Rail */}
+        <nav className="deep-dive-reading-rail" aria-label="Jump to section">
+          {sectionLinks.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={activeSection === item.id ? "is-current" : undefined}
+              onClick={(event) => {
+                event.preventDefault()
+                const el = document.getElementById(item.id)
+                el?.scrollIntoView({ behavior: "smooth" })
+              }}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
         {/* Overview */}
-        <section className="deep-dive-block">
+        <section className="deep-dive-block" id="sec-overview">
           <div className="block-label">
             <h2>Project Overview &amp; Executive Summary</h2>
           </div>
@@ -353,7 +401,7 @@ export default function ProjectDeepDivePage({
         </section>
 
         {/* Problem Statement & Literature Gaps */}
-        <section className="deep-dive-block">
+        <section className="deep-dive-block" id="sec-problem">
           <div className="block-label">
             <h2>Problem Statement &amp; Research Gaps</h2>
           </div>
@@ -375,11 +423,13 @@ export default function ProjectDeepDivePage({
         </section>
 
         {/* Proposed Solution & System Architecture */}
-        <section className="deep-dive-block">
+        <section className="deep-dive-block" id="sec-architecture">
           <div className="block-label">
             <h2>Proposed Solution &amp; System Architecture</h2>
           </div>
           <p className="deep-dive-prose">{project.solution}</p>
+
+          <ArchitectureDiagram projectId={project.id} />
 
           <div className="architecture-box">
             <div className="architecture-header">
@@ -403,7 +453,7 @@ export default function ProjectDeepDivePage({
 
         {/* Mathematical Formulations & Algorithms */}
         {project.formulas && project.formulas.length > 0 && (
-          <section className="deep-dive-block">
+          <section className="deep-dive-block" id="sec-math">
             <div className="block-label">
               <h2>Mathematical Formulations &amp; Governing Equations</h2>
             </div>
@@ -439,7 +489,7 @@ export default function ProjectDeepDivePage({
 
         {/* System Modules & Engineering Workflow */}
         {project.modules && project.modules.length > 0 && (
-          <section className="deep-dive-block">
+          <section className="deep-dive-block" id="sec-modules">
             <div className="block-label">
               <h2>Functional Modules &amp; Subsystem Breakdown</h2>
             </div>
@@ -501,7 +551,7 @@ export default function ProjectDeepDivePage({
         )}
 
         {/* Technology Stack & Architectural Rationale */}
-        <section className="deep-dive-block">
+        <section className="deep-dive-block" id="sec-stack">
           <div className="block-label">
             <h2>Technology Stack &amp; Implementation Arsenal</h2>
           </div>
@@ -523,7 +573,7 @@ export default function ProjectDeepDivePage({
         </section>
 
         {project.evaluation && (
-          <section className="deep-dive-block">
+          <section className="deep-dive-block" id="sec-evaluation">
             <div className="block-label">
               <h2>Evaluation and evidence</h2>
             </div>
@@ -596,7 +646,7 @@ export default function ProjectDeepDivePage({
         )}
 
         {/* Engineering Challenges & Solutions */}
-        <section className="deep-dive-block">
+        <section className="deep-dive-block" id="sec-challenges">
           <div className="block-label">
             <h2>Technical Obstacles &amp; Resolution Strategy</h2>
           </div>
@@ -605,29 +655,51 @@ export default function ProjectDeepDivePage({
           </div>
         </section>
 
-        {/* Bottom Navigation */}
+        {/* Bottom Navigation with Visual Thumbnail Cards */}
+        {(prevProject || nextProject) && (
+          <div className="deep-dive-adj-grid" aria-label="Adjacent case studies">
+            {prevProject ? (
+              <a className="deep-dive-adj-card" href={projectHref(prevProject.id)}>
+                {projectArtwork[prevProject.id] && (
+                  <img
+                    src={sitePath(projectArtwork[prevProject.id])}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+                <span className="deep-dive-adj-meta">
+                  <small>← Previous · /{prevProject.number}</small>
+                  <strong>{prevProject.title}</strong>
+                </span>
+              </a>
+            ) : (
+              <div />
+            )}
+            {nextProject && (
+              <a
+                className="deep-dive-adj-card is-next"
+                href={projectHref(nextProject.id)}
+              >
+                {projectArtwork[nextProject.id] && (
+                  <img
+                    src={sitePath(projectArtwork[nextProject.id])}
+                    alt=""
+                    loading="lazy"
+                  />
+                )}
+                <span className="deep-dive-adj-meta">
+                  <small>Next · /{nextProject.number} →</small>
+                  <strong>{nextProject.title}</strong>
+                </span>
+              </a>
+            )}
+          </div>
+        )}
+
         <footer className="deep-dive-footer-nav">
           <a className="deep-dive-btn-secondary" href={backHref}>
             <ArrowLeftIcon size={16} /> Return to Portfolio Main
           </a>
-          <div className="deep-dive-footer-right">
-            {prevProject && (
-              <a
-                className="deep-dive-btn-secondary"
-                href={projectHref(prevProject.id)}
-              >
-                ← Previous Project (#{prevProject.number})
-              </a>
-            )}
-            {nextProject && (
-              <a
-                className="deep-dive-btn-primary"
-                href={projectHref(nextProject.id)}
-              >
-                Next Project (#{nextProject.number}) →
-              </a>
-            )}
-          </div>
         </footer>
       </Content>
     </div>

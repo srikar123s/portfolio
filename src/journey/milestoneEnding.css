@@ -120,6 +120,16 @@
   grid-template: 1.55fr 1fr 1fr / 1fr 1fr;
   column-gap: 5%;
 }
+.ending-room-image {
+  transition: filter 0.38s ease;
+}
+.ending-room:has(.evidence-wall-frame:is(:hover, :focus-visible)) .ending-room-image {
+  filter: brightness(0.76) contrast(1.04);
+}
+.ending-room:has(.evidence-wall-frame:is(:hover, :focus-visible)) .evidence-wall-frame:not(:is(:hover, :focus-visible)) {
+  opacity: 0.45;
+  transition: opacity 0.24s ease;
+}
 .ending-frame-mount .evidence-wall-frame {
   display: block;
   min-height: 0;
@@ -127,6 +137,7 @@
   color: inherit;
   text-align: left;
   border-top: 1px solid #eacb8e35;
+  transition: opacity 0.24s ease, color 0.2s ease;
 }
 .ending-frame-mount .evidence-wall-frame:hover { color: var(--ending-gold); }
 .evidence-wall-paper {
@@ -341,6 +352,7 @@
   margin-bottom: 1.5rem;
 }
 .ending-preview-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 0 !important;
@@ -352,12 +364,25 @@
   color: var(--ending-paper) !important;
   text-decoration: none !important;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+  transform: perspective(760px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.28s ease;
+}
+.ending-preview-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 232, 184, 0.16), transparent 55%);
+  transition: opacity 0.22s ease;
 }
 .ending-preview-card:hover {
-  transform: translateY(-5px) scale(1.02);
+  transform: perspective(760px) translateY(-5px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.025);
   border-color: var(--ending-gold) !important;
   box-shadow: 0 22px 46px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(235, 202, 145, 0.25);
+}
+.ending-preview-card:hover::after {
+  opacity: 1;
 }
 .ending-preview-media {
   position: relative;
